@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-01T09:54:50.009204+00:00",
+  "generatedAt": "2026-12-03T20:59:25.369031+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 47,
+    "usable": 53,
     "skipped": 0,
     "thisRun": 6,
-    "added": 0
+    "added": 6
   },
   "items": [
     {
@@ -3587,6 +3587,463 @@
         "is_auto_gradable": true,
         "knowledges": "文章行文思路与结构",
         "year": 2018
+      }
+    },
+    {
+      "id": "TZ23635565",
+      "source": "题庄真题 · 北京昌平临川育人学校2016-2017学年八年级6月月考语文试题",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列句子的标点符号使用有误的一项是（ ）",
+      "passage": "【题干原文】\n下列句子的标点符号使用有误的一项是（ ）\n\n【考点】初中语文知识点》标点符号的使用》句号###初中语文知识点》标点符号的使用》引号###\n【出处】北京昌平临川育人学校2016-2017学年八年级6月月考语文试题 · 2017 · 题庄题号 23635565",
+      "options": [
+        {
+          "key": "A",
+          "text": "在船的不远处几只野鸭在湖面上玩耍，鱼鸥及其他小鸟欢娱地歌唱着……",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "她常常说：“鞋差分、衣差寸，分分寸寸要留神”。",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "本题考查学生对标点符号作用的理解分析能力。我们在语文学习中不管是读书或是写作，除了领会文章的立意，理解布局谋篇，品读词句外，还要重视标点符号，把标点符号与语言文字联系起来阅读、思考、运用，只有这样，我们才能正确地运用语言文字表情达意，全面提高读写能力。B项句号应放到引号里面。"
+        },
+        {
+          "key": "C",
+          "text": "听过相声《卖布头》或《改行》的，都不免会佩服当年那些叫卖者的本事。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "雪野中有血红的宝珠山茶，白中隐青的单瓣梅花，深黄的磬口的蜡梅花；雪下面还有冷绿的杂草。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：本题考查学生对标点符号作用的理解分析能力。我们在语文学习中不管是读书或是写作，除了领会文章的立意，理解布局谋篇，品读词句外，还要重视标点符号，把标点符号与语言文字联系起来阅读、思考、运用，只有这样，我们才能正确地运用语言文字表情达意，全面提高读写能力。B项句号应放到引号里面。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "588cab552d54edfa99af35880665d54d",
+      "raw": {
+        "id": 23635565,
+        "title_html": "<p>下列句子的标点符号使用有误的一项是（ ）<br>",
+        "options_html": {
+          "A": "在船的不远处几只野鸭在湖面上玩耍，鱼鸥及其他小鸟欢娱地歌唱着……<br>",
+          "B": "她常常说：“鞋差分、衣差寸，分分寸寸要留神”。<br>",
+          "C": "听过相声《卖布头》或《改行》的，都不免会佩服当年那些叫卖者的本事。<br>",
+          "D": "雪野中有血红的宝珠山茶，白中隐青的单瓣梅花，深黄的磬口的蜡梅花；雪下面还有冷绿的杂草。"
+        },
+        "answer": "B",
+        "answer_html": "<p>B<br>",
+        "analysis_html": "<p>本题考查学生对标点符号作用的理解分析能力。我们在语文学习中不管是读书或是写作，除了领会文章的立意，理解布局谋篇，品读词句外，还要重视标点符号，把标点符号与语言文字联系起来阅读、思考、运用，只有这样，我们才能正确地运用语言文字表情达意，全面提高读写能力。B项句号应放到引号里面。</p>",
+        "content_hash": "588cab552d54edfa99af35880665d54d",
+        "source": "北京昌平临川育人学校2016-2017学年八年级6月月考语文试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "初中语文知识点》标点符号的使用》句号###初中语文知识点》标点符号的使用》引号###",
+        "year": 2017
+      }
+    },
+    {
+      "id": "TZ23635591",
+      "source": "题庄真题 · 苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "文言文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "解释下列句子中“为”的意思有误一项是( )。",
+      "passage": "【题干原文】\n解释下列句子中“为”的意思有误一项是( )。\n\n【考点】初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》H》活板###\n【出处】苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习 · 2017 · 题庄题号 23635591",
+      "options": [
+        {
+          "key": "A",
+          "text": "唐人尚未盛为之 （做，采用）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "未为简易 （作为）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "B项“为”是“算是”的意思。其余三项正确。故选B。"
+        },
+        {
+          "key": "C",
+          "text": "已后典籍皆为板本 （是）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "其印为予群从所得 （被）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "留删换调补贯六字诀 + 语境推断/组词推断/课内迁移；先判实词四大类",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：B项“为”是“算是”的意思。其余三项正确。故选B。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "cdbffa447c8601c4f358b866e7ca0567",
+      "raw": {
+        "id": 23635591,
+        "title_html": "<p>解释下列句子中“为”的意思有误一项是(　　)。<br>",
+        "options_html": {
+          "A": "唐人尚未盛为之  （做，采用）<br>",
+          "B": "未为简易         （作为）<br>",
+          "C": "已后典籍皆为板本 （是）<br>",
+          "D": "其印为予群从所得 （被）"
+        },
+        "answer": "B",
+        "answer_html": "<p>B<br>",
+        "analysis_html": "<p>B项“为”是“算是”的意思。其余三项正确。故选B。</p>",
+        "content_hash": "cdbffa447c8601c4f358b866e7ca0567",
+        "source": "苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》H》活板###",
+        "year": 2017
+      }
+    },
+    {
+      "id": "TZ23635592",
+      "source": "题庄真题 · 苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "文言文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "选出下列句中“其”字所指代内容解说正确的一项：（ ）。",
+      "passage": "【题干原文】\n选出下列句中“其”字所指代内容解说正确的一项：（ ）。\n\n【考点】初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》H》活板###\n【出处】苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习 · 2017 · 题庄题号 23635592",
+      "options": [
+        {
+          "key": "A",
+          "text": "其法：用胶泥刻字（指代毕升）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "以手拂之，其印自落（指铁板）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "则以一铁板按其面（指铁框）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "其上以松脂、蜡和纸灰之类冒之（指先设的铁板）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "根据意思，采取排除方法。A“其”指“活字印刷”；B“其”指“那些字”；C“其”指“字模”，故选D。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "留删换调补贯六字诀 + 语境推断/组词推断/课内迁移；先判实词四大类",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：根据意思，采取排除方法。A“其”指“活字印刷”；B“其”指“那些字”；C“其”指“字模”，故选D。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "b63690b5d9beef92305ba5a5446eb80e",
+      "raw": {
+        "id": 23635592,
+        "title_html": "<p>选出下列句中“其”字所指代内容解说正确的一项：（ ）。<br>",
+        "options_html": {
+          "A": "其法：用胶泥刻字（指代毕升）<br>",
+          "B": "以手拂之，其印自落（指铁板）<br>",
+          "C": "则以一铁板按其面（指铁框）<br>",
+          "D": "其上以松脂、蜡和纸灰之类冒之（指先设的铁板）"
+        },
+        "answer": "D",
+        "answer_html": "<p>D<br>",
+        "analysis_html": "<p>根据意思，采取排除方法。A“其”指“活字印刷”；B“其”指“那些字”；C“其”指“字模”，故选D。</p>",
+        "content_hash": "b63690b5d9beef92305ba5a5446eb80e",
+        "source": "苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》H》活板###",
+        "year": 2017
+      }
+    },
+    {
+      "id": "TZ23635596",
+      "source": "题庄真题 · 苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "文言文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "读课文《活板》，选出 “若印数十百千本，则极为神速”翻译正确的一项 （ ）。",
+      "passage": "【题干原文】\n读课文《活板》，选出 “若印数十百千本，则极为神速”翻译正确的一项 （ ）。\n\n【考点】初中语文知识点》文言文阅读与理解》文言文的断句与翻译》句子翻译###课文库》H》活板###\n【出处】苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习 · 2017 · 题庄题号 23635596",
+      "options": [
+        {
+          "key": "A",
+          "text": "只要印成百上千本，那就十分方便、快速。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "只有印成百上千本，才算得上十分快速。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "你印几十本乃至上百上千本，就十分方便、快速。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "如果印几十本乃至上百上千本，就十分快速。",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "扣住“若”“则”“神速”的意思作答。“若”是“如果”的意思。故选D。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "留删换调补贯六字诀 + 语境推断/组词推断/课内迁移；先判实词四大类",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：扣住“若”“则”“神速”的意思作答。“若”是“如果”的意思。故选D。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "15c0d08c58af45fb5a3f5546e78918dc",
+      "raw": {
+        "id": 23635596,
+        "title_html": "<p>读课文《活板》，选出 “若印数十百千本，则极为神速”翻译正确的一项 （ ）。<br>",
+        "options_html": {
+          "A": "只要印成百上千本，那就十分方便、快速。<br>",
+          "B": "只有印成百上千本，才算得上十分快速。<br>",
+          "C": "你印几十本乃至上百上千本，就十分方便、快速。<br>",
+          "D": "如果印几十本乃至上百上千本，就十分快速。"
+        },
+        "answer": "D",
+        "answer_html": "<p>D<br>",
+        "analysis_html": "<p>扣住“若”“则”“神速”的意思作答。“若”是“如果”的意思。故选D。</p>",
+        "content_hash": "15c0d08c58af45fb5a3f5546e78918dc",
+        "source": "苏教版初中语文八年级下册 第三单元 13 短文两篇 同步练习",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "初中语文知识点》文言文阅读与理解》文言文的断句与翻译》句子翻译###课文库》H》活板###",
+        "year": 2017
+      }
+    },
+    {
+      "id": "TZ23635602",
+      "source": "题庄真题 · 苏教版初中语文八年级下册第一单元 4 马说 同步练习",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "文言文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "选出下列句子不含通假字的一项（ ）",
+      "passage": "【题干原文】\n选出下列句子不含通假字的一项（ ）\n\n【考点】初中语文知识点》文言文阅读与理解》文言实词》通假异读字###课文库》M》马说###\n【出处】苏教版初中语文八年级下册第一单元 4 马说 同步练习 · 2017 · 题庄题号 23635602",
+      "options": [
+        {
+          "key": "A",
+          "text": "食马者不知其能千里而食也",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "食不饱，力不足，才美不外见",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "其真无马邪",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "世有伯乐，然后有千里马",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "A“食”通“饲”，喂、喂养；B“见”通“现”，表现；C“邪”通“耶”，表疑问，相当于“吗”。故选D。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "留删换调补贯六字诀 + 语境推断/组词推断/课内迁移；先判实词四大类",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：A“食”通“饲”，喂、喂养；B“见”通“现”，表现；C“邪”通“耶”，表疑问，相当于“吗”。故选D。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "32a6647e5cd990a39c4caa7c17611c30",
+      "raw": {
+        "id": 23635602,
+        "title_html": "<p>选出下列句子不含通假字的一项（ ）<br>",
+        "options_html": {
+          "A": "食马者不知其能千里而食也<br>",
+          "B": "食不饱，力不足，才美不外见<br>",
+          "C": "其真无马邪  <br>",
+          "D": "世有伯乐，然后有千里马"
+        },
+        "answer": "D",
+        "answer_html": "<p>D<br>",
+        "analysis_html": "<p>A“食”通“饲”，喂、喂养；B“见”通“现”，表现；C“邪”通“耶”，表疑问，相当于“吗”。故选D。</p>",
+        "content_hash": "32a6647e5cd990a39c4caa7c17611c30",
+        "source": "苏教版初中语文八年级下册第一单元 4 马说 同步练习",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "初中语文知识点》文言文阅读与理解》文言实词》通假异读字###课文库》M》马说###",
+        "year": 2017
+      }
+    },
+    {
+      "id": "TZ23635603",
+      "source": "题庄真题 · 苏教版初中语文八年级下册第一单元 4 马说 同步练习",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "文言文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列句子中加线的词语与例句加线词语意思相同的一项是（ ）\n例句：故虽有名马，祗辱于奴隶人之手……",
+      "passage": "【题干原文】\n下列句子中加线的词语与例句加线词语意思相同的一项是（ ）\n例句：故虽有名马，祗辱于奴隶人之手……\n\n【考点】初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》M》马说###\n【出处】苏教版初中语文八年级下册第一单元 4 马说 同步练习 · 2017 · 题庄题号 23635603",
+      "options": [
+        {
+          "key": "A",
+          "text": "扶苏以数谏故，上使外将兵",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "生亦我所欲，所欲有甚于生者，故不为苟得也",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "温故而知新，可以为师矣",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "既克，公问其故",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "留删换调补贯六字诀 + 语境推断/组词推断/课内迁移；先判实词四大类",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "f626247a43035ce9516f1d837e5b756c",
+      "raw": {
+        "id": 23635603,
+        "title_html": "<p><span>下列句子中加线的词语与例句加线词语意思相同的一项是（ ）</span><br><span>例句：</span><span style=\"text-decoration:underline\">故</span><span>虽有名马，祗辱于奴隶人之手……</span><br><span>A.扶苏以数谏故，上使外将兵。</span><br><span>B.生亦我所欲，所欲有甚于生者，故不为苟得也。</span><br><span>C.温故而知新，可以为师矣。</span><br><span>D.既克，公问其故。</span></p>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<p><span>B</span><br><span>A“故”为“缘故”，B“故”为“所以”，C“故”为“原来的”（指学过的知识），D“故”为“缘故”。B与例句相同。</span></p>",
+        "analysis_html": "",
+        "content_hash": "f626247a43035ce9516f1d837e5b756c",
+        "source": "苏教版初中语文八年级下册第一单元 4 马说 同步练习",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》M》马说###",
+        "year": 2017
       }
     }
   ]
