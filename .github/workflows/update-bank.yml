@@ -175,8 +175,14 @@ jobs:
           } >> "$SUM"
 
           if [ "$NEW" -eq 0 ]; then
-            echo "::error::本轮一道题也没采到。依次排查：①TZ_API_KEY 是否填对（Key 过期需重新注册）；②题庄今日额度是否用完；③上面每组的具体报错。"
-            exit 1
+            # Key 失效在「检查密钥 / 试探今日额度」两步已经 exit 1 拦掉了。
+            # 走到这里是「采到的全是重复题」或「采集中途额度用完」——都是正常
+            # 收工，不是故障。之前这里 exit 1，会把「追加进 all.json / 提交回
+            # 仓库」两步一起跳过，还让 Actions 连续报红，题库看着就像坏掉了。
+            echo "::notice::本轮没有新增题（重复题或采集中途额度用完）——正常收工，题库保持原样。"
+            echo "- 本轮无新增，题库保持原样" >> "$SUM"
+            echo "SKIP_FETCH=1" >> "${GITHUB_ENV:-/dev/null}"
+            exit 0
           fi
 
           # 英语是新增科目，单独报一下，免得「题库涨了但英语是 0」被平均数盖住
@@ -196,8 +202,13 @@ jobs:
         if: env.SKIP_FETCH != '1'
         run: |
           set -o pipefail
-          # 本轮新抓的分组文件（--append 写的是「题庄_学科_年级_题库.json」）
-          NEW=$(ls -1 bank/题庄_*_题库.json 2>/dev/null || true)
+          # 本轮新抓的分组文件。上面 pick 用的是 `--out bank/zk-yuwen-8.json`
+          # 这类具体路径；tizhuang_fetch.py 只在没给 --out 时才用默认的
+          # 「题庄_学科_年级_题库.json」（见 out = a.out or ...）。
+          # 所以必须按实际写出的名字找：旧的 题庄_*_题库.json 通配永远匹配不到，
+          # NEW 恒为空，合并步骤每次都当「没抓到题」跳过——这是题库停在 11-25 的根因。
+          # append_bank.py 自带 id/内容双重去重，把全部分组文件喂进去是安全的。
+          NEW=$(find bank -maxdepth 1 -type f \( -name 'zk-*.json' -o -name 'tb-*.json' \) ! -name '*_复核.json' -print 2>/dev/null || true)
           if [ -z "$NEW" ]; then
             echo "- 本轮没抓到新题，题库保持原样" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
             exit 0
