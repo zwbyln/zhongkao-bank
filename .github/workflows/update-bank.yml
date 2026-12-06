@@ -230,6 +230,11 @@ jobs:
       - name: 提交回仓库
         if: env.SKIP_FETCH != '1'
         run: |
+          # 这一步也要写 $SUM（见下面「题库没有变化」「合并后题库共」两处）。
+          # 之前只有「检查密钥 / 试探额度 / 采集真题」三步定义了它，这一步漏了，
+          # 于是推送明明成功，却在写摘要时 `>> ""` 报 No such file or directory、
+          # exit 1——邮件就显示「All jobs have failed」，看着像题库又坏了。
+          SUM="${GITHUB_STEP_SUMMARY:-/dev/null}"
           # 跳过采集的那轮，没有任何新题，不必提交，也别报错
           if [ "${SKIP_FETCH:-0}" = "1" ]; then
             echo "本轮跳过采集，没有需要提交的内容"
