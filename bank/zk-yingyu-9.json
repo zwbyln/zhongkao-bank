@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-05T02:54:05.414133+00:00",
+  "generatedAt": "2026-12-08T07:06:55.366757+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 106,
-    "skipped": 0,
-    "thisRun": 35,
-    "added": 0
+    "usable": 135,
+    "skipped": 6,
+    "thisRun": 29,
+    "added": 29
   },
   "items": [
     {
@@ -8110,6 +8110,2239 @@
         "is_auto_gradable": true,
         "knowledges": "从属连词",
         "year": 2015
+      }
+    },
+    {
+      "id": "TZ6355121",
+      "source": "题庄真题 · 2011-2012学年山东省滨州市魏桥实验学校第二学期期中检测英语试卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "强调句",
+      "mode": "single",
+      "stem": "It’s time .",
+      "passage": "【题干原文】\nIt’s time .\n\n【考点】强调句\n【出处】2011-2012学年山东省滨州市魏桥实验学校第二学期期中检测英语试卷 · 2012 · 题庄题号 6355121",
+      "options": [
+        {
+          "key": "A",
+          "text": "to go to home",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "to go home",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "going to home",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "going home",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "强调句",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6dac0d4c25ea2d726f5e430bfd2835dc",
+      "raw": {
+        "id": 6355121,
+        "title_html": "It’s time <u>        </u>. <br>",
+        "options_html": {
+          "A": "to go to home   ",
+          "B": "to go home  ",
+          "C": "going to home  ",
+          "D": "going home"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "6dac0d4c25ea2d726f5e430bfd2835dc",
+        "source": "2011-2012学年山东省滨州市魏桥实验学校第二学期期中检测英语试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "强调句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6355210",
+      "source": "题庄真题 · 2011-2012学年山东省滨州市魏桥实验学校第二学期期中检测英语试卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "My sister and I in the room, now.",
+      "passage": "【题干原文】\nMy sister and I in the room, now.\n\n【考点】主谓一致\n【出处】2011-2012学年山东省滨州市魏桥实验学校第二学期期中检测英语试卷 · 2012 · 题庄题号 6355210",
+      "options": [
+        {
+          "key": "A",
+          "text": "read",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "reading",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "am reading",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "are reading",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "3b1ad941e4261bf560778a0689d40c4f",
+      "raw": {
+        "id": 6355210,
+        "title_html": "My sister and I <u>          </u> in the room, now.",
+        "options_html": {
+          "A": "read",
+          "B": "reading",
+          "C": "am reading",
+          "D": "are reading"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "3b1ad941e4261bf560778a0689d40c4f",
+        "source": "2011-2012学年山东省滨州市魏桥实验学校第二学期期中检测英语试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6355591",
+      "source": "题庄真题 · 2012届江苏省大丰市第七中学初三下学期学情监测英语试卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "______ of the workers in the computer factory is about two thousand, and ______ of them are women workers.",
+      "passage": "【题干原文】\n______ of the workers in the computer factory is about two thousand, and ______ of them are women workers.\n\n【考点】数词\n【出处】2012届江苏省大丰市第七中学初三下学期学情监测英语试卷 · 2012 · 题庄题号 6355591",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number; second third",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "A number; three quarters",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "A number; half second",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "The number; two thirds",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "420f9a667b2bf250d6aaece8ae09d37a",
+      "raw": {
+        "id": 6355591,
+        "title_html": "______ of the workers in the computer factory is about two thousand, and ______ of them are women workers.",
+        "options_html": {
+          "A": "The number; second third",
+          "B": "A number; three quarters",
+          "C": "A number; half second",
+          "D": "The number; two thirds"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "420f9a667b2bf250d6aaece8ae09d37a",
+        "source": "2012届江苏省大丰市第七中学初三下学期学情监测英语试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6356752",
+      "source": "题庄真题 · 2011-2012学年广东省梅州市梅州中学初三英语寒假复习英语试卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "The man ________ was a friends of mine.",
+      "passage": "【题干原文】\nThe man ________ was a friends of mine.\n\n【考点】定语从句\n【出处】2011-2012学年广东省梅州市梅州中学初三英语寒假复习英语试卷 · 2012 · 题庄题号 6356752",
+      "options": [
+        {
+          "key": "A",
+          "text": "you just talked",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "who you just talked to",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "whom you just talked",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "which you just talked to",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ce21717f88f2ccf442eb584d9f6c76ca",
+      "raw": {
+        "id": 6356752,
+        "title_html": "The man ________ was a friends of mine.",
+        "options_html": {
+          "A": "you just talked",
+          "B": "who you just talked to",
+          "C": "whom you just talked",
+          "D": "which you just talked to"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "ce21717f88f2ccf442eb584d9f6c76ca",
+        "source": "2011-2012学年广东省梅州市梅州中学初三英语寒假复习英语试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6357076",
+      "source": "题庄真题 · 2012年河南中招考试说明解密预测英语试卷（解析版）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "In the street I met the professor______ gave us a talk last week.",
+      "passage": "【题干原文】\nIn the street I met the professor______ gave us a talk last week.\n\n【考点】定语从句\n【出处】2012年河南中招考试说明解密预测英语试卷（解析版） · 2012 · 题庄题号 6357076",
+      "options": [
+        {
+          "key": "A",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "which",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "who",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "/",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "d0c0640f56e07693b145e583c671385b",
+      "raw": {
+        "id": 6357076,
+        "title_html": "In the street I met the professor______ gave us a talk last week.",
+        "options_html": {
+          "A": "what",
+          "B": "which",
+          "C": "who",
+          "D": "/"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d0c0640f56e07693b145e583c671385b",
+        "source": "2012年河南中招考试说明解密预测英语试卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6358600",
+      "source": "题庄真题 · 2012届浙江省杭州市中考模拟英语试卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "I can remember well some pictures and the persons I saw in the room.",
+      "passage": "【题干原文】\nI can remember well some pictures and the persons I saw in the room.\n\n【考点】定语从句\n【出处】2012届浙江省杭州市中考模拟英语试卷 · 2012 · 题庄题号 6358600",
+      "options": [
+        {
+          "key": "A",
+          "text": "who",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "whose",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "whom",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "that",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "dde80924c4d6eff0b772d2427aa5dce3",
+      "raw": {
+        "id": 6358600,
+        "title_html": "I can remember well some pictures and the persons <u>       </u> I saw in the room.",
+        "options_html": {
+          "A": "who",
+          "B": "whose",
+          "C": "whom",
+          "D": "that"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "dde80924c4d6eff0b772d2427aa5dce3",
+        "source": "2012届浙江省杭州市中考模拟英语试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6358784",
+      "source": "题庄真题 · 2012届浙江省宁波市初三3月月考英语试卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "The boy ________ broke the window must pay for it.",
+      "passage": "【题干原文】\nThe boy ________ broke the window must pay for it.\n\n【考点】定语从句\n【出处】2012届浙江省宁波市初三3月月考英语试卷 · 2012 · 题庄题号 6358784",
+      "options": [
+        {
+          "key": "A",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "who",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "637c99d346e2aaf2f2b9aecd6956934f",
+      "raw": {
+        "id": 6358784,
+        "title_html": "The boy ________ broke the window must pay for it.",
+        "options_html": {
+          "A": "where",
+          "B": "who",
+          "C": "why",
+          "D": "when"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "637c99d346e2aaf2f2b9aecd6956934f",
+        "source": "2012届浙江省宁波市初三3月月考英语试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6360922",
+      "source": "题庄真题 · 2011年初中毕业升学考试（贵州黔西南卷）英语（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "She as well as her classmates________ English very much.",
+      "passage": "【题干原文】\nShe as well as her classmates________ English very much.\n\n【考点】主谓一致\n【出处】2011年初中毕业升学考试（贵州黔西南卷）英语（带解析） · 2011 · 题庄题号 6360922",
+      "options": [
+        {
+          "key": "A",
+          "text": "like",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "Likes",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "have liked",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "liked",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "161cb37546f2e5067aa3ed2594dbf6f8",
+      "raw": {
+        "id": 6360922,
+        "title_html": "She as well as her classmates________ English very much.",
+        "options_html": {
+          "A": "like",
+          "B": "Likes",
+          "C": "have liked",
+          "D": "liked"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "161cb37546f2e5067aa3ed2594dbf6f8",
+        "source": "2011年初中毕业升学考试（贵州黔西南卷）英语（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ6362640",
+      "source": "题庄真题 · 2012年新目标中考复习阶段性练习英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "That is the man ____ ___ saved ten children in the earthquake.",
+      "passage": "【题干原文】\nThat is the man ____ ___ saved ten children in the earthquake.\n\n【考点】定语从句\n【出处】2012年新目标中考复习阶段性练习英语试卷（带解析） · 2012 · 题庄题号 6362640",
+      "options": [
+        {
+          "key": "A",
+          "text": "who",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "caa4d3b5b066b5690a90068e47a02fca",
+      "raw": {
+        "id": 6362640,
+        "title_html": "That is the man <u>____ ___</u> saved ten children in the earthquake.",
+        "options_html": {
+          "A": "who",
+          "B": "which",
+          "C": "where",
+          "D": "what"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "caa4d3b5b066b5690a90068e47a02fca",
+        "source": "2012年新目标中考复习阶段性练习英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6365089",
+      "source": "题庄真题 · 2011-2012学年宁夏隆德县初三上学期年中期考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "Do you know the man ______ is cooking now?",
+      "passage": "【题干原文】\nDo you know the man ______ is cooking now?\n\n【考点】定语从句\n【出处】2011-2012学年宁夏隆德县初三上学期年中期考试英语试卷（带解析） · 2012 · 题庄题号 6365089",
+      "options": [
+        {
+          "key": "A",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "who",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "whose",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "d1199349e579df52569df6281f939582",
+      "raw": {
+        "id": 6365089,
+        "title_html": "Do you know the man ______ is cooking now?",
+        "options_html": {
+          "A": "what",
+          "B": "who",
+          "C": "whose",
+          "D": "which"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d1199349e579df52569df6281f939582",
+        "source": "2011-2012学年宁夏隆德县初三上学期年中期考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6365102",
+      "source": "题庄真题 · 2011-2012学年宁夏隆德县初三上学期年中期考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "I think __________ should be allowed to drive.",
+      "passage": "【题干原文】\nI think __________ should be allowed to drive.\n\n【考点】数词\n【出处】2011-2012学年宁夏隆德县初三上学期年中期考试英语试卷（带解析） · 2012 · 题庄题号 6365102",
+      "options": [
+        {
+          "key": "A",
+          "text": "sixteen year old",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "sixteen-year-olds",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "sixteen years old",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "sixteens year old",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "bb5129436f9af37825667a0ff0fda59b",
+      "raw": {
+        "id": 6365102,
+        "title_html": "I think __________ should be allowed to drive.",
+        "options_html": {
+          "A": "sixteen year old",
+          "B": "sixteen-year-olds",
+          "C": "sixteen years old",
+          "D": "sixteens year old"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "bb5129436f9af37825667a0ff0fda59b",
+        "source": "2011-2012学年宁夏隆德县初三上学期年中期考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6365369",
+      "source": "题庄真题 · 2012届江苏省姜堰四中初三下学期第一次阶段测试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "——This is film I’ve told you about. Isn’t it wonderful one?\n——Yes, it’s great.",
+      "passage": "【题干原文】\n——This is film I’ve told you about. Isn’t it wonderful one?\n——Yes, it’s great.\n\n【考点】冠词\n【出处】2012届江苏省姜堰四中初三下学期第一次阶段测试英语试卷（带解析） · 2012 · 题庄题号 6365369",
+      "options": [
+        {
+          "key": "A",
+          "text": "the, a",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "the, the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "a, a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "a, the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "dea3fcfdf820bb84e5890301724964ff",
+      "raw": {
+        "id": 6365369,
+        "title_html": "——This is     film I’ve told you about. Isn’t it<u>    </u>wonderful one?<br>——Yes, it’s great.",
+        "options_html": {
+          "A": "the, a",
+          "B": "the, the",
+          "C": "a, a",
+          "D": "a, the"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "dea3fcfdf820bb84e5890301724964ff",
+        "source": "2012届江苏省姜堰四中初三下学期第一次阶段测试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6366914",
+      "source": "题庄真题 · 2012届广西钦州中考模拟英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "The Greens bought a big house _______ has a swimming pool and a garden.",
+      "passage": "【题干原文】\nThe Greens bought a big house _______ has a swimming pool and a garden.\n\n【考点】定语从句\n【出处】2012届广西钦州中考模拟英语试卷（带解析） · 2012 · 题庄题号 6366914",
+      "options": [
+        {
+          "key": "A",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "that",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1f064acb3840c5bb58899724c7ba5010",
+      "raw": {
+        "id": 6366914,
+        "title_html": "The Greens bought a big house _______ has a swimming pool and a garden.",
+        "options_html": {
+          "A": "where",
+          "B": "why",
+          "C": "when",
+          "D": "that"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "1f064acb3840c5bb58899724c7ba5010",
+        "source": "2012届广西钦州中考模拟英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6367011",
+      "source": "题庄真题 · 2012届浙江省杭州市采荷中学初三3月质量检测英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "The movie is about a true story ______ happened in Tang Shan in 1976.",
+      "passage": "【题干原文】\nThe movie is about a true story ______ happened in Tang Shan in 1976.\n\n【考点】定语从句\n【出处】2012届浙江省杭州市采荷中学初三3月质量检测英语试卷（带解析） · 2012 · 题庄题号 6367011",
+      "options": [
+        {
+          "key": "A",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "which",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "5fc47f8f6327af2ba23ba0c58666e5f1",
+      "raw": {
+        "id": 6367011,
+        "title_html": "The movie is about a true story ______ happened in Tang Shan in 1976.",
+        "options_html": {
+          "A": "where",
+          "B": "which",
+          "C": "what",
+          "D": "when"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "5fc47f8f6327af2ba23ba0c58666e5f1",
+        "source": "2012届浙江省杭州市采荷中学初三3月质量检测英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6367052",
+      "source": "题庄真题 · 2012届浙江省绍兴市树人中学初三3月阶段测试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "In fact, the Englishman didn’t understand the three questions ___________ were asked in French.",
+      "passage": "【题干原文】\nIn fact, the Englishman didn’t understand the three questions ___________ were asked in French.\n\n【考点】定语从句\n【出处】2012届浙江省绍兴市树人中学初三3月阶段测试英语试卷（带解析） · 2012 · 题庄题号 6367052",
+      "options": [
+        {
+          "key": "A",
+          "text": "that",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "who",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "in which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "6e21ac95a8bd747b226fec1c13a95dc3",
+      "raw": {
+        "id": 6367052,
+        "title_html": "In fact, the Englishman didn’t understand the three questions ___________ were asked in French.",
+        "options_html": {
+          "A": "that",
+          "B": "where",
+          "C": "who",
+          "D": "in which"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "6e21ac95a8bd747b226fec1c13a95dc3",
+        "source": "2012届浙江省绍兴市树人中学初三3月阶段测试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6367829",
+      "source": "题庄真题 · 2012届浙江省台州市八校联谊初三第一次联考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "Friends are those__________ make you smile，always open their hearts to you and encourage you to succeed",
+      "passage": "【题干原文】\nFriends are those__________ make you smile，always open their hearts to you and encourage you to succeed\n\n【考点】定语从句\n【出处】2012届浙江省台州市八校联谊初三第一次联考英语试卷（带解析） · 2012 · 题庄题号 6367829",
+      "options": [
+        {
+          "key": "A",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "whom",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "who",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f104db599bf99469f4afaa2ea822b1ab",
+      "raw": {
+        "id": 6367829,
+        "title_html": "Friends are those__________ make you smile，always open their hearts to you and encourage you to succeed",
+        "options_html": {
+          "A": "which",
+          "B": "what",
+          "C": "whom",
+          "D": "who"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "f104db599bf99469f4afaa2ea822b1ab",
+        "source": "2012届浙江省台州市八校联谊初三第一次联考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6368667",
+      "source": "题庄真题 · 2012届广东省湛江市初中毕业生学业调研测试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "---Do you know Mr. Smith?\n---Yes. He is the man _______ has short black hair.",
+      "passage": "【题干原文】\n---Do you know Mr. Smith?\n---Yes. He is the man _______ has short black hair.\n\n【考点】定语从句\n【出处】2012届广东省湛江市初中毕业生学业调研测试英语试卷（带解析） · 2012 · 题庄题号 6368667",
+      "options": [
+        {
+          "key": "A",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "who",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ed6c2abdf6cbabd9d48c2c5d1c77fc19",
+      "raw": {
+        "id": 6368667,
+        "title_html": "---Do you know Mr. Smith?<br> ---Yes. He is the man _______ has short black hair.",
+        "options_html": {
+          "A": "which",
+          "B": "why",
+          "C": "who",
+          "D": "when"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "ed6c2abdf6cbabd9d48c2c5d1c77fc19",
+        "source": "2012届广东省湛江市初中毕业生学业调研测试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6368932",
+      "source": "题庄真题 · 2012届湖北省枣阳市中考适应性考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "——What do you usually do in your free time?\n—— I enjoy reading in the library ________ has many good books.",
+      "passage": "【题干原文】\n——What do you usually do in your free time?\n—— I enjoy reading in the library ________ has many good books.\n\n【考点】定语从句\n【出处】2012届湖北省枣阳市中考适应性考试英语试卷（带解析） · 2012 · 题庄题号 6368932",
+      "options": [
+        {
+          "key": "A",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "who",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "which",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "8d642651e8b1691bae4bcdff46ebb8f6",
+      "raw": {
+        "id": 6368932,
+        "title_html": "——What do you usually do in your free time?<br>—— I enjoy reading in the library ________ has many good books.",
+        "options_html": {
+          "A": "when",
+          "B": "who",
+          "C": "which",
+          "D": "what"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "8d642651e8b1691bae4bcdff46ebb8f6",
+        "source": "2012届湖北省枣阳市中考适应性考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371566",
+      "source": "题庄真题 · 2012届江苏省南京市建邺区初三中考一模英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "— Can you ride ______bike?\n—Yes. What about going to the park by bike this coming Saturday?",
+      "passage": "【题干原文】\n— Can you ride ______bike?\n—Yes. What about going to the park by bike this coming Saturday?\n\n【考点】冠词\n【出处】2012届江苏省南京市建邺区初三中考一模英语试卷（带解析） · 2012 · 题庄题号 6371566",
+      "options": [
+        {
+          "key": "A",
+          "text": "a",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "不填",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "57d9166767749dd4d3d4f09d682c47e1",
+      "raw": {
+        "id": 6371566,
+        "title_html": "— Can you ride ______bike?<br>—Yes. What about going to the park by bike this coming Saturday?",
+        "options_html": {
+          "A": "a",
+          "B": "an",
+          "C": "the",
+          "D": "不填"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "57d9166767749dd4d3d4f09d682c47e1",
+        "source": "2012届江苏省南京市建邺区初三中考一模英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371636",
+      "source": "题庄真题 · 2012届江苏省南京市六合区中考一模英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "— Kobe Bryant is _______ unusual basketball player.\n— So he is. He plays _______ basketball very well.",
+      "passage": "【题干原文】\n— Kobe Bryant is _______ unusual basketball player.\n— So he is. He plays _______ basketball very well.\n\n【考点】冠词\n【出处】2012届江苏省南京市六合区中考一模英语试卷（带解析） · 2012 · 题庄题号 6371636",
+      "options": [
+        {
+          "key": "A",
+          "text": "an; /",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "an; the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "a; the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "a; /",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "567d308cce5351be793596dd866efcd4",
+      "raw": {
+        "id": 6371636,
+        "title_html": "— Kobe Bryant is _______ unusual basketball player.<br>— So he is. He plays _______ basketball very well.",
+        "options_html": {
+          "A": "an; /",
+          "B": "an; the",
+          "C": "a; the",
+          "D": "a; /"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "567d308cce5351be793596dd866efcd4",
+        "source": "2012届江苏省南京市六合区中考一模英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371677",
+      "source": "题庄真题 · 2012届江苏省南京市六合区中考一模英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "— Do you know the people _______ came to the party yesterday?\n— No, I know none of them.",
+      "passage": "【题干原文】\n— Do you know the people _______ came to the party yesterday?\n— No, I know none of them.\n\n【考点】定语从句\n【出处】2012届江苏省南京市六合区中考一模英语试卷（带解析） · 2012 · 题庄题号 6371677",
+      "options": [
+        {
+          "key": "A",
+          "text": "who",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "whose",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "whom",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ee1d7844eb3d4d0e2f6dd4e4ef25be78",
+      "raw": {
+        "id": 6371677,
+        "title_html": "— Do you know the people _______ came to the party yesterday?<br>— No, I know none of them.",
+        "options_html": {
+          "A": "who",
+          "B": "whose",
+          "C": "whom",
+          "D": "which"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "ee1d7844eb3d4d0e2f6dd4e4ef25be78",
+        "source": "2012届江苏省南京市六合区中考一模英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371780",
+      "source": "题庄真题 · 2012届江苏省泰州市海陵区初三二模英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "_______is said that________ tourists visit Geyuan Garden every day.",
+      "passage": "【题干原文】\n_______is said that________ tourists visit Geyuan Garden every day.\n\n【考点】数词\n【出处】2012届江苏省泰州市海陵区初三二模英语试卷（带解析） · 2012 · 题庄题号 6371780",
+      "options": [
+        {
+          "key": "A",
+          "text": "It; thousands of",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "It; five thousand of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "That; thousands of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "This; three thousand",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "214dffd63ecb7eb4b658cac4305ea51d",
+      "raw": {
+        "id": 6371780,
+        "title_html": "_______is said that________ tourists visit Geyuan Garden every day.",
+        "options_html": {
+          "A": "It; thousands of",
+          "B": "It; five thousand of",
+          "C": "That; thousands of",
+          "D": "This; three thousand"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "214dffd63ecb7eb4b658cac4305ea51d",
+        "source": "2012届江苏省泰州市海陵区初三二模英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371853",
+      "source": "题庄真题 · 2012届河南省中招临考猜题（六）英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "－What are you going to be when you grow up?\n－I’m going to be _____ English teacher in ______ university.",
+      "passage": "【题干原文】\n－What are you going to be when you grow up?\n－I’m going to be _____ English teacher in ______ university.\n\n【考点】冠词\n【出处】2012届河南省中招临考猜题（六）英语试卷（带解析） · 2012 · 题庄题号 6371853",
+      "options": [
+        {
+          "key": "A",
+          "text": "a, the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "an, an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "an, a",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "the, an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9b336773bc598019b31e3095c8376d3d",
+      "raw": {
+        "id": 6371853,
+        "title_html": "－What are you going to be when you grow up?<br>－I’m going to be _____ English teacher in ______ university.",
+        "options_html": {
+          "A": "a, the",
+          "B": "an, an",
+          "C": "an, a",
+          "D": "the, an"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "9b336773bc598019b31e3095c8376d3d",
+        "source": "2012届河南省中招临考猜题（六）英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371864",
+      "source": "题庄真题 · 2012届河南省中招临考猜题（六）英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "－How many women teachers are there in your school?\n－_____ of the teachers _____ women",
+      "passage": "【题干原文】\n－How many women teachers are there in your school?\n－_____ of the teachers _____ women\n\n【考点】数词\n【出处】2012届河南省中招临考猜题（六）英语试卷（带解析） · 2012 · 题庄题号 6371864",
+      "options": [
+        {
+          "key": "A",
+          "text": "third two, are",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "two thirds, is",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "two thirds, are",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "twos third, is",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "5017804a0582eda169185c07d1f84336",
+      "raw": {
+        "id": 6371864,
+        "title_html": "－How many women teachers are there in your school?<br>－_____ of the teachers _____ women",
+        "options_html": {
+          "A": "third two, are",
+          "B": "two thirds, is",
+          "C": "two thirds, are",
+          "D": "twos third, is"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "5017804a0582eda169185c07d1f84336",
+        "source": "2012届河南省中招临考猜题（六）英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371918",
+      "source": "题庄真题 · 2012届河南省中招临考猜题（六）英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "－I can’t find the bookstore _____ my father bought the book for me yesterday.",
+      "passage": "【题干原文】\n－I can’t find the bookstore _____ my father bought the book for me yesterday.\n\n【考点】定语从句\n【出处】2012届河南省中招临考猜题（六）英语试卷（带解析） · 2012 · 题庄题号 6371918",
+      "options": [
+        {
+          "key": "A",
+          "text": "who",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "where",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1eebf61a1cfaa03d73bce2b40b8a9a5e",
+      "raw": {
+        "id": 6371918,
+        "title_html": "－I can’t find the bookstore _____ my father bought the book for me yesterday.",
+        "options_html": {
+          "A": "who",
+          "B": "which",
+          "C": "when",
+          "D": "where"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "1eebf61a1cfaa03d73bce2b40b8a9a5e",
+        "source": "2012届河南省中招临考猜题（六）英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6371950",
+      "source": "题庄真题 · 2012届江苏省泰州市四校初三第一次模拟英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "---People, especially teens, think it_______ great fun to surf on________ Internet.\n--- I agree with you.",
+      "passage": "【题干原文】\n---People, especially teens, think it_______ great fun to surf on________ Internet.\n--- I agree with you.\n\n【考点】冠词\n【出处】2012届江苏省泰州市四校初三第一次模拟英语试卷（带解析） · 2012 · 题庄题号 6371950",
+      "options": [
+        {
+          "key": "A",
+          "text": "a; the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "a; /",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "/; the",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "/；/",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "8850adae1da832e6b0a9ddc596265667",
+      "raw": {
+        "id": 6371950,
+        "title_html": "---People, especially teens, think it_______ great fun to surf on________ Internet. <br>--- I agree with you.",
+        "options_html": {
+          "A": "a; the",
+          "B": "a; /",
+          "C": "/; the",
+          "D": "/；/"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "8850adae1da832e6b0a9ddc596265667",
+        "source": "2012届江苏省泰州市四校初三第一次模拟英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6372041",
+      "source": "题庄真题 · 2012届江苏省盐城市响水县初三第二次调研考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "—I watched ______ film Let the bullet fly with my friend last night.\n—Oh, really? It’s really ______ interesting one.",
+      "passage": "【题干原文】\n—I watched ______ film Let the bullet fly with my friend last night.\n—Oh, really? It’s really ______ interesting one.\n\n【考点】冠词\n【出处】2012届江苏省盐城市响水县初三第二次调研考试英语试卷（带解析） · 2012 · 题庄题号 6372041",
+      "options": [
+        {
+          "key": "A",
+          "text": "the; an",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "a; the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "a; an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "the; a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f763d9fefe336b1bdb9dd44c6c6fb1c8",
+      "raw": {
+        "id": 6372041,
+        "title_html": "—I watched ______ film <i>Let the bullet fly </i>with my friend last night. <br>—Oh, really? It’s really ______ interesting one.",
+        "options_html": {
+          "A": "the; an",
+          "B": "a; the",
+          "C": "a; an",
+          "D": "the; a"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "f763d9fefe336b1bdb9dd44c6c6fb1c8",
+        "source": "2012届江苏省盐城市响水县初三第二次调研考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6372180",
+      "source": "题庄真题 · 2012届江苏省镇江市初三5月中考模拟考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "— Have you seen _____ empty box?\n— Do you mean _____ box you showed to me yesterday? I put it in your schoolbag.",
+      "passage": "【题干原文】\n— Have you seen _____ empty box?\n— Do you mean _____ box you showed to me yesterday? I put it in your schoolbag.\n\n【考点】冠词\n【出处】2012届江苏省镇江市初三5月中考模拟考试英语试卷（带解析） · 2012 · 题庄题号 6372180",
+      "options": [
+        {
+          "key": "A",
+          "text": "a, the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "an, a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "an, the",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "the, a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "d627781bbb6e49e11f8be8410f6d0ad5",
+      "raw": {
+        "id": 6372180,
+        "title_html": "— Have you seen _____ empty box?<br>— Do you mean _____ box you showed to me yesterday? I put it in your schoolbag.",
+        "options_html": {
+          "A": "a, the",
+          "B": "an, a",
+          "C": "an, the",
+          "D": "the, a"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "d627781bbb6e49e11f8be8410f6d0ad5",
+        "source": "2012届江苏省镇江市初三5月中考模拟考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6372220",
+      "source": "题庄真题 · 2012届江苏省镇江市初三5月中考模拟考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "定语从句",
+      "mode": "single",
+      "stem": "—I hear you have moved into your new house .Congratulations !\n-—Thanks. I especially like my study _______ is big and bright.",
+      "passage": "【题干原文】\n—I hear you have moved into your new house .Congratulations !\n-—Thanks. I especially like my study _______ is big and bright.\n\n【考点】定语从句\n【出处】2012届江苏省镇江市初三5月中考模拟考试英语试卷（带解析） · 2012 · 题庄题号 6372220",
+      "options": [
+        {
+          "key": "A",
+          "text": "which",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "who",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "定语从句",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "726c98f0c5db770c04444ebcb5bc21c2",
+      "raw": {
+        "id": 6372220,
+        "title_html": "—I hear you have moved into your new house .Congratulations !<br> -—Thanks. I especially like my study _______ is big and bright.",
+        "options_html": {
+          "A": "which",
+          "B": "who",
+          "C": "what",
+          "D": "why"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "726c98f0c5db770c04444ebcb5bc21c2",
+        "source": "2012届江苏省镇江市初三5月中考模拟考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定语从句",
+        "year": 2012
       }
     }
   ]

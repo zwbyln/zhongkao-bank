@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-05T02:53:20.138714+00:00",
+  "generatedAt": "2026-12-08T07:05:50.214728+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 56,
+    "usable": 62,
     "skipped": 0,
     "thisRun": 6,
     "added": 6
@@ -4270,6 +4270,468 @@
         "is_auto_gradable": true,
         "knowledges": "选用、仿用、变换句式",
         "year": 2013
+      }
+    },
+    {
+      "id": "TZ14906263",
+      "source": "题庄真题 · 2015春•宜兴市校级期中",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列词语中加点字注音全部正确的一项是（ ）",
+      "passage": "【题干原文】\n下列词语中加点字注音全部正确的一项是（ ）\n\n【考点】多音字,易误读常见字\n【出处】2015春•宜兴市校级期中 · 2015 · 题庄题号 14906263",
+      "options": [
+        {
+          "key": "A",
+          "text": "确凿（zháo） 桑葚（shèn） 斑蝥（máo） 地窖（gào）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "秕谷（ bī） 宿儒（shù） 蝉蜕（tuì） 跻身（jī）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "殷红（yīn） 遴选（lín） 剔透（tī） 恣情（zì）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "摩挲（suō） 颓唐（tuí） 诅咒（zǔ） 踌躇（chú）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题要结合平时课文中所学词语来辩析字音，要结合汉字的拼写规则来掌握字的读音，对一些多音字、形近字、形声字要能准确辨析．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】本题要结合平时课文中所学词语来辩析字音，要结合汉字的拼写规则来掌握字的读音，对一些多音字、形近字、形声字要能准确辨析．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "7f0b1e9aae972bc3f261a1cafd24a8a4",
+      "raw": {
+        "id": 14906263,
+        "title_html": "下列词语中加点字注音全部正确的一项是（　　）",
+        "options_html": {
+          "A": "确<bdo class=\"mathjye-underpoint\">凿</bdo>（zháo）  桑<bdo class=\"mathjye-underpoint\">葚</bdo>（shèn）    斑<bdo class=\"mathjye-underpoint\">蝥</bdo>（máo）   地<bdo class=\"mathjye-underpoint\">窖</bdo>（gào）",
+          "B": "<bdo class=\"mathjye-underpoint\">秕</bdo>谷（ bī）      <bdo class=\"mathjye-underpoint\">宿</bdo>儒（shù）     蝉<bdo class=\"mathjye-underpoint\">蜕</bdo>（tuì）     <bdo class=\"mathjye-underpoint\">跻</bdo>身（jī）",
+          "C": "<bdo class=\"mathjye-underpoint\">殷</bdo>红（yīn）     <bdo class=\"mathjye-underpoint\">遴</bdo>选（lín）      <bdo class=\"mathjye-underpoint\">剔</bdo>透（tī）      恣情（zì）",
+          "D": "摩<bdo class=\"mathjye-underpoint\">挲</bdo>（suō）     <bdo class=\"mathjye-underpoint\">颓</bdo>唐（tuí）      <bdo class=\"mathjye-underpoint\">诅</bdo>咒（zǔ）     踌<bdo class=\"mathjye-underpoint\">躇</bdo>（chú）"
+        },
+        "answer": "D",
+        "answer_html": "【解答】A．有误，“确凿”应读作“què záo”，“地窖”应读作“dì jiào”；<br>B．有误，“秕谷”应读作“bǐ gǔ”，“宿”是多音字，可读作“sù，xiǔ，xiù”，此处应读作“sù”；<br>C．有误，“殷”是多音字，可读作“yīn，yān，yǐn”，此处应读作“yān”；<br>D．正确．<br>故选：D．",
+        "analysis_html": "【分析】本题要结合平时课文中所学词语来辩析字音，要结合汉字的拼写规则来掌握字的读音，对一些多音字、形近字、形声字要能准确辨析．",
+        "content_hash": "7f0b1e9aae972bc3f261a1cafd24a8a4",
+        "source": "2015春•宜兴市校级期中",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "多音字,易误读常见字",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ14906265",
+      "source": "题庄真题 · 2016春•汉川市月考",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列各项中加点字注音有误的一项是（ ）",
+      "passage": "【题干原文】\n下列各项中加点字注音有误的一项是（ ）\n\n【考点】易误读常见字\n【出处】2016春•汉川市月考 · 2016 · 题庄题号 14906265",
+      "options": [
+        {
+          "key": "A",
+          "text": "蝼蚁（lóu） 拮据（jū） 狡黠（xiá） 鳞次栉比（zhì）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "阔绰（chuò） 稽首（jī） 庖代（páo） 廓然无累（kuò）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查字音，需要结合所学和词义加以判断．"
+        },
+        {
+          "key": "C",
+          "text": "亵渎（xiè） 荫庇（yìn） 蓬蒿（hāo） 周道如砥 （dǐ）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "荣膺（yīng） 阴霾（mái） 恣睢（zì） 强聒不舍（guō）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】本题考查字音，需要结合所学和词义加以判断．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "8586d877c017acbd59e224c166a2a513",
+      "raw": {
+        "id": 14906265,
+        "title_html": "下列各项中加点字注音有误的一项是（　　）",
+        "options_html": {
+          "A": "<bdo class=\"mathjye-underpoint\">蝼</bdo>蚁（lóu）    拮<bdo class=\"mathjye-underpoint\">据</bdo>（jū）    狡<bdo class=\"mathjye-underpoint\">黠</bdo>（xiá）    鳞次<bdo class=\"mathjye-underpoint\">栉</bdo>比（zhì）",
+          "B": "阔<bdo class=\"mathjye-underpoint\">绰</bdo>（chuò）   <bdo class=\"mathjye-underpoint\">稽</bdo>首（jī）    <bdo class=\"mathjye-underpoint\">庖</bdo>代（páo）   <bdo class=\"mathjye-underpoint\">廓</bdo>然无累（kuò）",
+          "C": "<bdo class=\"mathjye-underpoint\">亵</bdo>渎（xiè）    <bdo class=\"mathjye-underpoint\">荫</bdo>庇（yìn）   蓬<bdo class=\"mathjye-underpoint\">蒿</bdo>（hāo）   周道如<bdo class=\"mathjye-underpoint\">砥</bdo> （dǐ）",
+          "D": "荣<bdo class=\"mathjye-underpoint\">膺</bdo>（yīng）   阴<bdo class=\"mathjye-underpoint\">霾</bdo>（mái）   恣<bdo class=\"mathjye-underpoint\">睢</bdo>（zì）    强<bdo class=\"mathjye-underpoint\">聒</bdo>不舍（guō）"
+        },
+        "answer": "B",
+        "answer_html": "【解答】A．正确；<br>B．“稽首”应读“qǐ”；<br>C．正确；<br>D．正确．<br>故选：B．",
+        "analysis_html": "【分析】本题考查字音，需要结合所学和词义加以判断．",
+        "content_hash": "8586d877c017acbd59e224c166a2a513",
+        "source": "2016春•汉川市月考",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "易误读常见字",
+        "year": 2016
+      }
+    },
+    {
+      "id": "TZ14906299",
+      "source": "题庄真题 · 2016春•博乐市期末",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列各句的朗读节奏划分有误的一项是（ ）",
+      "passage": "【题干原文】\n下列各句的朗读节奏划分有误的一项是（ ）\n\n【考点】朗读节奏划分\n【出处】2016春•博乐市期末 · 2016 · 题庄题号 14906299",
+      "options": [
+        {
+          "key": "A",
+          "text": "千里马/常有，而伯乐/不常有",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "食马者/不知其能/千里而食也",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查学生划分文言句子节奏的能力．"
+        },
+        {
+          "key": "C",
+          "text": "忽如/一夜/春风来，千树/万树/梨花开",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "尝/趋百里外，从乡之先达/执经叩问",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】本题考查学生划分文言句子节奏的能力．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "23a4f4cebe42ae17d932bb3587a95966",
+      "raw": {
+        "id": 14906299,
+        "title_html": "下列各句的朗读节奏划分有误的一项是（　　）",
+        "options_html": {
+          "A": "千里马/常有，而伯乐/不常有",
+          "B": "食马者/不知其能/千里而食也",
+          "C": "忽如/一夜/春风来，千树/万树/梨花开",
+          "D": "尝/趋百里外，从乡之先达/执经叩问"
+        },
+        "answer": "B",
+        "answer_html": "【解答】A．正确；<br>B．食马者/不知其能千里/而食也；<br>C．正确；<br>D．正确．<br>故选：B．",
+        "analysis_html": "【分析】本题考查学生划分文言句子节奏的能力．",
+        "content_hash": "23a4f4cebe42ae17d932bb3587a95966",
+        "source": "2016春•博乐市期末",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "朗读节奏划分",
+        "year": 2016
+      }
+    },
+    {
+      "id": "TZ14906321",
+      "source": "题庄真题 · 2016春•滨州月考",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列加点字注音完全正确的一项 （ ）",
+      "passage": "【题干原文】\n下列加点字注音完全正确的一项 （ ）\n\n【考点】易误读常见字\n【出处】2016春•滨州月考 · 2016 · 题庄题号 14906321",
+      "options": [
+        {
+          "key": "A",
+          "text": "脑髓（suǐ） 花圃 （pǔ） 骊（lí）歌 倜傥（tìtǎnɡ）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查字音，大部分是多音字和形近字，解答时要根据意思认真作答．"
+        },
+        {
+          "key": "B",
+          "text": "沮（jǔ）丧 讪（sàn）笑 菜畦（wā） 确凿（záo）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "嫉（jì）妒 丑陋（lòu） 蝉蜕（tuì） 弥漫（mí）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "书塾（shú） 叮嘱（zǔ） 瞬（shùn）息 收敛（lián）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】本题考查字音，大部分是多音字和形近字，解答时要根据意思认真作答．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "604074a553bed42e7adc7a811c28ec9f",
+      "raw": {
+        "id": 14906321,
+        "title_html": "下列加点字注音完全正确的一项 （　　）",
+        "options_html": {
+          "A": "脑<bdo class=\"mathjye-underpoint\">髓</bdo>（suǐ）    花<bdo class=\"mathjye-underpoint\">圃</bdo> （pǔ）    <bdo class=\"mathjye-underpoint\">骊</bdo>（lí）歌        <bdo class=\"mathjye-underpoint2\">倜傥</bdo>（tìtǎnɡ）",
+          "B": "<bdo class=\"mathjye-underpoint\">沮</bdo>（jǔ）丧     <bdo class=\"mathjye-underpoint\">讪</bdo>（sàn）笑    菜<bdo class=\"mathjye-underpoint\">畦</bdo>（wā）        确<bdo class=\"mathjye-underpoint\">凿</bdo>（záo）",
+          "C": "<bdo class=\"mathjye-underpoint\">嫉</bdo>（jì）妒     丑<bdo class=\"mathjye-underpoint\">陋</bdo>（lòu）    蝉<bdo class=\"mathjye-underpoint\">蜕</bdo>（tuì）       <bdo class=\"mathjye-underpoint\">弥</bdo>漫（mí）",
+          "D": "书<bdo class=\"mathjye-underpoint\">塾</bdo>（shú）    叮<bdo class=\"mathjye-underpoint\">嘱</bdo>（zǔ）     <bdo class=\"mathjye-underpoint\">瞬</bdo>（shùn）息      收<bdo class=\"mathjye-underpoint\">敛</bdo>（lián）"
+        },
+        "answer": "A",
+        "answer_html": "【解答】A．正确；<br>B．有误，“讪笑”应读作“shàn xiào”，“菜畦”应读作“cài qí”；<br>C．有误，“嫉妒”应读作“jí dù”；<br>D．有误，“叮嘱”应读作“dīng zhǔ”，“收敛”应读作“shōu liǎn”．<br>故选：A．",
+        "analysis_html": "【分析】本题考查字音，大部分是多音字和形近字，解答时要根据意思认真作答．",
+        "content_hash": "604074a553bed42e7adc7a811c28ec9f",
+        "source": "2016春•滨州月考",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "易误读常见字",
+        "year": 2016
+      }
+    },
+    {
+      "id": "TZ14906338",
+      "source": "题庄真题 · 2013•黔南州",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列词语中加点字读音完全正确的一项是（ ）",
+      "passage": "【题干原文】\n下列词语中加点字读音完全正确的一项是（ ）\n\n【考点】多音字,易误读常见字\n【出处】2013•黔南州 · 2013 · 题庄题号 14906338",
+      "options": [
+        {
+          "key": "A",
+          "text": "蓓蕾（bèi） 庇护（pì） 刹那（shà） 得陇望蜀（lǒng）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查字的读音，汉字当中有很多字读音相同，要结合平时的课文学习来归类整理．要结合汉字的拼写规则掌握字的读音，对一些多音字、形声字、形近字能准确辨析．"
+        },
+        {
+          "key": "B",
+          "text": "处理（chù） 胆怯（què） 提防（dī） 断壁残垣（yuán）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "附和（hé） 广袤（mào） 和煦（xù） 脍炙人口（kuài）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "静谧（mì） 倔强（jué） 联袂（mèi） 目不暇接（xiá）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】本题考查字的读音，汉字当中有很多字读音相同，要结合平时的课文学习来归类整理．要结合汉字的拼写规则掌握字的读音，对一些多音字、形声字、形近字能准确辨析．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b82eb497f7fdf8e345449834f229e108",
+      "raw": {
+        "id": 14906338,
+        "title_html": "下列词语中加点字读音完全正确的一项是（　　）",
+        "options_html": {
+          "A": "<bdo class=\"mathjye-underpoint\">蓓</bdo>蕾（bèi）     <bdo class=\"mathjye-underpoint\">庇</bdo>护（pì）     <bdo class=\"mathjye-underpoint\">刹</bdo>那（shà）     得<bdo class=\"mathjye-underpoint\">陇</bdo>望蜀（lǒng）",
+          "B": "<bdo class=\"mathjye-underpoint\">处</bdo>理（chù）    胆<bdo class=\"mathjye-underpoint\">怯</bdo>（què）   <bdo class=\"mathjye-underpoint\">提</bdo>防（dī）      断壁残<bdo class=\"mathjye-underpoint\">垣</bdo>（yuán）",
+          "C": "附<bdo class=\"mathjye-underpoint\">和</bdo>（hé）      广<bdo class=\"mathjye-underpoint\">袤</bdo>（mào）  和<bdo class=\"mathjye-underpoint\">煦</bdo>（xù）      <bdo class=\"mathjye-underpoint\">脍</bdo>炙人口（kuài）",
+          "D": "静<bdo class=\"mathjye-underpoint\">谧</bdo>（mì）     <bdo class=\"mathjye-underpoint\">倔</bdo>强（jué）    联<bdo class=\"mathjye-underpoint\">袂</bdo>（mèi）    目不<bdo class=\"mathjye-underpoint\">暇</bdo>接（xiá）"
+        },
+        "answer": "A",
+        "answer_html": "【解答】A．“庇护”应为“bì”；“刹那”应读“chà”；<br>B．正确；<br>C．正确；<br>D．正确．<br>故选：A．",
+        "analysis_html": "【分析】本题考查字的读音，汉字当中有很多字读音相同，要结合平时的课文学习来归类整理．要结合汉字的拼写规则掌握字的读音，对一些多音字、形声字、形近字能准确辨析．",
+        "content_hash": "b82eb497f7fdf8e345449834f229e108",
+        "source": "2013•黔南州",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "多音字,易误读常见字",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ14906369",
+      "source": "题庄真题 · 2016春•嘉祥县月考",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列加点字注音正确的一项是（ ）",
+      "passage": "【题干原文】\n下列加点字注音正确的一项是（ ）\n\n【考点】易误读常见字\n【出处】2016春•嘉祥县月考 · 2016 · 题庄题号 14906369",
+      "options": [
+        {
+          "key": "A",
+          "text": "脑髓（suǐ） 亘古（gèn） 污秽（huì） 叱咤风云（chà）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "归省（xǐng） 谰语（lán） 悲怆（chuàng） 锲而不舍（qiè）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】要做好本题，就要认真阅读选项中每一个加点字的读音，特别是字形相似，而读音不同的字．这样就一定能够选出正确的答案．"
+        },
+        {
+          "key": "C",
+          "text": "粗犷（cū guǎng） 冗杂（rǒng） 剽悍（biāo） 义愤填膺（yīn）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "凛冽（lín） 吞噬（shì） 遒劲（qiú） 戛然而止（jiá）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】要做好本题，就要认真阅读选项中每一个加点字的读音，特别是字形相似，而读音不同的字．这样就一定能够选出正确的答案．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "573e52421eee844a388dd8ef5127225a",
+      "raw": {
+        "id": 14906369,
+        "title_html": "下列加点字注音正确的一项是（　　）",
+        "options_html": {
+          "A": "脑<bdo class=\"mathjye-underpoint\">髓</bdo>（suǐ）       <bdo class=\"mathjye-underpoint\">亘</bdo>古（gèn）      污<bdo class=\"mathjye-underpoint\">秽</bdo>（huì）        叱<bdo class=\"mathjye-underpoint\">咤</bdo>风云（chà）",
+          "B": "归<bdo class=\"mathjye-underpoint\">省</bdo>（xǐng）      <bdo class=\"mathjye-underpoint\">谰</bdo>语（lán）      悲<bdo class=\"mathjye-underpoint\">怆</bdo>（chuàng）     <bdo class=\"mathjye-underpoint\">锲</bdo>而不舍（qiè）",
+          "C": "<bdo class=\"mathjye-underpoint2\">粗犷</bdo>（cū guǎng）  <bdo class=\"mathjye-underpoint\">冗</bdo>杂（rǒng）     <bdo class=\"mathjye-underpoint\">剽</bdo>悍（biāo）       义愤填<bdo class=\"mathjye-underpoint\">膺</bdo>（yīn）",
+          "D": "<bdo class=\"mathjye-underpoint\">凛</bdo>冽（lín）       吞<bdo class=\"mathjye-underpoint\">噬</bdo>（shì）      <bdo class=\"mathjye-underpoint\">遒</bdo>劲（qiú）        <bdo class=\"mathjye-underpoint\">戛</bdo>然而止（jiá）"
+        },
+        "answer": "B",
+        "answer_html": "【解答】A．“叱咤风云”应读“zhà”；<br>B．正确；<br>C．“剽悍”应读“piāo”；“义愤填膺”应读“yīng ”；<br>D．“凛冽”应读“lǐn”．<br>故选：B．",
+        "analysis_html": "【分析】要做好本题，就要认真阅读选项中每一个加点字的读音，特别是字形相似，而读音不同的字．这样就一定能够选出正确的答案．",
+        "content_hash": "573e52421eee844a388dd8ef5127225a",
+        "source": "2016春•嘉祥县月考",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "易误读常见字",
+        "year": 2016
       }
     }
   ]
