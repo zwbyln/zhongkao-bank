@@ -121,38 +121,66 @@ jobs:
           done
           mkdir -p bank
           OK=0; BAD=0
+          # 顺序扫描：每组记住自己的 offset，每天从上次位置往后取。
+          # 之前用 random_order 随机抽，题库攒到 938 道后抽到的基本都是重复题，
+          # 12-09 起「成功 3 组却 0 新增」就是这么来的。offset 稳定可重现，
+          # 系统性扫完整个题池；撞到旧题由写入端去重挡住。
+          # 第一个参数是游标 key（与 scan_cursor.json 里的键一致），
+          # 第二个是本次 limit（成功后游标往后推这么多），其余透传给脚本。
           pick() {
+            local key="$1"; shift
+            local lim=0
+            # 从 --limit 后取值，避免位置参数错位
+            local prev=""
+            for a in "$@"; do
+              if [ "$prev" = "--limit" ]; then lim="$a"; break; fi
+              prev="$a"
+            done
+            local off
+            off=$(python3 scan_cursor.py get "$key" 2>/dev/null || echo 0)
+            case "$off" in ''|*[!0-9]*) off=0 ;; esac
             echo "──────────────────────────────"
-            if python3 tizhuang_fetch.py "$@" --append; then
+            if python3 tizhuang_fetch.py "$@" --offset "$off" --append; then
               OK=$((OK+1))
+              # 请求成功就推进游标，即使这批全是重复/质检拒的题——
+              # offset 扫描是线性遍历，卡在取不到题的位置反复请求只会空耗额度。
+              # 真跳过的位置无所谓：去重在写入端，且线性扫最终会覆盖全池。
+              # 只有整组请求失败（网络/429）才不推进，让明天重试同一位置。
+              python3 scan_cursor.py advance "$key" "$lim" 2>/dev/null || true
             else
               BAD=$((BAD+1))
-              echo "::warning::这组没取到题：$*"
+              echo "::warning::这组没取到题：$key（offset $off）"
             fi
           }
-          # --append：新题并进旧文件，题庄是 random_order 取题，累加才叫「攒题库」
           # 额度分配（2026-11 调整）：注册 Key 每天 150 题，最重的维护日合计 144 道，留 6 道余量。
           # 语文 189 / 历史 209 道已经够用，英语只有 83 道且是唯一薄弱项，
           # 所以把额度大头让给英语。语文/历史改为隔天低量维护，不再每天吃满额度。
           DAY=$(date -u +%u)   # 1=周一 … 7=周日
           if [ "$((DAY % 2))" -eq 0 ]; then
             # 偶数日：语文历史维护（各 6 道，保持题库不缩水）
-            pick --subject 语文 --grade 八年级 --limit 6 --out bank/zk-yuwen-8.json
-            pick --subject 语文 --grade 九年级 --limit 6 --out bank/zk-yuwen-9.json
-            pick --subject 历史 --grade 八年级 --limit 6 --keep-out-of-scope --out bank/zk-lishi-8.json
-            pick --subject 历史 --grade 九年级 --limit 6 --keep-out-of-scope --out bank/zk-lishi-9.json
-            pick --subject 语文 --grade 七年级 --limit 5 --out bank/tb-yuwen-7.json
-            pick --subject 历史 --grade 七年级 --limit 5 --out bank/tb-lishi-7.json
+            pick tb-yuwen-7    --subject 语文 --grade 七年级 --limit 5 --out bank/tb-yuwen-7.json
+            pick tb-lishi-7    --subject 历史 --grade 七年级 --limit 5 --keep-out-of-scope --out bank/tb-lishi-7.json
+            pick zk-yuwen-8    --subject 语文 --grade 八年级 --limit 6 --out bank/zk-yuwen-8.json
+            pick zk-yuwen-9    --subject 语文 --grade 九年级 --limit 6 --out bank/zk-yuwen-9.json
+            pick zk-lishi-8    --subject 历史 --grade 八年级 --limit 6 --keep-out-of-scope --out bank/zk-lishi-8.json
+            pick zk-lishi-9    --subject 历史 --grade 九年级 --limit 6 --keep-out-of-scope --out bank/zk-lishi-9.json
+          else
+            # 奇数日：语文历史不跑，额度让给政治（道德与法治）。
+            # App 已支持 politics 科（window.PO_BANK），但之前脚本只采三科，
+            # 政治题库 90 道全靠内置、不再增长。题庄里「道德与法治」(id=11)
+            # 才有初中选择题，「政治」(id=6) 是空的，所以科目名用前者。
+            # 30 道 + 英语 110 = 140，在注册 Key 每日 150 额度内。
+            pick tb-politics-7 --subject 道德与法治 --grade 七年级 --limit 10 --out bank/tb-politics-7.json
+            pick zk-politics-8 --subject 道德与法治 --grade 八年级 --limit 10 --out bank/zk-politics-8.json
+            pick zk-politics-9 --subject 道德与法治 --grade 九年级 --limit 10 --out bank/zk-politics-9.json
           fi
           # 英语：只取「选择题」（唯一能自动批改的四选一），按语法点入库。
-          # 每天四组打满 110 道；题庄 random_order 会抽到重复题，靠 --append 去重后
-          # 净增才是真入库量。七年级同步 + 八九年级中考 + 中考阶段，覆盖全学段。
-          pick --subject 英语 --grade 七年级 --limit 25 --out bank/tb-yingyu-7.json
-          pick --subject 英语 --grade 八年级 --limit 35 --out bank/zk-yingyu-8.json
-          pick --subject 英语 --grade 九年级 --limit 35 --out bank/zk-yingyu-9.json
-          # 中考阶段：全学段英语综合选择题，扩大来源池（七年级 id 段之外的老题）
-          # grade 必须是元数据里的准确名称「中考阶段」
-          pick --subject 英语 --grade 中考阶段 --limit 15 --out bank/zk-yingyu-zk.json || true
+          # 每天四组打满 110 道，顺序扫描全学段。
+          pick tb-yingyu-7   --subject 英语 --grade 七年级   --limit 25 --out bank/tb-yingyu-7.json
+          pick zk-yingyu-8   --subject 英语 --grade 八年级   --limit 35 --out bank/zk-yingyu-8.json
+          pick zk-yingyu-9   --subject 英语 --grade 九年级   --limit 35 --out bank/zk-yingyu-9.json
+          # 中考阶段：全学段英语综合选择题，扩大来源池
+          pick zk-yingyu-zk  --subject 英语 --grade 中考阶段 --limit 15 --out bank/zk-yingyu-zk.json || true
 
           find bank -name '*.json' -size 0 -delete
           ls -l bank

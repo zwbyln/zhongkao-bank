@@ -31,7 +31,9 @@ import sys
 
 # "meta" 一定要在里面：meta.json 也是 bank/*.json，不跳过的话它会当成题库文件
 # 读进来（虽然没有 items，会被过滤成空），perFile 里白白多一行 0，看着像出错。
-SKIP_WORDS = ("复核", "review", "all", "meta")
+# scan_cursor 是顺序扫描的游标文件（只有 offset 数字，没有 items），
+# 不是题库；漏掉它会被当成题库 JSON 读进去，导致合并出错。
+SKIP_WORDS = ("复核", "review", "all", "meta", "scan_cursor")
 
 # 非题库的数据文件虽然也叫 *.json、也可能带 items，但不能当题收进来：
 #   history-timeline / shishi 是年表与时政（有 items 但每条没有 stem），

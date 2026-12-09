@@ -386,8 +386,13 @@ def infer_ch_genre(text, knowledges):
     return "记叙文"
 
 
-SUBJECT_OF = {"语文": "chinese", "历史": "history", "英语": "english"}
-SUBJECT_LABEL = {"chinese": "语文", "history": "历史", "english": "英语"}
+# 政治（道德与法治）是 App 已支持的第四科（window.PO_BANK → window.BANK），
+# 题庄也有这个科目。之前采集脚本只跑三科，政治题库 90 道全靠内置补充、
+# 不再增长。加进来让每天的顺序扫描也能给政治科攒新题。
+SUBJECT_OF = {"语文": "chinese", "历史": "history", "英语": "english",
+              "政治": "politics", "道德与法治": "politics"}
+SUBJECT_LABEL = {"chinese": "语文", "history": "历史", "english": "英语",
+                 "politics": "政治"}
 
 
 def formula_for(subject, text, memory_type):
@@ -396,6 +401,11 @@ def formula_for(subject, text, memory_type):
             if re.search(pat, text):
                 return f
         return FORMULA_EN_DEFAULT
+    if subject == "politics":
+        # 政治是「主体判断 + 法律依据」的答题套路，不套语文文体/历史时序公式。
+        if re.search(r"国家|政府|公民|人民|权利|义务|宪法|法律|依法", text):
+            return "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项"
+        return "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）"
     table = FORMULA_CH if subject == "chinese" else FORMULA_HI
     default = FORMULA_CH_DEFAULT if subject == "chinese" else FORMULA_HI_DEFAULT
     for pat, f in table:
@@ -522,6 +532,11 @@ def convert(it, subject, grade, keep_out_of_scope=False, include_conflicts=False
                 scope, grade, "/".join(sorted(allowed)))
         mem = infer_memory_type(title + " " + knowledges)
         genre = "历史时序排序" if (mem == "sequence" and re.search(r"先后|顺序|排序|依次|排列", title)) else "历史选择"
+    elif subject == "politics":
+        # 政治不套语文的文体分类（记叙文/说明文），也不套历史的时序范围。
+        # content_scope 留空、memory_type 标 concept（与内置政治题一致），
+        # genre 固定「政治单选」，与 window.PO_BANK 的格式对齐。
+        scope, mem, genre = None, "concept", "政治单选"
     else:
         scope, mem = None, None
         genre = infer_ch_genre(title, knowledges)
@@ -594,7 +609,18 @@ NOTE = (
 )
 
 
-def fetch_batch(api_key, subject_label, grade_label, limit, keep_out, include_conflicts, with_raw):
+def fetch_batch(api_key, subject_label, grade_label, limit, keep_out, include_conflicts, with_raw,
+                offset=0, random_order=False):
+    """取一批题。
+
+    offset / random_order 二选一（offset 优先）：
+      · random_order=true 是老行为——每次从全池随机抽。题库攒大以后，抽到
+        已入库题的概率越来越高，12-09 起「每天成功 3 组却 0 新增」就是这么来的。
+      · offset=N 是顺序扫描——题庄 API 支持且稳定（同一 offset 恒返回同一道
+        题）。每天从上次位置往后取，能系统性地把题库里没采过的题扫出来。
+        即便题池变动导致某个 offset 撞到旧题，写入端的 id/内容双重去重
+        也会挡住，不会污染题库。
+    """
     headers, base_path, mode_desc = auth_headers(api_key)
     smap, gmap = resolve_meta(headers)
     if subject_label not in smap or grade_label not in gmap:
@@ -610,12 +636,19 @@ def fetch_batch(api_key, subject_label, grade_label, limit, keep_out, include_co
     qs = urllib.parse.urlencode({
         "subject_id": sid, "grade_id": gid, "question_type": "选择题",
         "auto_gradable": "true", "has_images": "false",
-        "limit": limit, "random_order": "true",
+        "limit": limit,
     })
+    if random_order and not offset:
+        # 老行为：随机抽。仅 --random 时启用，作为顺序扫描撞到题池边界时的兜底。
+        qs += "&random_order=true"
+    else:
+        # 顺序扫描：offset 是「跳过前 N 道」，稳定且可重现。
+        qs += "&offset=%d" % offset
     data = get(base_path + "?" + qs, headers)
     raw_items = data.get("items") or []
-    print("  · %s/%s 取回 %d 道（%s，剩余额度 %s）" % (
-        subject_label, grade_label, len(raw_items), mode_desc, data.get("quota_remaining_today", "?")))
+    mode = "随机" if (random_order and not offset) else ("顺序@%d" % offset)
+    print("  · %s/%s 取回 %d 道（%s·%s，剩余额度 %s）" % (
+        subject_label, grade_label, len(raw_items), mode_desc, mode, data.get("quota_remaining_today", "?")))
 
     items, review, seen = [], [], set()
     for it in raw_items:
@@ -728,9 +761,14 @@ def reclassify_file(path):
 
 def main():
     ap = argparse.ArgumentParser(description="题庄真题 → 专项训练系统题库 JSON")
-    ap.add_argument("--subject", choices=["语文", "历史", "英语"], default="语文")
+    ap.add_argument("--subject", choices=["语文", "历史", "英语", "政治", "道德与法治"], default="语文")
     ap.add_argument("--grade", choices=["七年级", "八年级", "九年级", "中考阶段"], default="七年级")
     ap.add_argument("--limit", type=int, default=15, help="本次最多取多少道（每道消耗 1 次额度）")
+    ap.add_argument("--offset", type=int, default=0,
+                    help="顺序扫描起点：跳过题库前 N 道再取。默认 0（从最前面取），"
+                         "配合 workflow 每天递增即可系统性采新题，不再靠随机碰运气")
+    ap.add_argument("--random", action="store_true",
+                    help="改回老的 random_order 随机抽题（兜底用；给了 --offset 时优先 offset）")
     ap.add_argument("--out", default="", help="输出题库 JSON 路径")
     ap.add_argument("--outdir", default=".", help="--all 时的输出目录")
     ap.add_argument("--api-key",
@@ -780,7 +818,9 @@ def main():
         print("\n[%s · %s]" % (s, g))
         try:
             items, review = fetch_batch(a.api_key, s, g, a.limit,
-                                        a.keep_out_of_scope, a.include_conflicts, not a.no_raw)
+                                        a.keep_out_of_scope, a.include_conflicts, not a.no_raw,
+                                        offset=(0 if a.all else a.offset),
+                                        random_order=a.random)
         except RuntimeError as e:
             print("  ✗", e)
             failed += 1

@@ -31,6 +31,10 @@ GROUPS = [
     "bank/zk-yingyu-8.json",
     "bank/zk-yingyu-9.json",
     "bank/tb-yingyu-7.json",
+    # 政治（道德与法治）：奇数日采集，App 已支持 politics 科
+    "bank/tb-politics-7.json",
+    "bank/zk-politics-8.json",
+    "bank/zk-politics-9.json",
 ]
 
 
