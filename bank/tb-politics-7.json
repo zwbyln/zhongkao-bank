@@ -1,0 +1,707 @@
+{
+  "format": "zx-trainer-bank-v1",
+  "source": "题庄真题库（tizhuang.qcscience.cc）",
+  "generatedAt": "2026-12-09T23:56:56.844017+00:00",
+  "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
+  "stats": {
+    "usable": 9,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
+  },
+  "items": [
+    {
+      "id": "TZ4526474",
+      "source": "题庄真题 · 2011年湖南省郴州市桂阳县蒙泉学校七年级下学期期中测试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "周恩来从小志高，12岁就发出“为中华之崛起而读书”的誓言。为了实现理想，他刻苦学习，以优异的成绩中学毕业，为将来投身革命事业打好了基础。周总理的事迹告诉我们（ ）\n①正确的学习目的是促进我们勤奋学习的根本动力\n②把个人的学习和发展与祖国的强大、人类的幸福结合起来，将会使我们的学习变得更有动力\n③所有的伟人都是从小就树立下远大志向的\n④如果小时候没有立下远大的志向就无法成为伟大人物",
+      "passage": "【题干原文】\n周恩来从小志高，12岁就发出“为中华之崛起而读书”的誓言。为了实现理想，他刻苦学习，以优异的成绩中学毕业，为将来投身革命事业打好了基础。周总理的事迹告诉我们（ ）\n①正确的学习目的是促进我们勤奋学习的根本动力\n②把个人的学习和发展与祖国的强大、人类的幸福结合起来，将会使我们的学习变得更有动力\n③所有的伟人都是从小就树立下远大志向的\n④如果小时候没有立下远大的志向就无法成为伟大人物\n\n【考点】我国需要艰苦奋斗的精神\n【出处】2011年湖南省郴州市桂阳县蒙泉学校七年级下学期期中测试思想品德试卷 · 2011 · 题庄题号 4526474",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bfe6dca652c88c906ee3c61cbebe2126",
+      "raw": {
+        "id": 4526474,
+        "title_html": "<p>周恩来从小志高，12岁就发出“为中华之崛起而读书”的誓言。为了实现理想，他刻苦学习，以优异的成绩中学毕业，为将来投身革命事业打好了基础。周总理的事迹告诉我们（    ）</p><p>①正确的学习目的是促进我们勤奋学习的根本动力</p><p>②把个人的学习和发展与祖国的强大、人类的幸福结合起来，将会使我们的学习变得更有动力</p><p>③所有的伟人都是从小就树立下远大志向的</p><p>④如果小时候没有立下远大的志向就无法成为伟大人物</p>     <p>",
+        "options_html": {
+          "A": "①②③    ",
+          "B": "②③④    ",
+          "C": "①②③④    ",
+          "D": "①②   "
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "bfe6dca652c88c906ee3c61cbebe2126",
+        "source": "2011年湖南省郴州市桂阳县蒙泉学校七年级下学期期中测试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "我国需要艰苦奋斗的精神",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ4528740",
+      "source": "题庄真题 · 2011年云南省七年级上学期期中测试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "美国著名篮球明星卡尔?马龙在他的回忆录中这样写到：“随着年龄的增长，我逐渐遇到各种不良行为的诱惑，比如吸毒、酗酒，凡此种种。我从不去那些地方，因为我从小就相信自己长大以后一定大有作为。” 卡尔?马龙这段话表明\n①他能地面对各种不良诱惑，管住自己的行为\n②他是一个各方面都非常优秀，真正完美无缺的人\n③对诱惑而不为之所动，说明他具有很强的自制能力\n④他依靠自己的意志和清醒的头脑摆脱了不良诱惑的干扰（ ）",
+      "passage": "【题干原文】\n美国著名篮球明星卡尔?马龙在他的回忆录中这样写到：“随着年龄的增长，我逐渐遇到各种不良行为的诱惑，比如吸毒、酗酒，凡此种种。我从不去那些地方，因为我从小就相信自己长大以后一定大有作为。” 卡尔?马龙这段话表明\n①他能地面对各种不良诱惑，管住自己的行为\n②他是一个各方面都非常优秀，真正完美无缺的人\n③对诱惑而不为之所动，说明他具有很强的自制能力\n④他依靠自己的意志和清醒的头脑摆脱了不良诱惑的干扰（ ）\n\n【考点】正确对待诱惑\n【出处】2011年云南省七年级上学期期中测试政治试题 · 2011 · 题庄题号 4528740",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "659d6f8ba9886205e7139b57fd56055d",
+      "raw": {
+        "id": 4528740,
+        "title_html": "<p>美国著名篮球明星卡尔?马龙在他的回忆录中这样写到：“随着年龄的增长，我逐渐遇到各种不良行为的诱惑，比如吸毒、酗酒，凡此种种。我从不去那些地方，因为我从小就相信自己长大以后一定大有作为。” 卡尔?马龙这段话表明</p><p>①他能地面对各种不良诱惑，管住自己的行为</p><p>②他是一个各方面都非常优秀，真正完美无缺的人</p><p>③对诱惑而不为之所动，说明他具有很强的自制能力</p><p>④他依靠自己的意志和清醒的头脑摆脱了不良诱惑的干扰（   ）</p>     <p>",
+        "options_html": {
+          "A": "①②③④    ",
+          "B": "①②③    ",
+          "C": "②③④    ",
+          "D": "①③④   "
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D\r\r</p><p></p>",
+        "analysis_html": "",
+        "content_hash": "659d6f8ba9886205e7139b57fd56055d",
+        "source": "2011年云南省七年级上学期期中测试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待诱惑",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ4528894",
+      "source": "题庄真题 · 2011年云南省七年级上学期期中测试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "课堂上，有同学偷看各类弥漫着暴力或荒诞的漫画；课后，有同学躲在厕所里抽烟；面对学习，有些同学则是“百无聊赖”。对于这些同学的做法，你会怎么做？\n①会自觉遵守学校的合理要求，自觉抵制诱惑\n②我很羡慕他们，去效仿他们\n③看不起他们，他们很可恶\n④我会想办法帮助他们，使他们能健康成长（ ）",
+      "passage": "【题干原文】\n课堂上，有同学偷看各类弥漫着暴力或荒诞的漫画；课后，有同学躲在厕所里抽烟；面对学习，有些同学则是“百无聊赖”。对于这些同学的做法，你会怎么做？\n①会自觉遵守学校的合理要求，自觉抵制诱惑\n②我很羡慕他们，去效仿他们\n③看不起他们，他们很可恶\n④我会想办法帮助他们，使他们能健康成长（ ）\n\n【考点】正确对待诱惑\n【出处】2011年云南省七年级上学期期中测试政治试题 · 2011 · 题庄题号 4528894",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "074ae82e9d5ad8a7cdb6934eaafab6a8",
+      "raw": {
+        "id": 4528894,
+        "title_html": "<p>课堂上，有同学偷看各类弥漫着暴力或荒诞的漫画；课后，有同学躲在厕所里抽烟；面对学习，有些同学则是“百无聊赖”。对于这些同学的做法，你会怎么做？</p><p>①会自觉遵守学校的合理要求，自觉抵制诱惑</p><p>②我很羡慕他们，去效仿他们</p><p>③看不起他们，他们很可恶</p><p>④我会想办法帮助他们，使他们能健康成长（    ）</p>     <p>",
+        "options_html": {
+          "A": "①②③④    ",
+          "B": "①④    ",
+          "C": "①③④    ",
+          "D": "②③④   "
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B\r\r</p><p></p>",
+        "analysis_html": "",
+        "content_hash": "074ae82e9d5ad8a7cdb6934eaafab6a8",
+        "source": "2011年云南省七年级上学期期中测试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待诱惑",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ4528907",
+      "source": "题庄真题 · 2011年云南省七年级上学期期中测试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“我是中学生啦！”这个新的身份带给我们更多的是（ ）",
+      "passage": "【题干原文】\n“我是中学生啦！”这个新的身份带给我们更多的是（ ）\n\n【考点】青春期心理矛盾是正常现象\n【出处】2011年云南省七年级上学期期中测试政治试题 · 2011 · 题庄题号 4528907",
+      "options": [
+        {
+          "key": "A",
+          "text": "要更加刻苦学习",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "新感觉、新体验",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "新问题、新困难",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "有自己的主见",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "a717623610008eae19c26775a85777f1",
+      "raw": {
+        "id": 4528907,
+        "title_html": "<p>“我是中学生啦！”这个新的身份带给我们更多的是（   ）</p>     <p>",
+        "options_html": {
+          "A": "要更加刻苦学习    ",
+          "B": "新感觉、新体验      ",
+          "C": "新问题、新困难    ",
+          "D": "有自己的主见   "
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B\r\r</p><p></p>",
+        "analysis_html": "",
+        "content_hash": "a717623610008eae19c26775a85777f1",
+        "source": "2011年云南省七年级上学期期中测试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "青春期心理矛盾是正常现象",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ4533198",
+      "source": "题庄真题 · 2014届福建省武夷山市七年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "八年级学生周欣是一位心地善良的姑娘，在她的成长纪录袋中记录了自己亲身经历的几件事情，自己都做得不错，因此受到了很多同学的好评。有这样一件事：有一天，周欣走在街上，突然看到一辆摩托车撞倒了一位骑自行车的男子，男子倒在地上，昏迷过去。骑摩托车的人见事不妙，正欲逃跑，这时，周欣挺身而出，拦住他。她的做法受到了行人的赞许。周欣因为这件事受到了同学们的广泛称赞。如果是你，你会………………（ ）\n①迅速记住摩托车的车牌号，并赶紧拨打“110”报警\n②向周围行人大声呼救，阻止摩托车司机逃跑\n③事不关己，去看热闹\n④赶紧叫人把伤者送往医院",
+      "passage": "【题干原文】\n八年级学生周欣是一位心地善良的姑娘，在她的成长纪录袋中记录了自己亲身经历的几件事情，自己都做得不错，因此受到了很多同学的好评。有这样一件事：有一天，周欣走在街上，突然看到一辆摩托车撞倒了一位骑自行车的男子，男子倒在地上，昏迷过去。骑摩托车的人见事不妙，正欲逃跑，这时，周欣挺身而出，拦住他。她的做法受到了行人的赞许。周欣因为这件事受到了同学们的广泛称赞。如果是你，你会………………（ ）\n①迅速记住摩托车的车牌号，并赶紧拨打“110”报警\n②向周围行人大声呼救，阻止摩托车司机逃跑\n③事不关己，去看热闹\n④赶紧叫人把伤者送往医院\n\n【考点】我们在社会中的责任,增强责任感,用法,护法\n【出处】2014届福建省武夷山市七年级上学期期末考试政治试卷 · 2014 · 题庄题号 4533198",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4761627ca008138e23273eea17649384",
+      "raw": {
+        "id": 4533198,
+        "title_html": "<p>八年级学生周欣是一位心地善良的姑娘，在她的成长纪录袋中记录了自己亲身经历的几件事情，自己都做得不错，因此受到了很多同学的好评。有这样一件事：有一天，周欣走在街上，突然看到一辆摩托车撞倒了一位骑自行车的男子，男子倒在地上，昏迷过去。骑摩托车的人见事不妙，正欲逃跑，这时，周欣挺身而出，拦住他。她的做法受到了行人的赞许。周欣因为这件事受到了同学们的广泛称赞。如果是你，你会………………（    ）</p><p>①迅速记住摩托车的车牌号，并赶紧拨打“110”报警</p><p>②向周围行人大声呼救，阻止摩托车司机逃跑</p><p>③事不关己，去看热闹           </p><p>④赶紧叫人把伤者送往医院</p><p>",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "②③④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B\r\r</p><p></p>",
+        "analysis_html": "",
+        "content_hash": "4761627ca008138e23273eea17649384",
+        "source": "2014届福建省武夷山市七年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "我们在社会中的责任,增强责任感,用法,护法",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4537172",
+      "source": "题庄真题 · 2014届浙江省杭州市七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "有同学想问你借作业抄，这时你的正确做法是 （ ）\n①询问同学哪儿不会，讲给他听\n②给他讲清抄袭的害处，不让他抄\n③借给他，免得同学被老师批评\n④把作业借给他，不要得罪同学",
+      "passage": "【题干原文】\n有同学想问你借作业抄，这时你的正确做法是 （ ）\n①询问同学哪儿不会，讲给他听\n②给他讲清抄袭的害处，不让他抄\n③借给他，免得同学被老师批评\n④把作业借给他，不要得罪同学\n\n【考点】自觉维护社会正义\n【出处】2014届浙江省杭州市七年级上学期期中考试政治试卷 · 2014 · 题庄题号 4537172",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "88abe4fb3984d6f7aff6f1b596486303",
+      "raw": {
+        "id": 4537172,
+        "title_html": "<p>有同学想问你借作业抄，这时你的正确做法是              （  ）</p><p>①询问同学哪儿不会，讲给他听</p><p>②给他讲清抄袭的害处，不让他抄</p><p>③借给他，免得同学被老师批评</p><p>④把作业借给他，不要得罪同学</p>     <p>",
+        "options_html": {
+          "A": "①②    ",
+          "B": "①③    ",
+          "C": "①④    ",
+          "D": "②④   "
+        },
+        "answer": "A",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>A</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "88abe4fb3984d6f7aff6f1b596486303",
+        "source": "2014届浙江省杭州市七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "自觉维护社会正义",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4537614",
+      "source": "题庄真题 · 2014届浙江省杭州市七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在生活中，学会“为他人开一朵花”应该做到： （ ）\n①心中有他人\n②理解他人感受\n③已所不欲，勿施于人\n④不急于否定一个人",
+      "passage": "【题干原文】\n在生活中，学会“为他人开一朵花”应该做到： （ ）\n①心中有他人\n②理解他人感受\n③已所不欲，勿施于人\n④不急于否定一个人\n\n【考点】自尊和尊重别人,学会换位思考,学会宽容\n【出处】2014届浙江省杭州市七年级上学期期中考试政治试卷 · 2014 · 题庄题号 4537614",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "c28135604464f7eed17357e08ac28b8c",
+      "raw": {
+        "id": 4537614,
+        "title_html": "<p>在生活中，学会“为他人开一朵花”应该做到：              （  ）</p><p>①心中有他人</p><p>②理解他人感受</p><p>③已所不欲，勿施于人</p><p>④不急于否定一个人</p>     <p>",
+        "options_html": {
+          "A": "①②    ",
+          "B": "①②③④    ",
+          "C": "③④    ",
+          "D": "①②③   "
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "c28135604464f7eed17357e08ac28b8c",
+        "source": "2014届浙江省杭州市七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "自尊和尊重别人,学会换位思考,学会宽容",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4539439",
+      "source": "题庄真题 · 2014届江西省宜春市七年级下学期第一次月考思想品德试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“一粒沙子是松散的，可是它和水泥、石子、水混合后，比花岗岩还坚韧。”这句话揭示的道理是 ( )",
+      "passage": "【题干原文】\n“一粒沙子是松散的，可是它和水泥、石子、水混合后，比花岗岩还坚韧。”这句话揭示的道理是 ( )\n\n【考点】善于团结\n【出处】2014届江西省宜春市七年级下学期第一次月考思想品德试题 · 2014 · 题庄题号 4539439",
+      "options": [
+        {
+          "key": "A",
+          "text": "混凝土是优良的建筑材料",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "个人只有融入集体才有力量",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "团结的集体离不开个人努力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "集体的力量大于个人力量",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "edf3bca1274501f22ee89f83fc10fe74",
+      "raw": {
+        "id": 4539439,
+        "title_html": "<p>“一粒沙子是松散的，可是它和水泥、石子、水混合后，比花岗岩还坚韧。”这句话揭示的道理是 (    )</p>     <p>",
+        "options_html": {
+          "A": "混凝土是优良的建筑材料    ",
+          "B": "个人只有融入集体才有力量      ",
+          "C": "团结的集体离不开个人努力    ",
+          "D": "集体的力量大于个人力量   "
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "edf3bca1274501f22ee89f83fc10fe74",
+        "source": "2014届江西省宜春市七年级下学期第一次月考思想品德试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "善于团结",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4539452",
+      "source": "题庄真题 · 2014届江西省宜春市七年级下学期第一次月考思想品德试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "团结的集体力量大。下面体现这一观点的俗语有（ ）\n①人拾柴火焰高\n②人心齐，泰山移\n③近朱者赤，近墨者黑\n④善不积不足以成名，恶不积不足以灭身",
+      "passage": "【题干原文】\n团结的集体力量大。下面体现这一观点的俗语有（ ）\n①人拾柴火焰高\n②人心齐，泰山移\n③近朱者赤，近墨者黑\n④善不积不足以成名，恶不积不足以灭身\n\n【考点】善于团结\n【出处】2014届江西省宜春市七年级下学期第一次月考思想品德试题 · 2014 · 题庄题号 4539452",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "4a9f0aca0b0d64945254b7fed4fced1b",
+      "raw": {
+        "id": 4539452,
+        "title_html": "<p>团结的集体力量大。下面体现这一观点的俗语有（　　）</p><p>①人拾柴火焰高</p><p>②人心齐，泰山移</p><p>③近朱者赤，近墨者黑</p><p>④善不积不足以成名，恶不积不足以灭身</p>     <p>",
+        "options_html": {
+          "A": "①②　    ",
+          "B": "②③　    ",
+          "C": "③④　    ",
+          "D": "①③   "
+        },
+        "answer": "A",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>A</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "4a9f0aca0b0d64945254b7fed4fced1b",
+        "source": "2014届江西省宜春市七年级下学期第一次月考思想品德试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "善于团结",
+        "year": 2014
+      }
+    }
+  ]
+}
