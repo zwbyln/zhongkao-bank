@@ -1,19 +1,19 @@
 {
   "format": "zx-trainer-scan-cursor-v1",
-  "note": "每组下次顺序扫描的 offset（跳过前 N 道）。每天取完往后推，系统性扫题庄全池，不再靠 random_order 碰运气。去重靠写入端的 id/内容双重校验，撞到旧题也不污染题库。",
+  "note": "每组下次顺序扫描的 offset（跳过前 N 道）。每天取完往后推，系统性扫题庄全池，不再靠 random_order 碰运气。去重靠写入端的 id/内容双重校验，这里撞到旧题也不会污染题库。",
   "cursor": {
-    "tb-yingyu-7": 25,
-    "zk-yingyu-8": 35,
-    "zk-yingyu-9": 35,
-    "zk-yingyu-zk": 15,
+    "tb-yingyu-7": 0,
+    "zk-yingyu-8": 0,
+    "zk-yingyu-9": 0,
+    "zk-yingyu-zk": 0,
     "zk-yuwen-8": 0,
     "zk-yuwen-9": 0,
     "zk-lishi-8": 0,
     "zk-lishi-9": 0,
     "tb-yuwen-7": 0,
     "tb-lishi-7": 0,
-    "tb-politics-7": 10,
-    "zk-politics-8": 10,
-    "zk-politics-9": 10
+    "tb-politics-7": 0,
+    "zk-politics-8": 0,
+    "zk-politics-9": 0
   }
 }

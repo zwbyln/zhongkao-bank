@@ -40,6 +40,13 @@ jobs:
           fi
           echo "密钥已配置（${#KEY} 字符）"
 
+      # 时政健康度检查：内容人工审核写入，这里只提醒「该补了」，不自动抓新闻
+      # （时政直接进政治科训练，表述必须与官方口径一致）。不是故障，不阻塞采集。
+      - name: 时政新鲜度提醒
+        run: |
+          python3 shishi_freshness.py --warn-days 45 || true
+          python3 shishi_freshness.py --warn-days 45 >> "${GITHUB_STEP_SUMMARY:-/dev/null}" || true
+
       # 先用「取 1 道题」探一次额度。题庄没有独立的额度查询接口，
       # 剩余额度只在取题响应的 quota_remaining_today 里出现（采集脚本会打印它）。
       # 这一步花 1 道题的额度，换来的信息是：今天到底还能不能采、还剩多少。
@@ -152,27 +159,28 @@ jobs:
               echo "::warning::这组没取到题：$key（offset $off）"
             fi
           }
-          # 额度分配（2026-11 调整）：注册 Key 每天 150 题，最重的维护日合计 144 道，留 6 道余量。
-          # 语文 189 / 历史 209 道已经够用，英语只有 83 道且是唯一薄弱项，
-          # 所以把额度大头让给英语。语文/历史改为隔天低量维护，不再每天吃满额度。
+          # 额度分配（2026-12 调整）：注册 Key 每天 150 题。
+          # 政治改为每天采（各 10，共 30）+ 英语每天 110 = 140，留 10 道余量。
+          # 语文历史已够厚（语文 218 / 历史 272），只在偶数日各 4 道做低量维护；
+          # 偶数日合计约 164，靠后的组若被 429 挡回属正常收工，不影响前面已入库的题。
           DAY=$(date -u +%u)   # 1=周一 … 7=周日
+          # 政治（道德与法治）：改为「每天采」，不再隔天。
+          # 用户反馈「政治题一直不更新」——根因是采集只在奇数日跑、每科才 10 道，
+          # 一个月下来每科也就 150 道增量还常被去重挡掉，体感像没动。
+          # 题庄里「道德与法治」(id=11) 才有初中选择题，「政治」(id=6) 是空的，
+          # 所以科目名用前者。每天 3 组各 10 = 30 道，配合英语 110 仍在 150 额度内。
+          pick tb-politics-7 --subject 道德与法治 --grade 七年级 --limit 10 --out bank/tb-politics-7.json
+          pick zk-politics-8 --subject 道德与法治 --grade 八年级 --limit 10 --out bank/zk-politics-8.json
+          pick zk-politics-9 --subject 道德与法治 --grade 九年级 --limit 10 --out bank/zk-politics-9.json
+          # 语文历史题库已够厚（语文 218 / 历史 272），改为周末低量维护，
+          # 把工作日的额度让给还在增长的政治与英语。
           if [ "$((DAY % 2))" -eq 0 ]; then
-            # 偶数日：语文历史维护（各 6 道，保持题库不缩水）
-            pick tb-yuwen-7    --subject 语文 --grade 七年级 --limit 5 --out bank/tb-yuwen-7.json
-            pick tb-lishi-7    --subject 历史 --grade 七年级 --limit 5 --keep-out-of-scope --out bank/tb-lishi-7.json
-            pick zk-yuwen-8    --subject 语文 --grade 八年级 --limit 6 --out bank/zk-yuwen-8.json
-            pick zk-yuwen-9    --subject 语文 --grade 九年级 --limit 6 --out bank/zk-yuwen-9.json
-            pick zk-lishi-8    --subject 历史 --grade 八年级 --limit 6 --keep-out-of-scope --out bank/zk-lishi-8.json
-            pick zk-lishi-9    --subject 历史 --grade 九年级 --limit 6 --keep-out-of-scope --out bank/zk-lishi-9.json
-          else
-            # 奇数日：语文历史不跑，额度让给政治（道德与法治）。
-            # App 已支持 politics 科（window.PO_BANK），但之前脚本只采三科，
-            # 政治题库 90 道全靠内置、不再增长。题庄里「道德与法治」(id=11)
-            # 才有初中选择题，「政治」(id=6) 是空的，所以科目名用前者。
-            # 30 道 + 英语 110 = 140，在注册 Key 每日 150 额度内。
-            pick tb-politics-7 --subject 道德与法治 --grade 七年级 --limit 10 --out bank/tb-politics-7.json
-            pick zk-politics-8 --subject 道德与法治 --grade 八年级 --limit 10 --out bank/zk-politics-8.json
-            pick zk-politics-9 --subject 道德与法治 --grade 九年级 --limit 10 --out bank/zk-politics-9.json
+            pick tb-yuwen-7    --subject 语文 --grade 七年级 --limit 4 --out bank/tb-yuwen-7.json
+            pick tb-lishi-7    --subject 历史 --grade 七年级 --limit 4 --keep-out-of-scope --out bank/tb-lishi-7.json
+            pick zk-yuwen-8    --subject 语文 --grade 八年级 --limit 4 --out bank/zk-yuwen-8.json
+            pick zk-yuwen-9    --subject 语文 --grade 九年级 --limit 4 --out bank/zk-yuwen-9.json
+            pick zk-lishi-8    --subject 历史 --grade 八年级 --limit 4 --keep-out-of-scope --out bank/zk-lishi-8.json
+            pick zk-lishi-9    --subject 历史 --grade 九年级 --limit 4 --keep-out-of-scope --out bank/zk-lishi-9.json
           fi
           # 英语：只取「选择题」（唯一能自动批改的四选一），按语法点入库。
           # 每天四组打满 110 道，顺序扫描全学段。
