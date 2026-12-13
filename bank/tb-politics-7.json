@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-09T23:56:56.844017+00:00",
+  "generatedAt": "2026-12-13T10:01:13.378879+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 9,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 17,
+    "skipped": 2,
+    "thisRun": 8,
+    "added": 8
   },
   "items": [
     {
@@ -701,6 +701,622 @@
         "is_auto_gradable": true,
         "knowledges": "善于团结",
         "year": 2014
+      }
+    },
+    {
+      "id": "TZ4540123",
+      "source": "题庄真题 · 2014届江苏省淮安市七年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“千人同心，则得千人力；万人异心，则无一人之用。”这句话说明的道理是( )\n①集体需要它的成员之间的团结与合作\n②集体与个人是对立的\n③要增强集体的凝聚力\n④只有每个成员共同努力，集体的力量才能变得无穷大",
+      "passage": "【题干原文】\n“千人同心，则得千人力；万人异心，则无一人之用。”这句话说明的道理是( )\n①集体需要它的成员之间的团结与合作\n②集体与个人是对立的\n③要增强集体的凝聚力\n④只有每个成员共同努力，集体的力量才能变得无穷大\n\n【考点】个人与集体的关系,个人利益和集体利益相互依存\n【出处】2014届江苏省淮安市七年级上学期第二次阶段性检测政治试卷 · 2014 · 题庄题号 4540123",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "98aae2298a38bc7db46bbaca12fd62f0",
+      "raw": {
+        "id": 4540123,
+        "title_html": "<p>“千人同心，则得千人力；万人异心，则无一人之用。”这句话说明的道理是(    )</p><p>①集体需要它的成员之间的团结与合作</p><p>②集体与个人是对立的</p><p>③要增强集体的凝聚力</p><p>④只有每个成员共同努力，集体的力量才能变得无穷大</p>     <p>",
+        "options_html": {
+          "A": "①②③    ",
+          "B": "②③④    ",
+          "C": "①②④    ",
+          "D": "①③④   "
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "98aae2298a38bc7db46bbaca12fd62f0",
+        "source": "2014届江苏省淮安市七年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "个人与集体的关系,个人利益和集体利益相互依存",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4542506",
+      "source": "题庄真题 · 2014届山东省青岛胶南市七年级下学期月考政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "以下关于与异性同学交往的观点和做法，你认为不正确的是（ ）",
+      "passage": "【题干原文】\n以下关于与异性同学交往的观点和做法，你认为不正确的是（ ）\n\n【考点】学会调控青春期心理矛盾\n【出处】2014届山东省青岛胶南市七年级下学期月考政治试题 · 2014 · 题庄题号 4542506",
+      "options": [
+        {
+          "key": "A",
+          "text": "广泛交往，提高与异性交往的能力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "避免晚间与异性朋友出游或独处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "交往时表情应自然、大方",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "交往时言语随便，距离过近",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "bb3d3545fbf66844ae9f5ba8de7c924e",
+      "raw": {
+        "id": 4542506,
+        "title_html": "<p>以下关于与异性同学交往的观点和做法，你认为不正确的是（  ） </p>     <p>",
+        "options_html": {
+          "A": "广泛交往，提高与异性交往的能力      ",
+          "B": "避免晚间与异性朋友出游或独处      ",
+          "C": "交往时表情应自然、大方      ",
+          "D": "交往时言语随便，距离过近   "
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D\r\r</p><p></p>",
+        "analysis_html": "",
+        "content_hash": "bb3d3545fbf66844ae9f5ba8de7c924e",
+        "source": "2014届山东省青岛胶南市七年级下学期月考政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会调控青春期心理矛盾",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4547777",
+      "source": "题庄真题 · 2014届四川省七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "追求积极向上的人生目标，并为之奋斗，将使我们（ ）",
+      "passage": "【题干原文】\n追求积极向上的人生目标，并为之奋斗，将使我们（ ）\n\n【考点】少年当自强,我国需要艰苦奋斗的精神\n【出处】2014届四川省七年级上学期期中考试政治试卷 · 2014 · 题庄题号 4547777",
+      "options": [
+        {
+          "key": "A",
+          "text": "向社会积极索取更多的东西",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "得到更多的个人利益",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "拥有更有意义、更有价值的人生",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "谋求到更大的个人幸福",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7e010cbf14fd2b6425d61135e1586272",
+      "raw": {
+        "id": 4547777,
+        "title_html": "<p>追求积极向上的人生目标，并为之奋斗，将使我们（  ）</p>     <p>",
+        "options_html": {
+          "A": "向社会积极索取更多的东西    ",
+          "B": "得到更多的个人利益      ",
+          "C": "拥有更有意义、更有价值的人生    ",
+          "D": "谋求到更大的个人幸福   "
+        },
+        "answer": "C",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>C</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "7e010cbf14fd2b6425d61135e1586272",
+        "source": "2014届四川省七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "少年当自强,我国需要艰苦奋斗的精神",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4547800",
+      "source": "题庄真题 · 2014届四川省七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "迈入中学，我们开始了人生旅途中重要的航程。在这段新的航程中，保证我们走向成功的第一步是（ ）",
+      "passage": "【题干原文】\n迈入中学，我们开始了人生旅途中重要的航程。在这段新的航程中，保证我们走向成功的第一步是（ ）\n\n【考点】少年当自强,我国需要艰苦奋斗的精神\n【出处】2014届四川省七年级上学期期中考试政治试卷 · 2014 · 题庄题号 4547800",
+      "options": [
+        {
+          "key": "A",
+          "text": "良好的身体素质",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "高尚的道德品质",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "明确理想，树立理想",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "具备丰富的课外知识",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "ca6ed1f23bc17fb29653cb2fe1fcdb6a",
+      "raw": {
+        "id": 4547800,
+        "title_html": "<p>迈入中学，我们开始了人生旅途中重要的航程。在这段新的航程中，保证我们走向成功的第一步是（  ）</p>     <p>",
+        "options_html": {
+          "A": "良好的身体素质    ",
+          "B": "高尚的道德品质      ",
+          "C": "明确理想，树立理想    ",
+          "D": "具备丰富的课外知识   "
+        },
+        "answer": "C",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>C</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "ca6ed1f23bc17fb29653cb2fe1fcdb6a",
+        "source": "2014届四川省七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "少年当自强,我国需要艰苦奋斗的精神",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4548868",
+      "source": "题庄真题 · 2014届云南省七年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小红刚进入中学，在一个月的时间里，她三次要求调换同桌。第一次，她认为同桌的男生经常把文具、书本乱放，让她没地方摆学习用品；第二次，她觉得同桌男生身上的汗味太重。老师又给她换了座位，但是不出一个星期，她又想调换座位了。下列说法你认为正确的是：\n①男女有别，男女生本来就不应该坐同桌\n②男女生各有所长，各有不足，要学会正确对待\n③悦纳自己的同时还要学会悦纳他人\n④要学会正确看待人与人之间的差异，努力做到求同存异",
+      "passage": "【题干原文】\n小红刚进入中学，在一个月的时间里，她三次要求调换同桌。第一次，她认为同桌的男生经常把文具、书本乱放，让她没地方摆学习用品；第二次，她觉得同桌男生身上的汗味太重。老师又给她换了座位，但是不出一个星期，她又想调换座位了。下列说法你认为正确的是：\n①男女有别，男女生本来就不应该坐同桌\n②男女生各有所长，各有不足，要学会正确对待\n③悦纳自己的同时还要学会悦纳他人\n④要学会正确看待人与人之间的差异，努力做到求同存异\n\n【考点】青春期心理矛盾是正常现象\n【出处】2014届云南省七年级上学期期末考试政治试卷 · 2014 · 题庄题号 4548868",
+      "options": [
+        {
+          "key": "A",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "60ac214aceb4bf568391e7397c70309e",
+      "raw": {
+        "id": 4548868,
+        "title_html": "<p>小红刚进入中学，在一个月的时间里，她三次要求调换同桌。第一次，她认为同桌的男生经常把文具、书本乱放，让她没地方摆学习用品；第二次，她觉得同桌男生身上的汗味太重。老师又给她换了座位，但是不出一个星期，她又想调换座位了。下列说法你认为正确的是：</p><p>①男女有别，男女生本来就不应该坐同桌</p><p>②男女生各有所长，各有不足，要学会正确对待</p><p>③悦纳自己的同时还要学会悦纳他人</p><p>④要学会正确看待人与人之间的差异，努力做到求同存异</p>     <p>",
+        "options_html": {
+          "A": "③④      ",
+          "B": "①②③      ",
+          "C": "②③④      ",
+          "D": "②③   "
+        },
+        "answer": "C",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>C</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "60ac214aceb4bf568391e7397c70309e",
+        "source": "2014届云南省七年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "青春期心理矛盾是正常现象",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ4549587",
+      "source": "题庄真题 · 2010-2011江苏省苏州市第二学期初一政治月考测试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "明确的进取目标对青少年来说是非常重要的。下列对此认识中错误的是",
+      "passage": "【题干原文】\n明确的进取目标对青少年来说是非常重要的。下列对此认识中错误的是\n\n【考点】学会选择\n【出处】2010-2011江苏省苏州市第二学期初一政治月考测试卷 · 2011 · 题庄题号 4549587",
+      "options": [
+        {
+          "key": "A",
+          "text": "有了进取目标，前进才有方向",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "有了进取目标，就能取得成功",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "有了进取目标，学习才有动力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "有了进取目标，工作才有劲头",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "3022ec13652bbd3318245f890a38fc12",
+      "raw": {
+        "id": 4549587,
+        "title_html": "<p>明确的进取目标对青少年来说是非常重要的。下列对此认识中错误的是</p>     <p>",
+        "options_html": {
+          "A": "有了进取目标，前进才有方向    ",
+          "B": "有了进取目标，就能取得成功      ",
+          "C": "有了进取目标，学习才有动力    ",
+          "D": "有了进取目标，工作才有劲头   "
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "3022ec13652bbd3318245f890a38fc12",
+        "source": "2010-2011江苏省苏州市第二学期初一政治月考测试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会选择",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ4549972",
+      "source": "题庄真题 · 2010-2011江苏省苏州市第二学期初一政治月考测试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "明星崇拜是我们青少年生理、心理发展到一定阶段常见的现象。关于“追星”现象，正确看法是：",
+      "passage": "【题干原文】\n明星崇拜是我们青少年生理、心理发展到一定阶段常见的现象。关于“追星”现象，正确看法是：\n\n【考点】学会选择\n【出处】2010-2011江苏省苏州市第二学期初一政治月考测试卷 · 2011 · 题庄题号 4549972",
+      "options": [
+        {
+          "key": "A",
+          "text": "“追星”是正确的，因为我们的偶像所做的任何事都是正确的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "“追星”是错误的，因为我们的偶像所做的事是不正确的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "“追星”是可以理解的，我们对心目中的偶像要尊重，但不可盲目崇拜",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "“追星”毫无必要，因为任何明星都有不成熟的一面",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "adeca412ede9a48ef288e4fa92ff9061",
+      "raw": {
+        "id": 4549972,
+        "title_html": "<p>明星崇拜是我们青少年生理、心理发展到一定阶段常见的现象。关于“追星”现象，正确看法是：</p>     <p>",
+        "options_html": {
+          "A": "“追星”是正确的，因为我们的偶像所做的任何事都是正确的      ",
+          "B": "“追星”是错误的，因为我们的偶像所做的事是不正确的      ",
+          "C": "“追星”是可以理解的，我们对心目中的偶像要尊重，但不可盲目崇拜      ",
+          "D": "“追星”毫无必要，因为任何明星都有不成熟的一面   "
+        },
+        "answer": "C",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>C</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "adeca412ede9a48ef288e4fa92ff9061",
+        "source": "2010-2011江苏省苏州市第二学期初一政治月考测试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会选择",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ4550213",
+      "source": "题庄真题 · 2013届福建省福州外国语学校七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "根据网络的一项调查显示，在未来十年中最具有潜力的三大职业是：营销、计算机网络、财务审计类。因此陈玉规划了自己的未来。你认为不可行的是（ ）",
+      "passage": "【题干原文】\n根据网络的一项调查显示，在未来十年中最具有潜力的三大职业是：营销、计算机网络、财务审计类。因此陈玉规划了自己的未来。你认为不可行的是（ ）\n\n【考点】我国需要艰苦奋斗的精神\n【出处】2013届福建省福州外国语学校七年级上学期期中考试政治试卷 · 2013 · 题庄题号 4550213",
+      "options": [
+        {
+          "key": "A",
+          "text": "重视品德修养",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "树立理想、从现在做起",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "学好基础学科，为将来的学习奠定基础",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "初中课程与理想职业相去甚远",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "75dccd545aa34db7bdb3e74d2f0c3343",
+      "raw": {
+        "id": 4550213,
+        "title_html": "<p>根据网络的一项调查显示，在未来十年中最具有潜力的三大职业是：营销、计算机网络、财务审计类。因此陈玉规划了自己的未来。你认为不可行的是（   ）</p>     <p>",
+        "options_html": {
+          "A": "重视品德修养      ",
+          "B": "树立理想、从现在做起      ",
+          "C": "学好基础学科，为将来的学习奠定基础      ",
+          "D": "初中课程与理想职业相去甚远   "
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "",
+        "content_hash": "75dccd545aa34db7bdb3e74d2f0c3343",
+        "source": "2013届福建省福州外国语学校七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "我国需要艰苦奋斗的精神",
+        "year": 2013
       }
     }
   ]

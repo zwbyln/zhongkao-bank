@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-09T23:57:01.932104+00:00",
+  "generatedAt": "2026-12-13T10:01:24.051790+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 10,
+    "usable": 20,
     "skipped": 0,
     "thisRun": 10,
     "added": 10
@@ -768,6 +768,776 @@
         "is_auto_gradable": true,
         "knowledges": "青春期心理矛盾是正常现象",
         "year": 2015
+      }
+    },
+    {
+      "id": "TZ5097429",
+      "source": "题庄真题 · 2014-2015学年安徽宣城市初二上学期期末模拟思品试卷（解析版）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“你希望别人怎样对待自己，你就应该怎样对待别人。”马克思这句名言告诉我们（ ）",
+      "passage": "【题干原文】\n“你希望别人怎样对待自己，你就应该怎样对待别人。”马克思这句名言告诉我们（ ）\n\n【考点】学会换位思考,学会宽容\n【出处】2014-2015学年安徽宣城市初二上学期期末模拟思品试卷（解析版） · 2015 · 题庄题号 5097429",
+      "options": [
+        {
+          "key": "A",
+          "text": "朋友带给我们温暖，给我们力量",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "朋友之间不应该有分歧",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要克服闭锁心理，积极寻找朋友",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "交友是一个平等互惠的过程",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【解析】\n试题分析：由材料可知：你给朋友多少，朋友就会给你多少，因此这说明了一个互惠过程，AC的说法本身正确，但和题意无关， B本身的说法就是错误的。所以选D。\n考点：交友\n点评：考查学生具体问题具体分析的能力。这类问题对学生来讲，只要阅读好材料，从中得出主要的信息，是不难做出正确答案的。要用心去分析。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【解析】\n试题分析：由材料可知：你给朋友多少，朋友就会给你多少，因此这说明了一个互惠过程，AC的说法本身正确，但和题意无关， B本身的说法就是错误的。所以选D。\n考点：交友\n点评：考查学生具体问题具体分析的能力。这类问题对学生来讲，只要阅读好材料，从中得出主要的信息，是不难做出正确答案的。要用心去分析。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "be9c69bbd8288fa4389f91593ca24554",
+      "raw": {
+        "id": 5097429,
+        "title_html": "<p>“你希望别人怎样对待自己，你就应该怎样对待别人。”马克思这句名言告诉我们（   ）</p><p>",
+        "options_html": {
+          "A": "朋友带给我们温暖，给我们力量",
+          "B": "朋友之间不应该有分歧",
+          "C": "要克服闭锁心理，积极寻找朋友",
+          "D": "交友是一个平等互惠的过程"
+        },
+        "answer": "D",
+        "answer_html": "【答案】<p>D</p>",
+        "analysis_html": "<p>【解析】</p><p>试题分析：由材料可知：你给朋友多少，朋友就会给你多少，因此这说明了一个互惠过程，AC的说法本身正确，但和题意无关， B本身的说法就是错误的。所以选D。</p><p>考点：交友</p><p>点评：考查学生具体问题具体分析的能力。这类问题对学生来讲，只要阅读好材料，从中得出主要的信息，是不难做出正确答案的。要用心去分析。</p><p> </p>",
+        "content_hash": "be9c69bbd8288fa4389f91593ca24554",
+        "source": "2014-2015学年安徽宣城市初二上学期期末模拟思品试卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会换位思考,学会宽容",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ10361690",
+      "source": "题庄真题 · 2011-2012学年江西省宜春市高安四中八年级下学期第一次月考思想品德试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "学校体训队举重队员梁小田练习举重已有数年，经过慢慢磨练，他最初只可以举起80公斤，现在他可以比较轻松地举起100公斤的杠铃了。这一事例告诉我们 （ ）",
+      "passage": "【题干原文】\n学校体训队举重队员梁小田练习举重已有数年，经过慢慢磨练，他最初只可以举起80公斤，现在他可以比较轻松地举起100公斤的杠铃了。这一事例告诉我们 （ ）\n\n【考点】发掘潜能的方法\n【出处】2011-2012学年江西省宜春市高安四中八年级下学期第一次月考思想品德试题 · 2012 · 题庄题号 10361690",
+      "options": [
+        {
+          "key": "A",
+          "text": "善于鼓励和鞭策自己，可以开发自己的潜能",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "开发潜能是人生旅途上最激动人心的探索",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自信可以开发自己的潜能",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "磨练可以开发的潜能",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f866204d14b12a0f314548b4822d2c1b",
+      "raw": {
+        "id": 10361690,
+        "title_html": "学校体训队举重队员梁小田练习举重已有数年，经过慢慢磨练，他最初只可以举起80公斤，现在他可以比较轻松地举起100公斤的杠铃了。这一事例告诉我们    （    ）                         ",
+        "options_html": {
+          "A": "善于鼓励和鞭策自己，可以开发自己的潜能",
+          "B": "开发潜能是人生旅途上最激动人心的探索",
+          "C": "自信可以开发自己的潜能",
+          "D": "磨练可以开发的潜能"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "f866204d14b12a0f314548b4822d2c1b",
+        "source": "2011-2012学年江西省宜春市高安四中八年级下学期第一次月考思想品德试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "发掘潜能的方法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10361725",
+      "source": "题庄真题 · 2011-2012学年江西省宜春市高安四中八年级下学期第一次月考思想品德试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“君子之学必日进，日新者日进也。不日新者必日退，未有不进而不退者。”这说明（ ）",
+      "passage": "【题干原文】\n“君子之学必日进，日新者日进也。不日新者必日退，未有不进而不退者。”这说明（ ）\n\n【考点】正确认识自己\n【出处】2011-2012学年江西省宜春市高安四中八年级下学期第一次月考思想品德试题 · 2012 · 题庄题号 10361725",
+      "options": [
+        {
+          "key": "A",
+          "text": "人应该天天追求时尚、时髦",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "人应该看到明天的光阴",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "年龄大了，自然就会进步",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "人应该不断更新和完善自我",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "8d1f0c4eaadadc17e6041b7e65a0b7cc",
+      "raw": {
+        "id": 10361725,
+        "title_html": "“君子之学必日进，日新者日进也。不日新者必日退，未有不进而不退者。”这说明（    ）",
+        "options_html": {
+          "A": "人应该天天追求时尚、时髦",
+          "B": "人应该看到明天的光阴",
+          "C": "年龄大了，自然就会进步",
+          "D": "人应该不断更新和完善自我"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "8d1f0c4eaadadc17e6041b7e65a0b7cc",
+        "source": "2011-2012学年江西省宜春市高安四中八年级下学期第一次月考思想品德试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10362448",
+      "source": "题庄真题 · 2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "李四和张三是同班同学，两人因小事而争吵，李四打了张三一记重拳。一气之下，张三在网上发帖公布李四曾在学校偷窃的事实。对以上案例分析正确的有（ ）\n①四侵犯了张三的姓名权\n②张三侵犯了李四的隐私权\n③他们都没有正确行使自己的权利\n④他们应该增强法律意识和法制观念",
+      "passage": "【题干原文】\n李四和张三是同班同学，两人因小事而争吵，李四打了张三一记重拳。一气之下，张三在网上发帖公布李四曾在学校偷窃的事实。对以上案例分析正确的有（ ）\n①四侵犯了张三的姓名权\n②张三侵犯了李四的隐私权\n③他们都没有正确行使自己的权利\n④他们应该增强法律意识和法制观念\n\n【考点】正确对待权利和行使权利、隐私权\n【出处】2012届河北省曲阳县八年级下学期第一次月考思想品德试卷 · 2012 · 题庄题号 10362448",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "de052f0b9a0805302600f739f4f5c56c",
+      "raw": {
+        "id": 10362448,
+        "title_html": "李四和张三是同班同学，两人因小事而争吵，李四打了张三一记重拳。一气之下，张三在网上发帖公布李四曾在学校偷窃的事实。对以上案例分析正确的有（ ）<br>①四侵犯了张三的姓名权<br>②张三侵犯了李四的隐私权<br>③他们都没有正确行使自己的权利<br>④他们应该增强法律意识和法制观念",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "①②③④",
+          "D": "②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "de052f0b9a0805302600f739f4f5c56c",
+        "source": "2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待权利和行使权利；隐私权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10362521",
+      "source": "题庄真题 · 2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小强将小明父母离婚的事告诉了班上的很多同学。小明得知后．感到自己在班上无地自容，于是他捏造事实，逢人便说小强偷东西。为此，两人发生争执，进而扭打起来，小强受伤入院。小强和小明的上述行为（ ）\n①互侵犯了对方的隐私权和荣誉权\n②说明任何公民在行使权利时不得侵犯他人的合法权利你\n③既是违法行为，又是违反道德的行为\n④都侵犯了对方的人身自由权",
+      "passage": "【题干原文】\n小强将小明父母离婚的事告诉了班上的很多同学。小明得知后．感到自己在班上无地自容，于是他捏造事实，逢人便说小强偷东西。为此，两人发生争执，进而扭打起来，小强受伤入院。小强和小明的上述行为（ ）\n①互侵犯了对方的隐私权和荣誉权\n②说明任何公民在行使权利时不得侵犯他人的合法权利你\n③既是违法行为，又是违反道德的行为\n④都侵犯了对方的人身自由权\n\n【考点】守法、规则：道德、纪律、法律\n【出处】2012届河北省曲阳县八年级下学期第一次月考思想品德试卷 · 2012 · 题庄题号 10362521",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "071842c24c5a8060b73a1d9f41b65991",
+      "raw": {
+        "id": 10362521,
+        "title_html": "小强将小明父母离婚的事告诉了班上的很多同学。小明得知后．感到自己在班上无地自容，于是他捏造事实，逢人便说小强偷东西。为此，两人发生争执，进而扭打起来，小强受伤入院。小强和小明的上述行为（ ）<br>①互侵犯了对方的隐私权和荣誉权<br>②说明任何公民在行使权利时不得侵犯他人的合法权利你<br>③既是违法行为，又是违反道德的行为<br>④都侵犯了对方的人身自由权",
+        "options_html": {
+          "A": "①②",
+          "B": "①③",
+          "C": "②③",
+          "D": "①②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "071842c24c5a8060b73a1d9f41b65991",
+        "source": "2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "守法；规则：道德、纪律、法律",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10362654",
+      "source": "题庄真题 · 2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "关于我国公民基本权利的说法中，不正确的有 （ ）\n①只涉及政治、经济等几个很小领域\n②它是公民最主要、最根本的权利\n③宪法是其确认书和保障书\n④它受国家保护，有物质保障",
+      "passage": "【题干原文】\n关于我国公民基本权利的说法中，不正确的有 （ ）\n①只涉及政治、经济等几个很小领域\n②它是公民最主要、最根本的权利\n③宪法是其确认书和保障书\n④它受国家保护，有物质保障\n\n【考点】公民的基本权利和基本义务\n【出处】2012届河北省曲阳县八年级下学期第一次月考思想品德试卷 · 2012 · 题庄题号 10362654",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "19cb8bedbd85212aa8aee0e4450a7fe1",
+      "raw": {
+        "id": 10362654,
+        "title_html": "关于我国公民基本权利的说法中，不正确的有                     （ ）<br>①只涉及政治、经济等几个很小领域<br>②它是公民最主要、最根本的权利<br>③宪法是其确认书和保障书<br>④它受国家保护，有物质保障",
+        "options_html": {
+          "A": "①②④",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "19cb8bedbd85212aa8aee0e4450a7fe1",
+        "source": "2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "公民的基本权利和基本义务",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10362661",
+      "source": "题庄真题 · 2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "初中学生丁某，逃到某营业网吧玩游戏，结果被他人敲诈50元钱；第二天丁某以正当防卫为由，找了几个人把敲诈者打成重伤。下列对丁某行为的评价，正确的是（ ）\n①某既没有珍惜受教育的权利,也没有认真履行受教育的义务\n②丁某违反了未成年人禁止进入营业性网吧的规定\n③丁某的行为属于正当防卫,可以不负法律责任\n④丁某缺乏自我保护意识,而且侵害了他人的生命健康权",
+      "passage": "【题干原文】\n初中学生丁某，逃到某营业网吧玩游戏，结果被他人敲诈50元钱；第二天丁某以正当防卫为由，找了几个人把敲诈者打成重伤。下列对丁某行为的评价，正确的是（ ）\n①某既没有珍惜受教育的权利,也没有认真履行受教育的义务\n②丁某违反了未成年人禁止进入营业性网吧的规定\n③丁某的行为属于正当防卫,可以不负法律责任\n④丁某缺乏自我保护意识,而且侵害了他人的生命健康权\n\n【考点】防范侵害 保护自己、家庭、学校、社会、司法保护、受教育是权利也是义务\n【出处】2012届河北省曲阳县八年级下学期第一次月考思想品德试卷 · 2012 · 题庄题号 10362661",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "72acbd296f6c4761af41d5d2e71fb3c2",
+      "raw": {
+        "id": 10362661,
+        "title_html": "初中学生丁某，逃到某营业网吧玩游戏，结果被他人敲诈50元钱；第二天丁某以正当防卫为由，找了几个人把敲诈者打成重伤。下列对丁某行为的评价，正确的是（ ）<br>①某既没有珍惜受教育的权利,也没有认真履行受教育的义务<br>②丁某违反了未成年人禁止进入营业性网吧的规定<br>③丁某的行为属于正当防卫,可以不负法律责任<br>④丁某缺乏自我保护意识,而且侵害了他人的生命健康权",
+        "options_html": {
+          "A": "①③",
+          "B": "②④",
+          "C": "①②③④",
+          "D": "①②④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "72acbd296f6c4761af41d5d2e71fb3c2",
+        "source": "2012届河北省曲阳县八年级下学期第一次月考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "防范侵害 保护自己；家庭、学校、社会、司法保护；受教育是权利也是义务",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10370724",
+      "source": "题庄真题 · 2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“母爱是最伟大、最无私的。”下列事例体现了这一观点的是（ ）",
+      "passage": "【题干原文】\n“母爱是最伟大、最无私的。”下列事例体现了这一观点的是（ ）\n\n【考点】亲子关系及矛盾\n【出处】2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷 · 2012 · 题庄题号 10370724",
+      "options": [
+        {
+          "key": "A",
+          "text": "在我生病时，妈妈总是无微不至地关心我",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "妈妈从不让我做家务",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "妈妈在物质上对我有求必应",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "妈妈从不允许我带同学回家玩",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "09dd6238ba72cf8963911aa97616286e",
+      "raw": {
+        "id": 10370724,
+        "title_html": "“母爱是最伟大、最无私的。”下列事例体现了这一观点的是（   ）",
+        "options_html": {
+          "A": "在我生病时，妈妈总是无微不至地关心我",
+          "B": "妈妈从不让我做家务",
+          "C": "妈妈在物质上对我有求必应",
+          "D": "妈妈从不允许我带同学回家玩"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "09dd6238ba72cf8963911aa97616286e",
+        "source": "2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10370734",
+      "source": "题庄真题 · 2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "据一项题为“青少年眼中的朋友”的调查显示：约90%的青少年拥有2个以上的知心朋友，其中46%的人表示自己的知心朋友数量超过4个，朋友是他们主要的倾诉对象，这表明（ ）",
+      "passage": "【题干原文】\n据一项题为“青少年眼中的朋友”的调查显示：约90%的青少年拥有2个以上的知心朋友，其中46%的人表示自己的知心朋友数量超过4个，朋友是他们主要的倾诉对象，这表明（ ）\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷 · 2012 · 题庄题号 10370734",
+      "options": [
+        {
+          "key": "A",
+          "text": "青少年不善交往，朋友太少",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "朋友就是用来分担痛苦的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "青少年时期，朋友圈是我们交往的主要内圈",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "我们青少年的主要任务就是交往",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "45f00299d2098a36cf8e7d820c5bd145",
+      "raw": {
+        "id": 10370734,
+        "title_html": "据一项题为“青少年眼中的朋友”的调查显示：约90%的青少年拥有2个以上的知心朋友，其中46%的人表示自己的知心朋友数量超过4个，朋友是他们主要的倾诉对象，这表明（    ）",
+        "options_html": {
+          "A": "青少年不善交往，朋友太少",
+          "B": "朋友就是用来分担痛苦的",
+          "C": "青少年时期，朋友圈是我们交往的主要内圈",
+          "D": "我们青少年的主要任务就是交往"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "45f00299d2098a36cf8e7d820c5bd145",
+        "source": "2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10370743",
+      "source": "题庄真题 · 2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在生活中，我们总希望快乐时有人分享，痛苦时有人分担，忧伤时有人安慰，气馁时有人鼓励。这说明（ ）\n①交往，可以解决生活中遇到的一切烦恼和忧愁\n②人生离不开交往\n③通过交往，能够实现心灵的沟通，保持心情愉快\n④通过交往能够找到感情的寄托",
+      "passage": "【题干原文】\n在生活中，我们总希望快乐时有人分享，痛苦时有人分担，忧伤时有人安慰，气馁时有人鼓励。这说明（ ）\n①交往，可以解决生活中遇到的一切烦恼和忧愁\n②人生离不开交往\n③通过交往，能够实现心灵的沟通，保持心情愉快\n④通过交往能够找到感情的寄托\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷 · 2012 · 题庄题号 10370743",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "df3fbfb75d4e3c2e4ceb2ce908af4b8d",
+      "raw": {
+        "id": 10370743,
+        "title_html": "在生活中，我们总希望快乐时有人分享，痛苦时有人分担，忧伤时有人安慰，气馁时有人鼓励。这说明（    ）<br>①交往，可以解决生活中遇到的一切烦恼和忧愁<br>②人生离不开交往 <br>③通过交往，能够实现心灵的沟通，保持心情愉快 <br>④通过交往能够找到感情的寄托",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "df3fbfb75d4e3c2e4ceb2ce908af4b8d",
+        "source": "2011-2012学年山东省东营市河口区实验学校八年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
       }
     }
   ]
