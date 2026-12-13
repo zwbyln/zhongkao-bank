@@ -61,6 +61,15 @@ def main():
         print(v)
         return 0
 
+    if cmd == 'reset':
+        # 把某组退回起点。什么时候用：offset 已经越过题池末尾，取回 0 道。
+        # 再往后推只会天天空转，退回 0 重新扫一遍；重复题由写入端去重挡住。
+        old = int(cur.get(key, 0))
+        cur[key] = 0
+        save(path, cur)
+        print('%s: %d -> 0' % (key, old))
+        return 0
+
     if cmd == 'advance':
         if len(sys.argv) < 4:
             print('advance 需要步数 N', file=sys.stderr)

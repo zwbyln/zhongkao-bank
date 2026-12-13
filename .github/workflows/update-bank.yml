@@ -147,13 +147,26 @@ jobs:
             off=$(python3 scan_cursor.py get "$key" 2>/dev/null || echo 0)
             case "$off" in ''|*[!0-9]*) off=0 ;; esac
             echo "──────────────────────────────"
-            if python3 tizhuang_fetch.py "$@" --offset "$off" --append; then
+            local out rc
+            set +e
+            out=$(python3 tizhuang_fetch.py "$@" --offset "$off" --append 2>&1)
+            rc=$?
+            set -e
+            echo "$out"
+            if [ "$rc" -eq 0 ]; then
               OK=$((OK+1))
               # 请求成功就推进游标，即使这批全是重复/质检拒的题——
               # offset 扫描是线性遍历，卡在取不到题的位置反复请求只会空耗额度。
               # 真跳过的位置无所谓：去重在写入端，且线性扫最终会覆盖全池。
               # 只有整组请求失败（网络/429）才不推进，让明天重试同一位置。
-              python3 scan_cursor.py advance "$key" "$lim" 2>/dev/null || true
+              if [ "$off" -gt 0 ] && echo "$out" | grep -q '取回 0 道'; then
+                # offset 已经越过题池末尾（这台机器的题池大小比我们以为的小）。
+                # 继续往后推只会天天空转，退回 0 重新扫；重复题由写入端去重挡住。
+                echo "   ⤺ 已越过题池末尾（offset $off 取回 0 道），游标退回 0 重新扫"
+                python3 scan_cursor.py reset "$key" 2>/dev/null || true
+              else
+                python3 scan_cursor.py advance "$key" "$lim" 2>/dev/null || true
+              fi
             else
               BAD=$((BAD+1))
               echo "::warning::这组没取到题：$key（offset $off）"
