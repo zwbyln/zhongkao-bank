@@ -24129,7 +24129,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.38';
+  var BANK_VERSION = 'v2.39';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -24178,27 +24178,48 @@ window.EN_VSRC = {
 
   function autoSyncCfg() {
     return Object.assign({ on: true, url: '', lastAt: 0, lastTry: 0, lastMsg: '', lastAdded: 0,
-      lastUrl: '', lastVia: '', sha: '', lastFullAt: 0 }, STORE.settings.autoSync || {});
+      lastUrl: '', lastVia: '', sha: '', lastFullAt: 0, lastBase: '' }, STORE.settings.autoSync || {});
   }
   function saveAutoSync(patch) {
     STORE.settings.autoSync = Object.assign(autoSyncCfg(), patch || {});
     save(); return STORE.settings.autoSync;
   }
-  async function fetchText(url, ms) {
-    var t = tzTimer(ms || 25000), res;
-    try { res = await fetch(url, { signal: t.signal, cache: 'no-store' }); }
-    catch (e) { t.done(); throw new Error('连不上'); }
-    t.done();
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.text();
+  async function fetchText(url, ms, retry) {
+    var lastE = null;
+    for (var a = 0; a <= (retry || 0); a++) {
+      var t = tzTimer(ms || 25000), res;
+      try { res = await fetch(url, { signal: t.signal, cache: 'no-store' }); }
+      catch (e) {
+        t.done();
+        lastE = new Error('连不上');
+        /* 弱网下第一次握手失败是常态（DNS 抖动、刚切基站），
+           隔 300ms 再来一次往往就通了。重试只放在下载阶段：
+           探活是九个地址并行，给它们各加一次重试等于把总时长翻倍。 */
+        if (a < (retry || 0)) { await new Promise(function (r) { setTimeout(r, 300); }); continue; }
+        throw lastE;
+      }
+      t.done();
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.text();
+    }
+    throw lastE || new Error('连不上');
   }
-  async function fetchBin(url, ms) {
-    var t = tzTimer(ms || 25000), res;
-    try { res = await fetch(url, { signal: t.signal, cache: 'no-store' }); }
-    catch (e) { t.done(); throw new Error('连不上'); }
-    t.done();
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.arrayBuffer();
+  async function fetchBin(url, ms, retry) {
+    var lastE = null;
+    for (var a = 0; a <= (retry || 0); a++) {
+      var t = tzTimer(ms || 25000), res;
+      try { res = await fetch(url, { signal: t.signal, cache: 'no-store' }); }
+      catch (e) {
+        t.done();
+        lastE = new Error('连不上');
+        if (a < (retry || 0)) { await new Promise(function (r) { setTimeout(r, 300); }); continue; }
+        throw lastE;
+      }
+      t.done();
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.arrayBuffer();
+    }
+    throw lastE || new Error('连不上');
   }
 
   /* 并发探一遍 meta，把「能回话的」全收回来，再按版本时间取最新那份。
@@ -24259,9 +24280,9 @@ window.EN_VSRC = {
   async function bankFetchWhole(url, ms) {
     var txt;
     if (/\.gz(\?|$)/i.test(url)) {
-      txt = await gunzipText(await fetchBin(url, ms));
+      txt = await gunzipText(await fetchBin(url, ms, 1));
     } else {
-      txt = await fetchText(url, ms);
+      txt = await fetchText(url, ms, 1);
     }
     if (!txt || txt.length < 200) throw new Error('内容不像题库');
     return txt;
@@ -24285,10 +24306,24 @@ window.EN_VSRC = {
              total: r.total, via: shortHost(url) };
   }
 
+  /* 候选下载地址：每个镜像「先 gz 后明文」，只保留前几个。
+     gz 是明文的十分之一（435 KB vs 3.2 MB），弱网下这就是能不能下完的分水岭。
+     以前只有「meta 里写着有 gz」时才试 gz，meta 探不到就退 3.2 MB 明文，
+     一条超时换下一条，八条全超时——用户看到的就是「连不上题库」。 */
+  var BANK_MAX_CAND = 4;
+  function bankCand(bases) {
+    var out = [];
+    for (var i = 0; i < bases.length && out.length < BANK_MAX_CAND; i++) {
+      out.push(bases[i] + 'bank/all.json.gz');
+      if (out.length < BANK_MAX_CAND) out.push(bases[i] + 'bank/all.json');
+    }
+    return out;
+  }
+
   async function bankPull(opts) {
     opts = opts || {};
     var cfg = autoSyncCfg();
-    var budget = opts.timeout || 30000;   // 整体预算，不是单请求预算
+    var budget = opts.timeout || 30000;   // 整体预算（墙钟），不是单请求预算
 
     // 0) 用户自己填的地址最优先：他明确指定了，就别自作主张
     var custom = opts.preferLocal ? '' : String(opts.url || cfg.url || '').trim();
@@ -24303,10 +24338,39 @@ window.EN_VSRC = {
     }
 
     var bases = bankLocalBases().concat(BANK_MIRRORS);
+    /* 上次成功的那个镜像排最前：家里能通的那条线路基本是固定的，
+       每次重新撞一遍九个地址纯属浪费——弱网下这些等待就是「一直转圈」。 */
+    var sticky = String(cfg.lastBase || '');
+    if (sticky) {
+      var si = bases.indexOf(sticky);
+      if (si > 0) { bases.splice(si, 1); bases.unshift(sticky); }
+    }
     // preferLocal 只是「这次别管我填的那个网址」，不是「禁止上网」：
     // 本机那份要是没有（网页版、老版本 App），后面还有七个镜像接着试。
     var localSet = {};
     bankLocalBases().forEach(function (b) { localSet[b] = 1; });
+
+    /* 整体预算按墙钟算。以前 budget 被当成「单条候选的超时」，候选堆到十几条时
+       最坏要等十几分钟，而界面上只有一句「正在拉取」——最后统一报「连不上」。
+       现在剩余时间不够就不再开新的候选，并把这轮的真实等待与尝试次数写回去。 */
+    var deadline = Date.now() + budget;
+    function leftMs() { return deadline - Date.now(); }
+    async function downloadFirst(cand, sha) {
+      var lastE = null, tried = 0;
+      for (var i = 0; i < cand.length; i++) {
+        var remain = leftMs();
+        if (remain < 1500) { lastE = lastE || new Error('总时间用完了'); break; }
+        tried++;
+        try {
+          var hit = bankCommit(await bankFetchWhole(cand[i], Math.min(12000, remain)), cand[i], sha || '');
+          saveAutoSync({ lastBase: cand[i].replace(/bank\/all\.json(\.gz)?$/, '') });
+          return hit;
+        } catch (eI) { lastE = eI; }
+      }
+      var err = new Error((lastE && lastE.message) || '未知原因');
+      err.tried = tried;
+      throw err;
+    }
 
     // 1) 探 meta：1 KB 的小文件，全都探一遍再挑版本最新的
     var found = [];
@@ -24339,30 +24403,24 @@ window.EN_VSRC = {
         return { ok: true, added: 0, dup: 0, cleaned: 0, total: have, via: shortHost(best.url), unchanged: true };
       }
 
-      // 2) 有更新：先下 gz，不行再下明文，再不行换别的镜像
-      var cand = [];
+      // 2) 有更新：版本最新的镜像先上，其余按同一顺序接着试，总共最多四条
+      var order = [];
       if (needNet) {
         /* 该去看公网了，而且只能看公网：本机那份和本地一模一样，读了也是白读。
-           这是「仓库还没生成 meta.json」时的兜底，三天最多一次，不让它变成每天的 1.38 MB。 */
-        BANK_MIRRORS.forEach(function (m) { cand.push(m + 'bank/all.json'); });
+           这是「仓库还没生成 meta.json」时的兜底，三天最多一次，不让它变成每天的 3.2 MB。 */
+        order = BANK_MIRRORS.slice();
       } else {
-        if (meta.gz) cand.push(best.base + 'bank/all.json.gz');
-        cand.push(best.base + 'bank/all.json');
-        found.forEach(function (f) {
-          if (f.base === best.base) return;
-          if (f.meta && f.meta.gz) cand.push(f.base + 'bank/all.json.gz');
-          cand.push(f.base + 'bank/all.json');
-        });
+        order.push(best.base);
+        found.forEach(function (f) { if (f.base !== best.base) order.push(f.base); });
       }
+      var cand = bankCand(order);
       var lastE = null;
-      for (var i = 0; i < cand.length; i++) {
-        try {
-          var hit = bankCommit(await bankFetchWhole(cand[i], budget), cand[i], meta.sha || '');
-          if (localOnly) saveAutoSync({ lastFullAt: nowTs() });
-          return hit;
-        } catch (eI) { lastE = eI; }
-      }
-      // 全下不来也得记一笔：不然下次打开又去拉 1.38 MB，一天几次谁也受不了
+      try {
+        var hitD = await downloadFirst(cand, meta.sha || '');
+        if (localOnly) saveAutoSync({ lastFullAt: nowTs() });
+        return hitD;
+      } catch (eD) { lastE = eD; }
+      // 全下不来也得记一笔：不然下次打开又去拉一遍，一天几次谁也受不了
       if (localOnly) {
         saveAutoSync({ lastFullAt: nowTs(), lastMsg: '联网检查没成功 · 继续用内置题库' });
         // 本地已经有题，就别把「这次没连上」当失败弹给孩子看——
@@ -24372,19 +24430,18 @@ window.EN_VSRC = {
                    via: shortHost(best.url), unchanged: true, offline: true };
         }
       }
-      throw new Error('找到了题库但下载不完整：' + ((lastE && lastE.message) || '未知原因'));
+      throw new Error('找到了题库但下载不完整：' + ((lastE && lastE.message) || '未知原因') +
+        '（试了 ' + ((lastE && lastE.tried) || 0) + ' 条线路，用时 ' + Math.round((Date.now() - deadline + budget) / 1000) + ' 秒）');
     }
 
-    // 3) 连 meta 都拿不到（老仓库还没生成 meta.json）→ 退回逐个镜像拉明文
+    // 3) 连 meta 都拿不到（老仓库还没生成 meta.json）→ 退回逐个镜像拉，同样先 gz 后明文
     var lastErr = null;
-    for (var k = 0; k < bases.length; k++) {
-      var u = bases[k] + 'bank/all.json';
-      try {
-        return bankCommit(await bankFetchWhole(u, budget), u, '');
-      } catch (eK) { lastErr = eK; }
-    }
+    try {
+      return await downloadFirst(bankCand(bases), '');
+    } catch (eK) { lastErr = eK; }
+    var secs = Math.round((Date.now() - (deadline - budget)) / 1000);
     saveAutoSync({ lastTry: nowTs(), lastMsg: '失败 · ' + ((lastErr && lastErr.message) || '未知原因') });
-    throw new Error('题库下载失败（本机 + 七个镜像都试过了）：' +
+    throw new Error('题库下载失败（本机 + 镜像共试了 ' + ((lastErr && lastErr.tried) || 0) + ' 条线路，' + secs + ' 秒）：' +
       ((lastErr && lastErr.message) || '未知原因') +
       '。可以先在电脑上更新一次题库，或在同一 WiFi 下重试。');
   }
