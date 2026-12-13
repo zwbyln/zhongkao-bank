@@ -1,0 +1,2 @@
+改这个文件并 push 到 main，即可触发一轮题库采集。
+不需要 Actions 权限：发版 token 只要有 Contents 写权限就能推这个文件。

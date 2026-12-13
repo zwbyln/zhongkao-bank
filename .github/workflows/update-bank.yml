@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '10 21 * * *'      # UTC 21:10 = 北京 05:10
   workflow_dispatch:           # 也可以在 Actions 页手动点 Run workflow
+  push:
+    paths:
+      # 手动触发入口：改一下这个文件并 push，就跑一轮采集。
+      # 走 contents 写权限即可，不需要给发版 token 加 Actions 权限。
+      - '.github/bank-run-trigger'
 
 permissions:
   contents: write              # 需要写权限才能把新题库提交回仓库
