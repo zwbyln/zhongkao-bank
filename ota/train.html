@@ -23518,20 +23518,15 @@ window.EN_VSRC = {
     return h.toString(36);
   }
   async function tzDownloadUrl(url, opts) {
-    var c = Object.assign(tzConfig(), opts || {});
-    var u = String(url || c.url || '').trim();
-    if (!u) throw new Error('先填题库 JSON 网址');
-    var res = await tzRequest(u, { 'Accept': 'application/json,text/plain,*/*' }, 30000);
-    var text = await res.text();
-    var digest = text.length + '-' + hash32(text);
-    var seenBefore = (STORE.settings.bankDigest || {})[u];
-    var r = importBank(text);
-    STORE.settings.bankDigest = STORE.settings.bankDigest || {};
-    STORE.settings.bankDigest[u] = digest;
-    save();
-    return { added: r.added, skipped: r.skipped, dup: r.dup || 0, received: r.received,
-             cleaned: r.cleaned || 0,
-             total: r.total, unchanged: seenBefore === digest && r.added === 0 };
+    /* 这个按钮以前走 tzRequest：裸 fetch 用户填的那一个地址，还带自定义 Accept 头。
+       两个坑：① 填 raw.githubusercontent.com 在国内经常直接连不上（一次失败就报
+       「请确认中转已启动」，可用户根本没用中转，纯属误导）；② 没有 gzip、没有重试、
+       没有镜像兜底，3.2 MB 明文弱网下几乎必败。
+       现在统一交给 bankPull：填了地址就先试它，连不上自动降级到九个镜像（jsDelivr /
+       gcore / gh-proxy …）+ gz + 墙钟预算；留空则直接走默认镜像。两条按钮终于同一条路。 */
+    var u = String(url || '').trim();
+    if (!u) return await bankPull({ preferLocal: true, timeout: 30000 });
+    return await bankPull({ url: u, timeout: 30000 });
   }
 
   /* ---------- 题库导入 / 导出 ----------
@@ -24129,7 +24124,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.39';
+  var BANK_VERSION = 'v2.40';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */

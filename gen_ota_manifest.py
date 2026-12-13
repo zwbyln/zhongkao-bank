@@ -17,9 +17,17 @@ OTA = os.path.join(ROOT, 'ota')
 HTML = os.path.join(OTA, 'train.html')
 MANIFEST = os.path.join(OTA, 'manifest.json')
 
-VERSION = '2.39'
-BUILD = 53  # 与 APK versionCode 一致
-NOTE = ('2.39 修「题库不涨」和「拉题库老失败」两件事。'
+VERSION = '2.40'
+BUILD = 54  # 与 APK versionCode 一致
+NOTE = ('2.40 修「题库页点从网址下载题库仍连不上」：昨天只修了下面的「立即检查一次」，'
+        '上面那个大按钮走的是另一条老路——裸 fetch 用户填的单一地址、还带自定义请求头（触发跨域预检），'
+        '填 raw.githubusercontent.com 在国内一连不上就报「请确认中转已启动、平板与电脑在同一 WiFi」，'
+        '可用户根本没用中转，纯属误导。现在这个按钮也接到修好的链路上：'
+        '填了地址先试它，连不上自动降级到九个镜像（jsDelivr / gcore / gh-proxy …）+ gzip + 重试 + 墙钟预算；'
+        '留空则直接走默认镜像。新增回归测试：raw 地址挂掉时按钮仍能从镜像下到题、请求里出现镜像地址、'
+        '错误文案不再提「中转已启动」。'
+        '\n——以下为 2.39 说明——\n'
+        '2.39 修「题库不涨」和「拉题库老失败」两件事。'
         '①题库三天没涨的根因找到了，是两个 bug 叠在一起：'
         '发版脚本把 bank/all.json、meta.json、all.json.gz、scan_cursor.json 当源码推，'
         '本地那份停在 11-25 的 713 道，于是每次发版都把线上打回 713 道（12-09 已经有 967 道）、'
