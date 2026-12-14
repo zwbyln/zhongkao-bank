@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-09T23:57:13.790833+00:00",
+  "generatedAt": "2026-12-14T05:51:23.465279+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 88,
-    "skipped": 5,
-    "thisRun": 30,
-    "added": 0
+    "usable": 92,
+    "skipped": 14,
+    "thisRun": 21,
+    "added": 4
   },
   "items": [
     {
@@ -6689,6 +6689,314 @@
         "is_auto_gradable": true,
         "knowledges": "过去将来时",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ6425837",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校初二下期期中质量检测英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "It took her______ to cook the delicious food.",
+      "passage": "【题干原文】\nIt took her______ to cook the delicious food.\n\n【考点】数词\n【出处】2012-2013学年广东江门福泉奥林匹克学校初二下期期中质量检测英语试卷（带解析） · 2013 · 题庄题号 6425837",
+      "options": [
+        {
+          "key": "A",
+          "text": "three and a half hour",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "three and a half hours",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "a half and three hour",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "three hour and a half",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "fd181df891f5e290650ef1bce62da373",
+      "raw": {
+        "id": 6425837,
+        "title_html": "It took her______ to cook the delicious food.",
+        "options_html": {
+          "A": "three and a half hour",
+          "B": "three and a half hours",
+          "C": "a half and three hour",
+          "D": "three hour and a half"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "fd181df891f5e290650ef1bce62da373",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校初二下期期中质量检测英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6448261",
+      "source": "题庄真题 · 2010年辽宁省大连市十四中八年级上学期期中考试英语卷",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "强调句",
+      "mode": "single",
+      "stem": "I went to the zoo yesterday. It me two hours there by subway.",
+      "passage": "【题干原文】\nI went to the zoo yesterday. It me two hours there by subway.\n\n【考点】强调句\n【出处】2010年辽宁省大连市十四中八年级上学期期中考试英语卷 · 2010 · 题庄题号 6448261",
+      "options": [
+        {
+          "key": "A",
+          "text": "spent, getting",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "took, to get",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "spends, to get",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "takes, to get",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "强调句",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "c4eda0e079a86782ffa2ce53a2c55f33",
+      "raw": {
+        "id": 6448261,
+        "title_html": "I went to the zoo yesterday. It <u>      </u> me two hours <u>      </u> there by subway.",
+        "options_html": {
+          "A": "spent, getting",
+          "B": "took, to get",
+          "C": "spends, to get",
+          "D": "takes, to get"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "c4eda0e079a86782ffa2ce53a2c55f33",
+        "source": "2010年辽宁省大连市十四中八年级上学期期中考试英语卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "强调句",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ6455809",
+      "source": "题庄真题 · 2013-2014学年湖北十堰茅箭实验学校八年级上学期期中考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "强调句",
+      "mode": "single",
+      "stem": "It’s necessary for us every subject well.",
+      "passage": "【题干原文】\nIt’s necessary for us every subject well.\n\n【考点】强调句\n【出处】2013-2014学年湖北十堰茅箭实验学校八年级上学期期中考试英语试卷（带解析） · 2014 · 题庄题号 6455809",
+      "options": [
+        {
+          "key": "A",
+          "text": "learn",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "learns",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "learning",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "to learn",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "强调句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "083733b9980fd523726c54d43d65ce87",
+      "raw": {
+        "id": 6455809,
+        "title_html": "It’s necessary for us<u>     </u>every subject well. ",
+        "options_html": {
+          "A": "learn",
+          "B": "learns",
+          "C": "learning",
+          "D": "to learn"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "083733b9980fd523726c54d43d65ce87",
+        "source": "2013-2014学年湖北十堰茅箭实验学校八年级上学期期中考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "强调句",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ6457840",
+      "source": "题庄真题 · 2013-2014学年江苏无锡南菁中学初二上学期第一次阶段测试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "— Is your e-friend in Year_____?\n— No. He is in the_____Grade.",
+      "passage": "【题干原文】\n— Is your e-friend in Year_____?\n— No. He is in the_____Grade.\n\n【考点】数词\n【出处】2013-2014学年江苏无锡南菁中学初二上学期第一次阶段测试英语试卷（带解析） · 2014 · 题庄题号 6457840",
+      "options": [
+        {
+          "key": "A",
+          "text": "Eight; Ninth",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "Eighth; Ninth",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "Eight; Nine",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Eighth; Nine",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "7729cf2b46f1f717e8b7620073f9c702",
+      "raw": {
+        "id": 6457840,
+        "title_html": "— Is your e-friend in Year_____?<br>— No. He is in the_____Grade.",
+        "options_html": {
+          "A": "Eight; Ninth",
+          "B": "Eighth; Ninth",
+          "C": "Eight; Nine",
+          "D": "Eighth; Nine"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "7729cf2b46f1f717e8b7620073f9c702",
+        "source": "2013-2014学年江苏无锡南菁中学初二上学期第一次阶段测试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词",
+        "year": 2014
       }
     }
   ]

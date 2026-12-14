@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-09T23:57:09.658060+00:00",
+  "generatedAt": "2026-12-14T05:51:17.824985+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 51,
-    "skipped": 7,
-    "thisRun": 18,
-    "added": 0
+    "usable": 67,
+    "skipped": 3,
+    "thisRun": 22,
+    "added": 16
   },
   "items": [
     {
@@ -3910,6 +3910,1238 @@
         "is_auto_gradable": true,
         "knowledges": "情景交际",
         "year": 2023
+      }
+    },
+    {
+      "id": "TZ6396433",
+      "source": "题庄真题 · 2011-2012学年浙江省台州六校七年级第二次联考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "He _______ a computer game.",
+      "passage": "【题干原文】\nHe _______ a computer game.\n\n【考点】主谓一致\n【出处】2011-2012学年浙江省台州六校七年级第二次联考英语试卷（带解析） · 2012 · 题庄题号 6396433",
+      "options": [
+        {
+          "key": "A",
+          "text": "has",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "have",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "does",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "is",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "91b0e3f6c2658f9334c51c1b1f6eecc5",
+      "raw": {
+        "id": 6396433,
+        "title_html": "He _______ a computer game.",
+        "options_html": {
+          "A": "has",
+          "B": "have",
+          "C": "does",
+          "D": "is"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "91b0e3f6c2658f9334c51c1b1f6eecc5",
+        "source": "2011-2012学年浙江省台州六校七年级第二次联考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6396459",
+      "source": "题庄真题 · 2011-2012学年浙江省台州六校七年级第二次联考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "---- Where _______ my books?\n---- Sorry, I don’t know.",
+      "passage": "【题干原文】\n---- Where _______ my books?\n---- Sorry, I don’t know.\n\n【考点】主谓一致\n【出处】2011-2012学年浙江省台州六校七年级第二次联考英语试卷（带解析） · 2012 · 题庄题号 6396459",
+      "options": [
+        {
+          "key": "A",
+          "text": "is",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "am",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "are",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "be",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "bb1a2cad884595497a52f7696124732b",
+      "raw": {
+        "id": 6396459,
+        "title_html": "---- Where _______ my books?<br>---- Sorry, I don’t know.",
+        "options_html": {
+          "A": "is",
+          "B": "am",
+          "C": "are",
+          "D": "be"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "bb1a2cad884595497a52f7696124732b",
+        "source": "2011-2012学年浙江省台州六校七年级第二次联考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6396652",
+      "source": "题庄真题 · 2011-2012学年安徽桐城黄岗初中初一下学期阶段测试（二）英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "代词",
+      "mode": "single",
+      "stem": "My hair is long but is short.",
+      "passage": "【题干原文】\nMy hair is long but is short.\n\n【考点】物主代词\n【出处】2011-2012学年安徽桐城黄岗初中初一下学期阶段测试（二）英语试卷（带解析） · 2012 · 题庄题号 6396652",
+      "options": [
+        {
+          "key": "A",
+          "text": "your",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "she",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "her",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "hers",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "代词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "5e7abc90e0b31bef1445cabb6b20dcca",
+      "raw": {
+        "id": 6396652,
+        "title_html": "My hair is long but <u>     </u> is short.",
+        "options_html": {
+          "A": "your",
+          "B": "she",
+          "C": "her",
+          "D": "hers"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "5e7abc90e0b31bef1445cabb6b20dcca",
+        "source": "2011-2012学年安徽桐城黄岗初中初一下学期阶段测试（二）英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "物主代词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6397428",
+      "source": "题庄真题 · 2011-2012学年新疆石河子十中初一上阶段检测（1-9班）英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "Do you have _______ basketball? Let’s play ______ basketball after school.",
+      "passage": "【题干原文】\nDo you have _______ basketball? Let’s play ______ basketball after school.\n\n【考点】冠词\n【出处】2011-2012学年新疆石河子十中初一上阶段检测（1-9班）英语试卷（带解析） · 2012 · 题庄题号 6397428",
+      "options": [
+        {
+          "key": "A",
+          "text": "an; a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "a; a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "/; /",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "a; /",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "940f77012eed7978d961fe848ec4770e",
+      "raw": {
+        "id": 6397428,
+        "title_html": "Do you have _______ basketball? Let’s play ______ basketball after school.",
+        "options_html": {
+          "A": "an; a",
+          "B": "a; a",
+          "C": "/; /",
+          "D": "a; /"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "940f77012eed7978d961fe848ec4770e",
+        "source": "2011-2012学年新疆石河子十中初一上阶段检测（1-9班）英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6398170",
+      "source": "题庄真题 · 2012-2013学年江苏省吴江市青云中学初一9月反馈考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "There is ______ \"f\" and ______\"u\" in the word \"four\".",
+      "passage": "【题干原文】\nThere is ______ \"f\" and ______\"u\" in the word \"four\".\n\n【考点】冠词\n【出处】2012-2013学年江苏省吴江市青云中学初一9月反馈考试英语试卷（带解析） · 2013 · 题庄题号 6398170",
+      "options": [
+        {
+          "key": "A",
+          "text": "an, a",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "a, an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "an, an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "a ,a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "304f088255a6ec3a87631e2a8fc53be6",
+      "raw": {
+        "id": 6398170,
+        "title_html": "There is ______ &quot;f&quot; and ______&quot;u&quot; in the word &quot;four&quot;.",
+        "options_html": {
+          "A": "an, a",
+          "B": "a, an",
+          "C": "an, an",
+          "D": "a ,a"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "304f088255a6ec3a87631e2a8fc53be6",
+        "source": "2012-2013学年江苏省吴江市青云中学初一9月反馈考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6398177",
+      "source": "题庄真题 · 2012-2013学年江苏省吴江市青云中学初一9月反馈考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "There _________a pencil and two rulers in the pencil—box．",
+      "passage": "【题干原文】\nThere _________a pencil and two rulers in the pencil—box．\n\n【考点】主谓一致\n【出处】2012-2013学年江苏省吴江市青云中学初一9月反馈考试英语试卷（带解析） · 2013 · 题庄题号 6398177",
+      "options": [
+        {
+          "key": "A",
+          "text": "are",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "is",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "be",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "have",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "70ddc125ae9237ce186026aa39ff89ca",
+      "raw": {
+        "id": 6398177,
+        "title_html": "There _________a pencil and two rulers in the pencil—box．",
+        "options_html": {
+          "A": "are",
+          "B": "is",
+          "C": "be",
+          "D": "have"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "70ddc125ae9237ce186026aa39ff89ca",
+        "source": "2012-2013学年江苏省吴江市青云中学初一9月反馈考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6398901",
+      "source": "题庄真题 · 2012-2013学年江苏省兴化市初一第一次月考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "There is _______ “u” and _______ “s” in the word “use”.",
+      "passage": "【题干原文】\nThere is _______ “u” and _______ “s” in the word “use”.\n\n【考点】冠词\n【出处】2012-2013学年江苏省兴化市初一第一次月考英语试卷（带解析） · 2013 · 题庄题号 6398901",
+      "options": [
+        {
+          "key": "A",
+          "text": "a; a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "a; an",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "an; an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "an;a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "c9fc4d0d5e2ecee58a2c7d5dabc46cc8",
+      "raw": {
+        "id": 6398901,
+        "title_html": "There is _______ “u” and _______ “s” in the word “use”.",
+        "options_html": {
+          "A": "a; a",
+          "B": "a; an",
+          "C": "an; an",
+          "D": "an;a"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "c9fc4d0d5e2ecee58a2c7d5dabc46cc8",
+        "source": "2012-2013学年江苏省兴化市初一第一次月考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6398969",
+      "source": "题庄真题 · 2012-2013学年江苏省张家港市初一10月月考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "There is ____ “f” and ___ “d” in the word “friend”.",
+      "passage": "【题干原文】\nThere is ____ “f” and ___ “d” in the word “friend”.\n\n【考点】语音\n【出处】2012-2013学年江苏省张家港市初一10月月考英语试卷（带解析） · 2013 · 题庄题号 6398969",
+      "options": [
+        {
+          "key": "A",
+          "text": "a; an",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "a; a",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "an; an",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "an; a",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "d8bdf86f9d692ac418266b69a9e00e65",
+      "raw": {
+        "id": 6398969,
+        "title_html": "There is ____ “f” and ___ “d” in the word “friend”.",
+        "options_html": {
+          "A": "a; an",
+          "B": "a; a",
+          "C": "an; an",
+          "D": "an; a"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "d8bdf86f9d692ac418266b69a9e00e65",
+        "source": "2012-2013学年江苏省张家港市初一10月月考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "语音",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6399389",
+      "source": "题庄真题 · 2012-2013学年浙江省慈吉中学七年级第一次月考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "从A、B、C、D中选出含有相同元音音素的是：",
+      "passage": "【题干原文】\n从A、B、C、D中选出含有相同元音音素的是：\n\n【考点】语音\n【出处】2012-2013学年浙江省慈吉中学七年级第一次月考英语试卷（带解析） · 2013 · 题庄题号 6399389",
+      "options": [
+        {
+          "key": "A",
+          "text": "BGL",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "HKN",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "FGE",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "HJK",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "782b9a70e34fc5a6960004575832177f",
+      "raw": {
+        "id": 6399389,
+        "title_html": "从A、B、C、D中选出含有相同元音音素的是：<br>",
+        "options_html": {
+          "A": "BGL    ",
+          "B": "HKN    ",
+          "C": "FGE    ",
+          "D": "HJK"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "782b9a70e34fc5a6960004575832177f",
+        "source": "2012-2013学年浙江省慈吉中学七年级第一次月考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "语音",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6399431",
+      "source": "题庄真题 · 2012-2013学年浙江省慈吉中学七年级第一次月考英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "There is _____ “s” and _____ “u” in _____ word “bus”.",
+      "passage": "【题干原文】\nThere is _____ “s” and _____ “u” in _____ word “bus”.\n\n【考点】冠词\n【出处】2012-2013学年浙江省慈吉中学七年级第一次月考英语试卷（带解析） · 2013 · 题庄题号 6399431",
+      "options": [
+        {
+          "key": "A",
+          "text": "a; an; a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "an; an; a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "an; a; the",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "a; a; the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "47c94a5b9ae4173285095b9b313f5c07",
+      "raw": {
+        "id": 6399431,
+        "title_html": "There is _____ “s” and _____ “u” in _____ word “bus”.",
+        "options_html": {
+          "A": "a; an; a",
+          "B": "an; an; a",
+          "C": "an; a; the",
+          "D": "a; a; the"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "47c94a5b9ae4173285095b9b313f5c07",
+        "source": "2012-2013学年浙江省慈吉中学七年级第一次月考英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6399670",
+      "source": "题庄真题 · 2012-2013学年江苏省苏州市相城区七年级上学期阶段性测试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "There is ___________ “s” and __________ “u” in _______word “student”.",
+      "passage": "【题干原文】\nThere is ___________ “s” and __________ “u” in _______word “student”.\n\n【考点】冠词\n【出处】2012-2013学年江苏省苏州市相城区七年级上学期阶段性测试英语试卷（带解析） · 2013 · 题庄题号 6399670",
+      "options": [
+        {
+          "key": "A",
+          "text": "a, a, an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "an, an, the",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "a, an, a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "an, a, the",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "519f6142bb775f3f0aefe9b7c89aaa6c",
+      "raw": {
+        "id": 6399670,
+        "title_html": "There is ___________ “s” and __________ “u” in _______word “student”.",
+        "options_html": {
+          "A": "a, a, an",
+          "B": "an, an, the",
+          "C": "a, an, a",
+          "D": "an, a, the"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "519f6142bb775f3f0aefe9b7c89aaa6c",
+        "source": "2012-2013学年江苏省苏州市相城区七年级上学期阶段性测试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6399680",
+      "source": "题庄真题 · 2012-2013学年江苏省苏州市相城区七年级上学期阶段性测试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "Daniel with his family ________ on Sunshine Road, Beijing.",
+      "passage": "【题干原文】\nDaniel with his family ________ on Sunshine Road, Beijing.\n\n【考点】主谓一致\n【出处】2012-2013学年江苏省苏州市相城区七年级上学期阶段性测试英语试卷（带解析） · 2013 · 题庄题号 6399680",
+      "options": [
+        {
+          "key": "A",
+          "text": "lives",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "live",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "living",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "to live",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "34a9de1a7f7babda76cad0752d3558d9",
+      "raw": {
+        "id": 6399680,
+        "title_html": "Daniel with his family ________ on Sunshine Road, Beijing.",
+        "options_html": {
+          "A": "lives",
+          "B": "live",
+          "C": "living",
+          "D": "to live"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "34a9de1a7f7babda76cad0752d3558d9",
+        "source": "2012-2013学年江苏省苏州市相城区七年级上学期阶段性测试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6400604",
+      "source": "题庄真题 · 2012-2013学年浙江临安於潜初中初一10月单元练习英语卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "冠词",
+      "mode": "single",
+      "stem": "This is a book and ________ book is new.",
+      "passage": "【题干原文】\nThis is a book and ________ book is new.\n\n【考点】冠词\n【出处】2012-2013学年浙江临安於潜初中初一10月单元练习英语卷（带解析） · 2013 · 题庄题号 6400604",
+      "options": [
+        {
+          "key": "A",
+          "text": "an",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "a",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "the",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "/",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "冠词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "c425c6b0048e886a79af9f163ec2cb34",
+      "raw": {
+        "id": 6400604,
+        "title_html": "This is a book and ________ book is new.",
+        "options_html": {
+          "A": "an",
+          "B": "a",
+          "C": "the",
+          "D": "/"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "c425c6b0048e886a79af9f163ec2cb34",
+        "source": "2012-2013学年浙江临安於潜初中初一10月单元练习英语卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "冠词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6400893",
+      "source": "题庄真题 · 2011-2012学年江苏仪征大仪中学初一上期期中考试英语试卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "My father with my mother __________ my grandparents’ home every Sunday.",
+      "passage": "【题干原文】\nMy father with my mother __________ my grandparents’ home every Sunday.\n\n【考点】主谓一致\n【出处】2011-2012学年江苏仪征大仪中学初一上期期中考试英语试卷（带解析） · 2012 · 题庄题号 6400893",
+      "options": [
+        {
+          "key": "A",
+          "text": "is going",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "are going",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "is going to",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "are going to",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1373ce0c3acb97dc1b91f4a96e40c999",
+      "raw": {
+        "id": 6400893,
+        "title_html": "My father with my mother __________ my grandparents’ home every Sunday.",
+        "options_html": {
+          "A": "is going",
+          "B": "are going",
+          "C": "is going to",
+          "D": "are going to"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "1373ce0c3acb97dc1b91f4a96e40c999",
+        "source": "2011-2012学年江苏仪征大仪中学初一上期期中考试英语试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6401730",
+      "source": "题庄真题 · 2012-2013学年江苏盐城第一初级中学教育集团初一上期中英语卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "_____your sister sad?",
+      "passage": "【题干原文】\n_____your sister sad?\n\n【考点】主谓一致\n【出处】2012-2013学年江苏盐城第一初级中学教育集团初一上期中英语卷（带解析） · 2013 · 题庄题号 6401730",
+      "options": [
+        {
+          "key": "A",
+          "text": "Are",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "Is",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "Am",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Be",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "c7cac941beda4f14b9b037d78292b53f",
+      "raw": {
+        "id": 6401730,
+        "title_html": "_____your sister sad?",
+        "options_html": {
+          "A": "Are",
+          "B": "Is",
+          "C": "Am",
+          "D": "Be"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "c7cac941beda4f14b9b037d78292b53f",
+        "source": "2012-2013学年江苏盐城第一初级中学教育集团初一上期中英语卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6401770",
+      "source": "题庄真题 · 2012-2013学年江苏盐城第一初级中学教育集团初一上期中英语卷（带解析）",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "主谓一致",
+      "grammar_point": "主谓一致",
+      "mode": "single",
+      "stem": "There _______a big tree and some birds in the garden.",
+      "passage": "【题干原文】\nThere _______a big tree and some birds in the garden.\n\n【考点】主谓一致\n【出处】2012-2013学年江苏盐城第一初级中学教育集团初一上期中英语卷（带解析） · 2013 · 题庄题号 6401770",
+      "options": [
+        {
+          "key": "A",
+          "text": "is",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "are",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "have",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "has",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "主谓一致",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "206207462502c81079001a468e012989",
+      "raw": {
+        "id": 6401770,
+        "title_html": "There _______a big tree and some birds in the garden.",
+        "options_html": {
+          "A": "is",
+          "B": "are",
+          "C": "have",
+          "D": "has"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "206207462502c81079001a468e012989",
+        "source": "2012-2013学年江苏盐城第一初级中学教育集团初一上期中英语卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主谓一致",
+        "year": 2013
       }
     }
   ]

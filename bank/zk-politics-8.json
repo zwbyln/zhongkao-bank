@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-13T10:01:24.051790+00:00",
+  "generatedAt": "2026-12-14T05:51:04.794885+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 20,
+    "usable": 30,
     "skipped": 0,
     "thisRun": 10,
     "added": 10
@@ -1537,6 +1537,776 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10371938",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学八年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "著名教育家陶行知说：“知责任，明责任，负责任。”你觉得自己应负的责任是（ ）\n①完成学习的任务\n②关心和尊敬长辈\n③用自己行动为集体增添荣誉\n④关心社会\n⑤保护环境",
+      "passage": "【题干原文】\n著名教育家陶行知说：“知责任，明责任，负责任。”你觉得自己应负的责任是（ ）\n①完成学习的任务\n②关心和尊敬长辈\n③用自己行动为集体增添荣誉\n④关心社会\n⑤保护环境\n\n【考点】责任的含义、来源、意义\n【出处】2011-2012学年江苏省淮安市平桥中学八年级上学期第二次阶段性检测政治试卷 · 2012 · 题庄题号 10371938",
+      "options": [
+        {
+          "key": "A",
+          "text": "③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④⑤",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "99e12fae5385eff77f90a23e5ce72f7c",
+      "raw": {
+        "id": 10371938,
+        "title_html": "著名教育家陶行知说：“知责任，明责任，负责任。”你觉得自己应负的责任是（ ）<br>①完成学习的任务<br>②关心和尊敬长辈<br>③用自己行动为集体增添荣誉<br>④关心社会<br>⑤保护环境",
+        "options_html": {
+          "A": "③④⑤",
+          "B": "①②④",
+          "C": "①②③",
+          "D": "①②③④⑤"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "99e12fae5385eff77f90a23e5ce72f7c",
+        "source": "2011-2012学年江苏省淮安市平桥中学八年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "责任的含义、来源、意义",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10371971",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学八年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列责任的来源不属于职业要求的是（ ）",
+      "passage": "【题干原文】\n下列责任的来源不属于职业要求的是（ ）\n\n【考点】责任的含义、来源、意义\n【出处】2011-2012学年江苏省淮安市平桥中学八年级上学期第二次阶段性检测政治试卷 · 2012 · 题庄题号 10371971",
+      "options": [
+        {
+          "key": "A",
+          "text": "警察依法执行公务",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "子女赡养父母",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "医生治病救人",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "学校领导要管理好学校",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "0a3da518205b4785e1ee10bcad7c7b84",
+      "raw": {
+        "id": 10371971,
+        "title_html": "下列责任的来源不属于职业要求的是（      ）",
+        "options_html": {
+          "A": "警察依法执行公务",
+          "B": "子女赡养父母",
+          "C": "医生治病救人",
+          "D": "学校领导要管理好学校"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "0a3da518205b4785e1ee10bcad7c7b84",
+        "source": "2011-2012学年江苏省淮安市平桥中学八年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "责任的含义、来源、意义",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374087",
+      "source": "题庄真题 · 2011年山东省肥城市湖屯镇初级中学八年级上学期第四单元检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "人格尊严权集中体现为（ ）\n①生命健康权②名誉权③隐私权\n④自由权⑤肖像权⑥姓名权",
+      "passage": "【题干原文】\n人格尊严权集中体现为（ ）\n①生命健康权②名誉权③隐私权\n④自由权⑤肖像权⑥姓名权\n\n【考点】名誉权、肖像权、姓名权、荣誉权、隐私权\n【出处】2011年山东省肥城市湖屯镇初级中学八年级上学期第四单元检测政治试卷 · 2011 · 题庄题号 10374087",
+      "options": [
+        {
+          "key": "A",
+          "text": "②③⑤⑥",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "③④⑤⑥",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①④⑤⑥",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f3959bd142ff70168b0cfa1a356c988b",
+      "raw": {
+        "id": 10374087,
+        "title_html": "人格尊严权集中体现为（    ）<br>①生命健康权②名誉权③隐私权<br>④自由权⑤肖像权⑥姓名权",
+        "options_html": {
+          "A": "②③⑤⑥",
+          "B": "①③④⑤",
+          "C": "③④⑤⑥",
+          "D": "①④⑤⑥"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "f3959bd142ff70168b0cfa1a356c988b",
+        "source": "2011年山东省肥城市湖屯镇初级中学八年级上学期第四单元检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权；隐私权",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10374177",
+      "source": "题庄真题 · 2011年山东省肥城市湖屯镇初级中学八年级上学期第四单元检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小明最近发明了一种新型的环保铅笔，他立刻申请了专利，而且与铅笔厂签订了专利使用合同，并获得了专利使用费。这说明（ ）\n①我国法律保护公民的智力成果\n②公民应依法维护自己的智力成果\n③申请专利是智力成果保护的唯一方式\n④小明能依法保护自己的智力成果权",
+      "passage": "【题干原文】\n小明最近发明了一种新型的环保铅笔，他立刻申请了专利，而且与铅笔厂签订了专利使用合同，并获得了专利使用费。这说明（ ）\n①我国法律保护公民的智力成果\n②公民应依法维护自己的智力成果\n③申请专利是智力成果保护的唯一方式\n④小明能依法保护自己的智力成果权\n\n【考点】智力成果权\n【出处】2011年山东省肥城市湖屯镇初级中学八年级上学期第四单元检测政治试卷 · 2011 · 题庄题号 10374177",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a732d593ecbe65c27bddb048a78abe76",
+      "raw": {
+        "id": 10374177,
+        "title_html": "小明最近发明了一种新型的环保铅笔，他立刻申请了专利，而且与铅笔厂签订了专利使用合同，并获得了专利使用费。这说明（     ）<br>①我国法律保护公民的智力成果<br>②公民应依法维护自己的智力成果 <br>③申请专利是智力成果保护的唯一方式 <br>④小明能依法保护自己的智力成果权",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "②③④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "a732d593ecbe65c27bddb048a78abe76",
+        "source": "2011年山东省肥城市湖屯镇初级中学八年级上学期第四单元检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "智力成果权",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10374238",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一辆汽车从开发到投放市场，需要经过产品设计、零部件生产、产品组装、产品检测、产品包装等若干道工序和环节，需要各工序中的生产工人密切协作。这说明（ ）",
+      "passage": "【题干原文】\n一辆汽车从开发到投放市场，需要经过产品设计、零部件生产、产品组装、产品检测、产品包装等若干道工序和环节，需要各工序中的生产工人密切协作。这说明（ ）\n\n【考点】合作和团队精神\n【出处】2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷 · 2012 · 题庄题号 10374238",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会生产中存在着分工协作的关系",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "摩托车生产程序复杂，质量很难得到保证",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "保护知识产权的程序很严密",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "合作无处不在，无时不有",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "5211c0c5de745c83dfe4fea83fadaefb",
+      "raw": {
+        "id": 10374238,
+        "title_html": "一辆汽车从开发到投放市场，需要经过产品设计、零部件生产、产品组装、产品检测、产品包装等若干道工序和环节，需要各工序中的生产工人密切协作。这说明（  ）",
+        "options_html": {
+          "A": "社会生产中存在着分工协作的关系",
+          "B": "摩托车生产程序复杂，质量很难得到保证",
+          "C": "保护知识产权的程序很严密",
+          "D": "合作无处不在，无时不有"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "5211c0c5de745c83dfe4fea83fadaefb",
+        "source": "2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "合作和团队精神",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374280",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "体育课上，同学们分成两组进行足球比赛。球技高超的明扬却被两个组同时“拒之门外”，原因是在以往的比赛中，他总是训斥别人，嫌别人踢得不如他好。这件事告诉我们：（ ）",
+      "passage": "【题干原文】\n体育课上，同学们分成两组进行足球比赛。球技高超的明扬却被两个组同时“拒之门外”，原因是在以往的比赛中，他总是训斥别人，嫌别人踢得不如他好。这件事告诉我们：（ ）\n\n【考点】人生而平等、合作和团队精神\n【出处】2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷 · 2012 · 题庄题号 10374280",
+      "options": [
+        {
+          "key": "A",
+          "text": "技术好的同学不能跟技术差的同学一起踢足球",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "技术好就会引起其他同学的嫉妒",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "平等待人是建立良好合作关系的基础",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "这个班的同学心胸狭窄，容不得别人批评",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1195e2566706d128beb8d7e1ccbbd5f1",
+      "raw": {
+        "id": 10374280,
+        "title_html": "体育课上，同学们分成两组进行足球比赛。球技高超的明扬却被两个组同时“拒之门外”，原因是在以往的比赛中，他总是训斥别人，嫌别人踢得不如他好。这件事告诉我们：（    ）",
+        "options_html": {
+          "A": "技术好的同学不能跟技术差的同学一起踢足球",
+          "B": "技术好就会引起其他同学的嫉妒",
+          "C": "平等待人是建立良好合作关系的基础",
+          "D": "这个班的同学心胸狭窄，容不得别人批评"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "1195e2566706d128beb8d7e1ccbbd5f1",
+        "source": "2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等；合作和团队精神",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374349",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“轻诺必寡信”，老子这句话告诉我们（ ）\n①轻易许诺必然会缺少信义\n②不轻易许诺是守信的重要保证\n③在合作中许诺要慎重\n④在合作中尽量不要许诺",
+      "passage": "【题干原文】\n“轻诺必寡信”，老子这句话告诉我们（ ）\n①轻易许诺必然会缺少信义\n②不轻易许诺是守信的重要保证\n③在合作中许诺要慎重\n④在合作中尽量不要许诺\n\n【考点】诚信\n【出处】2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷 · 2012 · 题庄题号 10374349",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "0603989027e1b2ba62d0c2d06fe18d6d",
+      "raw": {
+        "id": 10374349,
+        "title_html": "“轻诺必寡信”，老子这句话告诉我们（     ）<br>①轻易许诺必然会缺少信义<br>②不轻易许诺是守信的重要保证<br>③在合作中许诺要慎重<br>④在合作中尽量不要许诺",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "①③④",
+          "D": "②③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "0603989027e1b2ba62d0c2d06fe18d6d",
+        "source": "2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "诚信",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374366",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小乐和小娱是一对要好的朋友，他俩的个性迥然不同。小乐是急性子，小娱是慢性子;小乐性格外向，小娱性格内向；小乐爱好体育运动，小娱爱欣赏戏曲。虽然两人的个性不同，但却是一对非常要好的合作伙伴。你认为原因可能是（ ）\n①彼此相互宽容，悦纳对方\n②两人都忽视了对方的个性\n③互相迁就对方\n④求同存异是他们成为良好合作伙伴的基础",
+      "passage": "【题干原文】\n小乐和小娱是一对要好的朋友，他俩的个性迥然不同。小乐是急性子，小娱是慢性子;小乐性格外向，小娱性格内向；小乐爱好体育运动，小娱爱欣赏戏曲。虽然两人的个性不同，但却是一对非常要好的合作伙伴。你认为原因可能是（ ）\n①彼此相互宽容，悦纳对方\n②两人都忽视了对方的个性\n③互相迁就对方\n④求同存异是他们成为良好合作伙伴的基础\n\n【考点】学会宽容、合作和团队精神\n【出处】2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷 · 2012 · 题庄题号 10374366",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "348e4cef9b1e37fc73f2bfd444871584",
+      "raw": {
+        "id": 10374366,
+        "title_html": "小乐和小娱是一对要好的朋友，他俩的个性迥然不同。小乐是急性子，小娱是慢性子;小乐性格外向，小娱性格内向；小乐爱好体育运动，小娱爱欣赏戏曲。虽然两人的个性不同，但却是一对非常要好的合作伙伴。你认为原因可能是（   ）   <br>①彼此相互宽容，悦纳对方<br>②两人都忽视了对方的个性<br>③互相迁就对方<br>④求同存异是他们成为良好合作伙伴的基础",
+        "options_html": {
+          "A": "①②",
+          "B": "②③",
+          "C": "③④",
+          "D": "①④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "348e4cef9b1e37fc73f2bfd444871584",
+        "source": "2011-2012学年山东省枣庄市五校八年级12月单元过关检测联考政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会宽容；合作和团队精神",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10375039",
+      "source": "题庄真题 · 2011-2012学年福建省武夷山市八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "感动中国人物-陈玉蓉，一个患有重度脂肪肝的母亲，为了能提供健康的肝源移植给肝硬化的儿子，抱着“割肝救子”的坚定信念，一连7个多月，每天坚持走10公里，竟然成功为肝脏减肥。“暴走妈妈”陈玉蓉成功割肝救子的动人事迹告诉我们：（ ）",
+      "passage": "【题干原文】\n感动中国人物-陈玉蓉，一个患有重度脂肪肝的母亲，为了能提供健康的肝源移植给肝硬化的儿子，抱着“割肝救子”的坚定信念，一连7个多月，每天坚持走10公里，竟然成功为肝脏减肥。“暴走妈妈”陈玉蓉成功割肝救子的动人事迹告诉我们：（ ）\n\n【考点】亲子关系及矛盾\n【出处】2011-2012学年福建省武夷山市八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10375039",
+      "options": [
+        {
+          "key": "A",
+          "text": "父母可以满足子女的一切要求",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "父母对子女的爱是世界上最无私最真挚的爱",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "父母教会子女如何做人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "父母教给子女基本的生活技能",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1d3313e3d7fc3645f45984fc4a5ada19",
+      "raw": {
+        "id": 10375039,
+        "title_html": "感动中国人物-陈玉蓉，一个患有重度脂肪肝的母亲，为了能提供健康的肝源移植给肝硬化的儿子，抱着“割肝救子”的坚定信念，一连7个多月，每天坚持走10公里，竟然成功为肝脏减肥。“暴走妈妈”陈玉蓉成功割肝救子的动人事迹告诉我们：（ ）",
+        "options_html": {
+          "A": "父母可以满足子女的一切要求",
+          "B": "父母对子女的爱是世界上最无私最真挚的爱",
+          "C": "父母教会子女如何做人",
+          "D": "父母教给子女基本的生活技能"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "1d3313e3d7fc3645f45984fc4a5ada19",
+        "source": "2011-2012学年福建省武夷山市八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10375267",
+      "source": "题庄真题 · 2011-2012学年福建省武夷山市八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2010年5月，国家教育部考试中心宣布，教育考试机构将建立考生诚信档案，记录作弊考生信息，接受社会查询并向招生单位提供。这一做法：（ ）\n①能杜绝考试作弊的现象 ②有助于增强公民的诚信意识\n③有利于保障公民平等地享有权利 ④有助考生树立社会主义荣辱观",
+      "passage": "【题干原文】\n2010年5月，国家教育部考试中心宣布，教育考试机构将建立考生诚信档案，记录作弊考生信息，接受社会查询并向招生单位提供。这一做法：（ ）\n①能杜绝考试作弊的现象 ②有助于增强公民的诚信意识\n③有利于保障公民平等地享有权利 ④有助考生树立社会主义荣辱观\n\n【考点】诚信\n【出处】2011-2012学年福建省武夷山市八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10375267",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "d4fd49ffd603a7b08085d561ebd75a7b",
+      "raw": {
+        "id": 10375267,
+        "title_html": "2010年5月，国家教育部考试中心宣布，教育考试机构将建立考生诚信档案，记录作弊考生信息，接受社会查询并向招生单位提供。这一做法：（   ）                       <br>①能杜绝考试作弊的现象       ②有助于增强公民的诚信意识<br>③有利于保障公民平等地享有权利 ④有助考生树立社会主义荣辱观",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d4fd49ffd603a7b08085d561ebd75a7b",
+        "source": "2011-2012学年福建省武夷山市八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "诚信",
         "year": 2012
       }
     }
