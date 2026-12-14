@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-14T05:51:04.794885+00:00",
+  "generatedAt": "2026-12-14T09:29:44.580688+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 30,
+    "usable": 40,
     "skipped": 0,
     "thisRun": 10,
     "added": 10
@@ -2307,6 +2307,776 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "诚信",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10378162",
+      "source": "题庄真题 · 2011-2012学年度广东省高州市大坡一中八年级下学期春季开学考试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列行为中履行了四方面的义务，排列正确的是\n①上学马上就要迟到了，在路上还遇到了红灯，我真想闯过去，但是我没有这样做\n②妈妈每天既要工作，又要操持家务，很辛苦，我为妈妈洗脚\n③我把今天的作业保质保量地完成了\n④在公共汽车上，我主动给老爷爷让座",
+      "passage": "【题干原文】\n下列行为中履行了四方面的义务，排列正确的是\n①上学马上就要迟到了，在路上还遇到了红灯，我真想闯过去，但是我没有这样做\n②妈妈每天既要工作，又要操持家务，很辛苦，我为妈妈洗脚\n③我把今天的作业保质保量地完成了\n④在公共汽车上，我主动给老爷爷让座\n\n【考点】履行道德义务和法定义务\n【出处】2011-2012学年度广东省高州市大坡一中八年级下学期春季开学考试思想品德试卷 · 2012 · 题庄题号 10378162",
+      "options": [
+        {
+          "key": "A",
+          "text": "亲情 道德 纪律 法律",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "法律 亲情 纪律 道德",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "纪律 亲情 法律 道德",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "法律 道德 纪律 亲情",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9f82aeb5a978b1c345b6b5eb022d75bc",
+      "raw": {
+        "id": 10378162,
+        "title_html": "下列行为中履行了四方面的义务，排列正确的是<br>①上学马上就要迟到了，在路上还遇到了红灯，我真想闯过去，但是我没有这样做　<br>②妈妈每天既要工作，又要操持家务，很辛苦，我为妈妈洗脚　<br>③我把今天的作业保质保量地完成了　<br>④在公共汽车上，我主动给老爷爷让座",
+        "options_html": {
+          "A": "亲情　道德　纪律　法律",
+          "B": "法律　亲情　纪律　道德",
+          "C": "纪律　亲情　法律　道德",
+          "D": "法律　道德　纪律　亲情"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "9f82aeb5a978b1c345b6b5eb022d75bc",
+        "source": "2011-2012学年度广东省高州市大坡一中八年级下学期春季开学考试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "履行道德义务和法定义务",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379366",
+      "source": "题庄真题 · 2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "虽然你一直很努力，可是你的成绩总是考不了第一名，你会（ ）",
+      "passage": "【题干原文】\n虽然你一直很努力，可是你的成绩总是考不了第一名，你会（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷 · 2012 · 题庄题号 10379366",
+      "options": [
+        {
+          "key": "A",
+          "text": "非常失望，再也不想学习了",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "继续努力，相信只要付出总会有收获",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "感到失望，觉得自己太笨了",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "再加把劲，一定要考第一",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "88d19473ee191ea0292113dc1d872ca4",
+      "raw": {
+        "id": 10379366,
+        "title_html": "虽然你一直很努力，可是你的成绩总是考不了第一名，你会（     ）",
+        "options_html": {
+          "A": "非常失望，再也不想学习了",
+          "B": "继续努力，相信只要付出总会有收获",
+          "C": "感到失望，觉得自己太笨了",
+          "D": "再加把劲，一定要考第一"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "88d19473ee191ea0292113dc1d872ca4",
+        "source": "2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379386",
+      "source": "题庄真题 · 2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "近年来，在我国一些年轻人中，端午节、中秋节、重阳节等传统节日被日渐淡忘，相反，过愚人节、情人节、圣诞节等洋节日却越来越流行。对上述现象，正确的认识是( )",
+      "passage": "【题干原文】\n近年来，在我国一些年轻人中，端午节、中秋节、重阳节等传统节日被日渐淡忘，相反，过愚人节、情人节、圣诞节等洋节日却越来越流行。对上述现象，正确的认识是( )\n\n【考点】正确对待外来文化、民族文化\n【出处】2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷 · 2012 · 题庄题号 10379386",
+      "options": [
+        {
+          "key": "A",
+          "text": "洋节日比中国传统节日更时尚，更有意义",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "必须弘扬传统文化，杜绝洋节日等外来文化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要全盘学习和吸收世界各国的一切文化成果",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "对洋节日等外来文化，要取其精华、弃其糟粕",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "d9105fb77d63946744c078d651985019",
+      "raw": {
+        "id": 10379386,
+        "title_html": "近年来，在我国一些年轻人中，端午节、中秋节、重阳节等传统节日被日渐淡忘，相反，过愚人节、情人节、圣诞节等洋节日却越来越流行。对上述现象，正确的认识是(      )",
+        "options_html": {
+          "A": "洋节日比中国传统节日更时尚，更有意义",
+          "B": "必须弘扬传统文化，杜绝洋节日等外来文化",
+          "C": "要全盘学习和吸收世界各国的一切文化成果",
+          "D": "对洋节日等外来文化，要取其精华、弃其糟粕"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "d9105fb77d63946744c078d651985019",
+        "source": "2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待外来文化；民族文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379405",
+      "source": "题庄真题 · 2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一个来华不久的意大利学生，看到她的中国同学穿得很漂亮，连连称赞。中国同学说：“哪里，哪里，随便穿穿。”这种回答令意大利同学很纳闷儿：“衣服明明漂亮，为什么不说好呢？”对待中西的文化差异，我们应有的态度是（ ）\n①既可以排斥西方文化，也可以将中西文化加以沟通\n②抱着理解宽容的态度，就能存异求同，相辅相成，达到和谐共处\n③要平等交流，互相学习\n④要夸大中华民族文化的价值\n⑤要学习和夸大其他民族文化的价值",
+      "passage": "【题干原文】\n一个来华不久的意大利学生，看到她的中国同学穿得很漂亮，连连称赞。中国同学说：“哪里，哪里，随便穿穿。”这种回答令意大利同学很纳闷儿：“衣服明明漂亮，为什么不说好呢？”对待中西的文化差异，我们应有的态度是（ ）\n①既可以排斥西方文化，也可以将中西文化加以沟通\n②抱着理解宽容的态度，就能存异求同，相辅相成，达到和谐共处\n③要平等交流，互相学习\n④要夸大中华民族文化的价值\n⑤要学习和夸大其他民族文化的价值\n\n【考点】世界文化的多样性和丰富性、正确对待外来文化、中华文化\n【出处】2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷 · 2012 · 题庄题号 10379405",
+      "options": [
+        {
+          "key": "A",
+          "text": "②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f8c183ddb2a3fdbbd57e2e60edb8f569",
+      "raw": {
+        "id": 10379405,
+        "title_html": "一个来华不久的意大利学生，看到她的中国同学穿得很漂亮，连连称赞。中国同学说：“哪里，哪里，随便穿穿。”这种回答令意大利同学很纳闷儿：“衣服明明漂亮，为什么不说好呢？”对待中西的文化差异，我们应有的态度是（      ）<br>①既可以排斥西方文化，也可以将中西文化加以沟通<br>②抱着理解宽容的态度，就能存异求同，相辅相成，达到和谐共处<br>③要平等交流，互相学习<br>④要夸大中华民族文化的价值<br>⑤要学习和夸大其他民族文化的价值",
+        "options_html": {
+          "A": "②③",
+          "B": "①④⑤",
+          "C": "②④⑤",
+          "D": "①③"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "f8c183ddb2a3fdbbd57e2e60edb8f569",
+        "source": "2011-2012学年度广东湛江市八年级第一学期期末考试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "世界文化的多样性和丰富性；正确对待外来文化；中华文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379639",
+      "source": "题庄真题 · 2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "随着中考脚步的临近，需要同学们在复习中结成帮扶对子，发挥“1+1﹥2”的效\n应。以下选项中，对“1+1﹥2”的理解，表述不正确的是",
+      "passage": "【题干原文】\n随着中考脚步的临近，需要同学们在复习中结成帮扶对子，发挥“1+1﹥2”的效\n应。以下选项中，对“1+1﹥2”的理解，表述不正确的是\n\n【考点】合作和团队精神\n【出处】2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10379639",
+      "options": [
+        {
+          "key": "A",
+          "text": "应树立良好的竞争意识",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "学会在竞争中合作，在合作中竞争",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要学会合作、学会共享",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "竞争与合作不可分，可以互相代替",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "a7ccbc23e2818cd95dcff5ee557a8e63",
+      "raw": {
+        "id": 10379639,
+        "title_html": "随着中考脚步的临近，需要同学们在复习中结成帮扶对子，发挥“1+1﹥2”的效<br>应。以下选项中，对“1+1﹥2”的理解，表述不正确的是",
+        "options_html": {
+          "A": "应树立良好的竞争意识",
+          "B": "学会在竞争中合作，在合作中竞争",
+          "C": "要学会合作、学会共享",
+          "D": "竞争与合作不可分，可以互相代替"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "a7ccbc23e2818cd95dcff5ee557a8e63",
+        "source": "2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "合作和团队精神",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379661",
+      "source": "题庄真题 · 2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "世界上有多少个国家和民族，就会有多少种独特的文化习俗，这是由",
+      "passage": "【题干原文】\n世界上有多少个国家和民族，就会有多少种独特的文化习俗，这是由\n\n【考点】世界文化的多样性和丰富性\n【出处】2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10379661",
+      "options": [
+        {
+          "key": "A",
+          "text": "文化的多样性和丰富性决定的",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "各国的代表人物决定的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "世界各国人口的多少决定的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "世界经济发展水平决定的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "e8ecf5614b13df58b391c10f4a8e00e0",
+      "raw": {
+        "id": 10379661,
+        "title_html": "世界上有多少个国家和民族，就会有多少种独特的文化习俗，这是由",
+        "options_html": {
+          "A": "文化的多样性和丰富性决定的",
+          "B": "各国的代表人物决定的",
+          "C": "世界各国人口的多少决定的",
+          "D": "世界经济发展水平决定的"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "e8ecf5614b13df58b391c10f4a8e00e0",
+        "source": "2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "世界文化的多样性和丰富性",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379779",
+      "source": "题庄真题 · 2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "换位思考、与人为善的实质是",
+      "passage": "【题干原文】\n换位思考、与人为善的实质是\n\n【考点】学会换位思考\n【出处】2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10379779",
+      "options": [
+        {
+          "key": "A",
+          "text": "对人守信，对事负责",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "想人所想，理解至上",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "和而不同，求同存异",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "尊重他人，舍己为人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "2c6e3fdc558e51378be9b5cfff0942b5",
+      "raw": {
+        "id": 10379779,
+        "title_html": "换位思考、与人为善的实质是                                         ",
+        "options_html": {
+          "A": "对人守信，对事负责",
+          "B": "想人所想，理解至上",
+          "C": "和而不同，求同存异",
+          "D": "尊重他人，舍己为人"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "2c6e3fdc558e51378be9b5cfff0942b5",
+        "source": "2011-2012学年江苏省南京市第六中学八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会换位思考",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10379945",
+      "source": "题庄真题 · 2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一位外国作家说：“要想吸引朋友，需有种种品格。自私、小气、嫉妒、不喜欢成人之美不乐闻人之誉的人，是不会获得朋友的。”这句话说明",
+      "passage": "【题干原文】\n一位外国作家说：“要想吸引朋友，需有种种品格。自私、小气、嫉妒、不喜欢成人之美不乐闻人之誉的人，是不会获得朋友的。”这句话说明\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题 · 2012 · 题庄题号 10379945",
+      "options": [
+        {
+          "key": "A",
+          "text": "朋友能使人具有优良品质",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "只有十全十美的人才能获得友谊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要想获得友谊，必须培养多方面的优秀品质",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "自私的人与小气的人是朋友",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "8b98f804deeefec7de70c707090a581e",
+      "raw": {
+        "id": 10379945,
+        "title_html": "一位外国作家说：“要想吸引朋友，需有种种品格。自私、小气、嫉妒、不喜欢成人之美不乐闻人之誉的人，是不会获得朋友的。”这句话说明",
+        "options_html": {
+          "A": "朋友能使人具有优良品质",
+          "B": "只有十全十美的人才能获得友谊",
+          "C": "要想获得友谊，必须培养多方面的优秀品质",
+          "D": "自私的人与小气的人是朋友"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "8b98f804deeefec7de70c707090a581e",
+        "source": "2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10380075",
+      "source": "题庄真题 · 2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“得不到友情的人将是终身可怜的孤独者。”“没有友情的社会将是一片繁华的沙漠。”这两句话说明",
+      "passage": "【题干原文】\n“得不到友情的人将是终身可怜的孤独者。”“没有友情的社会将是一片繁华的沙漠。”这两句话说明\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题 · 2012 · 题庄题号 10380075",
+      "options": [
+        {
+          "key": "A",
+          "text": "友情使孤独者得到幸福",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "友情使沙漠变成绿洲",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "友情使社会变得繁华",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "生活需要友情，友情弥足珍贵",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "80371cd2575d1fbfd228b579f260f6e9",
+      "raw": {
+        "id": 10380075,
+        "title_html": "“得不到友情的人将是终身可怜的孤独者。”“没有友情的社会将是一片繁华的沙漠。”这两句话说明           ",
+        "options_html": {
+          "A": "友情使孤独者得到幸福",
+          "B": "友情使沙漠变成绿洲",
+          "C": "友情使社会变得繁华",
+          "D": "生活需要友情，友情弥足珍贵"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "80371cd2575d1fbfd228b579f260f6e9",
+        "source": "2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10380122",
+      "source": "题庄真题 · 2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "中央电视台公益广告《爱心传递》片中，年幼的儿子看见自己的妈妈为她的妈妈洗脚之后，也憨态可掬地端着一盆水来：“妈妈洗脚”。这则广告意在告诉我们\n①父母是孩子的第一任老师，父母应用正确的方式教育孩子\n②未成年人可塑性大，容易模仿\n③在孝敬父母方面，有很多家长没有孩子做得好\n④尊老爱幼这一中华民族的传统美德应在两辈人之间传递和延续",
+      "passage": "【题干原文】\n中央电视台公益广告《爱心传递》片中，年幼的儿子看见自己的妈妈为她的妈妈洗脚之后，也憨态可掬地端着一盆水来：“妈妈洗脚”。这则广告意在告诉我们\n①父母是孩子的第一任老师，父母应用正确的方式教育孩子\n②未成年人可塑性大，容易模仿\n③在孝敬父母方面，有很多家长没有孩子做得好\n④尊老爱幼这一中华民族的传统美德应在两辈人之间传递和延续\n\n【考点】亲子关系及矛盾\n【出处】2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题 · 2012 · 题庄题号 10380122",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3bab6d2686517678b77ff92a0becda5c",
+      "raw": {
+        "id": 10380122,
+        "title_html": "中央电视台公益广告《爱心传递》片中，年幼的儿子看见自己的妈妈为她的妈妈洗脚之后，也憨态可掬地端着一盆水来：“妈妈洗脚”。这则广告意在告诉我们<br>①父母是孩子的第一任老师，父母应用正确的方式教育孩子 <br>②未成年人可塑性大，容易模仿 <br>③在孝敬父母方面，有很多家长没有孩子做得好<br>④尊老爱幼这一中华民族的传统美德应在两辈人之间传递和延续",
+        "options_html": {
+          "A": "①②",
+          "B": "①④",
+          "C": "①③",
+          "D": "②④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "3bab6d2686517678b77ff92a0becda5c",
+        "source": "2011-2012学年浙江省杭州市余杭区星桥中学八年级上学期期中考试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
         "year": 2012
       }
     }
