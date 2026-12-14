@@ -15216,9 +15216,9 @@ window.PROVIDERS = [
    defaultModel:"MiniMax-M2",
    note:"国内站 Key 只能用于 api.minimaxi.com。温度范围 (0,1]，思考模型会把推理放进 reasoning_details，批量出题建议用 MiniMax-M2。模型名以控制台实际列表为准。这里填的是「平台账号」的通用 API Key，不是 Coding Plan 编程套餐的套餐 Key。"},
   {id:"minimax-coding", name:"MiniMax Coding Plan 编程套餐（api.minimax.cn）", base:"https://api.minimax.cn/v1",
-   models:["MiniMax-M2.5","MiniMax-M2.1","MiniMax-M3.1-Flash"],
-   defaultModel:"MiniMax-M2.5",
-   note:"官方文档「其他工具」页给的值：Base URL https://api.minimax.cn/v1（OpenAI 兼容），Key 是 M Plan 的订阅 Key（前缀 sk-cp-）。注意域名是 api.minimax.cn，不是平台通用站的 api.minimaxi.com。模型名会变——旧 ID 会被下线并报 404/2069，所以只留有把握的几档，其余用②的「自定义模型 ID」手填。"},
+   models:["MiniMax-M4","MiniMax-M3.1-Flash","DeepSeek-V4.1-Flash","deepseek-flash","MiniMax-M2.5","MiniMax-M2.1"],
+   defaultModel:"MiniMax-M4",
+   note:"官方文档「其他工具」页给的值：Base URL https://api.minimax.cn/v1（OpenAI 兼容），Key 是 M Plan 的订阅 Key（前缀 sk-cp-）。域名是 api.minimax.cn，不是平台通用站的 api.minimaxi.com。2026-12 起 M Plan 全档位已支持 MiniMax-M4（旗舰，12-03 上线）、MiniMax-M3.1-Flash 和 DeepSeek V4.1 Flash（DeepSeek Flash，12-13 上线，性价比最高、只走周额度）；DeepSeek Flash 的确切 ID 以你账号下拉为准——点「拉取在线模型列表」能读到真实值，两个候选 DeepSeek-V4.1-Flash / deepseek-flash 都列了，报 404 就换另一个或手填。旧 ID M2.5/M2.1 官方逐步下线，报 404/2069 就是被下了，改用上面的新模型。"},
   {id:"minimax-intl", name:"MiniMax 国际站（api.minimax.io）", base:"https://api.minimax.io/v1", direct:true,
    models:["MiniMax-M2","MiniMax-M2.1","MiniMax-M2.5","MiniMax-Text-01"],
    defaultModel:"MiniMax-M2",
@@ -24124,7 +24124,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.40';
+  var BANK_VERSION = 'v2.41';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -33155,7 +33155,8 @@ window.CNDEEP = (function () {
   function providerModelHint(prov) {
     var id = prov && prov.id || '';
     if (id === 'deepseek') return 'DeepSeek-V4.1-Flash 的官方模型 ID 是 deepseek-flash；deepseek-chat / deepseek-reasoner 为兼容旧名。';
-    if (String(id).indexOf('minimax') === 0) return 'MiniMax 国内站与国际站 Key 不通用；思考模型（M2.1）可能只返回推理内容，批量出题建议用 MiniMax-M2，温度请填 0.1—1。';
+    if (id === 'minimax-coding') return 'Coding Plan（sk-cp- 套餐 Key，域名 api.minimax.cn）：2026-12 起全档位支持 MiniMax-M4、MiniMax-M3.1-Flash 和 DeepSeek V4.1 Flash。批量出题最省额度用 DeepSeek Flash；两个 DeepSeek ID 候选都列了，报 404 就点「拉取在线模型列表」读真实 ID。旧 M2.5/M2.1 已逐步下线。';
+    if (String(id).indexOf('minimax') === 0) return 'MiniMax 国内站与国际站 Key 不通用；思考模型会把推理放进 reasoning_content；批量出题建议用 Flash 档，温度填 0.1—1。';
     if (id === 'custom') return '填完整 Base URL（到 /v1 为止）与模型 ID；自建代理可直接填在下方「完整接口地址」。';
     return '下拉只是常用预设，任何模型 ID 都能直接手填；点「拉取在线模型列表」可读取账号实际可用的全部模型（模型更新快，以拉取结果为准）。';
   }
@@ -34501,16 +34502,24 @@ window.CNDEEP = (function () {
                 ? String(($('#set-model-custom') || {}).value || '').trim()
                 : String(pickM.value || '');
             }
+            /* 把拉到的真实 ID 与预设合并：官方新模型（如 DeepSeek V4.1 Flash、MiniMax-M4）
+               会进来，当前正选着的那个也不会因为服务商临时不列出而消失。拉取结果排前面。 */
+            var merged = ms.slice();
+            var provId = (($('#set-provider') || {}).value || (typeof aiConfig === 'function' ? aiConfig().provider : ''));
+            var provNow = (window.PROVIDERS || []).filter(function (x) { return x.id === provId; })[0];
+            if (provNow && provNow.models) provNow.models.forEach(function (m) { if (merged.indexOf(m) < 0) merged.push(m); });
             if (pickM) {
-              pickM.innerHTML = modelSelectHtml({ models: ms }, curM || ms[0]);
-              pickM.value = curM || ms[0];
+              pickM.innerHTML = modelSelectHtml({ models: merged }, curM || merged[0]);
+              var keep = (merged.indexOf(curM) >= 0) ? curM : merged[0];
+              pickM.value = keep || merged[0];
               pickM.defaultValue = pickM.value;
             }
             var custWrapM = $('#set-model-custom-wrap');
             if (custWrapM) custWrapM.style.display = 'none';
             var dlM = $('#ai-model-list');
-            if (dlM) dlM.innerHTML = ms.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
-            if (stM) stM.innerHTML = '<span class="pill ok">拉取成功 ' + ms.length + ' 个模型</span>：已填进上方「模型」下拉，挑一个再点「保存并启用」。';
+            if (dlM) dlM.innerHTML = merged.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
+            if (stM) stM.innerHTML = '<span class="pill ok">拉取成功 ' + ms.length + ' 个模型</span>：' +
+              '已与预设合并进上方「模型」下拉（含刚上线的 DeepSeek V4.1 Flash / MiniMax-M4 等），挑一个再点「保存并启用」。';
           } catch (err) { if (stM) stM.innerHTML = errHtml(err).replace('class="pill bad">失败', 'class="pill bad">拉取失败'); }
           finally { el.disabled = false; }
           break;

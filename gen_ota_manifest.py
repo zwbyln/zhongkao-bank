@@ -17,9 +17,19 @@ OTA = os.path.join(ROOT, 'ota')
 HTML = os.path.join(OTA, 'train.html')
 MANIFEST = os.path.join(OTA, 'manifest.json')
 
-VERSION = '2.40'
-BUILD = 54  # 与 APK versionCode 一致
-NOTE = ('2.40 修「题库页点从网址下载题库仍连不上」：昨天只修了下面的「立即检查一次」，'
+VERSION = '2.41'
+BUILD = 55  # 与 APK versionCode 一致
+NOTE = ('2.41 更新大模型预设：MiniMax Coding Plan（M Plan）2026-12 起全档位已支持 '
+        'MiniMax-M4（旗舰）、MiniMax-M3.1-Flash 和 DeepSeek V4.1 Flash（DeepSeek Flash），'
+        '而 APP 预设还停在 M2.5/M2.1（官方已逐步下线，报 404/2069）。'
+        '现在默认模型改为 MiniMax-M4，并把新旗舰与两个 DeepSeek Flash 候选 ID（DeepSeek-V4.1-Flash / deepseek-flash）'
+        '加进「模型」下拉；设置页那条过时的 MiniMax 提示也一并更新。'
+        '点「拉取在线模型列表」拉到的真实 ID 现在会与预设合并（而非替换），'
+        '新模型自动进来、当前选中的也不会丢。'
+        '说明：/models 需带账号自己的订阅 Key（sk-cp-），Key 只存在手机里，'
+        '所以两个 DeepSeek 候选哪个能用，以你账号拉取结果为准，报 404 就换另一个或手填。'
+        '\n——以下为 2.40 说明——\n'
+        '2.40 修「题库页点从网址下载题库仍连不上」：昨天只修了下面的「立即检查一次」，'
         '上面那个大按钮走的是另一条老路——裸 fetch 用户填的单一地址、还带自定义请求头（触发跨域预检），'
         '填 raw.githubusercontent.com 在国内一连不上就报「请确认中转已启动、平板与电脑在同一 WiFi」，'
         '可用户根本没用中转，纯属误导。现在这个按钮也接到修好的链路上：'
