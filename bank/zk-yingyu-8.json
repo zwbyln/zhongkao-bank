@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-14T05:51:23.465279+00:00",
+  "generatedAt": "2026-12-15T15:24:36.203947+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 92,
-    "skipped": 14,
-    "thisRun": 21,
-    "added": 4
+    "usable": 99,
+    "skipped": 20,
+    "thisRun": 15,
+    "added": 7
   },
   "items": [
     {
@@ -6997,6 +6997,510 @@
         "is_auto_gradable": true,
         "knowledges": "数词",
         "year": 2014
+      }
+    },
+    {
+      "id": "TZ10610115",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "不定式表目的",
+      "mode": "single",
+      "stem": "What I had to do during the rest of the days _____ death.",
+      "passage": "【题干原文】\nWhat I had to do during the rest of the days _____ death.\n\n【考点】过去将来时,动词短语\n【出处】同步题 · 2012 · 题庄题号 10610115",
+      "options": [
+        {
+          "key": "A",
+          "text": "to wait for",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "to wait",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "was to wait",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "was to wait for",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "不定式表目的",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "aa0c5c83070a73ba6f123fffef69fc23",
+      "raw": {
+        "id": 10610115,
+        "title_html": "What I had to do during the rest of the days <u>_____</u> death.    <br><div align=\"right\">[     ]</div><br>A. to wait for <br>B. to wait <br>C. was to wait <br>D. was to wait for",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "aa0c5c83070a73ba6f123fffef69fc23",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "过去将来时,动词短语",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10610804",
+      "source": "题庄真题 · 湖北省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "______ the book ______ her arm, Miss Gao came into the classroom ______ usual.",
+      "passage": "【题干原文】\n______ the book ______ her arm, Miss Gao came into the classroom ______ usual.\n\n【考点】介词,独立主格\n【出处】湖北省期末题 · 2010 · 题庄题号 10610804",
+      "options": [
+        {
+          "key": "A",
+          "text": "With, under, like",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "With, under, as",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "Carrying, in, with",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Has, in, as",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4c8e1e9b49008f3dc4d97a57d01e4365",
+      "raw": {
+        "id": 10610804,
+        "title_html": "______ the book ______ her arm, Miss Gao came into the classroom ______ usual. <br><div align=\"right\">[     ]</div><br>A. With, under, like <br>B. With, under, as <br>C. Carrying, in, with <br>D. Has, in, as",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4c8e1e9b49008f3dc4d97a57d01e4365",
+        "source": "湖北省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "介词,独立主格",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ10611418",
+      "source": "题庄真题 · 0110    期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "The question is _____ we can finish our work _____ tomorrow evening.",
+      "passage": "【题干原文】\nThe question is _____ we can finish our work _____ tomorrow evening.\n\n【考点】介词,从属连词,表语从句\n【出处】0110    期末题 · 2011 · 题庄题号 10611418",
+      "options": [
+        {
+          "key": "A",
+          "text": "that; by",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "whether; by",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "whether; in",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "that; in",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5e9cc57af88936ab49195ec93a70a16a",
+      "raw": {
+        "id": 10611418,
+        "title_html": "The question is _____ we can finish our work _____ tomorrow evening. <br><div align=\"right\">[     ]</div><br>A. that; by<br>B. whether; by <br>C. whether; in <br>D. that; in",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "5e9cc57af88936ab49195ec93a70a16a",
+        "source": "0110    期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "介词,从属连词,表语从句",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10617768",
+      "source": "题庄真题 · 月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "连词",
+      "mode": "single",
+      "stem": "Stephen Hawking can't walk or even speak,______ he has become very successful.",
+      "passage": "【题干原文】\nStephen Hawking can't walk or even speak,______ he has become very successful.\n\n【考点】并列连词\n【出处】月考题 · 2012 · 题庄题号 10617768",
+      "options": [
+        {
+          "key": "A",
+          "text": "but",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "and",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "or",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "then",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "连词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "42c0ef4d39645ea1956edc0549effb6a",
+      "raw": {
+        "id": 10617768,
+        "title_html": "Stephen Hawking can&#x27;t walk or even speak,______ he has become very successful.   <br><div align=\"right\">[     ]</div><br>A. but       <br>B. and        <br>C. or        <br>D. then",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "42c0ef4d39645ea1956edc0549effb6a",
+        "source": "月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "并列连词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10627546",
+      "source": "题庄真题 · 云南省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "Many students find _______ difficult to learn math well.",
+      "passage": "【题干原文】\nMany students find _______ difficult to learn math well.\n\n【考点】it 的用法\n【出处】云南省期末题 · 2012 · 题庄题号 10627546",
+      "options": [
+        {
+          "key": "A",
+          "text": "that",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "this",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "it",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "one",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "c6dc56b2b755e8b43e19ac1450d3026d",
+      "raw": {
+        "id": 10627546,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tMany students find _______ difficult to learn math well.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. that <br>B. this <br>C. it <br>D. one\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "c6dc56b2b755e8b43e19ac1450d3026d",
+        "source": "云南省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "it 的用法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10627594",
+      "source": "题庄真题 · 浙江省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "—Do you think _______ is important ______ children to learn to swim?\n—Of course. It’s a basic life skill.",
+      "passage": "【题干原文】\n—Do you think _______ is important ______ children to learn to swim?\n—Of course. It’s a basic life skill.\n\n【考点】it 的用法,介词\n【出处】浙江省期末题 · 2012 · 题庄题号 10627594",
+      "options": [
+        {
+          "key": "A",
+          "text": "it; for",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "that; for",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "it; of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "that; of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a9d9c3b951ff8b1be59cd228a42a6e07",
+      "raw": {
+        "id": 10627594,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Do you think _______ is important ______ children to learn to swim?    <br>—Of course. It’s a basic life skill.  \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. it; for         <br>B. that; for        <br>C. it; of       <br>D. that; of\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "a9d9c3b951ff8b1be59cd228a42a6e07",
+        "source": "浙江省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "it 的用法,介词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10627635",
+      "source": "题庄真题 · 月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "We found impossible to finish the work in such a short time.",
+      "passage": "【题干原文】\nWe found impossible to finish the work in such a short time.\n\n【考点】it 的用法\n【出处】月考题 · 2012 · 题庄题号 10627635",
+      "options": [
+        {
+          "key": "A",
+          "text": "it's",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "that was",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "it",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "that",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "c32b58132ef70d36ad540164c60cd44c",
+      "raw": {
+        "id": 10627635,
+        "title_html": "We found <u>        </u> impossible to finish the work in such a short time.     <br><div align=\"right\">[     ]</div><br>A. it&#x27;s<br>B. that was<br>C. it<br>D. that",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "c32b58132ef70d36ad540164c60cd44c",
+        "source": "月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "it 的用法",
+        "year": 2012
       }
     }
   ]

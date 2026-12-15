@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-14T09:29:37.380795+00:00",
+  "generatedAt": "2026-12-15T15:23:34.614083+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 36,
+    "usable": 45,
     "skipped": 1,
     "thisRun": 9,
     "added": 9
@@ -2779,6 +2779,699 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "善于团结",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10362970",
+      "source": "题庄真题 · 2011-2012学年山西省朔州市平鲁三中七年级上学期月考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "孔子曰：“有朋自远方来，不亦乐乎。”鲁迅也认为：人生得一知己足矣“。这两句话告诉我们的道理是（ ）",
+      "passage": "【题干原文】\n孔子曰：“有朋自远方来，不亦乐乎。”鲁迅也认为：人生得一知己足矣“。这两句话告诉我们的道理是（ ）\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山西省朔州市平鲁三中七年级上学期月考思想品德试卷 · 2012 · 题庄题号 10362970",
+      "options": [
+        {
+          "key": "A",
+          "text": "有了友情，心理问题可可以解决了",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "人生只要有一个朋友就足够了",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "友情是十分珍贵的，所以应该珍惜友情",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "古人非常重视友情",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "543ff41c12d33a439cd9e5357c96c726",
+      "raw": {
+        "id": 10362970,
+        "title_html": "孔子曰：“有朋自远方来，不亦乐乎。”鲁迅也认为：人生得一知己足矣“。这两句话告诉我们的道理是（  ）",
+        "options_html": {
+          "A": "有了友情，心理问题可可以解决了",
+          "B": "人生只要有一个朋友就足够了",
+          "C": "友情是十分珍贵的，所以应该珍惜友情",
+          "D": "古人非常重视友情"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "543ff41c12d33a439cd9e5357c96c726",
+        "source": "2011-2012学年山西省朔州市平鲁三中七年级上学期月考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10363013",
+      "source": "题庄真题 · 2011-2012学年山西省朔州市平鲁三中七年级上学期月考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一位已被医生诊断为残疾的美国人思第文，靠轮椅代步已二十年。有一天，他从酒馆出来，照常坐轮椅回家，却碰上三个劫匪动手抢他的钱包。他拼命呐喊拼命反抗，却触怒了劫匪，他们竟然放火烧他的轮椅。轮椅突然着火，思第文忘记了自己的双腿不能行走，求生的欲望竟然使他一口气跑了一条街。事后，思第文说：“如果当时我不逃走，就必然被烧伤，甚至被烧死。我忘了一切，一跃而起，拼命逃走。以至停下脚步，才发现自己会走动。”这个故事表明（ ）\n①我是不断发展的，自我有很大的发展空间\n②发现自己的潜能，是取得成功的重要条件\n③人的特长往往是人某个方面潜能的表现\n④人的潜能犹如一座有待开发的巨大宝藏",
+      "passage": "【题干原文】\n一位已被医生诊断为残疾的美国人思第文，靠轮椅代步已二十年。有一天，他从酒馆出来，照常坐轮椅回家，却碰上三个劫匪动手抢他的钱包。他拼命呐喊拼命反抗，却触怒了劫匪，他们竟然放火烧他的轮椅。轮椅突然着火，思第文忘记了自己的双腿不能行走，求生的欲望竟然使他一口气跑了一条街。事后，思第文说：“如果当时我不逃走，就必然被烧伤，甚至被烧死。我忘了一切，一跃而起，拼命逃走。以至停下脚步，才发现自己会走动。”这个故事表明（ ）\n①我是不断发展的，自我有很大的发展空间\n②发现自己的潜能，是取得成功的重要条件\n③人的特长往往是人某个方面潜能的表现\n④人的潜能犹如一座有待开发的巨大宝藏\n\n【考点】发掘潜能的方法\n【出处】2011-2012学年山西省朔州市平鲁三中七年级上学期月考思想品德试卷 · 2012 · 题庄题号 10363013",
+      "options": [
+        {
+          "key": "A",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "04119d17034eac3f7a8696a84dccd57a",
+      "raw": {
+        "id": 10363013,
+        "title_html": "一位已被医生诊断为残疾的美国人思第文，靠轮椅代步已二十年。有一天，他从酒馆出来，照常坐轮椅回家，却碰上三个劫匪动手抢他的钱包。他拼命呐喊拼命反抗，却触怒了劫匪，他们竟然放火烧他的轮椅。轮椅突然着火，思第文忘记了自己的双腿不能行走，求生的欲望竟然使他一口气跑了一条街。事后，思第文说：“如果当时我不逃走，就必然被烧伤，甚至被烧死。我忘了一切，一跃而起，拼命逃走。以至停下脚步，才发现自己会走动。”这个故事表明（   ）<br>①我是不断发展的，自我有很大的发展空间<br>②发现自己的潜能，是取得成功的重要条件<br>③人的特长往往是人某个方面潜能的表现<br>④人的潜能犹如一座有待开发的巨大宝藏",
+        "options_html": {
+          "A": "③④",
+          "B": "①④",
+          "C": "②④",
+          "D": "①②"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "04119d17034eac3f7a8696a84dccd57a",
+        "source": "2011-2012学年山西省朔州市平鲁三中七年级上学期月考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "发掘潜能的方法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10363778",
+      "source": "题庄真题 · 2011-2012学年山东省青岛胶南市黄山经济区中心中学七年级下学期月考政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "以下关于与异性同学交往的观点和做法，你认为不正确的是（ ）",
+      "passage": "【题干原文】\n以下关于与异性同学交往的观点和做法，你认为不正确的是（ ）\n\n【考点】男女同学交往\n【出处】2011-2012学年山东省青岛胶南市黄山经济区中心中学七年级下学期月考政治试题 · 2012 · 题庄题号 10363778",
+      "options": [
+        {
+          "key": "A",
+          "text": "广泛交往，提高与异性交往的能力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "避免晚间与异性朋友出游或独处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "交往时表情应自然、大方",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "交往时言语随便，距离过近",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "891f9571f50e3eb784efe0ed0a365c4e",
+      "raw": {
+        "id": 10363778,
+        "title_html": "以下关于与异性同学交往的观点和做法，你认为不正确的是（  ）",
+        "options_html": {
+          "A": "广泛交往，提高与异性交往的能力",
+          "B": "避免晚间与异性朋友出游或独处",
+          "C": "交往时表情应自然、大方",
+          "D": "交往时言语随便，距离过近"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "891f9571f50e3eb784efe0ed0a365c4e",
+        "source": "2011-2012学年山东省青岛胶南市黄山经济区中心中学七年级下学期月考政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10364184",
+      "source": "题庄真题 · 2011年云南省宁洱镇中七年级上学期期中测试政治试题",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列不属于“长大”的内涵是 （ ）",
+      "passage": "【题干原文】\n下列不属于“长大”的内涵是 （ ）\n\n【考点】告别依赖 走向自立\n【出处】2011年云南省宁洱镇中七年级上学期期中测试政治试题 · 2011 · 题庄题号 10364184",
+      "options": [
+        {
+          "key": "A",
+          "text": "懂得自我约束和自我控制，老师家长在与不在时都一个样",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "懂得自立自强，尊重理解他人，主动承担责任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "能自觉抵制诱惑，敢于同诱惑作斗争",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "进入初中学习",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "58f9d9eebc91f6fe52b58b4f3ddb5cc7",
+      "raw": {
+        "id": 10364184,
+        "title_html": "下列不属于“长大”的内涵是 （   ）",
+        "options_html": {
+          "A": "懂得自我约束和自我控制，老师家长在与不在时都一个样",
+          "B": "懂得自立自强，尊重理解他人，主动承担责任",
+          "C": "能自觉抵制诱惑，敢于同诱惑作斗争",
+          "D": "进入初中学习"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "58f9d9eebc91f6fe52b58b4f3ddb5cc7",
+        "source": "2011年云南省宁洱镇中七年级上学期期中测试政治试题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "告别依赖 走向自立",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10369174",
+      "source": "题庄真题 · 2011—2012学年山东济宁七年级下学期第一次月考政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "步入青春期，每一个人都会遇到许许多多的烦恼。面对这些烦恼，我们的正确做法( )",
+      "passage": "【题干原文】\n步入青春期，每一个人都会遇到许许多多的烦恼。面对这些烦恼，我们的正确做法( )\n\n【考点】学会调控青春期心理矛盾\n【出处】2011—2012学年山东济宁七年级下学期第一次月考政治试卷 · 2011 · 题庄题号 10369174",
+      "options": [
+        {
+          "key": "A",
+          "text": "不管三七二十一，大胆的发泄出来",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "好不保留地告诉别人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要开放自己的心灵世界，多与父母、老师、同学和朋友沟通",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "不要告诉别人，要藏在心里",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "0b3403d59a61ca9afbd6d01358e0097b",
+      "raw": {
+        "id": 10369174,
+        "title_html": "步入青春期，每一个人都会遇到许许多多的烦恼。面对这些烦恼，我们的正确做法(    )",
+        "options_html": {
+          "A": "不管三七二十一，大胆的发泄出来",
+          "B": "好不保留地告诉别人",
+          "C": "要开放自己的心灵世界，多与父母、老师、同学和朋友沟通",
+          "D": "不要告诉别人，要藏在心里"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "0b3403d59a61ca9afbd6d01358e0097b",
+        "source": "2011—2012学年山东济宁七年级下学期第一次月考政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会调控青春期心理矛盾",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10372047",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "印度国父甘地曾经说过：“我希望世界各地的文化之风能尽情吹到我的家园，但是我不能让它把我连根带走。”这句话启示我们( )",
+      "passage": "【题干原文】\n印度国父甘地曾经说过：“我希望世界各地的文化之风能尽情吹到我的家园，但是我不能让它把我连根带走。”这句话启示我们( )\n\n【考点】正确对待外来文化、中华文化\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷 · 2012 · 题庄题号 10372047",
+      "options": [
+        {
+          "key": "A",
+          "text": "在吸收外国优秀文化的同时，维护本国文化",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "必须大力引进世界各地的优秀文化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要有选择地吸收各地文化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "要保护本国文化排斥外国文化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3884b85c20515e91919e54f9b94c706d",
+      "raw": {
+        "id": 10372047,
+        "title_html": "印度国父甘地曾经说过：“我希望世界各地的文化之风能尽情吹到我的家园，但是我不能让它把我连根带走。”这句话启示我们(    )",
+        "options_html": {
+          "A": "在吸收外国优秀文化的同时，维护本国文化",
+          "B": "必须大力引进世界各地的优秀文化",
+          "C": "要有选择地吸收各地文化",
+          "D": "要保护本国文化排斥外国文化"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "3884b85c20515e91919e54f9b94c706d",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待外来文化；中华文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10372066",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "从2007年秋季开始，教育部创编的《第一套全国中小学校园集体舞》在全国中小学全 面推广。听到这个消息后，芳芳说：“男女生手拉手一起跳舞，没有任何益处。”对芳芳的这种说法评价正确的是( )",
+      "passage": "【题干原文】\n从2007年秋季开始，教育部创编的《第一套全国中小学校园集体舞》在全国中小学全 面推广。听到这个消息后，芳芳说：“男女生手拉手一起跳舞，没有任何益处。”对芳芳的这种说法评价正确的是( )\n\n【考点】男女同学交往\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷 · 2012 · 题庄题号 10372066",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确的，男女生交往必定会导致早恋",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "正确的，男女生交往会分散学习精力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "错误的，与异性交往不必有任何分寸",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "错误的，跳集体舞有益于身心健康",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7a267da4b81251d33feea938f776b85a",
+      "raw": {
+        "id": 10372066,
+        "title_html": "从2007年秋季开始，教育部创编的《第一套全国中小学校园集体舞》在全国中小学全 面推广。听到这个消息后，芳芳说：“男女生手拉手一起跳舞，没有任何益处。”对芳芳的这种说法评价正确的是(  )",
+        "options_html": {
+          "A": "正确的，男女生交往必定会导致早恋",
+          "B": "正确的，男女生交往会分散学习精力",
+          "C": "错误的，与异性交往不必有任何分寸",
+          "D": "错误的，跳集体舞有益于身心健康"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "7a267da4b81251d33feea938f776b85a",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10372087",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“千人同心，则得千人力；万人异心，则无一人之用。”这句话说明的道理是( )\n①集体需要它的成员之间的团结与合作\n②集体与个人是对立的\n③要增强集体的凝聚力\n④只有每个成员共同努力，集体的力量才能变得无穷大",
+      "passage": "【题干原文】\n“千人同心，则得千人力；万人异心，则无一人之用。”这句话说明的道理是( )\n①集体需要它的成员之间的团结与合作\n②集体与个人是对立的\n③要增强集体的凝聚力\n④只有每个成员共同努力，集体的力量才能变得无穷大\n\n【考点】合作和团队精神、善于团结\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷 · 2012 · 题庄题号 10372087",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "11cc15be7e9de4aa2cf531f2b2f42c68",
+      "raw": {
+        "id": 10372087,
+        "title_html": "“千人同心，则得千人力；万人异心，则无一人之用。”这句话说明的道理是(    )<br>①集体需要它的成员之间的团结与合作<br>②集体与个人是对立的<br>③要增强集体的凝聚力<br>④只有每个成员共同努力，集体的力量才能变得无穷大",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "11cc15be7e9de4aa2cf531f2b2f42c68",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "合作和团队精神；善于团结",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10372134",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "对中学生而言，异性同学的正常交往有利于( )\n①学习进步，优势互补，提高学习效率\n②克服学习、生活中的一些困难\n③个性的全面发展，使情感体验更为丰富\n④性格趋向，和异性融洽相处",
+      "passage": "【题干原文】\n对中学生而言，异性同学的正常交往有利于( )\n①学习进步，优势互补，提高学习效率\n②克服学习、生活中的一些困难\n③个性的全面发展，使情感体验更为丰富\n④性格趋向，和异性融洽相处\n\n【考点】男女同学交往\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷 · 2012 · 题庄题号 10372134",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f7176677f871ed2385ac2a42100e92f1",
+      "raw": {
+        "id": 10372134,
+        "title_html": "对中学生而言，异性同学的正常交往有利于(    )<br>①学习进步，优势互补，提高学习效率<br>②克服学习、生活中的一些困难<br>③个性的全面发展，使情感体验更为丰富<br>④性格趋向，和异性融洽相处",
+        "options_html": {
+          "A": "①②",
+          "B": "①③",
+          "C": "②③",
+          "D": "②④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "f7176677f871ed2385ac2a42100e92f1",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第二次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
         "year": 2012
       }
     }

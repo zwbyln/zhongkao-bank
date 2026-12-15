@@ -2,39 +2,18 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2827304,
+      "id": 2828363,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Sam enjoys ___ stamps．And now he has 226of them．（ ）",
-      "answer": "C",
-      "analysis": "【分析】Sam喜欢收集邮票．并且现在他有226张邮票了．"
-    },
-    {
-      "id": 2827475,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "In western countries，respecting women is a tradition．Gentlemen always follow the rule，“Lady first”．But if they need to show care and protection for the woman，th",
-      "answer": "A",
-      "analysis": "【分析】在西方国家，尊重女性是一种传统．绅士们总是遵循规则，“女士优先”，但是如果他们需要展示对女士的关心和保护，他们将会优先．哪一个情况不符合西方风俗？"
-    },
-    {
-      "id": 2827532,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "I’d like to go with you．______I have many other things to do．（ ）",
+      "title": "-______ are those vegetables？\n-Two yuan a kilo．（ ）",
       "answer": "B",
-      "analysis": "【分析】我很愿意跟你一起去．但是我还有很多另外的事情要做．"
+      "analysis": "【分析】--那些蔬菜多少钱？\n--每公斤两元．"
     },
     {
-      "id": 2827718,
+      "id": 2828590,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "--____ do you play chess？\n--I play at least twice a week．（ ）",
-      "answer": "B",
-      "analysis": "【分析】--你多久下一次棋？\n--我每周至少下两次．"
-    },
-    {
-      "id": 2827828,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "---They prefer to walk to the shop rather than_______ in their cars．（ ）",
+      "title": "-Are you going to buy a new camera？\n-Yes．But there are so many cameras that I can’t decide______________．（ ）",
       "answer": "C",
-      "analysis": "【分析】比起乘小汽车他们更喜欢走着去商店．"
+      "analysis": "【分析】--你打算买一部新照相机吗？\n--是的．但是有那么多照相机以致我不能决定该买哪一个．"
     }
   ]
 }

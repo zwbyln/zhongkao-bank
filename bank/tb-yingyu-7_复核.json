@@ -2,24 +2,24 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 6385806,
+      "id": 6413203,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "His father is ________ English teacher in Liuzhou.\nA. a B. an C. the",
+      "title": "8:45 in English is ________.\nA. a quarter past eight\nB. a quarter to nine\nC. eight fifteen",
       "answer": "B",
       "analysis": ""
     },
     {
-      "id": 6385858,
+      "id": 6418237,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "My mother buys _________ for me on my birthday .\nA. a pairs of jeans B. a pair of jeans C. a pair of jean",
-      "answer": "B",
-      "analysis": ""
-    },
-    {
-      "id": 6386171,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "She is an ______ girl.\nA. USA B. nice C. American",
+      "title": "There is ________“o” and ________“u” in the word “you”.\nA. an; an B. a; a C. an; a",
       "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 6418259,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "There _________some sheep and a horse in the picture.\nA. are B. is C. has",
+      "answer": "A",
       "analysis": ""
     }
   ]

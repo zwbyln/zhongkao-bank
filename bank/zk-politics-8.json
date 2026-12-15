@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-14T09:29:44.580688+00:00",
+  "generatedAt": "2026-12-15T15:23:40.489763+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 40,
-    "skipped": 0,
-    "thisRun": 10,
-    "added": 10
+    "usable": 48,
+    "skipped": 2,
+    "thisRun": 8,
+    "added": 8
   },
   "items": [
     {
@@ -3077,6 +3077,622 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "亲子关系及矛盾",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10384936",
+      "source": "题庄真题 · 2011—2012学年江西省景德镇市八年级上学期期末质量检测思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“皇帝和鞋匠的灵魂都是用同样的模型铸造的。”法国思想家蒙田的这句话揭示了（ ）\n①人与人在人格和法律地位上是平等的\n②人的生命具有独特性\n③应该平等待人，尊重他人\n④宽容是一种美德",
+      "passage": "【题干原文】\n“皇帝和鞋匠的灵魂都是用同样的模型铸造的。”法国思想家蒙田的这句话揭示了（ ）\n①人与人在人格和法律地位上是平等的\n②人的生命具有独特性\n③应该平等待人，尊重他人\n④宽容是一种美德\n\n【考点】人生而平等\n【出处】2011—2012学年江西省景德镇市八年级上学期期末质量检测思想品德试卷 · 2011 · 题庄题号 10384936",
+      "options": [
+        {
+          "key": "A",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "0d9b7f50046e4ea304376871147bb72b",
+      "raw": {
+        "id": 10384936,
+        "title_html": "“皇帝和鞋匠的灵魂都是用同样的模型铸造的。”法国思想家蒙田的这句话揭示了（  ）<br>①人与人在人格和法律地位上是平等的  <br>②人的生命具有独特性 <br>③应该平等待人，尊重他人            <br>④宽容是一种美德",
+        "options_html": {
+          "A": "②④",
+          "B": "①③",
+          "C": "①④",
+          "D": "③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "0d9b7f50046e4ea304376871147bb72b",
+        "source": "2011—2012学年江西省景德镇市八年级上学期期末质量检测思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10388484",
+      "source": "题庄真题 · 2012届福建省大田县第四中学八年级上学期《第三单元》单元测试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2007年3月14日中国新闻网报道，中国将在美国休斯敦大学建立孔子学院。目前，中国已在全世界建立了30多个孔子学院。建立孔子学院( )\n①有利于弘扬中华文化\n②不利于保护传统文化\n③有利于国际文化交流与合作\n④可以使世界更好地了解中国",
+      "passage": "【题干原文】\n2007年3月14日中国新闻网报道，中国将在美国休斯敦大学建立孔子学院。目前，中国已在全世界建立了30多个孔子学院。建立孔子学院( )\n①有利于弘扬中华文化\n②不利于保护传统文化\n③有利于国际文化交流与合作\n④可以使世界更好地了解中国\n\n【考点】世界文化的多样性和丰富性、做友好往来的使者、中华文化、发展文化产业，建设文化强国\n【出处】2012届福建省大田县第四中学八年级上学期《第三单元》单元测试政治试卷 · 2012 · 题庄题号 10388484",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4246c79e55e364ff3163fbb460a80e40",
+      "raw": {
+        "id": 10388484,
+        "title_html": "2007年3月14日中国新闻网报道，中国将在美国休斯敦大学建立孔子学院。目前，中国已在全世界建立了30多个孔子学院。建立孔子学院(    )<br>①有利于弘扬中华文化   <br>②不利于保护传统文化<br>③有利于国际文化交流与合作   <br>④可以使世界更好地了解中国",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "③④",
+          "D": "①②③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4246c79e55e364ff3163fbb460a80e40",
+        "source": "2012届福建省大田县第四中学八年级上学期《第三单元》单元测试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "世界文化的多样性和丰富性；做友好往来的使者；中华文化；发展文化产业，建设文化强国",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10388514",
+      "source": "题庄真题 · 2012届福建省大田县第四中学八年级上学期《第三单元》单元测试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2007年4月15 9《人民日报》载文指出，奥林匹克精神是西方文明的一个缩影，而我们中国文化是东方文明的典型代表之一。这两者都有自己的优势与缺憾，两种文化都能学习对方的优点和长处，共同为中国和世界文明的健康发展做出贡献。这告诉我们( )\n①要善于虚心学习其他文化的优点长处\n②要宣传、弘扬我们的民族文化\n③要消除不同民族文化的差异\n④要搭起文化交流的桥梁",
+      "passage": "【题干原文】\n2007年4月15 9《人民日报》载文指出，奥林匹克精神是西方文明的一个缩影，而我们中国文化是东方文明的典型代表之一。这两者都有自己的优势与缺憾，两种文化都能学习对方的优点和长处，共同为中国和世界文明的健康发展做出贡献。这告诉我们( )\n①要善于虚心学习其他文化的优点长处\n②要宣传、弘扬我们的民族文化\n③要消除不同民族文化的差异\n④要搭起文化交流的桥梁\n\n【考点】正确对待外来文化、民族文化\n【出处】2012届福建省大田县第四中学八年级上学期《第三单元》单元测试政治试卷 · 2012 · 题庄题号 10388514",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b1af62c12db3524fe82c97714adfcecd",
+      "raw": {
+        "id": 10388514,
+        "title_html": "2007年4月15 9《人民日报》载文指出，奥林匹克精神是西方文明的一个缩影，而我们中国文化是东方文明的典型代表之一。这两者都有自己的优势与缺憾，两种文化都能学习对方的优点和长处，共同为中国和世界文明的健康发展做出贡献。这告诉我们(     )<br>①要善于虚心学习其他文化的优点长处   <br>②要宣传、弘扬我们的民族文化<br>③要消除不同民族文化的差异   <br>④要搭起文化交流的桥梁",
+        "options_html": {
+          "A": "①②④",
+          "B": "①②③④",
+          "C": "①②③",
+          "D": "②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "b1af62c12db3524fe82c97714adfcecd",
+        "source": "2012届福建省大田县第四中学八年级上学期《第三单元》单元测试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待外来文化；民族文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10389908",
+      "source": "题庄真题 · 2011-2012学年辽宁省鞍山市八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "我们与父母的冲突,往往基于父母对我们的高期待、严要求。这种“严”反映出父母",
+      "passage": "【题干原文】\n我们与父母的冲突,往往基于父母对我们的高期待、严要求。这种“严”反映出父母\n\n【考点】亲子关系及矛盾\n【出处】2011-2012学年辽宁省鞍山市八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10389908",
+      "options": [
+        {
+          "key": "A",
+          "text": "对我们的爱",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "独断专行",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "不理解我们",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "跟不上时代",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5f80b67d4c6bcb9e47f17909dbecf4f5",
+      "raw": {
+        "id": 10389908,
+        "title_html": "我们与父母的冲突,往往基于父母对我们的高期待、严要求。这种“严”反映出父母",
+        "options_html": {
+          "A": "对我们的爱",
+          "B": "独断专行",
+          "C": "不理解我们",
+          "D": "跟不上时代"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "5f80b67d4c6bcb9e47f17909dbecf4f5",
+        "source": "2011-2012学年辽宁省鞍山市八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10389946",
+      "source": "题庄真题 · 2011-2012学年辽宁省鞍山市八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "对待外来文化，下列做法正确的是",
+      "passage": "【题干原文】\n对待外来文化，下列做法正确的是\n\n【考点】正确对待外来文化\n【出处】2011-2012学年辽宁省鞍山市八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10389946",
+      "options": [
+        {
+          "key": "A",
+          "text": "照搬照抄",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "坚决排斥",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "取其精华，弃其糟粕",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "任其发展",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "76a309e011c90303a7f0344d5e510021",
+      "raw": {
+        "id": 10389946,
+        "title_html": "对待外来文化，下列做法正确的是",
+        "options_html": {
+          "A": "照搬照抄",
+          "B": "坚决排斥",
+          "C": "取其精华，弃其糟粕",
+          "D": "任其发展"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "76a309e011c90303a7f0344d5e510021",
+        "source": "2011-2012学年辽宁省鞍山市八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待外来文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10390448",
+      "source": "题庄真题 · 2011-2012年山东省滨州市邹平县实验中学初二期中测试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在学校里，同学们一起交流学习经验、探讨问题……这是（ ）的表现。",
+      "passage": "【题干原文】\n在学校里，同学们一起交流学习经验、探讨问题……这是（ ）的表现。\n\n【考点】交友的益处 学会交往\n【出处】2011-2012年山东省滨州市邹平县实验中学初二期中测试思想品德试卷 · 2012 · 题庄题号 10390448",
+      "options": [
+        {
+          "key": "A",
+          "text": "谦让",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "分享",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "助人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "热情",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "003191d552dbcc4ec07c55fb0cbff22b",
+      "raw": {
+        "id": 10390448,
+        "title_html": "在学校里，同学们一起交流学习经验、探讨问题……这是（  ）的表现。",
+        "options_html": {
+          "A": "谦让",
+          "B": "分享",
+          "C": "助人",
+          "D": "热情"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "003191d552dbcc4ec07c55fb0cbff22b",
+        "source": "2011-2012年山东省滨州市邹平县实验中学初二期中测试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10390823",
+      "source": "题庄真题 · 2011-2012学年重庆市重庆一中八年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2011年8月20日晚，“7.23”甬温线特别重大铁路交通事故善后工作组再次重申，对此次事故中遇难中的所有中外游客，将依据《中华人民共和国涉外民事关系法律使用法》、《中华人民共和国侵权责任法》等法律规定，实行同一赔偿救助标准。这说明（ ）\n①平等是法律赋予每个人的权利\n②人生而平等，这种平等应该得到充分尊重\n③我国已经实现了各个阶层完全平等\n④平等待人要求我们尊重不同国家和民族的风俗习惯",
+      "passage": "【题干原文】\n2011年8月20日晚，“7.23”甬温线特别重大铁路交通事故善后工作组再次重申，对此次事故中遇难中的所有中外游客，将依据《中华人民共和国涉外民事关系法律使用法》、《中华人民共和国侵权责任法》等法律规定，实行同一赔偿救助标准。这说明（ ）\n①平等是法律赋予每个人的权利\n②人生而平等，这种平等应该得到充分尊重\n③我国已经实现了各个阶层完全平等\n④平等待人要求我们尊重不同国家和民族的风俗习惯\n\n【考点】人生而平等\n【出处】2011-2012学年重庆市重庆一中八年级上学期期末考试政治试卷 · 2012 · 题庄题号 10390823",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "cb77dac733b69d089d14f8f70309fcee",
+      "raw": {
+        "id": 10390823,
+        "title_html": "2011年8月20日晚，“7.23”甬温线特别重大铁路交通事故善后工作组再次重申，对此次事故中遇难中的所有中外游客，将依据《中华人民共和国涉外民事关系法律使用法》、《中华人民共和国侵权责任法》等法律规定，实行同一赔偿救助标准。这说明（   ）<br>①平等是法律赋予每个人的权利<br>②人生而平等，这种平等应该得到充分尊重<br>③我国已经实现了各个阶层完全平等<br>④平等待人要求我们尊重不同国家和民族的风俗习惯",
+        "options_html": {
+          "A": "①②",
+          "B": "②④",
+          "C": "②③",
+          "D": "③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "cb77dac733b69d089d14f8f70309fcee",
+        "source": "2011-2012学年重庆市重庆一中八年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10391862",
+      "source": "题庄真题 · 2012学年辽宁省大石桥市水源二中八年级下学期阶段性测试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列行为中属于正确行使公民权利的是（ ）\n①小东拒绝父亲让他辍学卖菜的要求，坚持回校学习\n②小明打电话向关部门举报学校附近有一个黑网吧\n③受同学欺负的小刘找自己的哥哥教训那个同学\n④小梅督促做生意的爸爸及时交足税款",
+      "passage": "【题干原文】\n下列行为中属于正确行使公民权利的是（ ）\n①小东拒绝父亲让他辍学卖菜的要求，坚持回校学习\n②小明打电话向关部门举报学校附近有一个黑网吧\n③受同学欺负的小刘找自己的哥哥教训那个同学\n④小梅督促做生意的爸爸及时交足税款\n\n【考点】正确对待权利和行使权利\n【出处】2012学年辽宁省大石桥市水源二中八年级下学期阶段性测试思想品德试卷 · 2012 · 题庄题号 10391862",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "389a023678f09343dc1c8f625eeee610",
+      "raw": {
+        "id": 10391862,
+        "title_html": "下列行为中属于正确行使公民权利的是（      ）<br>①小东拒绝父亲让他辍学卖菜的要求，坚持回校学习<br>②小明打电话向关部门举报学校附近有一个黑网吧<br>③受同学欺负的小刘找自己的哥哥教训那个同学<br>④小梅督促做生意的爸爸及时交足税款",
+        "options_html": {
+          "A": "①②",
+          "B": "③④",
+          "C": "①②③",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "389a023678f09343dc1c8f625eeee610",
+        "source": "2012学年辽宁省大石桥市水源二中八年级下学期阶段性测试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待权利和行使权利",
         "year": 2012
       }
     }
