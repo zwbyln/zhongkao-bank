@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-15T15:23:40.489763+00:00",
+  "generatedAt": "2026-12-16T09:29:40.594994+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 48,
-    "skipped": 2,
-    "thisRun": 8,
-    "added": 8
+    "usable": 57,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
   },
   "items": [
     {
@@ -3693,6 +3693,699 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "正确对待权利和行使权利",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10392357",
+      "source": "题庄真题 · 2012年山东省邹平县八年级下册期中测试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“枯藤老树昏鸦，小桥黑水人家，路旁钢厂吱哑，断肠人是大家。”这是某地老百姓的“诗歌”《说污染》。这首诗反映出当地存在的环境问题有\n①自然植被遭到破坏 ②大气污染严重 ③水污染严重 ④噪声污染严重",
+      "passage": "【题干原文】\n“枯藤老树昏鸦，小桥黑水人家，路旁钢厂吱哑，断肠人是大家。”这是某地老百姓的“诗歌”《说污染》。这首诗反映出当地存在的环境问题有\n①自然植被遭到破坏 ②大气污染严重 ③水污染严重 ④噪声污染严重\n\n【考点】环境国情、可持续发展\n【出处】2012年山东省邹平县八年级下册期中测试思想品德试卷 · 2012 · 题庄题号 10392357",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9a6b08f68e570e555738f363f313233a",
+      "raw": {
+        "id": 10392357,
+        "title_html": "“枯藤老树昏鸦，小桥黑水人家，路旁钢厂吱哑，断肠人是大家。”这是某地老百姓的“诗歌”《说污染》。这首诗反映出当地存在的环境问题有<br>①自然植被遭到破坏  ②大气污染严重   ③水污染严重  ④噪声污染严重",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "①③④",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "9a6b08f68e570e555738f363f313233a",
+        "source": "2012年山东省邹平县八年级下册期中测试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "环境国情；可持续发展",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10392431",
+      "source": "题庄真题 · 2012年山东省邹平县八年级下册期中测试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“车穿林道过，人自幽径行；森林绕碧水，青山映蓝天。”这是某市近几年的环保目标。要实现这一目标，就应该\n①增强人们的环保意识\n②禁止开发利用自然资源\n③完善环境保护机制\n④坚持可持续发展战略",
+      "passage": "【题干原文】\n“车穿林道过，人自幽径行；森林绕碧水，青山映蓝天。”这是某市近几年的环保目标。要实现这一目标，就应该\n①增强人们的环保意识\n②禁止开发利用自然资源\n③完善环境保护机制\n④坚持可持续发展战略\n\n【考点】节约资源保护环境、环境国情、可持续发展\n【出处】2012年山东省邹平县八年级下册期中测试思想品德试卷 · 2012 · 题庄题号 10392431",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "bd54b55c75a641eff81bf6e8ef41022e",
+      "raw": {
+        "id": 10392431,
+        "title_html": "“车穿林道过，人自幽径行；森林绕碧水，青山映蓝天。”这是某市近几年的环保目标。要实现这一目标，就应该<br>①增强人们的环保意识<br>②禁止开发利用自然资源<br>③完善环境保护机制<br>④坚持可持续发展战略",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "bd54b55c75a641eff81bf6e8ef41022e",
+        "source": "2012年山东省邹平县八年级下册期中测试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "节约资源保护环境；环境国情；可持续发展",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10392533",
+      "source": "题庄真题 · 2012年山东省邹平县八年级下册期中测试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“杂交水稻之父”袁隆平的杂交水稻自20世纪70年代推广至今，累计增产5亿多吨，创造经济价值5亿多元，这表明。\n①科学技术是第一生产力\n②科技进步能有力地推动经济发展\n③我国的农业生产力水平已居世界第一\n④农业增产和农民增收离不开科技进步",
+      "passage": "【题干原文】\n“杂交水稻之父”袁隆平的杂交水稻自20世纪70年代推广至今，累计增产5亿多吨，创造经济价值5亿多元，这表明。\n①科学技术是第一生产力\n②科技进步能有力地推动经济发展\n③我国的农业生产力水平已居世界第一\n④农业增产和农民增收离不开科技进步\n\n【考点】科技是第一生产力、加强我国的科技创新能力\n【出处】2012年山东省邹平县八年级下册期中测试思想品德试卷 · 2012 · 题庄题号 10392533",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f01a28cc83bb26dd9edee65014351499",
+      "raw": {
+        "id": 10392533,
+        "title_html": "“杂交水稻之父”袁隆平的杂交水稻自20世纪70年代推广至今，累计增产5亿多吨，创造经济价值5亿多元，这表明。<br>①科学技术是第一生产力<br>②科技进步能有力地推动经济发展<br>③我国的农业生产力水平已居世界第一<br>④农业增产和农民增收离不开科技进步",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "f01a28cc83bb26dd9edee65014351499",
+        "source": "2012年山东省邹平县八年级下册期中测试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "科技是第一生产力；加强我国的科技创新能力",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10394700",
+      "source": "题庄真题 · 2011-2012学年江苏盐城第一初中教育集团八年级第一学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列关于行为与后果的关系说法正确的有\n①某种后果一定是由某些行为引起的\n②行为和后果具有一致性，有行为就会有后果\n③人们出于不同的考虑，会做出各种各样的行为\n④一种行为可能会产生多种不同的后果",
+      "passage": "【题干原文】\n下列关于行为与后果的关系说法正确的有\n①某种后果一定是由某些行为引起的\n②行为和后果具有一致性，有行为就会有后果\n③人们出于不同的考虑，会做出各种各样的行为\n④一种行为可能会产生多种不同的后果\n\n【考点】责任的含义、来源、意义\n【出处】2011-2012学年江苏盐城第一初中教育集团八年级第一学期期末考试政治试卷 · 2012 · 题庄题号 10394700",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "bff227310170f4e7966dd72a4f9b2212",
+      "raw": {
+        "id": 10394700,
+        "title_html": "下列关于行为与后果的关系说法正确的有<br>①某种后果一定是由某些行为引起的<br>②行为和后果具有一致性，有行为就会有后果<br>③人们出于不同的考虑，会做出各种各样的行为<br>④一种行为可能会产生多种不同的后果",
+        "options_html": {
+          "A": "①②③④",
+          "B": "①②④",
+          "C": "①③④",
+          "D": "①②③"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "bff227310170f4e7966dd72a4f9b2212",
+        "source": "2011-2012学年江苏盐城第一初中教育集团八年级第一学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "责任的含义、来源、意义",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10394764",
+      "source": "题庄真题 · 2011-2012学年江苏盐城第一初中教育集团八年级第一学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在某网络组织的成人标准网络票选活动中，“责任”一词的选票高居榜首，成为入选成人标准的首个关键词。这表明",
+      "passage": "【题干原文】\n在某网络组织的成人标准网络票选活动中，“责任”一词的选票高居榜首，成为入选成人标准的首个关键词。这表明\n\n【考点】责任的含义、来源、意义\n【出处】2011-2012学年江苏盐城第一初中教育集团八年级第一学期期末考试政治试卷 · 2012 · 题庄题号 10394764",
+      "options": [
+        {
+          "key": "A",
+          "text": "责任就是无私奉献",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "责任产生于社会关系中的相互承诺",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "承担责任就要不言代价",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "承担责任是走向成熟的重要标志",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "65bc15c478b09a86fd48865403cb3b2f",
+      "raw": {
+        "id": 10394764,
+        "title_html": "在某网络组织的成人标准网络票选活动中，“责任”一词的选票高居榜首，成为入选成人标准的首个关键词。这表明",
+        "options_html": {
+          "A": "责任就是无私奉献",
+          "B": "责任产生于社会关系中的相互承诺",
+          "C": "承担责任就要不言代价",
+          "D": "承担责任是走向成熟的重要标志"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "65bc15c478b09a86fd48865403cb3b2f",
+        "source": "2011-2012学年江苏盐城第一初中教育集团八年级第一学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "责任的含义、来源、意义",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10400119",
+      "source": "题庄真题 · 2011-2012学年福建仙游郊尾沙溪中学八年级下学期期中测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "张某明知在商店购买了劣质商品，也没有去索赔。这说明：\n①张某的法制意识淡薄\n②权利是可以放弃的\n③公民履行义务的意识不强\n④权利的实现不能脱离社会而存在",
+      "passage": "【题干原文】\n张某明知在商店购买了劣质商品，也没有去索赔。这说明：\n①张某的法制意识淡薄\n②权利是可以放弃的\n③公民履行义务的意识不强\n④权利的实现不能脱离社会而存在\n\n【考点】用法、正确对待权利和行使权利\n【出处】2011-2012学年福建仙游郊尾沙溪中学八年级下学期期中测试政治试卷（带解析） · 2012 · 题庄题号 10400119",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "356fbf77e1fe9b6b35668a87520280f1",
+      "raw": {
+        "id": 10400119,
+        "title_html": "张某明知在商店购买了劣质商品，也没有去索赔。这说明：<br>①张某的法制意识淡薄             <br>②权利是可以放弃的       <br>③公民履行义务的意识不强         <br>④权利的实现不能脱离社会而存在",
+        "options_html": {
+          "A": "①③",
+          "B": "②④",
+          "C": "①②",
+          "D": "③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "356fbf77e1fe9b6b35668a87520280f1",
+        "source": "2011-2012学年福建仙游郊尾沙溪中学八年级下学期期中测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "用法；正确对待权利和行使权利",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10400229",
+      "source": "题庄真题 · 2011-2012学年福建仙游郊尾沙溪中学八年级下学期期中测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "如今校园里，加入“手机一族”的中学生日益增多。但有的同学却在上课时间用手机玩游戏、发短信，影响了正常的课堂教学秩序，受到了老师的批评，这说明，公民在行使权利时（ ）\n①要自觉履行公民义务，做到权利和义务的统一\n②必须采用合法的方式，不得损害国家、社会、集体的利益和其他公民的合法权利和自由\n③要放弃通信权利，履行受教育的义务\n④要在法律许可的范围内，不得侵害他人和公共利益",
+      "passage": "【题干原文】\n如今校园里，加入“手机一族”的中学生日益增多。但有的同学却在上课时间用手机玩游戏、发短信，影响了正常的课堂教学秩序，受到了老师的批评，这说明，公民在行使权利时（ ）\n①要自觉履行公民义务，做到权利和义务的统一\n②必须采用合法的方式，不得损害国家、社会、集体的利益和其他公民的合法权利和自由\n③要放弃通信权利，履行受教育的义务\n④要在法律许可的范围内，不得侵害他人和公共利益\n\n【考点】正确对待权利和行使权利\n【出处】2011-2012学年福建仙游郊尾沙溪中学八年级下学期期中测试政治试卷（带解析） · 2012 · 题庄题号 10400229",
+      "options": [
+        {
+          "key": "A",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f5e930221fa9d7c57779fda42689228e",
+      "raw": {
+        "id": 10400229,
+        "title_html": "如今校园里，加入“手机一族”的中学生日益增多。但有的同学却在上课时间用手机玩游戏、发短信，影响了正常的课堂教学秩序，受到了老师的批评，这说明，公民在行使权利时（   ）<br>①要自觉履行公民义务，做到权利和义务的统一<br>②必须采用合法的方式，不得损害国家、社会、集体的利益和其他公民的合法权利和自由<br>③要放弃通信权利，履行受教育的义务<br>④要在法律许可的范围内，不得侵害他人和公共利益",
+        "options_html": {
+          "A": "②③④",
+          "B": "①②④",
+          "C": "①③④",
+          "D": "①②③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "f5e930221fa9d7c57779fda42689228e",
+        "source": "2011-2012学年福建仙游郊尾沙溪中学八年级下学期期中测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待权利和行使权利",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10400539",
+      "source": "题庄真题 · 2011-2012学年江苏启东东海中学初二下学期期中调研测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "违法行为是指（ ）\n①不履行法律规定义务的行为\n②所有违反道德的行为\n③违反刑法并应受刑罚处罚的行为\n④作出法律所禁止的行为",
+      "passage": "【题干原文】\n违法行为是指（ ）\n①不履行法律规定义务的行为\n②所有违反道德的行为\n③违反刑法并应受刑罚处罚的行为\n④作出法律所禁止的行为\n\n【考点】违法行为的含义及类型\n【出处】2011-2012学年江苏启东东海中学初二下学期期中调研测试政治试卷（带解析） · 2012 · 题庄题号 10400539",
+      "options": [
+        {
+          "key": "A",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "cb4792ff6ae7d69fcc80691b41183de6",
+      "raw": {
+        "id": 10400539,
+        "title_html": "违法行为是指（    ）<br>①不履行法律规定义务的行为     <br>②所有违反道德的行为<br>③违反刑法并应受刑罚处罚的行为 <br>④作出法律所禁止的行为",
+        "options_html": {
+          "A": "②④",
+          "B": "①③④",
+          "C": "①④",
+          "D": "①②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "cb4792ff6ae7d69fcc80691b41183de6",
+        "source": "2011-2012学年江苏启东东海中学初二下学期期中调研测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "违法行为的含义及类型",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10401651",
+      "source": "题庄真题 · 2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "（3分）卫生部新修订的《公共场所卫生管理条例实施细则》于2011年5月1日起实施，“室内公共场所禁止吸烟”等新规定正式生效。李健是一个既懂事理又有自制力的孩子，为了劝烟瘾很大的爸爸戒烟，他会采取的做法是（ ）",
+      "passage": "【题干原文】\n（3分）卫生部新修订的《公共场所卫生管理条例实施细则》于2011年5月1日起实施，“室内公共场所禁止吸烟”等新规定正式生效。李健是一个既懂事理又有自制力的孩子，为了劝烟瘾很大的爸爸戒烟，他会采取的做法是（ ）\n\n【考点】亲子关系及矛盾\n【出处】2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10401651",
+      "options": [
+        {
+          "key": "A",
+          "text": "劝爸爸去人群较少的地方吸烟",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "告诉爸爸吸烟的危害和禁烟规定",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "用自己的零花钱买好烟送给爸爸",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "偷偷把爸爸的香烟送给邻居的叔叔",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 3,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "bae80e358f40dbc4ffa1688042a960e6",
+      "raw": {
+        "id": 10401651,
+        "title_html": "（3分）卫生部新修订的《公共场所卫生管理条例实施细则》于2011年5月1日起实施，“室内公共场所禁止吸烟”等新规定正式生效。李健是一个既懂事理又有自制力的孩子，为了劝烟瘾很大的爸爸戒烟，他会采取的做法是（    ）",
+        "options_html": {
+          "A": "劝爸爸去人群较少的地方吸烟",
+          "B": "告诉爸爸吸烟的危害和禁烟规定",
+          "C": "用自己的零花钱买好烟送给爸爸",
+          "D": "偷偷把爸爸的香烟送给邻居的叔叔"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "bae80e358f40dbc4ffa1688042a960e6",
+        "source": "2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
         "year": 2012
       }
     }

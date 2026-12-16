@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-15T15:23:34.614083+00:00",
+  "generatedAt": "2026-12-16T09:29:31.603345+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 45,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 55,
+    "skipped": 0,
+    "thisRun": 10,
+    "added": 10
   },
   "items": [
     {
@@ -3472,6 +3472,776 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10372235",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "以下对克服闭锁心理不利的是（ ）",
+      "passage": "【题干原文】\n以下对克服闭锁心理不利的是（ ）\n\n【考点】闭锁心理\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷 · 2012 · 题庄题号 10372235",
+      "options": [
+        {
+          "key": "A",
+          "text": "袒露自己真实思想",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "献出自己的信任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "与人交往小心谨慎",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "主动热情地与人交往",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4607bad68e0e8e56434235c74e8c7094",
+      "raw": {
+        "id": 10372235,
+        "title_html": "以下对克服闭锁心理不利的是（   ）",
+        "options_html": {
+          "A": "袒露自己真实思想",
+          "B": "献出自己的信任",
+          "C": "与人交往小心谨慎",
+          "D": "主动热情地与人交往"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "4607bad68e0e8e56434235c74e8c7094",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "闭锁心理",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10372277",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "你认为下面那些方式可以帮助七年级的同学尽快适应中学新的环境（ ）\n①主动帮助值日打扫卫生，清理教室\n②一个人到网吧打打游戏，找网友聊聊天\n③勇敢地向同学，老师介绍自己\n④积极参加班集体组织的活动",
+      "passage": "【题干原文】\n你认为下面那些方式可以帮助七年级的同学尽快适应中学新的环境（ ）\n①主动帮助值日打扫卫生，清理教室\n②一个人到网吧打打游戏，找网友聊聊天\n③勇敢地向同学，老师介绍自己\n④积极参加班集体组织的活动\n\n【考点】创建新集体\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷 · 2012 · 题庄题号 10372277",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "50027aeee98e68d518641ffd8790f804",
+      "raw": {
+        "id": 10372277,
+        "title_html": "你认为下面那些方式可以帮助七年级的同学尽快适应中学新的环境（   ）<br>①主动帮助值日打扫卫生，清理教室<br>②一个人到网吧打打游戏，找网友聊聊天<br>③勇敢地向同学，老师介绍自己<br>④积极参加班集体组织的活动",
+        "options_html": {
+          "A": "①②",
+          "B": "①②③",
+          "C": "②④",
+          "D": "①③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "50027aeee98e68d518641ffd8790f804",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "创建新集体",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10372321",
+      "source": "题庄真题 · 2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列属于与同学不友好相处的方式是（ ）",
+      "passage": "【题干原文】\n下列属于与同学不友好相处的方式是（ ）\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷 · 2012 · 题庄题号 10372321",
+      "options": [
+        {
+          "key": "A",
+          "text": "双方互相信任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "尊重朋友的意愿",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "在朋友有需要时，自愿自觉提出帮助",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "对朋友能坦率地敞开自己的感情，但不愿意朋友与他人交往",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f5980aa9f7bcfd554f33daa8c0fe7fc2",
+      "raw": {
+        "id": 10372321,
+        "title_html": "下列属于与同学不友好相处的方式是（   ）",
+        "options_html": {
+          "A": "双方互相信任",
+          "B": "尊重朋友的意愿",
+          "C": "在朋友有需要时，自愿自觉提出帮助",
+          "D": "对朋友能坦率地敞开自己的感情，但不愿意朋友与他人交往"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "f5980aa9f7bcfd554f33daa8c0fe7fc2",
+        "source": "2011-2012学年江苏省淮安市平桥中学七年级上学期第一次阶段性检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10373824",
+      "source": "题庄真题 · 2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "成功人生的第一步，就是要认识自己。认识自己的方式很多，下列名言能体现认识自我的有",
+      "passage": "【题干原文】\n成功人生的第一步，就是要认识自己。认识自己的方式很多，下列名言能体现认识自我的有\n\n【考点】正确认识自己\n【出处】2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷 · 2012 · 题庄题号 10373824",
+      "options": [
+        {
+          "key": "A",
+          "text": "吾日三省吾身",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "小信成，则大信立",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "海内存知己，天涯若比邻",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "天下兴亡，匹夫有责",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f5a619aaf0e56bad26d73779bc509f19",
+      "raw": {
+        "id": 10373824,
+        "title_html": "成功人生的第一步，就是要认识自己。认识自己的方式很多，下列名言能体现认识自我的有",
+        "options_html": {
+          "A": "吾日三省吾身",
+          "B": "小信成，则大信立",
+          "C": "海内存知己，天涯若比邻",
+          "D": "天下兴亡，匹夫有责"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "f5a619aaf0e56bad26d73779bc509f19",
+        "source": "2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10373872",
+      "source": "题庄真题 · 2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列选项中，正确的认识是",
+      "passage": "【题干原文】\n下列选项中，正确的认识是\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷 · 2012 · 题庄题号 10373872",
+      "options": [
+        {
+          "key": "A",
+          "text": "自由人享有人格尊严权，而在押犯是不能享有人格尊严权的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "人们有权随意变更自己的姓名",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "人们无权使用自己的肖像获取报酬",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "人们有权在自己的名誉受到侵害时，依法追究侵权人的法律责任",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "24e7d21c6fe50599c82e52a601f37f89",
+      "raw": {
+        "id": 10373872,
+        "title_html": "下列选项中，正确的认识是",
+        "options_html": {
+          "A": "自由人享有人格尊严权，而在押犯是不能享有人格尊严权的",
+          "B": "人们有权随意变更自己的姓名",
+          "C": "人们无权使用自己的肖像获取报酬",
+          "D": "人们有权在自己的名誉受到侵害时，依法追究侵权人的法律责任"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "24e7d21c6fe50599c82e52a601f37f89",
+        "source": "2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10373885",
+      "source": "题庄真题 · 2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "公然辱骂他人，无中生有，捏造事实中伤他人等行为，侵犯了公民的",
+      "passage": "【题干原文】\n公然辱骂他人，无中生有，捏造事实中伤他人等行为，侵犯了公民的\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷 · 2012 · 题庄题号 10373885",
+      "options": [
+        {
+          "key": "A",
+          "text": "名誉权",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "姓名权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "荣誉权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "隐私权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "17463e6e3f836eed4bbfb1b3dac44110",
+      "raw": {
+        "id": 10373885,
+        "title_html": "公然辱骂他人，无中生有，捏造事实中伤他人等行为，侵犯了公民的",
+        "options_html": {
+          "A": "名誉权",
+          "B": "姓名权",
+          "C": "荣誉权",
+          "D": "隐私权"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "17463e6e3f836eed4bbfb1b3dac44110",
+        "source": "2012学年江苏省靖江市实验学校七年级第一学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374417",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "我市某校同学李明，为了保持良好心态，激发自己的潜能，录下了自己讲的一段话，“我感觉一天比一天好，我身体很健康，生活很愉快，学习很优秀。”他几乎每天都放给自己听。你认为他的做法（ ）",
+      "passage": "【题干原文】\n我市某校同学李明，为了保持良好心态，激发自己的潜能，录下了自己讲的一段话，“我感觉一天比一天好，我身体很健康，生活很愉快，学习很优秀。”他几乎每天都放给自己听。你认为他的做法（ ）\n\n【考点】发掘潜能的方法\n【出处】2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷 · 2012 · 题庄题号 10374417",
+      "options": [
+        {
+          "key": "A",
+          "text": "是在别人面前炫耀自己",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "是给自己积极的暗示",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "是对生活工作的盲目乐观，没有正确评价自己",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "是对自己好运的祈祷",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "8baf5a4f7b04c37f8979bfcb0885387e",
+      "raw": {
+        "id": 10374417,
+        "title_html": "我市某校同学李明，为了保持良好心态，激发自己的潜能，录下了自己讲的一段话，“我感觉一天比一天好，我身体很健康，生活很愉快，学习很优秀。”他几乎每天都放给自己听。你认为他的做法（　　）",
+        "options_html": {
+          "A": "是在别人面前炫耀自己",
+          "B": "是给自己积极的暗示",
+          "C": "是对生活工作的盲目乐观，没有正确评价自己",
+          "D": "是对自己好运的祈祷"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "8baf5a4f7b04c37f8979bfcb0885387e",
+        "source": "2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "发掘潜能的方法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374445",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“以铜为镜，可以正衣冠；以人为鉴，可以明得失。”这句古训体现的道理是（ ）",
+      "passage": "【题干原文】\n“以铜为镜，可以正衣冠；以人为鉴，可以明得失。”这句古训体现的道理是（ ）\n\n【考点】认识自我的途径\n【出处】2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷 · 2012 · 题庄题号 10374445",
+      "options": [
+        {
+          "key": "A",
+          "text": "要学会通过与他人比较和倾听他人评价来认识自己",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "要全面采纳他人的建议",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要善于悦纳自己,学会展示自己的优点",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "要在接受挑战中展示自我、发展自我",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "8c30823bc2bc574e6b90dd47d80e62c4",
+      "raw": {
+        "id": 10374445,
+        "title_html": "“以铜为镜，可以正衣冠；以人为鉴，可以明得失。”这句古训体现的道理是（  ）",
+        "options_html": {
+          "A": "要学会通过与他人比较和倾听他人评价来认识自己",
+          "B": "要全面采纳他人的建议",
+          "C": "要善于悦纳自己,学会展示自己的优点",
+          "D": "要在接受挑战中展示自我、发展自我"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "8c30823bc2bc574e6b90dd47d80e62c4",
+        "source": "2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "认识自我的途径",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374473",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "建立和发展友谊的前提是（ ）",
+      "passage": "【题干原文】\n建立和发展友谊的前提是（ ）\n\n【考点】人生而平等\n【出处】2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷 · 2012 · 题庄题号 10374473",
+      "options": [
+        {
+          "key": "A",
+          "text": "年龄相近",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "平等待人",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "坚持原则",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "性别一致",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "8a4d0c83927d5cbb83341ac769cdcc33",
+      "raw": {
+        "id": 10374473,
+        "title_html": "建立和发展友谊的前提是（    ）",
+        "options_html": {
+          "A": "年龄相近",
+          "B": "平等待人",
+          "C": "坚持原则",
+          "D": "性别一致"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "8a4d0c83927d5cbb83341ac769cdcc33",
+        "source": "2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374483",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一个缺少友情长期独处的人，往往会产生闭锁心理，以下理解正确的是（ ）\n①这种心理是成长过程中的正常心理反应\n②任其发展下去，会影响与同学、朋友的正常相处和交往\n③应该以积极开放心态与他人沟通和交往，才能清除这种心理\n④交友应慎重，所以就应该培养闭锁心理",
+      "passage": "【题干原文】\n一个缺少友情长期独处的人，往往会产生闭锁心理，以下理解正确的是（ ）\n①这种心理是成长过程中的正常心理反应\n②任其发展下去，会影响与同学、朋友的正常相处和交往\n③应该以积极开放心态与他人沟通和交往，才能清除这种心理\n④交友应慎重，所以就应该培养闭锁心理\n\n【考点】青春期心理变化和矛盾是正常现象、闭锁心理\n【出处】2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷 · 2012 · 题庄题号 10374483",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bf6fae69be54f657895b9e59ec6c9a5e",
+      "raw": {
+        "id": 10374483,
+        "title_html": "一个缺少友情长期独处的人，往往会产生闭锁心理，以下理解正确的是（　　）<br>①这种心理是成长过程中的正常心理反应<br>②任其发展下去，会影响与同学、朋友的正常相处和交往<br>③应该以积极开放心态与他人沟通和交往，才能清除这种心理<br>④交友应慎重，所以就应该培养闭锁心理",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "bf6fae69be54f657895b9e59ec6c9a5e",
+        "source": "2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "青春期心理变化和矛盾是正常现象；闭锁心理",
         "year": 2012
       }
     }

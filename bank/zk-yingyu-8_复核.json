@@ -2,143 +2,248 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 10590918,
+      "id": 10628856,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "What a room they own (拥有)!A．amazedB．brightlyC．amazingD．bright",
+      "title": "is important for all of us English loudly in the morning.A．It; to readB．That; to readC．It; readingD．That; reading",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 10628868,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "I didn’t know it was Sunday I got to school.A．becauseB．whenC．afterD．until",
       "answer": "D",
       "analysis": ""
     },
     {
-      "id": 10590994,
+      "id": 10628957,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "I have an _______ reading book. Are you _______ in it?A．interesting; interestingB．interesting; interested\nC．interested; interestingD．interested; interested",
+      "title": "How ______do you see a film? ---Three or four times a month. A．many timesB．oftenC．soonD．long",
       "answer": "B",
       "analysis": ""
     },
     {
-      "id": 10591213,
+      "id": 10628978,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "The coat is ______ expensive that she can't afford to buy it.\n\nA. such\nB. rather\nC. so",
-      "answer": "C",
-      "analysis": ""
-    },
-    {
-      "id": 10591408,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "They are going to have a picnic _______ next week.A．sometime B．some timeC．sometimesD．some times",
-      "answer": "A",
-      "analysis": ""
-    },
-    {
-      "id": 10591440,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "You eat _____ hot food. It’s bad for your body.\nA.too much B.too many C.much too",
-      "answer": "A",
-      "analysis": ""
-    },
-    {
-      "id": 10591469,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "You get a point _______ you answer a question correctly. Which is WRONG?A．every timeB．each timeC．wheneverD．while",
-      "answer": "D",
-      "analysis": ""
-    },
-    {
-      "id": 10593986,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "We have ________ vegetables, so we have to go and buy some this afternoon.A．run awayB．got out ofC．got overD．run out of",
-      "answer": "D",
-      "analysis": ""
-    },
-    {
-      "id": 10607533,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "There ___________ a football game on TV next Sunday.A．will haveB．is going to have\nC．is going to beD．Will",
-      "answer": "C",
-      "analysis": ""
-    },
-    {
-      "id": 10607794,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—What did Lucy say?\n—She said she _______ Hangzhou the next year.A．would visitB．will visitC．visitedD．is visiting",
-      "answer": "A",
-      "analysis": ""
-    },
-    {
-      "id": 10619579,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "It was a great day, ______ we did not enjoy it at the beginning.A．andB．butC．orD．then",
+      "title": "My father has worked there ___________.A．since five yearB．since 1990 C．for five years agoD．five years",
       "answer": "B",
       "analysis": ""
     },
     {
-      "id": 10620916,
+      "id": 10628989,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "Learn hard, or you _______ pass the exam.A．willB．don’tC．won’t D．can",
-      "answer": "C",
-      "analysis": ""
-    },
-    {
-      "id": 10624946,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "you the radio in English?A．How about; listening toB．Why not; listen\nC．Will; listenD．Why don’t; listen to",
+      "title": "--- I don’t the film named Reign of Assassins (剑雨) is very exciting.\n--- I don’t think it is, ____________. A．tooB．alsoC．as wellD．either",
       "answer": "D",
       "analysis": ""
     },
     {
-      "id": 10624982,
+      "id": 10629001,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "It’s important ________ the piano well. A．of him to playB．for him to play\nC．of him playingD．for him playing",
+      "title": "It ________________the job yesterday.A．took me two hours to finish.B．cost me two hours to finish\nC．spent me two hours finishing D．took me two hours finishing",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 10629030,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "--- ____homework is required for a middle school student every day ?\n---About two hours . A．How muchB．How manyC．How longD．How often",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 10629041,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "----Excuse me . Have you got an eraser ?\n----Sorry , I haven’t . Why __________you ask Mary ? A．doB．notC．don’tD．did",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 10629067,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "I saw him crossing the street. The sentence structure is _______.A．S+V+DOB．S+VC．S+V+PD．S+V+DO+OC",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 10629077,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Do you and your brother_________ each other?A．is likeB．be likeC．are likeD．look like",
       "answer": "B",
       "analysis": ""
     },
     {
-      "id": 10625027,
+      "id": 10629087,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—______are you staying there?\n—Just for two days. A．How longB．WhenC．How oftenD．How many",
+      "title": "_____ very important to have good eating habits.A．That’sB．It’sC．He’sD．This is",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 10629098,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "-_______ does she dance every day? - For one hour.A．How much B．How soonC．How manyD．How long",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 10629108,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "— do you like it? —It is fantastic.A．HowB．WhatC．WhereD．When",
       "answer": "A",
       "analysis": ""
     },
     {
-      "id": 10625071,
+      "id": 10629118,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "____ you go to Shanghai tomorrow? A．DoB．AreC．WillD．Shall",
+      "title": "—— do you eat vegetables?\n——Every day.A．How longB．How oftenC．How muchD．how far",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 10629131,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "How many ____ are there and _____ milk is there in the bottle?A．water how manyB．cup of water how much\nC．cups of water how muchD．cups of water how many",
       "answer": "C",
       "analysis": ""
     },
     {
-      "id": 10625120,
+      "id": 10629139,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—Oh, you have a headache and a cough. __________ have you been like this?\n— Two days.A．How longB．How oftenC．How oldD．How many",
+      "title": "_____speak more English in class?A．You shouldB．What about\nC．Why don’tD．Why not",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 10629148,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "_____ have you been swimming? For five years.A．How many timesB．How longC．How oftenD．How much",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440437,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "The underlined part in the word “ nature ”is pronounced as _____.\nA. /e / B. /ei/ C. /æ/ D /ai/",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440452,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "The underlined part in the word “waited ” is pronounced as________.A．/ Id/B．/ It /C．/d /D．/ t /",
       "answer": "A",
       "analysis": ""
     },
     {
-      "id": 10625189,
+      "id": 11440489,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "-----______ sport do you prefer, walking or running?\n-----I like walking better.\nA. Which B. How C. When",
-      "answer": "A",
+      "title": "A. total B. top C. notice",
+      "answer": "B",
       "analysis": ""
     },
     {
-      "id": 10625253,
+      "id": 11440510,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "--- Is Mr black really ill?\n---_________. He’s in hospital. A．I hope soB．No. he isn’tC．I’m afraid soD．He is OK",
+      "title": "单词辩音，选择划线部分读音不同的选项（共5小题，计5分）\n小题1:A．cleverB．relaxC．penguinD．never\n\n小题2:A．agreeB．taxiC．JapaneseD．camp\n\n小题3:A．poolB．cookC．lookD．book\n\n小题4:A．thiefB．withC．throughD．t",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440526,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "The underline part in the word “heroes” is pronounced as ____.A．/Iz /B．/z/C．/Is/D．/s/",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440543,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Which of the underlined part has a different pronunciation(发音)？A．wearB．thereC．hairD．near",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11440564,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "选出划线部分发音与其他三项不同的一项。（5分）\n小题1:A．matterB．haveC．stomachD．happen\n\n小题2:A．footB．foodC．tooD．toothache\n\n小题3:A．happenedB．agreedC．stoppedD．saved\n\n小题4:A．kneeB．agreeC．nosebl",
       "answer": "C",
       "analysis": ""
     },
     {
-      "id": 10625282,
+      "id": 11440577,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "--- do you go bike riding with your father? ---Once a week.A．How manyB．How farC．How oftenD．How much",
+      "title": "The underlined part of the word “message” sounds ________. A．/æ/B．/ɪ/C．/e/D．/eɪ/",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440590,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Don’t / weist / your time doing that thing.A．westB．waitC．wasteD．waiting",
       "answer": "C",
       "analysis": ""
     },
     {
-      "id": 10625315,
+      "id": 11440607,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "The young man looks dishonest ?A．does heB．doesn’t heC．is heD．isn’t he",
+      "title": "How often do you take a shower? I take a shower________/ wins/ a day.A．wonB．onceC．winD．one",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440620,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "The word “together” sounds as________.A．/tə'geðə/B．/tu'geðə/C．/'təgeðə/D．/'tugeðə/",
       "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11440637,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Which of the following underlined part is different in pronunciation with others?A．Look at the yellow duck.\nB．Please open the window.\nC．How do you do?\nD．Follow ",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11440656,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "A. space B. camp C.safety",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440671,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "You can't always________ [dɪ'pend]on your parents.A．decide B．dependC．driveD．develop",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440685,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "I read an interesting book last night. The underlined part in the word “read” is pronounced as_______. A．/rid/B．/red/C．/reid/D．/r i:d/",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440699,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "It’s our_________/'dju:ti/to study hard. A．dollarB．dutyC．dinnerD．date",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11440714,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "He used to ________ /weə/ a funny hat at school.A．wearB．warnC．wasteD．warm",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11440732,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "单词辨音，找出划线部分与其他单词发音不同的选项。\nA. hour B. honest C. hole",
+      "answer": "C",
       "analysis": ""
     }
   ]

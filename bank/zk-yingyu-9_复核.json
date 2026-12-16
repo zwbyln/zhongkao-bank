@@ -2,18 +2,32 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2828363,
+      "id": 2829060,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-______ are those vegetables？\n-Two yuan a kilo．（ ）",
-      "answer": "B",
-      "analysis": "【分析】--那些蔬菜多少钱？\n--每公斤两元．"
+      "title": "-Excuse me； do you have plenty of time for the work？\n-No，I think we need ______ more days．（ ）",
+      "answer": "A",
+      "analysis": "【分析】打扰一下，你有足够时间工作吗？--没有．我认为我们需要多几天时间．"
     },
     {
-      "id": 2828590,
+      "id": 2829086,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-Are you going to buy a new camera？\n-Yes．But there are so many cameras that I can’t decide______________．（ ）",
+      "title": "-_____ have you been learning English？\n-For about two years．（ ）",
       "answer": "C",
-      "analysis": "【分析】--你打算买一部新照相机吗？\n--是的．但是有那么多照相机以致我不能决定该买哪一个．"
+      "analysis": "【分析】--你学英语多久了？\n--大约两年．"
+    },
+    {
+      "id": 2829179,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "Which team won the NBA Finals this season，the Warriors______ the Cavaliers？（ ）",
+      "answer": "C",
+      "analysis": "【分析】这个赛季，谁会赢得NBA总决赛呢，勇士队还是骑士队？"
+    },
+    {
+      "id": 2829214,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "---Dad，would you please drive ？\n---No hurry．We have enough time before the plane takes off．（ ）",
+      "answer": "A",
+      "analysis": "【分析】---爸爸，请你能开得再快点儿吗？\n---不要着急．在飞机起飞前我们有足够的时间．"
     }
   ]
 }
