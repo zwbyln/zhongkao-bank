@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-16T09:29:40.594994+00:00",
+  "generatedAt": "2026-12-17T01:46:22.686291+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 57,
+    "usable": 66,
     "skipped": 1,
     "thisRun": 9,
     "added": 9
@@ -4386,6 +4386,699 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "亲子关系及矛盾",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10401670",
+      "source": "题庄真题 · 2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "（3分）随着我国对外开放进一步深入，来我国的外国友人不断增多。在与外国友人交往中，我们应该（ ）\n① 不卑不亢，礼貌待人\n② 尊重他们，满足他们的一切需求\n③ 尊重他们的风俗习惯\n④ 维护中国“礼仪之邦”的形象",
+      "passage": "【题干原文】\n（3分）随着我国对外开放进一步深入，来我国的外国友人不断增多。在与外国友人交往中，我们应该（ ）\n① 不卑不亢，礼貌待人\n② 尊重他们，满足他们的一切需求\n③ 尊重他们的风俗习惯\n④ 维护中国“礼仪之邦”的形象\n\n【考点】做友好往来的使者\n【出处】2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10401670",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 3,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "c22c64367728488d438195b9686e937f",
+      "raw": {
+        "id": 10401670,
+        "title_html": "（3分）随着我国对外开放进一步深入，来我国的外国友人不断增多。在与外国友人交往中，我们应该（    ）<br>① 不卑不亢，礼貌待人<br>② 尊重他们，满足他们的一切需求<br>③ 尊重他们的风俗习惯<br>④ 维护中国“礼仪之邦”的形象",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "c22c64367728488d438195b9686e937f",
+        "source": "2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "做友好往来的使者",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10401679",
+      "source": "题庄真题 · 2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "（3分）．明明和妞妞是同班同学，一个是班长，一个是团委书记。两个人在长期的交往中彼此欣赏，成为好朋友。但二人未能把握好情感的缰绳，过早地陷入情感旋涡而不能自拔，学习成绩下滑，在中考中均没有考上理想的重点学校。这告诫我们（ ）\n①男女同学不能正常交往\n②男女同学之间的交往方式如果不恰当，会妨碍学习进步和身心健康\n③男女同学之间的交往必然产生早恋\n④早恋害人害己",
+      "passage": "【题干原文】\n（3分）．明明和妞妞是同班同学，一个是班长，一个是团委书记。两个人在长期的交往中彼此欣赏，成为好朋友。但二人未能把握好情感的缰绳，过早地陷入情感旋涡而不能自拔，学习成绩下滑，在中考中均没有考上理想的重点学校。这告诫我们（ ）\n①男女同学不能正常交往\n②男女同学之间的交往方式如果不恰当，会妨碍学习进步和身心健康\n③男女同学之间的交往必然产生早恋\n④早恋害人害己\n\n【考点】男女同学交往\n【出处】2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10401679",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 3,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "217fe202e861597de00181c27c5874cd",
+      "raw": {
+        "id": 10401679,
+        "title_html": "（3分）．明明和妞妞是同班同学，一个是班长，一个是团委书记。两个人在长期的交往中彼此欣赏，成为好朋友。但二人未能把握好情感的缰绳，过早地陷入情感旋涡而不能自拔，学习成绩下滑，在中考中均没有考上理想的重点学校。这告诫我们（    ）<br>①男女同学不能正常交往<br>②男女同学之间的交往方式如果不恰当，会妨碍学习进步和身心健康<br>③男女同学之间的交往必然产生早恋<br>④早恋害人害己",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "②③",
+          "D": "②④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "217fe202e861597de00181c27c5874cd",
+        "source": "2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10401724",
+      "source": "题庄真题 · 2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "（3分）“有一种内在的礼貌，它是同爱联系在一起的，它会在行为的外表上产生出最令人愉快的礼貌。”对歌德的这句名言理解正确的有（ ）\n①礼貌是谦虚恭敬的态度和言行\n②礼貌是尊重他人的美德的外在表现\n③礼貌表现出一个人的文化内涵和良好的修养\n④礼貌能够增添一个人的风采和魅力",
+      "passage": "【题干原文】\n（3分）“有一种内在的礼貌，它是同爱联系在一起的，它会在行为的外表上产生出最令人愉快的礼貌。”对歌德的这句名言理解正确的有（ ）\n①礼貌是谦虚恭敬的态度和言行\n②礼貌是尊重他人的美德的外在表现\n③礼貌表现出一个人的文化内涵和良好的修养\n④礼貌能够增添一个人的风采和魅力\n\n【考点】礼貌的重要性\n【出处】2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10401724",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 3,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "7f5c833618f7899e8e937679dbd906d5",
+      "raw": {
+        "id": 10401724,
+        "title_html": "（3分）“有一种内在的礼貌，它是同爱联系在一起的，它会在行为的外表上产生出最令人愉快的礼貌。”对歌德的这句名言理解正确的有（    ）<br>①礼貌是谦虚恭敬的态度和言行<br>②礼貌是尊重他人的美德的外在表现<br>③礼貌表现出一个人的文化内涵和良好的修养<br>④礼貌能够增添一个人的风采和魅力",
+        "options_html": {
+          "A": "①②③④",
+          "B": "①②",
+          "C": "①②③",
+          "D": "①④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "7f5c833618f7899e8e937679dbd906d5",
+        "source": "2011-2012学年江西省抚州市教研室八年级上学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "礼貌的重要性",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10403351",
+      "source": "题庄真题 · 2011-2012学年江苏盐都郭猛中学八年级第二学期期中质量检测思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“无论我们如何努力，都不可能达到绝对公平。尽管如此，我们仍然要为创造一个更加公平的社会做出不懈努力。”这一说法表明\n①承认了公平是相对的\n②否定了公平的存在\n③任何社会都存在不公平现象\n④告诉我们，面对不公平的对待时应该持有的态度",
+      "passage": "【题干原文】\n“无论我们如何努力，都不可能达到绝对公平。尽管如此，我们仍然要为创造一个更加公平的社会做出不懈努力。”这一说法表明\n①承认了公平是相对的\n②否定了公平的存在\n③任何社会都存在不公平现象\n④告诉我们，面对不公平的对待时应该持有的态度\n\n【考点】公平是相对的、自觉维护社会公平\n【出处】2011-2012学年江苏盐都郭猛中学八年级第二学期期中质量检测思想品德试卷 · 2012 · 题庄题号 10403351",
+      "options": [
+        {
+          "key": "A",
+          "text": "①",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "4843ddf5aac6624e4112de318b39e530",
+      "raw": {
+        "id": 10403351,
+        "title_html": "“无论我们如何努力，都不可能达到绝对公平。尽管如此，我们仍然要为创造一个更加公平的社会做出不懈努力。”这一说法表明<br>①承认了公平是相对的<br>②否定了公平的存在<br>③任何社会都存在不公平现象<br>④告诉我们，面对不公平的对待时应该持有的态度",
+        "options_html": {
+          "A": "①",
+          "B": "①④",
+          "C": "②③",
+          "D": "①③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "4843ddf5aac6624e4112de318b39e530",
+        "source": "2011-2012学年江苏盐都郭猛中学八年级第二学期期中质量检测思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "公平是相对的；自觉维护社会公平",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10403536",
+      "source": "题庄真题 · 2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "我们享有的权利，需要来自各方面的保障，其中最重要、最有效的是",
+      "passage": "【题干原文】\n我们享有的权利，需要来自各方面的保障，其中最重要、最有效的是\n\n【考点】我国公民的权利保障体制\n【出处】2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析） · 2012 · 题庄题号 10403536",
+      "options": [
+        {
+          "key": "A",
+          "text": "立法保障",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "司法保障",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "物质保障",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "法律保障",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "19d50f342d38e9e0ab58d46438499c86",
+      "raw": {
+        "id": 10403536,
+        "title_html": "我们享有的权利，需要来自各方面的保障，其中最重要、最有效的是",
+        "options_html": {
+          "A": "立法保障",
+          "B": "司法保障",
+          "C": "物质保障",
+          "D": "法律保障"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "19d50f342d38e9e0ab58d46438499c86",
+        "source": "2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "我国公民的权利保障体制",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10403600",
+      "source": "题庄真题 · 2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小王是一个调皮的孩子，他常常根据同学的短处给同学起外号，这侵犯了他人的",
+      "passage": "【题干原文】\n小王是一个调皮的孩子，他常常根据同学的短处给同学起外号，这侵犯了他人的\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析） · 2012 · 题庄题号 10403600",
+      "options": [
+        {
+          "key": "A",
+          "text": "肖像权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "生命健康权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "姓名权",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "名誉权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3dbcff9715683cced93ec5414113e780",
+      "raw": {
+        "id": 10403600,
+        "title_html": "小王是一个调皮的孩子，他常常根据同学的短处给同学起外号，这侵犯了他人的",
+        "options_html": {
+          "A": "肖像权",
+          "B": "生命健康权",
+          "C": "姓名权",
+          "D": "名誉权"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "3dbcff9715683cced93ec5414113e780",
+        "source": "2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10403621",
+      "source": "题庄真题 · 2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列不属于侵害公民肖像权的是",
+      "passage": "【题干原文】\n下列不属于侵害公民肖像权的是\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析） · 2012 · 题庄题号 10403621",
+      "options": [
+        {
+          "key": "A",
+          "text": "小贵将同学的照片作为投飞镖的靶子",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "某人觉得小王很有气质，便在小王的允许下为其拍了一张照片",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "某杂志擅自将某明星的肖像用作封面",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "小刘为同学小李画像时，故意在其脸上加上了很多麻子",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a1478a65d76d89c7615a19a3a575dd5d",
+      "raw": {
+        "id": 10403621,
+        "title_html": "下列不属于侵害公民肖像权的是",
+        "options_html": {
+          "A": "小贵将同学的照片作为投飞镖的靶子",
+          "B": "某人觉得小王很有气质，便在小王的允许下为其拍了一张照片",
+          "C": "某杂志擅自将某明星的肖像用作封面",
+          "D": "小刘为同学小李画像时，故意在其脸上加上了很多麻子"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "a1478a65d76d89c7615a19a3a575dd5d",
+        "source": "2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10403652",
+      "source": "题庄真题 · 2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "14岁小明认为自己的名字不好，想改名，但父母不同意。对此，下列认识正确的是",
+      "passage": "【题干原文】\n14岁小明认为自己的名字不好，想改名，但父母不同意。对此，下列认识正确的是\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析） · 2012 · 题庄题号 10403652",
+      "options": [
+        {
+          "key": "A",
+          "text": "改名是小明的权利，父母无权干涉",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "小明是未成年人，不享有姓名权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "父母的行为侵害了小明的姓名权，应受法律制裁",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "小明未成年人,姓名权应由父母代为行使,改名要征得父母同意",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6a01e94f88a8738368881fb0f3cfc642",
+      "raw": {
+        "id": 10403652,
+        "title_html": "14岁小明认为自己的名字不好，想改名，但父母不同意。对此，下列认识正确的是",
+        "options_html": {
+          "A": "改名是小明的权利，父母无权干涉",
+          "B": "小明是未成年人，不享有姓名权",
+          "C": "父母的行为侵害了小明的姓名权，应受法律制裁",
+          "D": "小明未成年人,姓名权应由父母代为行使,改名要征得父母同意"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "6a01e94f88a8738368881fb0f3cfc642",
+        "source": "2011-2012学年甘肃庄浪阳川中学八年级第二学期月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10404581",
+      "source": "题庄真题 · 2011-2012学年陕西西安七中八年级第二学期期中考试思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "关于我国法律和道德说法正确的有（ ）\n①凡是我国法律禁止的行为，都是社会主义道德所谴责的行为\n②我国法律和社会主义道德相互配合、相互促进、相互补充\n③我国法律和社会主义道德没有相同之处\n④我国法律所要求和鼓励的行为，都是社会主义道德所提倡的行为",
+      "passage": "【题干原文】\n关于我国法律和道德说法正确的有（ ）\n①凡是我国法律禁止的行为，都是社会主义道德所谴责的行为\n②我国法律和社会主义道德相互配合、相互促进、相互补充\n③我国法律和社会主义道德没有相同之处\n④我国法律所要求和鼓励的行为，都是社会主义道德所提倡的行为\n\n【考点】规则：道德、纪律、法律\n【出处】2011-2012学年陕西西安七中八年级第二学期期中考试思想品德试卷（带解析） · 2012 · 题庄题号 10404581",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "823eeb249d05e3c6f0158594786f4e46",
+      "raw": {
+        "id": 10404581,
+        "title_html": "关于我国法律和道德说法正确的有（  ）<br>①凡是我国法律禁止的行为，都是社会主义道德所谴责的行为<br>②我国法律和社会主义道德相互配合、相互促进、相互补充<br>③我国法律和社会主义道德没有相同之处<br>④我国法律所要求和鼓励的行为，都是社会主义道德所提倡的行为",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③",
+          "C": "①②④",
+          "D": "①②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "823eeb249d05e3c6f0158594786f4e46",
+        "source": "2011-2012学年陕西西安七中八年级第二学期期中考试思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "规则：道德、纪律、法律",
         "year": 2012
       }
     }

@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-16T09:29:31.603345+00:00",
+  "generatedAt": "2026-12-17T01:46:16.180186+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 55,
-    "skipped": 0,
-    "thisRun": 10,
-    "added": 10
+    "usable": 64,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
   },
   "items": [
     {
@@ -4243,6 +4243,699 @@
         "is_auto_gradable": true,
         "knowledges": "青春期心理变化和矛盾是正常现象；闭锁心理",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374497",
+      "source": "题庄真题 · 2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "爱因斯坦说：“世间最美好的东西莫过于有几个头脑和心地都很正直的、严正的朋友。”这句话的正确理解 （ ）",
+      "passage": "【题干原文】\n爱因斯坦说：“世间最美好的东西莫过于有几个头脑和心地都很正直的、严正的朋友。”这句话的正确理解 （ ）\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷 · 2012 · 题庄题号 10374497",
+      "options": [
+        {
+          "key": "A",
+          "text": "友情是一种正常的心理需要，是生活中所必须的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "每个人都需要有朋友，但不能多，最多只能有几个",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "结交品德好、有知识的朋友，会使人受益",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "友情是美好的东西，交友多多益善",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6a79dd8c37e22e0f08153346535ba29c",
+      "raw": {
+        "id": 10374497,
+        "title_html": "爱因斯坦说：“世间最美好的东西莫过于有几个头脑和心地都很正直的、严正的朋友。”这句话的正确理解 （　　）",
+        "options_html": {
+          "A": "友情是一种正常的心理需要，是生活中所必须的",
+          "B": "每个人都需要有朋友，但不能多，最多只能有几个",
+          "C": "结交品德好、有知识的朋友，会使人受益",
+          "D": "友情是美好的东西，交友多多益善"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "6a79dd8c37e22e0f08153346535ba29c",
+        "source": "2011-2012学年山东省枣庄市五校七年级第二次单元质量检测政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10374677",
+      "source": "题庄真题 · 2010-2011学年福建省福州外国语学校七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "林星最近比较烦：在新的班集体中，有许多优秀的同学，他们爱好很多，知识面广，成绩好，听他们讲话，根本插不进去，没有一点可以与人相比，林星感觉自己根本不属于这个集体。你认为林星错在（ ）",
+      "passage": "【题干原文】\n林星最近比较烦：在新的班集体中，有许多优秀的同学，他们爱好很多，知识面广，成绩好，听他们讲话，根本插不进去，没有一点可以与人相比，林星感觉自己根本不属于这个集体。你认为林星错在（ ）\n\n【考点】正确认识自己\n【出处】2010-2011学年福建省福州外国语学校七年级上学期期中考试政治试卷 · 2011 · 题庄题号 10374677",
+      "options": [
+        {
+          "key": "A",
+          "text": "没有全面认识自己，只看到缺点，没有看到优点",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "是虚心的表现，看到了别人的优点",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "是有自知之明的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "没有用发展的眼光来看待同学",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "3c9b1b863c31145a743b694e44b9c9da",
+      "raw": {
+        "id": 10374677,
+        "title_html": "林星最近比较烦：在新的班集体中，有许多优秀的同学，他们爱好很多，知识面广，成绩好，听他们讲话，根本插不进去，没有一点可以与人相比，林星感觉自己根本不属于这个集体。你认为林星错在（    ）",
+        "options_html": {
+          "A": "没有全面认识自己，只看到缺点，没有看到优点",
+          "B": "是虚心的表现，看到了别人的优点",
+          "C": "是有自知之明的",
+          "D": "没有用发展的眼光来看待同学"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "3c9b1b863c31145a743b694e44b9c9da",
+        "source": "2010-2011学年福建省福州外国语学校七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10377827",
+      "source": "题庄真题 · 2011-2012学年四川省德阳五中七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在北京2008年残奥会开幕式上，天籁般的歌曲《天域》，迷醉了所有的观众，而它的演唱者——杨海涛，先天失明，从来就没有看见过眼前这个斑斓的世界。他凭着坚定的信念和对梦想的追求，坚持不懈，一步一步走向成功！这告诉我们（ ）\n①每个人都是独一无二的，都有自己的长处与优点\n②没有必要为自己的弱点和不足而自卑，要愉快地接受自己，并通过努力，改进和发展自己\n③要善于挖掘自己的潜能，才能不断完善自己\n④天生我材必有用，成功之路不尽同",
+      "passage": "【题干原文】\n在北京2008年残奥会开幕式上，天籁般的歌曲《天域》，迷醉了所有的观众，而它的演唱者——杨海涛，先天失明，从来就没有看见过眼前这个斑斓的世界。他凭着坚定的信念和对梦想的追求，坚持不懈，一步一步走向成功！这告诉我们（ ）\n①每个人都是独一无二的，都有自己的长处与优点\n②没有必要为自己的弱点和不足而自卑，要愉快地接受自己，并通过努力，改进和发展自己\n③要善于挖掘自己的潜能，才能不断完善自己\n④天生我材必有用，成功之路不尽同\n\n【考点】正确认识自己、发掘潜能的方法\n【出处】2011-2012学年四川省德阳五中七年级上学期期中考试政治试卷 · 2012 · 题庄题号 10377827",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "fcecb0295dcb00421fc960c533793388",
+      "raw": {
+        "id": 10377827,
+        "title_html": "在北京2008年残奥会开幕式上，天籁般的歌曲《天域》，迷醉了所有的观众，而它的演唱者——杨海涛，先天失明，从来就没有看见过眼前这个斑斓的世界。他凭着坚定的信念和对梦想的追求，坚持不懈，一步一步走向成功！这告诉我们（ ）<br>①每个人都是独一无二的，都有自己的长处与优点<br>②没有必要为自己的弱点和不足而自卑，要愉快地接受自己，并通过努力，改进和发展自己<br>③要善于挖掘自己的潜能，才能不断完善自己 <br>④天生我材必有用，成功之路不尽同",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "②③④",
+          "D": "②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "fcecb0295dcb00421fc960c533793388",
+        "source": "2011-2012学年四川省德阳五中七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己；发掘潜能的方法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10380331",
+      "source": "题庄真题 · 2011-2012学年浙江省杭州市余杭区星桥中学七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在生活中，学会“为他人开一朵花”应该做到： （ ）\n①心中有他人\n②理解他人感受\n③已所不欲，勿施于人\n④不急于否定一个人",
+      "passage": "【题干原文】\n在生活中，学会“为他人开一朵花”应该做到： （ ）\n①心中有他人\n②理解他人感受\n③已所不欲，勿施于人\n④不急于否定一个人\n\n【考点】学会换位思考、学会宽容、理解 尊重\n【出处】2011-2012学年浙江省杭州市余杭区星桥中学七年级上学期期中考试政治试卷 · 2012 · 题庄题号 10380331",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "8b0807e3a7b378308db4b6c0f05b6a68",
+      "raw": {
+        "id": 10380331,
+        "title_html": "在生活中，学会“为他人开一朵花”应该做到：              （  ）<br>①心中有他人<br>②理解他人感受 <br>③已所不欲，勿施于人<br>④不急于否定一个人",
+        "options_html": {
+          "A": "①②",
+          "B": "①②③④",
+          "C": "③④",
+          "D": "①②③"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "8b0807e3a7b378308db4b6c0f05b6a68",
+        "source": "2011-2012学年浙江省杭州市余杭区星桥中学七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会换位思考；学会宽容；理解  尊重",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10380392",
+      "source": "题庄真题 · 2011-2012学年浙江省杭州市余杭区星桥中学七年级上学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“友谊是天地间最可贵的东西，深挚的友谊是人生最大的一种安慰。”邹韬奋先生的这句话告诉我们 （ ）\n①认识新同学之后，我们应该团结友爱，和谐相处\n②新班级的同学之间应该建立亲密无间的友谊\n③ 深挚的友谊会给我们带来精神上的慰藉\n④我们升上初中的目的只是为了寻求深挚的友谊",
+      "passage": "【题干原文】\n“友谊是天地间最可贵的东西，深挚的友谊是人生最大的一种安慰。”邹韬奋先生的这句话告诉我们 （ ）\n①认识新同学之后，我们应该团结友爱，和谐相处\n②新班级的同学之间应该建立亲密无间的友谊\n③ 深挚的友谊会给我们带来精神上的慰藉\n④我们升上初中的目的只是为了寻求深挚的友谊\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年浙江省杭州市余杭区星桥中学七年级上学期期中考试政治试卷 · 2012 · 题庄题号 10380392",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "98b083e44f47b6fc1b3cef2da62a2ffb",
+      "raw": {
+        "id": 10380392,
+        "title_html": "“友谊是天地间最可贵的东西，深挚的友谊是人生最大的一种安慰。”邹韬奋先生的这句话告诉我们                               （  ）<br>①认识新同学之后，我们应该团结友爱，和谐相处 <br>②新班级的同学之间应该建立亲密无间的友谊 <br>③ 深挚的友谊会给我们带来精神上的慰藉 <br>④我们升上初中的目的只是为了寻求深挚的友谊",
+        "options_html": {
+          "A": "①②④",
+          "B": "①②",
+          "C": "①②③",
+          "D": "③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "98b083e44f47b6fc1b3cef2da62a2ffb",
+        "source": "2011-2012学年浙江省杭州市余杭区星桥中学七年级上学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10381374",
+      "source": "题庄真题 · 2011-2012学年云南省昆明三中、滇池中学七年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。”这句话告诉我们：",
+      "passage": "【题干原文】\n“以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。”这句话告诉我们：\n\n【考点】认识自我的途径\n【出处】2011-2012学年云南省昆明三中、滇池中学七年级上学期期末考试政治试卷 · 2012 · 题庄题号 10381374",
+      "options": [
+        {
+          "key": "A",
+          "text": "他人的评价有助于我们客观的认识自己",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "他人的评价可以让我们明白自己获得了什么",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "他人的评价是客观认识自己的唯一途径",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "他人的评价可以让我们明白自己失去了什么",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "3e49f0d655034d7239facde8aa632a1b",
+      "raw": {
+        "id": 10381374,
+        "title_html": "“以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。”这句话告诉我们：",
+        "options_html": {
+          "A": "他人的评价有助于我们客观的认识自己",
+          "B": "他人的评价可以让我们明白自己获得了什么",
+          "C": "他人的评价是客观认识自己的唯一途径",
+          "D": "他人的评价可以让我们明白自己失去了什么"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "3e49f0d655034d7239facde8aa632a1b",
+        "source": "2011-2012学年云南省昆明三中、滇池中学七年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "认识自我的途径",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10381405",
+      "source": "题庄真题 · 2011-2012学年云南省昆明三中、滇池中学七年级上学期期末考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小红刚进入中学，在一个月的时间里，她三次要求调换同桌。第一次，她认为同桌的男生经常把文具、书本乱放，让她没地方摆学习用品；第二次，她觉得同桌男生身上的汗味太重。老师又给她换了座位，但是不出一个星期，她又想调换座位了。下列说法你认为正确的是：\n①男女有别，男女生本来就不应该坐同桌\n②男女生各有所长，各有不足，要学会正确对待\n③悦纳自己的同时还要学会悦纳他人\n④要学会正确看待人与人之间的差异，努力做到求同存异",
+      "passage": "【题干原文】\n小红刚进入中学，在一个月的时间里，她三次要求调换同桌。第一次，她认为同桌的男生经常把文具、书本乱放，让她没地方摆学习用品；第二次，她觉得同桌男生身上的汗味太重。老师又给她换了座位，但是不出一个星期，她又想调换座位了。下列说法你认为正确的是：\n①男女有别，男女生本来就不应该坐同桌\n②男女生各有所长，各有不足，要学会正确对待\n③悦纳自己的同时还要学会悦纳他人\n④要学会正确看待人与人之间的差异，努力做到求同存异\n\n【考点】男女同学交往\n【出处】2011-2012学年云南省昆明三中、滇池中学七年级上学期期末考试政治试卷 · 2012 · 题庄题号 10381405",
+      "options": [
+        {
+          "key": "A",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ad87f2898007cfada0d40f2f6c8a83ca",
+      "raw": {
+        "id": 10381405,
+        "title_html": "小红刚进入中学，在一个月的时间里，她三次要求调换同桌。第一次，她认为同桌的男生经常把文具、书本乱放，让她没地方摆学习用品；第二次，她觉得同桌男生身上的汗味太重。老师又给她换了座位，但是不出一个星期，她又想调换座位了。下列说法你认为正确的是：<br>①男女有别，男女生本来就不应该坐同桌<br>②男女生各有所长，各有不足，要学会正确对待<br>③悦纳自己的同时还要学会悦纳他人<br>④要学会正确看待人与人之间的差异，努力做到求同存异",
+        "options_html": {
+          "A": "③④",
+          "B": "①②③",
+          "C": "②③④",
+          "D": "②③"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "ad87f2898007cfada0d40f2f6c8a83ca",
+        "source": "2011-2012学年云南省昆明三中、滇池中学七年级上学期期末考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10384444",
+      "source": "题庄真题 · 2011-2012学年山东省邹平县实验中学七年级上学期期末考试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2011年10月10日中国广播网：李卫3岁半遭遇意外车祸失去双脚，6岁开始用膝盖跪立行走。美术艺术生，去年以7分之差落榜，今年复读跪行高考路。2011年10月9日到达重庆师范大学，开始大学生活。虽家庭贫困，但坚持自食其力，婉拒网友捐助。李卫之所以自食其力是因为（ ）\n①自立的过程是锻炼和提高生活能力的过程\n②自立的过程是不断提高心理和道德品质的过程\n③自立的人不能寻求别人的帮助\n④自立才能培养自强精神，成为生活的强者",
+      "passage": "【题干原文】\n2011年10月10日中国广播网：李卫3岁半遭遇意外车祸失去双脚，6岁开始用膝盖跪立行走。美术艺术生，去年以7分之差落榜，今年复读跪行高考路。2011年10月9日到达重庆师范大学，开始大学生活。虽家庭贫困，但坚持自食其力，婉拒网友捐助。李卫之所以自食其力是因为（ ）\n①自立的过程是锻炼和提高生活能力的过程\n②自立的过程是不断提高心理和道德品质的过程\n③自立的人不能寻求别人的帮助\n④自立才能培养自强精神，成为生活的强者\n\n【考点】人生需自立\n【出处】2011-2012学年山东省邹平县实验中学七年级上学期期末考试思想品德试卷 · 2012 · 题庄题号 10384444",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 7,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "0d0f094d1206edc27b840f69b95cc6b2",
+      "raw": {
+        "id": 10384444,
+        "title_html": "2011年10月10日中国广播网：李卫3岁半遭遇意外车祸失去双脚，6岁开始用膝盖跪立行走。美术艺术生，去年以7分之差落榜，今年复读跪行高考路。2011年10月9日到达重庆师范大学，开始大学生活。虽家庭贫困，但坚持自食其力，婉拒网友捐助。李卫之所以自食其力是因为（  ）<br>①自立的过程是锻炼和提高生活能力的过程<br>②自立的过程是不断提高心理和道德品质的过程<br>③自立的人不能寻求别人的帮助<br>④自立才能培养自强精神，成为生活的强者",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "0d0f094d1206edc27b840f69b95cc6b2",
+        "source": "2011-2012学年山东省邹平县实验中学七年级上学期期末考试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生需自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10384534",
+      "source": "题庄真题 · 2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“如果你有一个苹果，我有一个苹果，彼此交换后，我们每个人仍然只有一个苹果，如果你有一种思想，我有一种思想，彼此交换后，我们每个人就会有了两种思想。”萧伯纳的这段名言告诉我们（ ）",
+      "passage": "【题干原文】\n“如果你有一个苹果，我有一个苹果，彼此交换后，我们每个人仍然只有一个苹果，如果你有一种思想，我有一种思想，彼此交换后，我们每个人就会有了两种思想。”萧伯纳的这段名言告诉我们（ ）\n\n【考点】交友的益处 学会交往\n【出处】2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷 · 2011 · 题庄题号 10384534",
+      "options": [
+        {
+          "key": "A",
+          "text": "友谊可以促进集体的团结和进步",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "好朋友要在一起多交换礼物",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "失去友情给人带来痛苦",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "交换礼物有助与增进友谊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "48183ffbb3d168fb47c19adf35095235",
+      "raw": {
+        "id": 10384534,
+        "title_html": "“如果你有一个苹果，我有一个苹果，彼此交换后，我们每个人仍然只有一个苹果，如果你有一种思想，我有一种思想，彼此交换后，我们每个人就会有了两种思想。”萧伯纳的这段名言告诉我们（    ）",
+        "options_html": {
+          "A": "友谊可以促进集体的团结和进步",
+          "B": "好朋友要在一起多交换礼物",
+          "C": "失去友情给人带来痛苦",
+          "D": "交换礼物有助与增进友谊"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "48183ffbb3d168fb47c19adf35095235",
+        "source": "2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2011
       }
     }
   ]

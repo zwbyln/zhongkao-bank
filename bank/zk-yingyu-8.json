@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-16T09:30:02.552221+00:00",
+  "generatedAt": "2026-12-17T01:46:59.831930+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 99,
-    "skipped": 35,
-    "thisRun": 0,
-    "added": 0
+    "usable": 102,
+    "skipped": 32,
+    "thisRun": 3,
+    "added": 3
   },
   "items": [
     {
@@ -7500,6 +7500,222 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "it 的用法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11498889",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "Look! She is _______.",
+      "passage": "【题干原文】\nLook! She is _______.\n\n【考点】定冠词（the）,实义动词的现在分词\n【出处】期末题 · 2010 · 题庄题号 11498889",
+      "options": [
+        {
+          "key": "A",
+          "text": "practicing the piano",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "practicing piano",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "practice the piano",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "practicing a piano",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "de6c73f2f2eb55005e5548b391c02386",
+      "raw": {
+        "id": 11498889,
+        "title_html": "Look! She is _______. <br><div align=\"right\">[     ]</div><br>A. practicing the piano<br>B. practicing piano <br>C. practice the piano <br>D. practicing a piano",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "de6c73f2f2eb55005e5548b391c02386",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "定冠词（the）,实义动词的现在分词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11509800",
+      "source": "题庄真题 · 期末题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "What's the time? It's a quarter to five.",
+      "passage": "【题干原文】\nWhat's the time? It's a quarter to five.\n\n【考点】时刻\n【出处】期末题        · 2010 · 题庄题号 11509800",
+      "options": [
+        {
+          "key": "A",
+          "text": "15:05",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "5:15",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "4:45",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "5:45",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "479afb8b2282a41606076769568fd8bc",
+      "raw": {
+        "id": 11509800,
+        "title_html": "What&#x27;s the time? It&#x27;s <u>a quarter to five</u>. <br><div align=\"right\">[     ]</div><br>A. 15:05 <br>B. 5:15<br>C. 4:45 <br>D. 5:45",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "479afb8b2282a41606076769568fd8bc",
+        "source": "期末题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时刻",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11509853",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "_____ is another way of saying three forty-five.",
+      "passage": "【题干原文】\n_____ is another way of saying three forty-five.\n\n【考点】时刻\n【出处】期中题 · 2012 · 题庄题号 11509853",
+      "options": [
+        {
+          "key": "A",
+          "text": "A quarter past three",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "A quarter to four",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "A quarter to three",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "A quarter after three",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "341e37b625956a63304c4fdca5db21be",
+      "raw": {
+        "id": 11509853,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t_____ is another way of saying three forty-five.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. A quarter past three          <br>B. A quarter to four<br>C. A quarter to three            <br>D. A quarter after three\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "341e37b625956a63304c4fdca5db21be",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时刻",
         "year": 2012
       }
     }

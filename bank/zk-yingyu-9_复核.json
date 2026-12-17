@@ -2,32 +2,39 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2829060,
+      "id": 2829362,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-Excuse me； do you have plenty of time for the work？\n-No，I think we need ______ more days．（ ）",
-      "answer": "A",
-      "analysis": "【分析】打扰一下，你有足够时间工作吗？--没有．我认为我们需要多几天时间．"
+      "title": "-How are you going to the airport to meet your grandmother？\n-_______ my car．（ ）",
+      "answer": "B",
+      "analysis": "【分析】-你打算怎样去机场接你奶奶？\n-坐我的车．"
     },
     {
-      "id": 2829086,
+      "id": 2829526,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-_____ have you been learning English？\n-For about two years．（ ）",
+      "title": "-Who’s the girl a yellow coat？\n-Oh，she’s my friend，Jane．（ ）",
       "answer": "C",
-      "analysis": "【分析】--你学英语多久了？\n--大约两年．"
+      "analysis": "【分析】--那个穿着黄色外套的女孩是谁？\n--哦，她是我的朋友，Jane．"
     },
     {
-      "id": 2829179,
+      "id": 2829886,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Which team won the NBA Finals this season，the Warriors______ the Cavaliers？（ ）",
-      "answer": "C",
-      "analysis": "【分析】这个赛季，谁会赢得NBA总决赛呢，勇士队还是骑士队？"
-    },
-    {
-      "id": 2829214,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "---Dad，would you please drive ？\n---No hurry．We have enough time before the plane takes off．（ ）",
+      "title": "-It’s said that the forest is disappearing．\n-Yes．_______，many kinds of birds and animals are dying out．（ ）",
       "answer": "A",
-      "analysis": "【分析】---爸爸，请你能开得再快点儿吗？\n---不要着急．在飞机起飞前我们有足够的时间．"
+      "analysis": "【分析】据说森林正在消失．\n是的，结果是很多鸟儿和动物都灭绝了．"
+    },
+    {
+      "id": 2829951,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "-I hear we’re going to have a New Year’s Party．Do you know it will be held？\n-On Sunday evening．（ ）",
+      "answer": "B",
+      "analysis": "【分析】我听说我们将要举行一场新年聚会．你知道聚会什么时候将会举行吗？--在星期天晚上．"
+    },
+    {
+      "id": 2829957,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "-I have trouble the passage．What shall I do？\n-Remember it three times at least．（ ）",
+      "answer": "A",
+      "analysis": "【分析】--我理解这篇文章有麻烦．我该怎么做呀？\n--记住至少读上三遍．"
     }
   ]
 }
