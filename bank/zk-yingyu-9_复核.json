@@ -2,39 +2,46 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2829362,
+      "id": 2830187,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-How are you going to the airport to meet your grandmother？\n-_______ my car．（ ）",
+      "title": "There is a______ on the desk．（ ）",
       "answer": "B",
-      "analysis": "【分析】-你打算怎样去机场接你奶奶？\n-坐我的车．"
+      "analysis": "【分析】桌子上有一本书．"
     },
     {
-      "id": 2829526,
+      "id": 2830293,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-Who’s the girl a yellow coat？\n-Oh，she’s my friend，Jane．（ ）",
+      "title": "---Must we go there together？\n---______ you ________ he goes there，only one student is needed．（ ）",
+      "answer": "B",
+      "analysis": "【分析】---我们必须一块儿去那儿吗？\n---或者你或者他去那里，仅需要一个学生．"
+    },
+    {
+      "id": 2830500,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "_______ is very dangerous to swim alone in the river．（ ）",
+      "answer": "A",
+      "analysis": "【分析】独自一人在河里游泳是很危险的．"
+    },
+    {
+      "id": 2830806,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "Pass my glasses to me，Jack．I can _______ read the words in the newspaper．（ ）",
+      "answer": "B",
+      "analysis": "【分析】Jack，递给我眼镜．我几乎看不见报纸上的字．"
+    },
+    {
+      "id": 2830820,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "Guilin is famous _____ its green hills and clear water．（ ）",
       "answer": "C",
-      "analysis": "【分析】--那个穿着黄色外套的女孩是谁？\n--哦，她是我的朋友，Jane．"
+      "analysis": "【分析】桂林以其青山和清澈的水而出名．"
     },
     {
-      "id": 2829886,
+      "id": 2830829,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-It’s said that the forest is disappearing．\n-Yes．_______，many kinds of birds and animals are dying out．（ ）",
-      "answer": "A",
-      "analysis": "【分析】据说森林正在消失．\n是的，结果是很多鸟儿和动物都灭绝了．"
-    },
-    {
-      "id": 2829951,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-I hear we’re going to have a New Year’s Party．Do you know it will be held？\n-On Sunday evening．（ ）",
-      "answer": "B",
-      "analysis": "【分析】我听说我们将要举行一场新年聚会．你知道聚会什么时候将会举行吗？--在星期天晚上．"
-    },
-    {
-      "id": 2829957,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-I have trouble the passage．What shall I do？\n-Remember it three times at least．（ ）",
-      "answer": "A",
-      "analysis": "【分析】--我理解这篇文章有麻烦．我该怎么做呀？\n--记住至少读上三遍．"
+      "title": "---What do you think of them？\n---I like the first girl ______wears a blue skirt．She did ______of all．（ ）",
+      "answer": "C",
+      "analysis": "【分析】--你觉得他们怎么样？\n--我喜欢第一个穿着蓝色裙子的女孩，所有人当中她做得最好．"
     }
   ]
 }

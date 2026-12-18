@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-17T01:46:16.180186+00:00",
+  "generatedAt": "2026-12-18T00:29:15.938247+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 64,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 74,
+    "skipped": 0,
+    "thisRun": 10,
+    "added": 10
   },
   "items": [
     {
@@ -4936,6 +4936,776 @@
         "is_auto_gradable": true,
         "knowledges": "交友的益处 学会交往",
         "year": 2011
+      }
+    },
+    {
+      "id": "TZ10384584",
+      "source": "题庄真题 · 2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在刚刚结束的学校秋季运动会上，七年级（六）班凭借参赛运动员的出色发挥和顽强拼搏，特别是全班同学的相互支持，取得了总分第一名并获得精神文明班级。该班取得的胜利说明了（ ）\n①一个良好的集体，要有共同的奋斗目标\n②一个良好的集体，需要有团结协作的精神\n③一个良好的集体，要有积极向上的舆论氛围\n④一个良好的集体，需要有不同性格，有自己个性的人",
+      "passage": "【题干原文】\n在刚刚结束的学校秋季运动会上，七年级（六）班凭借参赛运动员的出色发挥和顽强拼搏，特别是全班同学的相互支持，取得了总分第一名并获得精神文明班级。该班取得的胜利说明了（ ）\n①一个良好的集体，要有共同的奋斗目标\n②一个良好的集体，需要有团结协作的精神\n③一个良好的集体，要有积极向上的舆论氛围\n④一个良好的集体，需要有不同性格，有自己个性的人\n\n【考点】创建新集体\n【出处】2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷 · 2011 · 题庄题号 10384584",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "809c37c01b4c86d4f3ef0183efe83683",
+      "raw": {
+        "id": 10384584,
+        "title_html": "在刚刚结束的学校秋季运动会上，七年级（六）班凭借参赛运动员的出色发挥和顽强拼搏，特别是全班同学的相互支持，取得了总分第一名并获得精神文明班级。该班取得的胜利说明了（     ）<br>①一个良好的集体，要有共同的奋斗目标 <br>②一个良好的集体，需要有团结协作的精神 <br>③一个良好的集体，要有积极向上的舆论氛围 <br>④一个良好的集体，需要有不同性格，有自己个性的人",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "809c37c01b4c86d4f3ef0183efe83683",
+        "source": "2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "创建新集体",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10384690",
+      "source": "题庄真题 · 2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2010年广州亚残会上，我国残疾健儿奋勇拼搏，夺得199枚金牌，实现了运动成绩和精神文明双丰收，再一次向世界展示了我国残疾人 的良好形象。（ ）\n①自尊 ②自信 ③自立 ④自强 ⑤自傲",
+      "passage": "【题干原文】\n2010年广州亚残会上，我国残疾健儿奋勇拼搏，夺得199枚金牌，实现了运动成绩和精神文明双丰收，再一次向世界展示了我国残疾人 的良好形象。（ ）\n①自尊 ②自信 ③自立 ④自强 ⑤自傲\n\n【考点】唱响自信之歌、自尊和尊重别人、少年当自强、人生需自立\n【出处】2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷 · 2011 · 题庄题号 10384690",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "7eb2f77113e8b8a6303e089bb2f4aa43",
+      "raw": {
+        "id": 10384690,
+        "title_html": "2010年广州亚残会上，我国残疾健儿奋勇拼搏，夺得199枚金牌，实现了运动成绩和精神文明双丰收，再一次向世界展示了我国残疾人<u>           </u>的良好形象。（     ）<br>①自尊     ②自信    ③自立    ④自强    ⑤自傲",
+        "options_html": {
+          "A": "①②③④",
+          "B": "②③④⑤",
+          "C": "①③④⑤",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "7eb2f77113e8b8a6303e089bb2f4aa43",
+        "source": "2011—2012学年度江西省景德镇市七年级上学期期末质量检测思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌；自尊和尊重别人；少年当自强；人生需自立",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10384962",
+      "source": "题庄真题 · 2011年广西平南县七年级下学期期考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“不识庐山真面目，只缘身在此山中。”这句古诗告诉我们，要认识自己：",
+      "passage": "【题干原文】\n“不识庐山真面目，只缘身在此山中。”这句古诗告诉我们，要认识自己：\n\n【考点】认识自我的途径\n【出处】2011年广西平南县七年级下学期期考思想品德试卷 · 2011 · 题庄题号 10384962",
+      "options": [
+        {
+          "key": "A",
+          "text": "需要向别人学习",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "需要从自己的愿望出发，看清自己的优缺点",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "需要跳出自己的圈子，以“旁观者”的眼光来看自己",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "需要把主要精力投入到学习和工作中去",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "05f29e4d05fbc8600a222ef961dbd7b6",
+      "raw": {
+        "id": 10384962,
+        "title_html": "“不识庐山真面目，只缘身在此山中。”这句古诗告诉我们，要认识自己：",
+        "options_html": {
+          "A": "需要向别人学习",
+          "B": "需要从自己的愿望出发，看清自己的优缺点",
+          "C": "需要跳出自己的圈子，以“旁观者”的眼光来看自己",
+          "D": "需要把主要精力投入到学习和工作中去"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "05f29e4d05fbc8600a222ef961dbd7b6",
+        "source": "2011年广西平南县七年级下学期期考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "认识自我的途径",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10384981",
+      "source": "题庄真题 · 2011年广西平南县七年级下学期期考思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列对于“平等”的认识中不正确的是",
+      "passage": "【题干原文】\n下列对于“平等”的认识中不正确的是\n\n【考点】人生而平等\n【出处】2011年广西平南县七年级下学期期考思想品德试卷 · 2011 · 题庄题号 10384981",
+      "options": [
+        {
+          "key": "A",
+          "text": "人生来就平等，这种平等应该得到充分的尊重",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "金钱、地位的差异是不能超越人格尊严，更不能超越人们法律地位的平等",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "人与人之间是平等的，所以人与人之间没有差异",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "平等待人是人与人之间进行社会交往、建立良好人际关系的基本前提",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "06bc82457b87056475b698c7d3212cd2",
+      "raw": {
+        "id": 10384981,
+        "title_html": "下列对于“平等”的认识中不正确的是",
+        "options_html": {
+          "A": "人生来就平等，这种平等应该得到充分的尊重",
+          "B": "金钱、地位的差异是不能超越人格尊严，更不能超越人们法律地位的平等",
+          "C": "人与人之间是平等的，所以人与人之间没有差异",
+          "D": "平等待人是人与人之间进行社会交往、建立良好人际关系的基本前提"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "06bc82457b87056475b698c7d3212cd2",
+        "source": "2011年广西平南县七年级下学期期考思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10385160",
+      "source": "题庄真题 · 2011-2012学年山东省胜利八中七年级第一学期期末考试思品试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "为了挽救儿子的生命，一位母亲坚持疾走7个月，成功消除重度脂肪肝，把健康的肝脏移植给儿子。武汉“暴走妈妈”的行为启示我们 （ ）\n①坚强的意志是战胜挫折、实现人生目标的保障\n②只要自信就一定能取得成功\n③发掘自己的潜能，是取得成功的重要条件\n④父母赋了我们生命，理应受到我们的孝敬",
+      "passage": "【题干原文】\n为了挽救儿子的生命，一位母亲坚持疾走7个月，成功消除重度脂肪肝，把健康的肝脏移植给儿子。武汉“暴走妈妈”的行为启示我们 （ ）\n①坚强的意志是战胜挫折、实现人生目标的保障\n②只要自信就一定能取得成功\n③发掘自己的潜能，是取得成功的重要条件\n④父母赋了我们生命，理应受到我们的孝敬\n\n【考点】坚强意志、发掘潜能的方法\n【出处】2011-2012学年山东省胜利八中七年级第一学期期末考试思品试卷 · 2012 · 题庄题号 10385160",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4dd92b7e4abc41d8112f2be8900dbbc1",
+      "raw": {
+        "id": 10385160,
+        "title_html": "为了挽救儿子的生命，一位母亲坚持疾走7个月，成功消除重度脂肪肝，把健康的肝脏移植给儿子。武汉“暴走妈妈”的行为启示我们                      （    ）<br>①坚强的意志是战胜挫折、实现人生目标的保障<br>②只要自信就一定能取得成功<br>③发掘自己的潜能，是取得成功的重要条件<br>④父母赋了我们生命，理应受到我们的孝敬",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4dd92b7e4abc41d8112f2be8900dbbc1",
+        "source": "2011-2012学年山东省胜利八中七年级第一学期期末考试思品试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "坚强意志；发掘潜能的方法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10385444",
+      "source": "题庄真题 · 2011—2012学年度山东省菏泽市牡丹区七年级上学期期末思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "雯雯有个缺点，就是上课的时候爱说话，经常影响到同学们的学习，有的同学想给她提意见，指出她的缺点错误，但是雯雯个性很强，自尊心过重，作为她的好朋友，你应该（ ）",
+      "passage": "【题干原文】\n雯雯有个缺点，就是上课的时候爱说话，经常影响到同学们的学习，有的同学想给她提意见，指出她的缺点错误，但是雯雯个性很强，自尊心过重，作为她的好朋友，你应该（ ）\n\n【考点】交友的益处 学会交往\n【出处】2011—2012学年度山东省菏泽市牡丹区七年级上学期期末思想品德试卷 · 2011 · 题庄题号 10385444",
+      "options": [
+        {
+          "key": "A",
+          "text": "直截了当地向她提出批评建议",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "为了不刺伤她的自尊心，还是不要批评她为好",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "无所谓，我不批评她，还有老师和同学会给她指出来",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "在适当的场合，委婉地向她提出批评建议",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "067d66c885d985f11e6b845252f18156",
+      "raw": {
+        "id": 10385444,
+        "title_html": "雯雯有个缺点，就是上课的时候爱说话，经常影响到同学们的学习，有的同学想给她提意见，指出她的缺点错误，但是雯雯个性很强，自尊心过重，作为她的好朋友，你应该（    ）",
+        "options_html": {
+          "A": "直截了当地向她提出批评建议",
+          "B": "为了不刺伤她的自尊心，还是不要批评她为好",
+          "C": "无所谓，我不批评她，还有老师和同学会给她指出来",
+          "D": "在适当的场合，委婉地向她提出批评建议"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "067d66c885d985f11e6b845252f18156",
+        "source": "2011—2012学年度山东省菏泽市牡丹区七年级上学期期末思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10385540",
+      "source": "题庄真题 · 2011—2012学年度山东省菏泽市牡丹区七年级上学期期末思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在人的一生中，可能会遇到各种各样的困难和挫折。当同学遇到困难和不幸时，我们应该\n①伸出援助之手，关心、支持和帮助他们\n②不能袖手旁观、幸灾乐祸\n③说些安慰的话，帮助他们想办法\n④同情他们的处境，帮助他们解决问题",
+      "passage": "【题干原文】\n在人的一生中，可能会遇到各种各样的困难和挫折。当同学遇到困难和不幸时，我们应该\n①伸出援助之手，关心、支持和帮助他们\n②不能袖手旁观、幸灾乐祸\n③说些安慰的话，帮助他们想办法\n④同情他们的处境，帮助他们解决问题\n\n【考点】交友的益处 学会交往\n【出处】2011—2012学年度山东省菏泽市牡丹区七年级上学期期末思想品德试卷 · 2011 · 题庄题号 10385540",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5b3d318037d3f643e8aa8d79a4eba152",
+      "raw": {
+        "id": 10385540,
+        "title_html": "在人的一生中，可能会遇到各种各样的困难和挫折。当同学遇到困难和不幸时，我们应该<br>①伸出援助之手，关心、支持和帮助他们<br>②不能袖手旁观、幸灾乐祸<br>③说些安慰的话，帮助他们想办法<br>④同情他们的处境，帮助他们解决问题",
+        "options_html": {
+          "A": "①③④",
+          "B": "①④",
+          "C": "①②③④",
+          "D": "②③"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "5b3d318037d3f643e8aa8d79a4eba152",
+        "source": "2011—2012学年度山东省菏泽市牡丹区七年级上学期期末思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10391505",
+      "source": "题庄真题 · 2011-2012学年福建省武夷山一中七年级下学期期中考试政治试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "生活中，有很多人做事总是会表态说“我能行”。这种“我能行”的态度其实就是（ ）",
+      "passage": "【题干原文】\n生活中，有很多人做事总是会表态说“我能行”。这种“我能行”的态度其实就是（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年福建省武夷山一中七年级下学期期中考试政治试卷 · 2012 · 题庄题号 10391505",
+      "options": [
+        {
+          "key": "A",
+          "text": "自信",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "自尊心",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自负",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自傲",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "6749ba0610073901fb2adede7efeb85e",
+      "raw": {
+        "id": 10391505,
+        "title_html": "生活中，有很多人做事总是会表态说“我能行”。这种“我能行”的态度其实就是（  ）",
+        "options_html": {
+          "A": "自信",
+          "B": "自尊心",
+          "C": "自负",
+          "D": "自傲"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "6749ba0610073901fb2adede7efeb85e",
+        "source": "2011-2012学年福建省武夷山一中七年级下学期期中考试政治试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10391802",
+      "source": "题庄真题 · 2012学年辽宁省大石桥市水源二中七年级下学期阶段检测思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一只断翅的雏鹰，多么希望同伴给予自己前进的力量；一朵平凡的野花，多么希望人们抚慰自己受伤的心灵；一棵低矮的小树，多么希望别人欣赏自己的别具一格；有人说：“我们的潜能是一座待发的金库，别人善意的提醒可以指引我们开发！”这告诉我们",
+      "passage": "【题干原文】\n一只断翅的雏鹰，多么希望同伴给予自己前进的力量；一朵平凡的野花，多么希望人们抚慰自己受伤的心灵；一棵低矮的小树，多么希望别人欣赏自己的别具一格；有人说：“我们的潜能是一座待发的金库，别人善意的提醒可以指引我们开发！”这告诉我们\n\n【考点】交友的益处 学会交往\n【出处】2012学年辽宁省大石桥市水源二中七年级下学期阶段检测思想品德试卷 · 2012 · 题庄题号 10391802",
+      "options": [
+        {
+          "key": "A",
+          "text": "我们需要借助他人的眼睛作为镜子，感受他人给予的美好",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "他人的建议会不利于我们的成长",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自我认识别他人评价更重要",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "接受他人善意的提醒，有伤自尊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ac532af125e950376b92970de0aae600",
+      "raw": {
+        "id": 10391802,
+        "title_html": "一只断翅的雏鹰，多么希望同伴给予自己前进的力量；一朵平凡的野花，多么希望人们抚慰自己受伤的心灵；一棵低矮的小树，多么希望别人欣赏自己的别具一格；有人说：“我们的潜能是一座待发的金库，别人善意的提醒可以指引我们开发！”这告诉我们",
+        "options_html": {
+          "A": "我们需要借助他人的眼睛作为镜子，感受他人给予的美好",
+          "B": "他人的建议会不利于我们的成长",
+          "C": "自我认识别他人评价更重要",
+          "D": "接受他人善意的提醒，有伤自尊"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "ac532af125e950376b92970de0aae600",
+        "source": "2012学年辽宁省大石桥市水源二中七年级下学期阶段检测思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10392803",
+      "source": "题庄真题 · 2011-2012学年度江苏常州市七校七年级第一学期期末模拟政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小张认为，共同创建优秀班级体，同学们必须：（ ）",
+      "passage": "【题干原文】\n小张认为，共同创建优秀班级体，同学们必须：（ ）\n\n【考点】创建新集体\n【出处】2011-2012学年度江苏常州市七校七年级第一学期期末模拟政治试卷（带解析） · 2012 · 题庄题号 10392803",
+      "options": [
+        {
+          "key": "A",
+          "text": "学习成绩优异",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "各想各的,各做各的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "有共同的目标",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "有一个最优秀的班主任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "617d8b258b7bedefeeefd6dbb04116f5",
+      "raw": {
+        "id": 10392803,
+        "title_html": "小张认为，共同创建优秀班级体，同学们必须：（   ）",
+        "options_html": {
+          "A": "学习成绩优异",
+          "B": "各想各的,各做各的",
+          "C": "有共同的目标",
+          "D": "有一个最优秀的班主任"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "617d8b258b7bedefeeefd6dbb04116f5",
+        "source": "2011-2012学年度江苏常州市七校七年级第一学期期末模拟政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "创建新集体",
+        "year": 2012
       }
     }
   ]

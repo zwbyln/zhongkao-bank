@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-17T01:46:59.831930+00:00",
+  "generatedAt": "2026-12-18T00:29:30.622280+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 102,
-    "skipped": 32,
-    "thisRun": 3,
-    "added": 3
+    "usable": 120,
+    "skipped": 17,
+    "thisRun": 18,
+    "added": 18
   },
   "items": [
     {
@@ -7716,6 +7716,1302 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "时刻",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11513508",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "He was born ______.",
+      "passage": "【题干原文】\nHe was born ______.\n\n【考点】日期,介词\n【出处】同步题 · 2011 · 题庄题号 11513508",
+      "options": [
+        {
+          "key": "A",
+          "text": "in 1973",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "on 1973",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "on December 1973",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "in 1973, December",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "bfda970cd0a87bb0f46ad32c87cdeb1c",
+      "raw": {
+        "id": 11513508,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tHe was born ______.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. in 1973 <br>B. on 1973 <br>C. on December 1973 <br>D. in 1973, December\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "bfda970cd0a87bb0f46ad32c87cdeb1c",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期,介词",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ11513526",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "The little boy was born ______.",
+      "passage": "【题干原文】\nThe little boy was born ______.\n\n【考点】日期,介词\n【出处】同步题 · 2011 · 题庄题号 11513526",
+      "options": [
+        {
+          "key": "A",
+          "text": "on September 1st, 1987",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "in September 1st, 1987",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "on 1987 September lst",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "in 1987 September lst",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1b184d64c847a927ac7d68c41712666b",
+      "raw": {
+        "id": 11513526,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tThe little boy was born ______.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. on September 1st, 1987<br>B. in September 1st, 1987<br>C. on 1987 September l<sup>st</sup> <br>D. in 1987 September l<sup>st  </sup> \t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "1b184d64c847a927ac7d68c41712666b",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期,介词",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ11513601",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "This kind of machines were made ______.",
+      "passage": "【题干原文】\nThis kind of machines were made ______.\n\n【考点】日期\n【出处】期末题 · 2010 · 题庄题号 11513601",
+      "options": [
+        {
+          "key": "A",
+          "text": "in the 1950s",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "in the 1950",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "in 1950s",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "in 1950's",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b77f864351883cf477b713f929432785",
+      "raw": {
+        "id": 11513601,
+        "title_html": "This kind of machines were made ______.<br><div align=\"right\">[     ]</div><br>A: in the 1950s <br>B: in the 1950 <br>C: in 1950s <br>D: in 1950&#x27;s",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "b77f864351883cf477b713f929432785",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11513636",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "Lots of them were pulled down _______.",
+      "passage": "【题干原文】\nLots of them were pulled down _______.\n\n【考点】日期\n【出处】期末题 · 2012 · 题庄题号 11513636",
+      "options": [
+        {
+          "key": "A",
+          "text": "in 1960s",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "in 1960's",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "in the 1960s",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "in the 1960",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f06f0b101b145347abee0067c6e5fc37",
+      "raw": {
+        "id": 11513636,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tLots of them were pulled down _______.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. in 1960s<br>B. in 1960&#x27;s <br>C. in the 1960s <br>D. in the 1960\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "f06f0b101b145347abee0067c6e5fc37",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11513648",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "Christmas is on ______ in winter.",
+      "passage": "【题干原文】\nChristmas is on ______ in winter.\n\n【考点】日期\n【出处】同步题 · 2012 · 题庄题号 11513648",
+      "options": [
+        {
+          "key": "A",
+          "text": "December 25th",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "December 26th",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "January 1st",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "May 1st",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a4c4500a2dc1540e632f5ecddbf83736",
+      "raw": {
+        "id": 11513648,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tChristmas is on ______ in winter.  \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. December 25th                    <br>B. December 26th  <br>C. January 1st                      <br>D. May 1st\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "a4c4500a2dc1540e632f5ecddbf83736",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11513661",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "The song was very popular _______.",
+      "passage": "【题干原文】\nThe song was very popular _______.\n\n【考点】日期\n【出处】同步题 · 2012 · 题庄题号 11513661",
+      "options": [
+        {
+          "key": "A",
+          "text": "in the 1990",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "in 1990s",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "in the 1990s",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "on 1990s",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "368f14537cee9d78e7b9df6cdf3cedc0",
+      "raw": {
+        "id": 11513661,
+        "title_html": "The song was very popular _______.<br><div align=\"right\">[     ]</div><br>A. in the 1990<br>B. in 1990s<br>C. in the 1990s<br>D. on 1990s",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "368f14537cee9d78e7b9df6cdf3cedc0",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11513699",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "The Chinese improve the environment in China ______.",
+      "passage": "【题干原文】\nThe Chinese improve the environment in China ______.\n\n【考点】日期\n【出处】同步题 · 2012 · 题庄题号 11513699",
+      "options": [
+        {
+          "key": "A",
+          "text": "in 1990s",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "in the 1990",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "in the 1990s",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "in 1990 year",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "ea80e9a83ad373e9da8bbc3afca8d8f1",
+      "raw": {
+        "id": 11513699,
+        "title_html": "The Chinese improve the environment in China ______.   <br><div align=\"right\">[     ]</div><br>A. in 1990s       <br>B. in the 1990       <br>C. in the 1990s    <br>D. in 1990 year",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "ea80e9a83ad373e9da8bbc3afca8d8f1",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "日期",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11543984",
+      "source": "题庄真题 · 山东省期中题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "— Would you like some ______ milk?\n— Yes, but ______ a little.",
+      "passage": "【题干原文】\n— Would you like some ______ milk?\n— Yes, but ______ a little.\n\n【考点】形容词的比较级，形容词的最高级,程度副词\n【出处】山东省期中题        · 2010 · 题庄题号 11543984",
+      "options": [
+        {
+          "key": "A",
+          "text": "must, just",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "many, not",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "any, no",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "more, only",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "64ed6e6fcff8ca719be629c0e4c2b711",
+      "raw": {
+        "id": 11543984,
+        "title_html": "<p>— Would you like some ______ milk? <br>— Yes, but ______ a little. <div></div><br><div align=\"right\">[     ]</div><br>A．must, just<br>B．many, not <br>C．any, no <br>D．more, only",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "64ed6e6fcff8ca719be629c0e4c2b711",
+        "source": "山东省期中题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词的比较级，形容词的最高级,程度副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11544354",
+      "source": "题庄真题 · 同步题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "Betty is careful as I, but I'm than you.",
+      "passage": "【题干原文】\nBetty is careful as I, but I'm than you.\n\n【考点】形容词的比较级，形容词的最高级,方式副词\n【出处】同步题        · 2010 · 题庄题号 11544354",
+      "options": [
+        {
+          "key": "A",
+          "text": "as; much careful",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "so; more careful",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "as; much more careful",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "so; very careful",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e3ff04c93a54baa888761b447eed3c92",
+      "raw": {
+        "id": 11544354,
+        "title_html": "Betty is <u>            </u> careful as I, but I&#x27;m <u>            </u> than you.<br><div align=\"right\">[     ]</div><br>A. as; much careful <br>B. so; more careful <br>C. as; much more careful <br>D. so; very careful",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "e3ff04c93a54baa888761b447eed3c92",
+        "source": "同步题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词的比较级，形容词的最高级,方式副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11544492",
+      "source": "题庄真题 · 0110    月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "If you want to be ______, you should cook ______ food and eat ______.",
+      "passage": "【题干原文】\nIf you want to be ______, you should cook ______ food and eat ______.\n\n【考点】形容词的比较级，形容词的最高级,方式副词\n【出处】0110    月考题 · 2010 · 题庄题号 11544492",
+      "options": [
+        {
+          "key": "A",
+          "text": "health, healthy, healthily",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "healthier, healthy, healthily",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "healthy, healthier, healthy",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "more healthy, healthy, healthy",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d08082491dc345a181cdc31e42eedf38",
+      "raw": {
+        "id": 11544492,
+        "title_html": "If you want to be ______, you should cook ______ food and eat ______. <br><div align=\"right\">[     ]</div><br>A. health, healthy, healthily <br>B. healthier, healthy, healthily<br>C. healthy, healthier, healthy <br>D. more healthy, healthy, healthy",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d08082491dc345a181cdc31e42eedf38",
+        "source": "0110    月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词的比较级，形容词的最高级,方式副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11548105",
+      "source": "题庄真题 · 山东省期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "This watch is _________than that one.",
+      "passage": "【题干原文】\nThis watch is _________than that one.\n\n【考点】形容词的比较级，形容词的最高级,程度副词\n【出处】山东省期中题 · 2012 · 题庄题号 11548105",
+      "options": [
+        {
+          "key": "A",
+          "text": "more cheaper",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "mach cheap",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "more cheap",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "much cheaper",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "8171947177ea4e9fec7d28e4fb634b04",
+      "raw": {
+        "id": 11548105,
+        "title_html": "This watch is _________than that one.<br><div align=\"right\">[     ]</div><br>A．more cheaper    <br>B．mach cheap    <br>C．more cheap     <br>D．much cheaper",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "8171947177ea4e9fec7d28e4fb634b04",
+        "source": "山东省期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词的比较级，形容词的最高级,程度副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11553872",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "This kind of skirt looks ______ and sells ______.",
+      "passage": "【题干原文】\nThis kind of skirt looks ______ and sells ______.\n\n【考点】形容词,方式副词\n【出处】期末题 · 2010 · 题庄题号 11553872",
+      "options": [
+        {
+          "key": "A",
+          "text": "nice, well",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "nice, good",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "well, well",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "good, nice",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "0a0de9cc2f3567436613d290f14d8d2b",
+      "raw": {
+        "id": 11553872,
+        "title_html": "This kind of skirt looks ______ and sells ______. <br><div align=\"right\">[     ]</div><br>A. nice, well <br>B. nice, good <br>C. well, well <br>D. good, nice",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "0a0de9cc2f3567436613d290f14d8d2b",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,方式副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11553968",
+      "source": "题庄真题 · 安徽省月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "The old man was not ______ to climb up the hill.",
+      "passage": "【题干原文】\nThe old man was not ______ to climb up the hill.\n\n【考点】形容词,程度副词\n【出处】安徽省月考题 · 2010 · 题庄题号 11553968",
+      "options": [
+        {
+          "key": "A",
+          "text": "healthy",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "enough healthy",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "health enough",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "healthy enough",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d24563c2942fc794ff17e2be9d50baac",
+      "raw": {
+        "id": 11553968,
+        "title_html": "The old man was not ______ to climb up the hill. <br><div align=\"right\">[     ]</div><br>A. healthy <br>B. enough healthy <br>C. health enough <br>D. healthy enough",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "d24563c2942fc794ff17e2be9d50baac",
+        "source": "安徽省月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,程度副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11554156",
+      "source": "题庄真题 · 山东省期中题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I don't have . Are you to help me buy some food?",
+      "passage": "【题干原文】\nI don't have . Are you to help me buy some food?\n\n【考点】形容词,程度副词\n【出处】山东省期中题        · 2010 · 题庄题号 11554156",
+      "options": [
+        {
+          "key": "A",
+          "text": "enough time, kind enough",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "enough time, enough kind",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "time enough, kind enough",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "time enough, enough kind",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "ea99f0686658c2c0ada7ef0219e11dfa",
+      "raw": {
+        "id": 11554156,
+        "title_html": "I don&#x27;t have <u>          </u>. Are you <u>          </u> to help me buy some food? <br><div align=\"right\">[     ]</div><br>A．enough time, kind enough <br>B．enough time, enough kind <br>C．time enough, kind enough <br>D．time enough, enough kind",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "ea99f0686658c2c0ada7ef0219e11dfa",
+        "source": "山东省期中题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,程度副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11554379",
+      "source": "题庄真题 · 江苏省期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "The old man lives ____, but he doesn't feel ____.",
+      "passage": "【题干原文】\nThe old man lives ____, but he doesn't feel ____.\n\n【考点】形容词,方式副词\n【出处】江苏省期中题 · 2010 · 题庄题号 11554379",
+      "options": [
+        {
+          "key": "A",
+          "text": "alone, lonely",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "lonely, lonely",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "alone, alone",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "lonely, alone",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f68e2f75bd3b8cbe4b0ef837809e9596",
+      "raw": {
+        "id": 11554379,
+        "title_html": "The old man lives ____, but he doesn&#x27;t feel ____. <br><div align=\"right\">[     ]</div><br>A. alone, lonely <br>B. lonely, lonely <br>C. alone, alone <br>D. lonely, alone",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "f68e2f75bd3b8cbe4b0ef837809e9596",
+        "source": "江苏省期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,方式副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11555067",
+      "source": "题庄真题 · 同步题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "How_____ those boys are singing! They are all very______.",
+      "passage": "【题干原文】\nHow_____ those boys are singing! They are all very______.\n\n【考点】形容词,方式副词\n【出处】同步题        · 2010 · 题庄题号 11555067",
+      "options": [
+        {
+          "key": "A",
+          "text": "happily; happy",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "happy; happy",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "happy; happily",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "happily; happily",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "9ad8d8869e18824ead25b681aa5b78d3",
+      "raw": {
+        "id": 11555067,
+        "title_html": "How_____ those boys are singing! They are all very______.<br><div align=\"right\">[     ]</div><br>A. happily; happy <br>B. happy; happy <br>C. happy; happily <br>D. happily; happily",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "9ad8d8869e18824ead25b681aa5b78d3",
+        "source": "同步题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,方式副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11555728",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "— You didn't do your homework _______, Jim.\n— I'm sorry, Mum. But I haven't got _______ for such things.",
+      "passage": "【题干原文】\n— You didn't do your homework _______, Jim.\n— I'm sorry, Mum. But I haven't got _______ for such things.\n\n【考点】形容词,方式副词,程度副词\n【出处】期末题 · 2010 · 题庄题号 11555728",
+      "options": [
+        {
+          "key": "A",
+          "text": "careful enough; enough time",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "enough careful; time enough",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "enough carefully; enough time",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "carefully enough; enough time",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "8afe23733af489792acd12a0762192ff",
+      "raw": {
+        "id": 11555728,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t— You didn&#x27;t do your homework _______, Jim. <br>— I&#x27;m sorry, Mum. But I haven&#x27;t got _______ for such things.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. careful enough; enough time <br>B. enough careful; time enough <br>C. enough carefully; enough time <br>D. carefully enough; enough time\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "8afe23733af489792acd12a0762192ff",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,方式副词,程度副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11558203",
+      "source": "题庄真题 · 山东省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I'm going to move _______.",
+      "passage": "【题干原文】\nI'm going to move _______.\n\n【考点】形容词,地点副词\n【出处】山东省期末题 · 2012 · 题庄题号 11558203",
+      "options": [
+        {
+          "key": "A",
+          "text": "to place",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "someplace interesting",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "interesting place",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "somewhere interesting",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "8842112945314bacba27cfe1ea6dd068",
+      "raw": {
+        "id": 11558203,
+        "title_html": "I&#x27;m going to move _______. <br><div align=\"right\">[     ]</div><br>A. to place <br>B. someplace interesting <br>C. interesting place <br>D. somewhere interesting",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "8842112945314bacba27cfe1ea6dd068",
+        "source": "山东省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,地点副词",
         "year": 2012
       }
     }

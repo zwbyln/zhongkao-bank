@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-17T01:46:22.686291+00:00",
+  "generatedAt": "2026-12-18T00:29:19.551620+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 66,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 76,
+    "skipped": 0,
+    "thisRun": 10,
+    "added": 10
   },
   "items": [
     {
@@ -5080,6 +5080,776 @@
         "is_auto_gradable": true,
         "knowledges": "规则：道德、纪律、法律",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ10404683",
+      "source": "题庄真题 · 2011-2012学年陕西西安七中八年级第二学期期中考试思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "大学毕业生孙志刚因未携带身份证被派出所收容，在转往收容遣送中转站、救治站过程中被故意伤害致死。上述案例中孙志刚被侵犯的权利有：（ ）\n①人格尊严权②言论自由权③人身自由权④生命健康权 ⑤继承权",
+      "passage": "【题干原文】\n大学毕业生孙志刚因未携带身份证被派出所收容，在转往收容遣送中转站、救治站过程中被故意伤害致死。上述案例中孙志刚被侵犯的权利有：（ ）\n①人格尊严权②言论自由权③人身自由权④生命健康权 ⑤继承权\n\n【考点】生命健康权、人身自由权、人格尊严权\n【出处】2011-2012学年陕西西安七中八年级第二学期期中考试思想品德试卷（带解析） · 2012 · 题庄题号 10404683",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "4b7a4ca7f274896ba3e8d750d58b26f8",
+      "raw": {
+        "id": 10404683,
+        "title_html": "大学毕业生孙志刚因未携带身份证被派出所收容，在转往收容遣送中转站、救治站过程中被故意伤害致死。上述案例中孙志刚被侵犯的权利有：（    ）<br>①人格尊严权②言论自由权③人身自由权④生命健康权 ⑤继承权",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "③④⑤"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4b7a4ca7f274896ba3e8d750d58b26f8",
+        "source": "2011-2012学年陕西西安七中八年级第二学期期中考试思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "生命健康权；人身自由权；人格尊严权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405049",
+      "source": "题庄真题 · 2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“千里莺啼绿映红，水村山郭酒旗风。”从这句诗我们感受到",
+      "passage": "【题干原文】\n“千里莺啼绿映红，水村山郭酒旗风。”从这句诗我们感受到\n\n【考点】小康社会与和谐社会\n【出处】2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10405049",
+      "options": [
+        {
+          "key": "A",
+          "text": "优美的风景",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "人与大自然的和谐关系",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "人与大自然的不和谐关系",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "大自然的美好",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "9eec3282ebc78653cbdf44bf0c414580",
+      "raw": {
+        "id": 10405049,
+        "title_html": "“千里莺啼绿映红，水村山郭酒旗风。”从这句诗我们感受到",
+        "options_html": {
+          "A": "优美的风景",
+          "B": "人与大自然的和谐关系",
+          "C": "人与大自然的不和谐关系",
+          "D": "大自然的美好"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "9eec3282ebc78653cbdf44bf0c414580",
+        "source": "2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "小康社会与和谐社会",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405148",
+      "source": "题庄真题 · 2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "近年来，各地的蛇、猫头鹰被大量捕杀，造成鼠害横行，粮食大量减产。我国每年都有约1000吨野生蛇类、50余吨野生蛙类、5万余只鸟类，成为市民的盘中美餐。这种不良行为\n①破坏生态平衡\n②破坏了各种生物之间形成的相互作用、相互依存的食物链关系\n③说明人类置身于食物链之外\n④破坏了自然界的和谐",
+      "passage": "【题干原文】\n近年来，各地的蛇、猫头鹰被大量捕杀，造成鼠害横行，粮食大量减产。我国每年都有约1000吨野生蛇类、50余吨野生蛙类、5万余只鸟类，成为市民的盘中美餐。这种不良行为\n①破坏生态平衡\n②破坏了各种生物之间形成的相互作用、相互依存的食物链关系\n③说明人类置身于食物链之外\n④破坏了自然界的和谐\n\n【考点】资源国情、节约资源保护环境\n【出处】2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10405148",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "a75957856e68636e32e4e85f037161b5",
+      "raw": {
+        "id": 10405148,
+        "title_html": "近年来，各地的蛇、猫头鹰被大量捕杀，造成鼠害横行，粮食大量减产。我国每年都有约1000吨野生蛇类、50余吨野生蛙类、5万余只鸟类，成为市民的盘中美餐。这种不良行为<br>①破坏生态平衡<br>②破坏了各种生物之间形成的相互作用、相互依存的食物链关系<br>③说明人类置身于食物链之外<br>④破坏了自然界的和谐",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "a75957856e68636e32e4e85f037161b5",
+        "source": "2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "资源国情；节约资源保护环境",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405255",
+      "source": "题庄真题 · 2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "温家宝在科技领导小组会上的讲话中指出：“教育事业涉及千家万户，关乎群众切身利益。为群众提供公平的受教育机会，满足群众对发展教育的期望，推动教育在更高的起点上实现更大的发展，……我们讲教育公平，教育公平指的是人人都有上学的机会。孔夫子说‘有教无类’，有教无类就是教育公平。”我国之所以要重视公共教育，是因为\n①公共教育是涉及千家万户的公共事业\n②它有利于提升人口素质\n③它有利于改善人们的生活质量和生命质量\n④公共教育是我国为每个公民提供的唯一的公共服务",
+      "passage": "【题干原文】\n温家宝在科技领导小组会上的讲话中指出：“教育事业涉及千家万户，关乎群众切身利益。为群众提供公平的受教育机会，满足群众对发展教育的期望，推动教育在更高的起点上实现更大的发展，……我们讲教育公平，教育公平指的是人人都有上学的机会。孔夫子说‘有教无类’，有教无类就是教育公平。”我国之所以要重视公共教育，是因为\n①公共教育是涉及千家万户的公共事业\n②它有利于提升人口素质\n③它有利于改善人们的生活质量和生命质量\n④公共教育是我国为每个公民提供的唯一的公共服务\n\n【考点】科教兴国是我国的重大战略、教育的重要性\n【出处】2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10405255",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "433d0875edbeb2c9a5a9e317a82c7abe",
+      "raw": {
+        "id": 10405255,
+        "title_html": "温家宝在科技领导小组会上的讲话中指出：“教育事业涉及千家万户，关乎群众切身利益。为群众提供公平的受教育机会，满足群众对发展教育的期望，推动教育在更高的起点上实现更大的发展，……我们讲教育公平，教育公平指的是人人都有上学的机会。孔夫子说‘有教无类’，有教无类就是教育公平。”我国之所以要重视公共教育，是因为<br>①公共教育是涉及千家万户的公共事业<br>②它有利于提升人口素质<br>③它有利于改善人们的生活质量和生命质量<br>④公共教育是我国为每个公民提供的唯一的公共服务",
+        "options_html": {
+          "A": "①②",
+          "B": "①②③",
+          "C": "②③",
+          "D": "①②③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "433d0875edbeb2c9a5a9e317a82c7abe",
+        "source": "2011-2012学年四川仁寿北斗镇初中八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "科教兴国是我国的重大战略；教育的重要性",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405836",
+      "source": "题庄真题 · 2011—2012学年福建福州凤城中学教研片初二下学期期中检查政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "关于我国公民基本权利的说法中，正确的是\n①它涉及政治、经济、文化等各个领域\n②它是公民最主要.最根本的权利\n③宪法是其确认书和保障书\n④它受国家保护，有物质保障",
+      "passage": "【题干原文】\n关于我国公民基本权利的说法中，正确的是\n①它涉及政治、经济、文化等各个领域\n②它是公民最主要.最根本的权利\n③宪法是其确认书和保障书\n④它受国家保护，有物质保障\n\n【考点】公民的基本权利和基本义务\n【出处】2011—2012学年福建福州凤城中学教研片初二下学期期中检查政治试卷（带解析） · 2011 · 题庄题号 10405836",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a13aa5e339e605f838c5b8e3eb61e35a",
+      "raw": {
+        "id": 10405836,
+        "title_html": "关于我国公民基本权利的说法中，正确的是<br>①它涉及政治、经济、文化等各个领域<br>②它是公民最主要.最根本的权利<br>③宪法是其确认书和保障书<br>④它受国家保护，有物质保障",
+        "options_html": {
+          "A": "①②④",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "a13aa5e339e605f838c5b8e3eb61e35a",
+        "source": "2011—2012学年福建福州凤城中学教研片初二下学期期中检查政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "公民的基本权利和基本义务",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10405869",
+      "source": "题庄真题 · 2011—2012学年福建福州凤城中学教研片初二下学期期中检查政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小强同学上学迟到受到班主任的批评，他认为是班长告的密，就在班上破口大骂班长不是人，说了许多污蔑班长的话。小强的行为",
+      "passage": "【题干原文】\n小强同学上学迟到受到班主任的批评，他认为是班长告的密，就在班上破口大骂班长不是人，说了许多污蔑班长的话。小强的行为\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2011—2012学年福建福州凤城中学教研片初二下学期期中检查政治试卷（带解析） · 2011 · 题庄题号 10405869",
+      "options": [
+        {
+          "key": "A",
+          "text": "侵犯了班长的名誉权",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "属于正当防卫",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "侵犯了班长的荣誉权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "情有可原，可以理解",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "78fab6bd8c554d4d8b9e23b82700c4bd",
+      "raw": {
+        "id": 10405869,
+        "title_html": "小强同学上学迟到受到班主任的批评，他认为是班长告的密，就在班上破口大骂班长不是人，说了许多污蔑班长的话。小强的行为",
+        "options_html": {
+          "A": "侵犯了班长的名誉权",
+          "B": "属于正当防卫",
+          "C": "侵犯了班长的荣誉权",
+          "D": "情有可原，可以理解"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "78fab6bd8c554d4d8b9e23b82700c4bd",
+        "source": "2011—2012学年福建福州凤城中学教研片初二下学期期中检查政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10406847",
+      "source": "题庄真题 · 2011-2012学年江苏泰兴市洋思中学初二下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "\"太阳和月亮有着同一个母亲，她的名字叫光明；汉族和藏族都有同一个母亲，她的名字叫中国。\"这句歌词体现的道理是\n①西藏是中国领土不可分割的一部分\n②我国全体公民都能自觉履行民族团结的义务\n③我国各族人民都能感受到祖国大家庭的温暖\n④我国各族人民共同缔造了伟大的祖国",
+      "passage": "【题干原文】\n\"太阳和月亮有着同一个母亲，她的名字叫光明；汉族和藏族都有同一个母亲，她的名字叫中国。\"这句歌词体现的道理是\n①西藏是中国领土不可分割的一部分\n②我国全体公民都能自觉履行民族团结的义务\n③我国各族人民都能感受到祖国大家庭的温暖\n④我国各族人民共同缔造了伟大的祖国\n\n【考点】自觉维护民族团结\n【出处】2011-2012学年江苏泰兴市洋思中学初二下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10406847",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f546b69e3edcc88498f5ee9d865fbc1e",
+      "raw": {
+        "id": 10406847,
+        "title_html": "&quot;太阳和月亮有着同一个母亲，她的名字叫光明；汉族和藏族都有同一个母亲，她的名字叫中国。&quot;这句歌词体现的道理是<br>①西藏是中国领土不可分割的一部分      <br>②我国全体公民都能自觉履行民族团结的义务<br>③我国各族人民都能感受到祖国大家庭的温暖 <br>④我国各族人民共同缔造了伟大的祖国",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "②③④",
+          "D": "①②④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "f546b69e3edcc88498f5ee9d865fbc1e",
+        "source": "2011-2012学年江苏泰兴市洋思中学初二下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "自觉维护民族团结",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406897",
+      "source": "题庄真题 · 2011-2012学年江苏泰兴市洋思中学初二下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "法律和道德的关系表述正确的是\n①法律和道德互相配合、互相促进\n②法律水平的提高有助于人们道德水平的提高\n③道德水平的提高有助于人们自觉的遵守法律\n④道德比法律具有更广泛地调节作用",
+      "passage": "【题干原文】\n法律和道德的关系表述正确的是\n①法律和道德互相配合、互相促进\n②法律水平的提高有助于人们道德水平的提高\n③道德水平的提高有助于人们自觉的遵守法律\n④道德比法律具有更广泛地调节作用\n\n【考点】规则：道德、纪律、法律\n【出处】2011-2012学年江苏泰兴市洋思中学初二下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10406897",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1643c6d2a6575423fb1a2a3e497db5b1",
+      "raw": {
+        "id": 10406897,
+        "title_html": "法律和道德的关系表述正确的是<br>①法律和道德互相配合、互相促进<br>②法律水平的提高有助于人们道德水平的提高<br>③道德水平的提高有助于人们自觉的遵守法律<br>④道德比法律具有更广泛地调节作用",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "①②④",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "1643c6d2a6575423fb1a2a3e497db5b1",
+        "source": "2011-2012学年江苏泰兴市洋思中学初二下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "规则：道德、纪律、法律",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10407318",
+      "source": "题庄真题 · 2011～2012学年江苏南京第三中学八年级第二学期期中检测政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "公民忠实履行义务，也就是要做到\n①既要履行法定义务，又要履行道德义务\n②积极做法律鼓励做的\n③必须做法律要求做的\n④坚决不做法律禁止做的",
+      "passage": "【题干原文】\n公民忠实履行义务，也就是要做到\n①既要履行法定义务，又要履行道德义务\n②积极做法律鼓励做的\n③必须做法律要求做的\n④坚决不做法律禁止做的\n\n【考点】履行道德义务和法定义务\n【出处】2011～2012学年江苏南京第三中学八年级第二学期期中检测政治试卷（带解析） · 2011 · 题庄题号 10407318",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "6b4ac4ee5812e0e8d029a504207bfe07",
+      "raw": {
+        "id": 10407318,
+        "title_html": "公民忠实履行义务，也就是要做到<br>①既要履行法定义务，又要履行道德义务     <br>②积极做法律鼓励做的<br>③必须做法律要求做的                     <br>④坚决不做法律禁止做的",
+        "options_html": {
+          "A": "①②③④",
+          "B": "②③④",
+          "C": "①②③",
+          "D": "①③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "6b4ac4ee5812e0e8d029a504207bfe07",
+        "source": "2011～2012学年江苏南京第三中学八年级第二学期期中检测政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "履行道德义务和法定义务",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10407397",
+      "source": "题庄真题 · 2011～2012学年江苏南京第三中学八年级第二学期期中检测政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "某中学生写作文时，用邻居的真实姓名，虚构邻居家重男轻女的情节，作文被某晚报选登，造成了较恶劣影响。该学生的行为主要侵犯了邻居的",
+      "passage": "【题干原文】\n某中学生写作文时，用邻居的真实姓名，虚构邻居家重男轻女的情节，作文被某晚报选登，造成了较恶劣影响。该学生的行为主要侵犯了邻居的\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2011～2012学年江苏南京第三中学八年级第二学期期中检测政治试卷（带解析） · 2011 · 题庄题号 10407397",
+      "options": [
+        {
+          "key": "A",
+          "text": "健康权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "隐私权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "名誉权",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "肖像权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "cb45f46aedabb443752619eabc0a6d53",
+      "raw": {
+        "id": 10407397,
+        "title_html": "某中学生写作文时，用邻居的真实姓名，虚构邻居家重男轻女的情节，作文被某晚报选登，造成了较恶劣影响。该学生的行为主要侵犯了邻居的",
+        "options_html": {
+          "A": "健康权",
+          "B": "隐私权",
+          "C": "名誉权",
+          "D": "肖像权"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "cb45f46aedabb443752619eabc0a6d53",
+        "source": "2011～2012学年江苏南京第三中学八年级第二学期期中检测政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2011
       }
     }
   ]
