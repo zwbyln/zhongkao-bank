@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T00:24:41.983551+00:00",
+  "generatedAt": "2026-12-19T23:51:09.697792+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 85,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 92,
+    "skipped": 3,
+    "thisRun": 7,
+    "added": 7
   },
   "items": [
     {
@@ -6542,6 +6542,545 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10427548",
+      "source": "题庄真题 · 2011-2012学年福建德化八年级下半学期初中质量监控思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "86岁老人杜某临终前立下遗嘱，把100万元积蓄捐给村里，让近千名村民平分，村民获得的遗产（ ）。",
+      "passage": "【题干原文】\n86岁老人杜某临终前立下遗嘱，把100万元积蓄捐给村里，让近千名村民平分，村民获得的遗产（ ）。\n\n【考点】财产继承权\n【出处】2011-2012学年福建德化八年级下半学期初中质量监控思想品德试卷（带解析） · 2012 · 题庄题号 10427548",
+      "options": [
+        {
+          "key": "A",
+          "text": "属于法定继承",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "受我国法律保护",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "属于遗嘱继承",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "不受我国法律保护",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "287a2a3dbb26c54e51a18703046a1b03",
+      "raw": {
+        "id": 10427548,
+        "title_html": "86岁老人杜某临终前立下遗嘱，把100万元积蓄捐给村里，让近千名村民平分，村民获得的遗产（    ）。",
+        "options_html": {
+          "A": "属于法定继承",
+          "B": "受我国法律保护",
+          "C": "属于遗嘱继承",
+          "D": "不受我国法律保护"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "287a2a3dbb26c54e51a18703046a1b03",
+        "source": "2011-2012学年福建德化八年级下半学期初中质量监控思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "财产继承权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10431091",
+      "source": "题庄真题 · 2011～2012学年江苏东台新曹农场中学八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "以达赖为首的分裂主义势力策划、煽动、制造的“3·14\"拉萨打砸抢烧严重暴力犯罪事件， 妄图达到分裂国家、实现西藏独立的目的。其罪恶行径，理所当然地遭到了所有热爱祖国、热爱西藏的人们，甚至包括国际上爱好和平的有识之士的强烈谴责和坚决反对，是因为：\n①公民有依法服兵役和参加民兵组织的义务\n②公民有维护国家统一的义务\n③公民有维护民族团结的义务\n④公民有遵守宪法和法律的义务",
+      "passage": "【题干原文】\n以达赖为首的分裂主义势力策划、煽动、制造的“3·14\"拉萨打砸抢烧严重暴力犯罪事件， 妄图达到分裂国家、实现西藏独立的目的。其罪恶行径，理所当然地遭到了所有热爱祖国、热爱西藏的人们，甚至包括国际上爱好和平的有识之士的强烈谴责和坚决反对，是因为：\n①公民有依法服兵役和参加民兵组织的义务\n②公民有维护国家统一的义务\n③公民有维护民族团结的义务\n④公民有遵守宪法和法律的义务\n\n【考点】自觉维护民族团结、实现祖国统一\n【出处】2011～2012学年江苏东台新曹农场中学八年级下学期期中考试政治试卷（带解析） · 2011 · 题庄题号 10431091",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1f64acb0781d24ed277325751ad0f5cd",
+      "raw": {
+        "id": 10431091,
+        "title_html": "以达赖为首的分裂主义势力策划、煽动、制造的“3·14&quot;拉萨打砸抢烧严重暴力犯罪事件， 妄图达到分裂国家、实现西藏独立的目的。其罪恶行径，理所当然地遭到了所有热爱祖国、热爱西藏的人们，甚至包括国际上爱好和平的有识之士的强烈谴责和坚决反对，是因为：<br>①公民有依法服兵役和参加民兵组织的义务<br>②公民有维护国家统一的义务<br>③公民有维护民族团结的义务<br>④公民有遵守宪法和法律的义务",
+        "options_html": {
+          "A": "①②④",
+          "B": "①②③",
+          "C": "②③④",
+          "D": "①③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "1f64acb0781d24ed277325751ad0f5cd",
+        "source": "2011～2012学年江苏东台新曹农场中学八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "自觉维护民族团结；实现祖国统一",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10436957",
+      "source": "题庄真题 · 2011-2012学年吉林长春外国语学校八年级下学期第二次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在现实生活中，存在多种形式的歧视现象。父母不让女孩上学，这种歧视属于",
+      "passage": "【题干原文】\n在现实生活中，存在多种形式的歧视现象。父母不让女孩上学，这种歧视属于\n\n【考点】人生而平等\n【出处】2011-2012学年吉林长春外国语学校八年级下学期第二次月考政治试卷（带解析） · 2012 · 题庄题号 10436957",
+      "options": [
+        {
+          "key": "A",
+          "text": "性别歧视",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "年龄歧视",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "户籍歧视",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "就业歧视",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "1eb18ed8d705b9cfdbfbbb2ecc0ee9cc",
+      "raw": {
+        "id": 10436957,
+        "title_html": "在现实生活中，存在多种形式的歧视现象。父母不让女孩上学，这种歧视属于",
+        "options_html": {
+          "A": "性别歧视",
+          "B": "年龄歧视",
+          "C": "户籍歧视",
+          "D": "就业歧视"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "1eb18ed8d705b9cfdbfbbb2ecc0ee9cc",
+        "source": "2011-2012学年吉林长春外国语学校八年级下学期第二次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437036",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "有些小青年盲目“随大流”，或模仿他人，学明星的穿着，甚至逃课去听明星的演唱会，其原因是( )",
+      "passage": "【题干原文】\n有些小青年盲目“随大流”，或模仿他人，学明星的穿着，甚至逃课去听明星的演唱会，其原因是( )\n\n【考点】从众\n【出处】2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437036",
+      "options": [
+        {
+          "key": "A",
+          "text": "热衷于参加集体活动",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "受从众心理的影响",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "无心向学",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "愿意和同伴一起分享快乐、分担痛苦",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b82eb65cef80b9a6ca6de9451524ebc5",
+      "raw": {
+        "id": 10437036,
+        "title_html": "有些小青年盲目“随大流”，或模仿他人，学明星的穿着，甚至逃课去听明星的演唱会，其原因是(      )",
+        "options_html": {
+          "A": "热衷于参加集体活动",
+          "B": "受从众心理的影响",
+          "C": "无心向学",
+          "D": "愿意和同伴一起分享快乐、分担痛苦"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "b82eb65cef80b9a6ca6de9451524ebc5",
+        "source": "2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "从众",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437079",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "由于受到网络中暴力游戏的影响，在一些地方的学校中，校园暴力有上升的趋势，发生在校园中的打架斗殴等违法案件时有发生。这些案件启示我们( )\n①要有正确的判断是非善恶的标准 ②要提高自己明辨是非的能力\n③要增强自己的控制力 ④要增强法律意识，提高守法观念",
+      "passage": "【题干原文】\n由于受到网络中暴力游戏的影响，在一些地方的学校中，校园暴力有上升的趋势，发生在校园中的打架斗殴等违法案件时有发生。这些案件启示我们( )\n①要有正确的判断是非善恶的标准 ②要提高自己明辨是非的能力\n③要增强自己的控制力 ④要增强法律意识，提高守法观念\n\n【考点】守法、辩是非 分善恶\n【出处】2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437079",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "b51ec171484ade18b9ee81af1cf92d39",
+      "raw": {
+        "id": 10437079,
+        "title_html": "由于受到网络中暴力游戏的影响，在一些地方的学校中，校园暴力有上升的趋势，发生在校园中的打架斗殴等违法案件时有发生。这些案件启示我们(     )<br>①要有正确的判断是非善恶的标准    ②要提高自己明辨是非的能力<br>③要增强自己的控制力              ④要增强法律意识，提高守法观念",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "b51ec171484ade18b9ee81af1cf92d39",
+        "source": "2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "守法；辩是非 分善恶",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437085",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "作为一个有正义感的学生，如果有一天你发现了一个被通缉的罪犯。下列负责任的选择是( )",
+      "passage": "【题干原文】\n作为一个有正义感的学生，如果有一天你发现了一个被通缉的罪犯。下列负责任的选择是( )\n\n【考点】同违法犯罪行为做斗争\n【出处】2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437085",
+      "options": [
+        {
+          "key": "A",
+          "text": "赶快上前抓住他",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "悄悄了解他的行踪，并找机会拨打110",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "赶紧走开，以免自己受到伤害",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "不理会，因为这是公安人员的责任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "42e90d592c477f9f638ba5368d85f48d",
+      "raw": {
+        "id": 10437085,
+        "title_html": "作为一个有正义感的学生，如果有一天你发现了一个被通缉的罪犯。下列负责任的选择是(      )",
+        "options_html": {
+          "A": "赶快上前抓住他",
+          "B": "悄悄了解他的行踪，并找机会拨打110",
+          "C": "赶紧走开，以免自己受到伤害",
+          "D": "不理会，因为这是公安人员的责任"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "42e90d592c477f9f638ba5368d85f48d",
+        "source": "2011-2012学年广东省湛江市八年级上学期第三次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "同违法犯罪行为做斗争",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437299",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "古希腊科学家阿基米德说：“给我一个支点，我就能撬动地球。”这表明阿基米德( )",
+      "passage": "【题干原文】\n古希腊科学家阿基米德说：“给我一个支点，我就能撬动地球。”这表明阿基米德( )\n\n【考点】唱响自信之歌、自尊和尊重别人\n【出处】2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437299",
+      "options": [
+        {
+          "key": "A",
+          "text": "是一个自负者，因为他追求的目标从一开始就是虚假的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "对自身能力的确信，并有足够的勇气迎接挑战",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "善于发现和展示自己的优点和长处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "有明确的目标，并为之不懈追求",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a9eb9c98a3a8642d037e87351dcae3a3",
+      "raw": {
+        "id": 10437299,
+        "title_html": "古希腊科学家阿基米德说：“给我一个支点，我就能撬动地球。”这表明阿基米德(     )",
+        "options_html": {
+          "A": "是一个自负者，因为他追求的目标从一开始就是虚假的",
+          "B": "对自身能力的确信，并有足够的勇气迎接挑战",
+          "C": "善于发现和展示自己的优点和长处",
+          "D": "有明确的目标，并为之不懈追求"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "a9eb9c98a3a8642d037e87351dcae3a3",
+        "source": "2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌；自尊和尊重别人",
         "year": 2012
       }
     }

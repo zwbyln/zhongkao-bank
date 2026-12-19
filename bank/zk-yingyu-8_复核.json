@@ -2,45 +2,227 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 11558370,
+      "id": 11581873,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "I am going to move ______ and to have a good relax.\n[ ]\n\nA. quiet somewhere\nB. somewhere quiet\nC. quiet anywhere",
+      "title": "-___terrible weather it is! –It is says that it will get____ later.A．What a;badB．What;worseC．How;worseD．How;bad",
       "answer": "B",
       "analysis": ""
     },
     {
-      "id": 11571881,
+      "id": 11590774,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "— Will you please show me ______ it to talk to others?\n— Sure, it's quite easy.\n\nA. how can I use\nB. what to use\nC. how to use",
+      "title": "Please remember not to speak _______ in the reading room. A．loudlyB．slowlyC．quietlyD．quickly",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11590810,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Lucy speaks Chinese ________ Lily.A．so well asB．so good asC．as good asD．as well as",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11590841,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "----_________ do you have an English party?\n---- Once a month.A．How old B．How far C．How often D．How long",
       "answer": "C",
       "analysis": ""
     },
     {
-      "id": 11571970,
+      "id": 11590869,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—I want to know _____ your school trip was?\n—It was fantastic, really fantastic.\n\nA. where\nB. how\nC. what",
+      "title": "Tim is _______taller than me. A．moreB．a lot ofC．muchD．very",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11590897,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Do you skate______?\nA. a lot quite B. a quite lot C. quite a lot",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11590922,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Amy makes fewer mistakes than Frank. She does her homework ________.A．more carefully B．more carelesslyC．more careful D．more careless",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11590944,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Ourteacher usually gets to school a little _______ than our students.A．earlyB．earlier\nC．earliestD．the earliest",
       "answer": "B",
       "analysis": ""
     },
     {
-      "id": 11572106,
+      "id": 11590974,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—I wonder_________she will be able to come back from Hong Kong.\n—Maybe tomorrow morning.\n\nA. when\nB. where\nC. how",
+      "title": "Sanrio Puroland is ___ big that you need a ____ day to visit it.A．so; wholeB．such; wholeC．such; allD．so; all",
       "answer": "A",
       "analysis": ""
     },
     {
-      "id": 11572294,
+      "id": 11591000,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—When did it start?\n—________.\n\nA. Two days ago\nB. For three days\nC. A week",
-      "answer": "A",
+      "title": "-_______ do you read English books?\n- Three or four times a week.A．How longB．How farC．How muchD．How often",
+      "answer": "D",
       "analysis": ""
     },
     {
-      "id": 11574784,
+      "id": 11591033,
       "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
-      "title": "—Is your grandma still ________?\n—Of course. She __________ with my aunt in the countryside.A．live; aliveB．living; aliveC．alive; livesD．alive; living",
+      "title": "---If there are _______ people driving, there will be _______ air pollution.\n---Yes, the air will be fresher.A．less; lessB．less; fewer\nC．few; fewerD．fewer; less",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11591061,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "---We like Zhang Lili, the most beautiful teacher .\n---Yes, she is ____________ popular with her students.A．sometimesB．neverC．alwaysD．hardly",
       "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591089,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Which do you like ________，tea，orange or water?A．goodB．wellC．bestD．better",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591117,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "--I have _____ finished my homework. What about you?\n--I finished it ______A．just, justB．just now, just\nC．just, just nowD．just now, just",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591146,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "--Is there anything wrong?\n--Yes, I’m _______ hungry. I want to eat a big meal.A．very muchB．too manyC．too muchD．much too",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11591172,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "We don’t know __________ he can make a plane by himself. It is amazing.A．whereB．when C．howD．what",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591203,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Do you like the hosts (主持人)in the Happy Camp?-Yes, I like them____Hejiong.A．reallyB．quiteC．especiallyD．as well",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591231,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "There are lots of shops on _________ of the street. A．every sidesB．all sides\nC．both sidesD．neither sides",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591261,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "________, his new neighbor fell off his bike last week, and he was badly hurt.A．LuckilyB．LuckyC．UnluckilyD．Unlucky",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591287,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "The girl was flying a kite ____________ her father came back.A．whenB．whileC．untilD．after",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11591317,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "You don’t like the picture. I don’t like it, ____________.A．tooB．alsoC．still D．either",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11591351,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "He is ______ calmer than us.A．very muchB．a littleC．soD．very",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11591377,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "--- Have you _________ chatted with your friends on the Internet?\n--- No, ________.A．ever; neverB．ever; yetC．never; everD．never; never",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11591404,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "---Have you finished doing the work_________?\n---Not_________.A．already;yetB．already;alreadyC．yet;yetD．yet;already",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591437,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "– do you go to the movies?\n– Hardly ever. I always see the films on the Internet.\nA. How long B. How often C. How much",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11591465,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "---_______is your school from here?\n---It’s about 3 kilometers _____.A．How long; farB．How long; awayC．How far; farD．How far; away",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11591494,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "__________does it cost to go from Shanghai to Beijing?A．How farB．How muchC．How longD．How soon",
+      "answer": "B",
+      "analysis": ""
+    },
+    {
+      "id": 11591527,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "I don’t think fast food is good for our health, so I _______ go to MacDonald. A．hardlyB．alwaysC．usuallyD．often",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11591558,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Jack ran ______ to catch up with other students.A．enough fastB．enough slowC．fast enoughD．slow enough",
+      "answer": "C",
+      "analysis": ""
+    },
+    {
+      "id": 11591592,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "Health is important to us. We should have more vegetables and fruit and we shouldn’t eat _____ junk food.A．too muchB．much tooC．very muchD．very",
+      "answer": "A",
+      "analysis": ""
+    },
+    {
+      "id": 11591617,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "—Did Liu Ming do a good job in the competition?\n— Yes, he did everything___________.A．loudlyB．badlyC．friendlyD．carefully",
+      "answer": "D",
+      "analysis": ""
+    },
+    {
+      "id": 11591646,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 0）",
+      "title": "—I don't know much about computer.\n—I don't know,______. Let's go and ask for help.\nA. either B. too C. as well",
+      "answer": "A",
       "analysis": ""
     }
   ]

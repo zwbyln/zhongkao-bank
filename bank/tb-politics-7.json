@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T00:24:36.115831+00:00",
+  "generatedAt": "2026-12-19T23:51:06.393178+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 84,
+    "usable": 94,
     "skipped": 0,
     "thisRun": 10,
     "added": 10
@@ -6472,6 +6472,776 @@
         "analysis_html": "",
         "content_hash": "66c907d9ec45fe0caeae44588e6a9ee0",
         "source": "2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405587",
+      "source": "题庄真题 · 2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "著名科学家钱伟长的母亲王秀珍和善而勤劳，除操持家务外，还养蚕、绣花、糊火柴盒贴补家用。清贫的幼年生活和母亲的贤良品德，造就了钱伟长他在曲折的一生中独立支持的精神力量。此事例告诉我们（ ）\n①父母要注重培养孩子的自立精神\n②自立能力有助于人成就事业\n③只要有自立能力，人就能干成大事\n④父母自立，子女就能自立",
+      "passage": "【题干原文】\n著名科学家钱伟长的母亲王秀珍和善而勤劳，除操持家务外，还养蚕、绣花、糊火柴盒贴补家用。清贫的幼年生活和母亲的贤良品德，造就了钱伟长他在曲折的一生中独立支持的精神力量。此事例告诉我们（ ）\n①父母要注重培养孩子的自立精神\n②自立能力有助于人成就事业\n③只要有自立能力，人就能干成大事\n④父母自立，子女就能自立\n\n【考点】人生需自立\n【出处】2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10405587",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "21587ff468b923e5ce6aca02a45e302d",
+      "raw": {
+        "id": 10405587,
+        "title_html": "著名科学家钱伟长的母亲王秀珍和善而勤劳，除操持家务外，还养蚕、绣花、糊火柴盒贴补家用。清贫的幼年生活和母亲的贤良品德，造就了钱伟长他在曲折的一生中独立支持的精神力量。此事例告诉我们（    ）<br>①父母要注重培养孩子的自立精神<br>②自立能力有助于人成就事业<br>③只要有自立能力，人就能干成大事<br>④父母自立，子女就能自立",
+        "options_html": {
+          "A": "①②",
+          "B": "③④",
+          "C": "①③",
+          "D": "②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "21587ff468b923e5ce6aca02a45e302d",
+        "source": "2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生需自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405656",
+      "source": "题庄真题 · 2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "石家庄市某小学一群父母下岗的孩子提出了这样的口号：“父母下岗，我们自强；昂起头，做生活的强者。”他们的口号体现出了强烈的（ ）\n①自主精神 ②自强精神 ③爱国精神 ④奋发进取精神",
+      "passage": "【题干原文】\n石家庄市某小学一群父母下岗的孩子提出了这样的口号：“父母下岗，我们自强；昂起头，做生活的强者。”他们的口号体现出了强烈的（ ）\n①自主精神 ②自强精神 ③爱国精神 ④奋发进取精神\n\n【考点】少年当自强、人生需自立\n【出处】2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10405656",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "391642113c2c457791a18f30d4c5108b",
+      "raw": {
+        "id": 10405656,
+        "title_html": "石家庄市某小学一群父母下岗的孩子提出了这样的口号：“父母下岗，我们自强；昂起头，做生活的强者。”他们的口号体现出了强烈的（   ）<br>①自主精神    ②自强精神    ③爱国精神    ④奋发进取精神",
+        "options_html": {
+          "A": "①②",
+          "B": "②③",
+          "C": "②④",
+          "D": "①④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "391642113c2c457791a18f30d4c5108b",
+        "source": "2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "少年当自强；人生需自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406051",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“金无足赤，人无完人”。对这句话理解有误的是：（ ）",
+      "passage": "【题干原文】\n“金无足赤，人无完人”。对这句话理解有误的是：（ ）\n\n【考点】正确认识自己\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析） · 2012 · 题庄题号 10406051",
+      "options": [
+        {
+          "key": "A",
+          "text": "错误和缺点不可避免",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "只有优点没有缺点的人是不存在的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "完美无缺的人是没有的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "要全面、正确看待自己和别人",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "07f21ac970f8f756dd57bc49b6555ab0",
+      "raw": {
+        "id": 10406051,
+        "title_html": "“金无足赤，人无完人”。对这句话理解有误的是：（    ）",
+        "options_html": {
+          "A": "错误和缺点不可避免",
+          "B": "只有优点没有缺点的人是不存在的",
+          "C": "完美无缺的人是没有的",
+          "D": "要全面、正确看待自己和别人"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "07f21ac970f8f756dd57bc49b6555ab0",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406112",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "成功是人人向往的，自信的心理品质有助于成功下列心理品质中有助于成功的是（ ）\n①乐观 ②好奇 ③专注 ④暴怒 ⑤恃才傲物 ⑥注重行动 ⑦体验过程",
+      "passage": "【题干原文】\n成功是人人向往的，自信的心理品质有助于成功下列心理品质中有助于成功的是（ ）\n①乐观 ②好奇 ③专注 ④暴怒 ⑤恃才傲物 ⑥注重行动 ⑦体验过程\n\n【考点】唱响自信之歌\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析） · 2012 · 题庄题号 10406112",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "③④⑤⑥⑦",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③⑤⑥",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③⑥⑦",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "67ec5ce00edb4933cf3eeaa89539efee",
+      "raw": {
+        "id": 10406112,
+        "title_html": "成功是人人向往的，自信的心理品质有助于成功下列心理品质中有助于成功的是（  ）<br>①乐观 ②好奇 ③专注 ④暴怒 ⑤恃才傲物 ⑥注重行动 ⑦体验过程",
+        "options_html": {
+          "A": "①②③④⑤",
+          "B": "③④⑤⑥⑦",
+          "C": "①②③⑤⑥",
+          "D": "①②③⑥⑦"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "67ec5ce00edb4933cf3eeaa89539efee",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406123",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在世界乒坛，中国运动员孔令辉和瑞典的瓦尔德内尔是一对“冤家”，两个人比赛数十场各有胜负。第27届奥运会上孔令辉力克瓦尔德内尔获得冠军，这在很大程度上是因为他……（ ）",
+      "passage": "【题干原文】\n在世界乒坛，中国运动员孔令辉和瑞典的瓦尔德内尔是一对“冤家”，两个人比赛数十场各有胜负。第27届奥运会上孔令辉力克瓦尔德内尔获得冠军，这在很大程度上是因为他……（ ）\n\n【考点】唱响自信之歌\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析） · 2012 · 题庄题号 10406123",
+      "options": [
+        {
+          "key": "A",
+          "text": "各项技术实力更强",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "自信心更强",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "能力更强",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "体力更好",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "3b63166d1a228dfb4046689b3d9faec6",
+      "raw": {
+        "id": 10406123,
+        "title_html": "在世界乒坛，中国运动员孔令辉和瑞典的瓦尔德内尔是一对“冤家”，两个人比赛数十场各有胜负。第27届奥运会上孔令辉力克瓦尔德内尔获得冠军，这在很大程度上是因为他……（    ）",
+        "options_html": {
+          "A": "各项技术实力更强",
+          "B": "自信心更强",
+          "C": "能力更强",
+          "D": "体力更好"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "3b63166d1a228dfb4046689b3d9faec6",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406162",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "我们从呱呱坠地到长大成人，是一个从______到逐步______过程…（ ）",
+      "passage": "【题干原文】\n我们从呱呱坠地到长大成人，是一个从______到逐步______过程…（ ）\n\n【考点】告别依赖 走向自立\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析） · 2012 · 题庄题号 10406162",
+      "options": [
+        {
+          "key": "A",
+          "text": "依赖 自强",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "依赖 自立",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自信自强",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自谦 自满",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "217f1da3eb37c521315697365ff02443",
+      "raw": {
+        "id": 10406162,
+        "title_html": "我们从呱呱坠地到长大成人，是一个从______到逐步______过程…（  ）",
+        "options_html": {
+          "A": "依赖 自强",
+          "B": "依赖 自立",
+          "C": "自信自强",
+          "D": "自谦 自满"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "217f1da3eb37c521315697365ff02443",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "告别依赖 走向自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406221",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "告别依赖，一个重要的表现是（ ）",
+      "passage": "【题干原文】\n告别依赖，一个重要的表现是（ ）\n\n【考点】告别依赖 走向自立\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析） · 2012 · 题庄题号 10406221",
+      "options": [
+        {
+          "key": "A",
+          "text": "对生活的热爱",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "有强烈的好奇心",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "树立崇高理想",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "独立地生活",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "768a5d3fb4a7e3b18968872ed5e67c4b",
+      "raw": {
+        "id": 10406221,
+        "title_html": "告别依赖，一个重要的表现是（  ）",
+        "options_html": {
+          "A": "对生活的热爱",
+          "B": "有强烈的好奇心",
+          "C": "树立崇高理想",
+          "D": "独立地生活"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "768a5d3fb4a7e3b18968872ed5e67c4b",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "告别依赖 走向自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406231",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一个自尊、自信、自立的人，必定是一个自强的人，自强是（ ）\n①永远向上 ②奋发进取 ③对未来充满希望 ④敢于斗争",
+      "passage": "【题干原文】\n一个自尊、自信、自立的人，必定是一个自强的人，自强是（ ）\n①永远向上 ②奋发进取 ③对未来充满希望 ④敢于斗争\n\n【考点】少年当自强、人生需自立\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析） · 2012 · 题庄题号 10406231",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "3d379d5284937a6d69f9bfb8a07f73f8",
+      "raw": {
+        "id": 10406231,
+        "title_html": "一个自尊、自信、自立的人，必定是一个自强的人，自强是（  ）<br>①永远向上  ②奋发进取  ③对未来充满希望  ④敢于斗争",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "3d379d5284937a6d69f9bfb8a07f73f8",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考2政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "少年当自强；人生需自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406455",
+      "source": "题庄真题 · 2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“只有信心才能产生力量。”“信心比黄金和货币还贵重。”温家宝总理这些话启示我们( )",
+      "passage": "【题干原文】\n“只有信心才能产生力量。”“信心比黄金和货币还贵重。”温家宝总理这些话启示我们( )\n\n【考点】唱响自信之歌\n【出处】2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析） · 2012 · 题庄题号 10406455",
+      "options": [
+        {
+          "key": "A",
+          "text": "自信是成功的基石。",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "自信是伟人特有的心理品质。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "只要有自信就一定会成功。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自信是战胜困难的唯一条件。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "629a39802f94d0ad2bf79f0ed434a71c",
+      "raw": {
+        "id": 10406455,
+        "title_html": "“只有信心才能产生力量。”“信心比黄金和货币还贵重。”温家宝总理这些话启示我们(   )",
+        "options_html": {
+          "A": "自信是成功的基石。",
+          "B": "自信是伟人特有的心理品质。",
+          "C": "只要有自信就一定会成功。",
+          "D": "自信是战胜困难的唯一条件。"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "629a39802f94d0ad2bf79f0ed434a71c",
+        "source": "2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406466",
+      "source": "题庄真题 · 2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "自信对于任何一个人都是至关重要的。培养自信心应该做到（ ）\n①体会自己点点滴滴的进步，学会为自己喝彩\n②采用场景变换等方式，寻找自己的优点\n③在任何事情上都不要落人后\n④不犯任何错误",
+      "passage": "【题干原文】\n自信对于任何一个人都是至关重要的。培养自信心应该做到（ ）\n①体会自己点点滴滴的进步，学会为自己喝彩\n②采用场景变换等方式，寻找自己的优点\n③在任何事情上都不要落人后\n④不犯任何错误\n\n【考点】唱响自信之歌\n【出处】2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析） · 2012 · 题庄题号 10406466",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9d859013294f169f841cc5de210bb966",
+      "raw": {
+        "id": 10406466,
+        "title_html": "自信对于任何一个人都是至关重要的。培养自信心应该做到（   ）<br>①体会自己点点滴滴的进步，学会为自己喝彩<br>②采用场景变换等方式，寻找自己的优点<br>③在任何事情上都不要落人后<br>④不犯任何错误",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③④",
+          "C": "①②",
+          "D": "③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "9d859013294f169f841cc5de210bb966",
+        "source": "2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "唱响自信之歌",

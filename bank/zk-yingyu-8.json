@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T00:25:23.418816+00:00",
+  "generatedAt": "2026-12-19T23:51:34.754901+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 149,
-    "skipped": 6,
-    "thisRun": 29,
-    "added": 29
+    "usable": 152,
+    "skipped": 32,
+    "thisRun": 3,
+    "added": 3
   },
   "items": [
     {
@@ -11100,6 +11100,222 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "时间副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11588551",
+      "source": "题庄真题 · 期中题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "My brother is _____ taller than I.",
+      "passage": "【题干原文】\nMy brother is _____ taller than I.\n\n【考点】程度副词\n【出处】期中题        · 2010 · 题庄题号 11588551",
+      "options": [
+        {
+          "key": "A",
+          "text": "little",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "a little",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "few",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "a few",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bf975a82d6964eb45fb19dd5f66e9848",
+      "raw": {
+        "id": 11588551,
+        "title_html": "My brother is _____ taller than I. <br><div align=\"right\">[     ]</div><br>A. little <br>B. a little <br>C. few <br>D. a few",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "bf975a82d6964eb45fb19dd5f66e9848",
+        "source": "期中题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "程度副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11588674",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "The old man is ________ to shout at the dog.",
+      "passage": "【题干原文】\nThe old man is ________ to shout at the dog.\n\n【考点】程度副词\n【出处】同步题 · 2012 · 题庄题号 11588674",
+      "options": [
+        {
+          "key": "A",
+          "text": "angry enough",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "enough angry",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "angrily enough",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "enough angrily",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "581e6d301626f4a4f8e203ef8397a69e",
+      "raw": {
+        "id": 11588674,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tThe old man is ________ to shout at the dog.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. angry enough<br>B. enough angry<br>C. angrily enough<br>D. enough angrily\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "581e6d301626f4a4f8e203ef8397a69e",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "程度副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11588708",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "You can never be________ careful in examinations.",
+      "passage": "【题干原文】\nYou can never be________ careful in examinations.\n\n【考点】程度副词\n【出处】同步题 · 2012 · 题庄题号 11588708",
+      "options": [
+        {
+          "key": "A",
+          "text": "so",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "too",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "very",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "quite",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "ce60f16a241345a6c2cb0c0f7a770f7b",
+      "raw": {
+        "id": 11588708,
+        "title_html": "You can never be________ careful in examinations.<br><div align=\"right\">[     ]</div><br>A. so        <br>B. too          <br>C. very          <br>D. quite",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "ce60f16a241345a6c2cb0c0f7a770f7b",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "程度副词",
         "year": 2012
       }
     }

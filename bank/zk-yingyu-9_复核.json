@@ -2,46 +2,39 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2830958,
+      "id": 2831548,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "The teacher asked the boy ____ late for school again．（ ）",
-      "answer": "B",
-      "analysis": "【分析】老师让那个男孩上课不要再迟到了．"
-    },
-    {
-      "id": 2831055,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-Did you have anyone the meeting room？\n-Yes．I had the meeting room ．\n（ ）",
+      "title": "-______ is the population of the city？\n-About 1.2million．（ ）",
       "answer": "C",
-      "analysis": "【分析】-你让人打扫会议室了吗？\n--是的，我已经叫人打扫过了．"
+      "analysis": "【分析】--这个城市人口是多少？\n--大约120万．"
     },
     {
-      "id": 2831282,
+      "id": 2831780,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "We are proud _______ Li Na who won the 2011best female player award．（ ）",
+      "title": "---________have you stayed in Beijing？\n---For more than five months．（ ）",
+      "answer": "B",
+      "analysis": "【分析】你在北京已经呆了多长时间了？--5个多月．"
+    },
+    {
+      "id": 2832119,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "Wei Hua runs ______ than Ji Hui．（ ）",
       "answer": "C",
-      "analysis": "【分析】我们为获得“2011年最佳女运动员奖”的李娜而感到自豪．"
+      "analysis": "【分析】魏华跑得比季晖慢多了．"
     },
     {
-      "id": 2831348,
+      "id": 2832121,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "---What’s the number of students in your classroom？\n---It’s about fifty．__________ of them are girls．（ ）",
-      "answer": "B",
-      "analysis": "【分析】---你们班学生人数是多少？\n---大约五十人．他们中三分之二是女生．"
+      "title": "Do more exercise，________ you'll have a strong body．（ ）",
+      "answer": "C",
+      "analysis": "【分析】多做运动，你将会有一个强壮的身体．"
     },
     {
-      "id": 2831366,
+      "id": 2832233,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-The book Journey to the West is very popular．\n-Yeah，more than_________ students in our school bought it．（ ）",
-      "answer": "A",
-      "analysis": "【分析】--《西游记》这本书很受欢迎．\n--是的，我们学校有三百多名学生买了这本书．"
-    },
-    {
-      "id": 2831400,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Miss Li is satisfied with Helen because she has made ________mistakes than before．（ ）",
-      "answer": "B",
-      "analysis": "【分析】李小姐对Helen很满意，因为她比以前犯的错误要少了．"
+      "title": "Yesterday afternoon David hurried to school his chemistry book，so he had to share Betty’s．（ ）",
+      "answer": "C",
+      "analysis": "【分析】昨天下午David匆忙去上学，没有带化学书，所以他不得不分享贝蒂的．"
     }
   ]
 }

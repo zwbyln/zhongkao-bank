@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T00:24:56.024027+00:00",
+  "generatedAt": "2026-12-19T23:51:17.539755+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 47,
+    "usable": 51,
     "skipped": 0,
     "thisRun": 4,
-    "added": 2
+    "added": 4
   },
   "items": [
     {
@@ -3597,6 +3597,314 @@
         "is_auto_gradable": true,
         "knowledges": "匈奴的兴起及与汉朝的和战",
         "year": 2015
+      }
+    },
+    {
+      "id": "TZ6766615",
+      "source": "题庄真题 · 2014-2015学年甘肃省会宁县七年级上学期期末考试历史试卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "source",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "妇好是商王的王后。一年夏天，北方边境发生战争，妇好自告奋勇，要求率兵前往，商王犹豫不决，占卜后才决定派妇好起兵，结果大胜。这个故事最早可能记载在（ ）",
+      "passage": "【题干原文】\n妇好是商王的王后。一年夏天，北方边境发生战争，妇好自告奋勇，要求率兵前往，商王犹豫不决，占卜后才决定派妇好起兵，结果大胜。这个故事最早可能记载在（ ）\n\n【考点】灿烂的青铜文明\n【出处】2014-2015学年甘肃省会宁县七年级上学期期末考试历史试卷（解析版） · 2015 · 题庄题号 6766615",
+      "options": [
+        {
+          "key": "A",
+          "text": "龟甲或兽骨上",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【解析】\n试题分析：本题考查的是甲骨文。甲骨文记录了商朝的政治、经济、文化等史实，所以商朝妇好的故事应该记录在龟甲或兽骨上，故选A。\n考点：甲骨文"
+        },
+        {
+          "key": "B",
+          "text": "竹简或木牍上",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "丝帛或麻布上",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "宣纸上",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【解析】\n试题分析：本题考查的是甲骨文。甲骨文记录了商朝的政治、经济、文化等史实，所以商朝妇好的故事应该记录在龟甲或兽骨上，故选A。\n考点：甲骨文",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "44c510e77f73646c97190030e4df5e2f",
+      "raw": {
+        "id": 6766615,
+        "title_html": "<p>妇好是商王的王后。一年夏天，北方边境发生战争，妇好自告奋勇，要求率兵前往，商王犹豫不决，占卜后才决定派妇好起兵，结果大胜。这个故事最早可能记载在（  ）</p><p>",
+        "options_html": {
+          "A": "龟甲或兽骨上",
+          "B": "竹简或木牍上",
+          "C": "丝帛或麻布上",
+          "D": "宣纸上"
+        },
+        "answer": "A",
+        "answer_html": "【答案】<p>A</p>",
+        "analysis_html": "<p>【解析】</p><p>试题分析：本题考查的是甲骨文。甲骨文记录了商朝的政治、经济、文化等史实，所以商朝妇好的故事应该记录在龟甲或兽骨上，故选A。</p><p>考点：甲骨文</p><p>\r\t\t                </p>",
+        "content_hash": "44c510e77f73646c97190030e4df5e2f",
+        "source": "2014-2015学年甘肃省会宁县七年级上学期期末考试历史试卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "灿烂的青铜文明",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ6771768",
+      "source": "题庄真题 · 2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列政权被蒙古族所灭的有( )\n①辽 ②西夏 ③南宋 ④北宋 ⑤金",
+      "passage": "【题干原文】\n下列政权被蒙古族所灭的有( )\n①辽 ②西夏 ③南宋 ④北宋 ⑤金\n\n【考点】蒙古的兴起与元朝的建立\n【出处】2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版） · 2012 · 题庄题号 6771768",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③⑤",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "本题有一定的难度，金先灭辽，在1127年灭北宋，北宋的赵构于同年登上皇位，后定都临安，史称南宋。成吉思汗死后，蒙古军队相继灭亡西夏和金，忽必烈在1276年灭南宋。故被蒙古族所灭的政权有西夏、南宋、金。"
+        },
+        {
+          "key": "C",
+          "text": "①③⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：本题有一定的难度，金先灭辽，在1127年灭北宋，北宋的赵构于同年登上皇位，后定都临安，史称南宋。成吉思汗死后，蒙古军队相继灭亡西夏和金，忽必烈在1276年灭南宋。故被蒙古族所灭的政权有西夏、南宋、金。",
+      "time_anchor": "1127年",
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "500aad2f175014ad4f74a3cb6932f0b1",
+      "raw": {
+        "id": 6771768,
+        "title_html": "<p>下列政权被蒙古族所灭的有(     )</p><p>①辽    ②西夏   ③南宋    ④北宋   ⑤金</p><p>",
+        "options_html": {
+          "A": "①②③⑤",
+          "B": "②③⑤",
+          "C": "①③⑤",
+          "D": "①②③④⑤"
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B</p>\r\r<p></p>",
+        "analysis_html": "<p>本题有一定的难度，金先灭辽，在1127年灭北宋，北宋的赵构于同年登上皇位，后定都临安，史称南宋。成吉思汗死后，蒙古军队相继灭亡西夏和金，忽必烈在1276年灭南宋。故被蒙古族所灭的政权有西夏、南宋、金。</p>\r\r<p> </p>",
+        "content_hash": "500aad2f175014ad4f74a3cb6932f0b1",
+        "source": "2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "蒙古的兴起与元朝的建立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6771782",
+      "source": "题庄真题 · 2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "关于元朝行省制度叙述正确的是( )。\n①大都由中书省直接管辖 ②今东北地区直接由中书省管辖 ③行省制度对后世影响很大 ④“行省”是地方行政机构",
+      "passage": "【题干原文】\n关于元朝行省制度叙述正确的是( )。\n①大都由中书省直接管辖 ②今东北地区直接由中书省管辖 ③行省制度对后世影响很大 ④“行省”是地方行政机构\n\n【考点】蒙古的兴起与元朝的建立\n【出处】2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版） · 2012 · 题庄题号 6771782",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "本题是对元朝行省制度和元朝疆域的考察。据右图观察今东北地区由辽阳行省管辖\n；大都是元朝的都城，即今北京， 由中书省直接管辖。元朝为了加强对全国的有效统治，在中央设中书省，地方设行中书省，简称“行省”。以后各朝基本都是沿袭了元朝的这一制度。由此可以判断①③④是正确的。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "对当时 → 对后世；政治/经济/思想分层，注意程度词是否绝对化",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：本题是对元朝行省制度和元朝疆域的考察。据右图观察今东北地区由辽阳行省管辖\n；大都是元朝的都城，即今北京， 由中书省直接管辖。元朝为了加强对全国的有效统治，在中央设中书省，地方设行中书省，简称“行省”。以后各朝基本都是沿袭了元朝的这一制度。由此可以判断①③④是正确的。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "478d79cf3e2a357182d9de989b459f73",
+      "raw": {
+        "id": 6771782,
+        "title_html": "<p>关于元朝行省制度叙述正确的是(    )。</p><p> ①大都由中书省直接管辖    ②今东北地区直接由中书省管辖  ③行省制度对后世影响很大    ④“行省”是地方行政机构</p><p>",
+        "options_html": {
+          "A": "①②③",
+          "B": "①③",
+          "C": "②④",
+          "D": "①③④"
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "<p>本题是对元朝行省制度和元朝疆域的考察。据右图观察今东北地区由辽阳行省管辖\r；大都是元朝的都城，即今北京， 由中书省直接管辖。元朝为了加强对全国的有效统治，在中央设中书省，地方设行中书省，简称“行省”。以后各朝基本都是沿袭了元朝的这一制度。由此可以判断①③④是正确的。</p>\r\r<p> </p>",
+        "content_hash": "478d79cf3e2a357182d9de989b459f73",
+        "source": "2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "蒙古的兴起与元朝的建立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6771793",
+      "source": "题庄真题 · 2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一位生活在元朝大都的商人，他不可能有的经历是（ ）",
+      "passage": "【题干原文】\n一位生活在元朝大都的商人，他不可能有的经历是（ ）\n\n【考点】蒙古的兴起与元朝的建立\n【出处】2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版） · 2012 · 题庄题号 6771793",
+      "options": [
+        {
+          "key": "A",
+          "text": "到江南贩运棉布",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "经运河到杭州游览",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "从刘家港海运大米到直沽",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "到西藏经商受到驻藏大臣的热情接待",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "本题考察学生的分析能力，属于综合性选择题。考察元朝的漕运、海运的路线。元朝运河从杭州到大都，所以到江南贩运棉布、经运河到杭州游览都有可能；元朝海运从刘家港出发到直沽再到大都，所以从刘家港海运大米到直沽也是可能的。而D项的驻藏大臣是清朝建立的，所以不可能经历。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：本题考察学生的分析能力，属于综合性选择题。考察元朝的漕运、海运的路线。元朝运河从杭州到大都，所以到江南贩运棉布、经运河到杭州游览都有可能；元朝海运从刘家港出发到直沽再到大都，所以从刘家港海运大米到直沽也是可能的。而D项的驻藏大臣是清朝建立的，所以不可能经历。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "6946e4ef76e40434deb3526f5bb55992",
+      "raw": {
+        "id": 6771793,
+        "title_html": "<p>一位生活在元朝大都的商人，他不可能有的经历是（       ）</p><p>",
+        "options_html": {
+          "A": "到江南贩运棉布",
+          "B": "经运河到杭州游览",
+          "C": "从刘家港海运大米到直沽",
+          "D": "到西藏经商受到驻藏大臣的热情接待"
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "<p>本题考察学生的分析能力，属于综合性选择题。考察元朝的漕运、海运的路线。元朝运河从杭州到大都，所以到江南贩运棉布、经运河到杭州游览都有可能；元朝海运从刘家港出发到直沽再到大都，所以从刘家港海运大米到直沽也是可能的。而D项的驻藏大臣是清朝建立的，所以不可能经历。</p>\r\r<p> </p>",
+        "content_hash": "6946e4ef76e40434deb3526f5bb55992",
+        "source": "2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "蒙古的兴起与元朝的建立",
+        "year": 2012
       }
     }
   ]
