@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-18T00:29:15.938247+00:00",
+  "generatedAt": "2026-12-19T00:24:36.115831+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 74,
+    "usable": 84,
     "skipped": 0,
     "thisRun": 10,
     "added": 10
@@ -5705,6 +5705,776 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "创建新集体",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10392850",
+      "source": "题庄真题 · 2011-2012学年度江苏常州市七校七年级第一学期期末模拟政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在中学阶段，异性同学之间的正常交往（ ）",
+      "passage": "【题干原文】\n在中学阶段，异性同学之间的正常交往（ ）\n\n【考点】男女同学交往\n【出处】2011-2012学年度江苏常州市七校七年级第一学期期末模拟政治试卷（带解析） · 2012 · 题庄题号 10392850",
+      "options": [
+        {
+          "key": "A",
+          "text": "不利于学习进步",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "应在秘密的状态下进行",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "容易导致早恋，不宜提倡",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "有利于个性的全面发展",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a7a7f16f4736d7a951a198850e59e733",
+      "raw": {
+        "id": 10392850,
+        "title_html": "在中学阶段，异性同学之间的正常交往（   ）",
+        "options_html": {
+          "A": "不利于学习进步",
+          "B": "应在秘密的状态下进行",
+          "C": "容易导致早恋，不宜提倡",
+          "D": "有利于个性的全面发展"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "a7a7f16f4736d7a951a198850e59e733",
+        "source": "2011-2012学年度江苏常州市七校七年级第一学期期末模拟政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10397263",
+      "source": "题庄真题 · 2011-2012学年安徽桐城市黄岗中学初一下学期第一次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "青少年时期是人生最为宝贵的阶段，因此，我们应该：\n①珍惜生命\n②认真学习\n③多向社会索取\n④拥有梦想",
+      "passage": "【题干原文】\n青少年时期是人生最为宝贵的阶段，因此，我们应该：\n①珍惜生命\n②认真学习\n③多向社会索取\n④拥有梦想\n\n【考点】尊重生命 肯定生命、珍惜青春\n【出处】2011-2012学年安徽桐城市黄岗中学初一下学期第一次月考政治试卷（带解析） · 2012 · 题庄题号 10397263",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "63aa0e67f50df846159369050a528dc4",
+      "raw": {
+        "id": 10397263,
+        "title_html": "青少年时期是人生最为宝贵的阶段，因此，我们应该：<br>①珍惜生命   <br>②认真学习    <br>③多向社会索取   <br>④拥有梦想",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "②③④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "63aa0e67f50df846159369050a528dc4",
+        "source": "2011-2012学年安徽桐城市黄岗中学初一下学期第一次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "尊重生命 肯定生命；珍惜青春",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10397571",
+      "source": "题庄真题 · 2011-2012学年安徽桐城市黄岗中学初一下学期第一次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "常听到许多父母跟自己的孩子说：“你一定要珍惜现在的好时光，好好学习，不要虚度光阴呀！”你们能理解父母的意思吗？",
+      "passage": "【题干原文】\n常听到许多父母跟自己的孩子说：“你一定要珍惜现在的好时光，好好学习，不要虚度光阴呀！”你们能理解父母的意思吗？\n\n【考点】亲子关系及矛盾\n【出处】2011-2012学年安徽桐城市黄岗中学初一下学期第一次月考政治试卷（带解析） · 2012 · 题庄题号 10397571",
+      "options": [
+        {
+          "key": "A",
+          "text": "父母告诫我们要珍惜青春",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "子女太不认真负责",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "父母希望我们不要重蹈覆辙",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "父母怕我们考不上名牌大学",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a26454fa81ca52c61e0f14a6ecb48d1d",
+      "raw": {
+        "id": 10397571,
+        "title_html": "常听到许多父母跟自己的孩子说：“你一定要珍惜现在的好时光，好好学习，不要虚度光阴呀！”你们能理解父母的意思吗？",
+        "options_html": {
+          "A": "父母告诫我们要珍惜青春",
+          "B": "子女太不认真负责",
+          "C": "父母希望我们不要重蹈覆辙",
+          "D": "父母怕我们考不上名牌大学"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "a26454fa81ca52c61e0f14a6ecb48d1d",
+        "source": "2011-2012学年安徽桐城市黄岗中学初一下学期第一次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10402304",
+      "source": "题庄真题 · 2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2011年央视春晚，人们不是期待赵本山，而是期待着春晚的新人------农民工组合“旭日阳刚”的精彩演唱，不是说他们有什么嘹亮的歌喉，而是他们本身的故事让人敬佩，让人鼓舞，每个人的成功，背后都有许多辛酸的、不为人知的故事，“旭日阳刚”更是如此。由此可以看出（ ）\n①任何时候都不要放弃对生活的热爱\n②挫折是强者磨炼意志的阶梯\n③自尊自信、热爱生活是成功者必备的心理品质\n④只要拥有自信和坚强的意志，就一定能取得人生的辉煌",
+      "passage": "【题干原文】\n2011年央视春晚，人们不是期待赵本山，而是期待着春晚的新人------农民工组合“旭日阳刚”的精彩演唱，不是说他们有什么嘹亮的歌喉，而是他们本身的故事让人敬佩，让人鼓舞，每个人的成功，背后都有许多辛酸的、不为人知的故事，“旭日阳刚”更是如此。由此可以看出（ ）\n①任何时候都不要放弃对生活的热爱\n②挫折是强者磨炼意志的阶梯\n③自尊自信、热爱生活是成功者必备的心理品质\n④只要拥有自信和坚强的意志，就一定能取得人生的辉煌\n\n【考点】挫折的两重性、少年当自强\n【出处】2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析） · 2012 · 题庄题号 10402304",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bf9284d7a91d3cc88e6c2331d352e6c2",
+      "raw": {
+        "id": 10402304,
+        "title_html": "2011年央视春晚，人们不是期待赵本山，而是期待着春晚的新人------农民工组合“旭日阳刚”的精彩演唱，不是说他们有什么嘹亮的歌喉，而是他们本身的故事让人敬佩，让人鼓舞，每个人的成功，背后都有许多辛酸的、不为人知的故事，“旭日阳刚”更是如此。由此可以看出（    ）<br>①任何时候都不要放弃对生活的热爱<br>②挫折是强者磨炼意志的阶梯<br>③自尊自信、热爱生活是成功者必备的心理品质<br>④只要拥有自信和坚强的意志，就一定能取得人生的辉煌",
+        "options_html": {
+          "A": "①②④",
+          "B": "①②③",
+          "C": "②④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "bf9284d7a91d3cc88e6c2331d352e6c2",
+        "source": "2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "挫折的两重性；少年当自强",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10402325",
+      "source": "题庄真题 · 2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小红学习上虽然很用功，但成绩平平，便逐渐失去了继续求学的勇气，后来，在几次活动中，她发现了自己在美术方面很有特长，于是，小红重获信心，倍加努力并逐步获得成功，这给我们的启示是（ ）\n①自负有助于我们走向成功\n②应当全面地认识和评价自己\n③自信有助于我们战胜挫折\n④应当充分地挖掘自己的潜能",
+      "passage": "【题干原文】\n小红学习上虽然很用功，但成绩平平，便逐渐失去了继续求学的勇气，后来，在几次活动中，她发现了自己在美术方面很有特长，于是，小红重获信心，倍加努力并逐步获得成功，这给我们的启示是（ ）\n①自负有助于我们走向成功\n②应当全面地认识和评价自己\n③自信有助于我们战胜挫折\n④应当充分地挖掘自己的潜能\n\n【考点】正确认识自己、发掘潜能的方法\n【出处】2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析） · 2012 · 题庄题号 10402325",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "f5ca84a48a3d6ad289fd3e53a6aaf273",
+      "raw": {
+        "id": 10402325,
+        "title_html": "小红学习上虽然很用功，但成绩平平，便逐渐失去了继续求学的勇气，后来，在几次活动中，她发现了自己在美术方面很有特长，于是，小红重获信心，倍加努力并逐步获得成功，这给我们的启示是（    ）<br>①自负有助于我们走向成功<br>②应当全面地认识和评价自己<br>③自信有助于我们战胜挫折<br>④应当充分地挖掘自己的潜能",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "f5ca84a48a3d6ad289fd3e53a6aaf273",
+        "source": "2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己；发掘潜能的方法",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10402405",
+      "source": "题庄真题 · 2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "撑起一个人信心的最重要的支柱是（ ）",
+      "passage": "【题干原文】\n撑起一个人信心的最重要的支柱是（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析） · 2012 · 题庄题号 10402405",
+      "options": [
+        {
+          "key": "A",
+          "text": "运气",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "勇敢",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "实力",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "谦虚",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ef6e6a50528f83121e96db93f790a090",
+      "raw": {
+        "id": 10402405,
+        "title_html": "撑起一个人信心的最重要的支柱是（    ）",
+        "options_html": {
+          "A": "运气",
+          "B": "勇敢",
+          "C": "实力",
+          "D": "谦虚"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "ef6e6a50528f83121e96db93f790a090",
+        "source": "2011-2012学年天津宝坻八中七年级下学期第一次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10402901",
+      "source": "题庄真题 · 2011～2012学年江苏启东东海中学七年级下学期期中质量调研政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "丽丽的男同学给她打电话，被妈妈盘问了一番，丽丽应该如何面对这种情况（ ）",
+      "passage": "【题干原文】\n丽丽的男同学给她打电话，被妈妈盘问了一番，丽丽应该如何面对这种情况（ ）\n\n【考点】亲子关系及矛盾\n【出处】2011～2012学年江苏启东东海中学七年级下学期期中质量调研政治试卷（带解析） · 2011 · 题庄题号 10402901",
+      "options": [
+        {
+          "key": "A",
+          "text": "和妈妈沟通",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "离家出走",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "不理妈妈",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "大闹一场",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "2d1cdb19e314320496561ddc6469383b",
+      "raw": {
+        "id": 10402901,
+        "title_html": "丽丽的男同学给她打电话，被妈妈盘问了一番，丽丽应该如何面对这种情况（   ）",
+        "options_html": {
+          "A": "和妈妈沟通",
+          "B": "离家出走",
+          "C": "不理妈妈",
+          "D": "大闹一场"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "2d1cdb19e314320496561ddc6469383b",
+        "source": "2011～2012学年江苏启东东海中学七年级下学期期中质量调研政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "亲子关系及矛盾",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10403931",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考一思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "以下说法不正确的是（ ）",
+      "passage": "【题干原文】\n以下说法不正确的是（ ）\n\n【考点】唱响自信之歌、自尊和尊重别人\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考一思想品德试卷（带解析） · 2012 · 题庄题号 10403931",
+      "options": [
+        {
+          "key": "A",
+          "text": "自尊是人人需要的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "自信是成功的基石",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自尊比尊重他人更重要",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "彼此尊重才能赢得尊重",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "2958a744432a6ae9d79686d2a739b9e1",
+      "raw": {
+        "id": 10403931,
+        "title_html": "以下说法不正确的是（    ）",
+        "options_html": {
+          "A": "自尊是人人需要的",
+          "B": "自信是成功的基石",
+          "C": "自尊比尊重他人更重要",
+          "D": "彼此尊重才能赢得尊重"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "2958a744432a6ae9d79686d2a739b9e1",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考一思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌；自尊和尊重别人",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10403979",
+      "source": "题庄真题 · 2012年甘肃省庄浪县阳川中学七年级下册月考一思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "自信来自于（ ）",
+      "passage": "【题干原文】\n自信来自于（ ）\n\n【考点】唱响自信之歌\n【出处】2012年甘肃省庄浪县阳川中学七年级下册月考一思想品德试卷（带解析） · 2012 · 题庄题号 10403979",
+      "options": [
+        {
+          "key": "A",
+          "text": "外貌的美丽",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "父母的支持",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自身的能力",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "金钱的多少",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "476c49a04bc896a5a3af97cb0ccde613",
+      "raw": {
+        "id": 10403979,
+        "title_html": "自信来自于（   ）",
+        "options_html": {
+          "A": "外貌的美丽",
+          "B": "父母的支持",
+          "C": "自身的能力",
+          "D": "金钱的多少"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "476c49a04bc896a5a3af97cb0ccde613",
+        "source": "2012年甘肃省庄浪县阳川中学七年级下册月考一思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10405480",
+      "source": "题庄真题 · 2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "支撑信心最重要的支柱是：（ ）",
+      "passage": "【题干原文】\n支撑信心最重要的支柱是：（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10405480",
+      "options": [
+        {
+          "key": "A",
+          "text": "长处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "成绩",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "实力",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "自尊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "66c907d9ec45fe0caeae44588e6a9ee0",
+      "raw": {
+        "id": 10405480,
+        "title_html": "支撑信心最重要的支柱是：（   ）",
+        "options_html": {
+          "A": "长处",
+          "B": "成绩",
+          "C": "实力",
+          "D": "自尊"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "66c907d9ec45fe0caeae44588e6a9ee0",
+        "source": "2011-2012学年陕西省西安市第七中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
         "year": 2012
       }
     }

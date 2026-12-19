@@ -2,46 +2,46 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2830187,
+      "id": 2830958,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "There is a______ on the desk．（ ）",
+      "title": "The teacher asked the boy ____ late for school again．（ ）",
       "answer": "B",
-      "analysis": "【分析】桌子上有一本书．"
+      "analysis": "【分析】老师让那个男孩上课不要再迟到了．"
     },
     {
-      "id": 2830293,
+      "id": 2831055,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "---Must we go there together？\n---______ you ________ he goes there，only one student is needed．（ ）",
-      "answer": "B",
-      "analysis": "【分析】---我们必须一块儿去那儿吗？\n---或者你或者他去那里，仅需要一个学生．"
+      "title": "-Did you have anyone the meeting room？\n-Yes．I had the meeting room ．\n（ ）",
+      "answer": "C",
+      "analysis": "【分析】-你让人打扫会议室了吗？\n--是的，我已经叫人打扫过了．"
     },
     {
-      "id": 2830500,
+      "id": 2831282,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "_______ is very dangerous to swim alone in the river．（ ）",
+      "title": "We are proud _______ Li Na who won the 2011best female player award．（ ）",
+      "answer": "C",
+      "analysis": "【分析】我们为获得“2011年最佳女运动员奖”的李娜而感到自豪．"
+    },
+    {
+      "id": 2831348,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "---What’s the number of students in your classroom？\n---It’s about fifty．__________ of them are girls．（ ）",
+      "answer": "B",
+      "analysis": "【分析】---你们班学生人数是多少？\n---大约五十人．他们中三分之二是女生．"
+    },
+    {
+      "id": 2831366,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "-The book Journey to the West is very popular．\n-Yeah，more than_________ students in our school bought it．（ ）",
       "answer": "A",
-      "analysis": "【分析】独自一人在河里游泳是很危险的．"
+      "analysis": "【分析】--《西游记》这本书很受欢迎．\n--是的，我们学校有三百多名学生买了这本书．"
     },
     {
-      "id": 2830806,
+      "id": 2831400,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Pass my glasses to me，Jack．I can _______ read the words in the newspaper．（ ）",
+      "title": "Miss Li is satisfied with Helen because she has made ________mistakes than before．（ ）",
       "answer": "B",
-      "analysis": "【分析】Jack，递给我眼镜．我几乎看不见报纸上的字．"
-    },
-    {
-      "id": 2830820,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Guilin is famous _____ its green hills and clear water．（ ）",
-      "answer": "C",
-      "analysis": "【分析】桂林以其青山和清澈的水而出名．"
-    },
-    {
-      "id": 2830829,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "---What do you think of them？\n---I like the first girl ______wears a blue skirt．She did ______of all．（ ）",
-      "answer": "C",
-      "analysis": "【分析】--你觉得他们怎么样？\n--我喜欢第一个穿着蓝色裙子的女孩，所有人当中她做得最好．"
+      "analysis": "【分析】李小姐对Helen很满意，因为她比以前犯的错误要少了．"
     }
   ]
 }

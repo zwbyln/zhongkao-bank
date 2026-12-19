@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-18T00:29:30.622280+00:00",
+  "generatedAt": "2026-12-19T00:25:23.418816+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 120,
-    "skipped": 17,
-    "thisRun": 18,
-    "added": 18
+    "usable": 149,
+    "skipped": 6,
+    "thisRun": 29,
+    "added": 29
   },
   "items": [
     {
@@ -9012,6 +9012,2094 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "形容词,地点副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11563063",
+      "source": "题庄真题 · 山东省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "Last week, I went to _____ and I took lots of photos.",
+      "passage": "【题干原文】\nLast week, I went to _____ and I took lots of photos.\n\n【考点】形容词,地点副词\n【出处】山东省期末题 · 2012 · 题庄题号 11563063",
+      "options": [
+        {
+          "key": "A",
+          "text": "interesting somewhere",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "somewhere interesting",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "interesting anywhere",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "anywhere interesting",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f6302b60ec2e2783d2d1ba0a691f09ce",
+      "raw": {
+        "id": 11563063,
+        "title_html": "Last week, I went to _____ and I took lots of photos.<br><div align=\"right\">[     ]</div><br>A. interesting somewhere                <br>B. somewhere interesting<br>C. interesting anywhere                  <br>D. anywhere interesting",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B<br><br>",
+        "analysis_html": "",
+        "content_hash": "f6302b60ec2e2783d2d1ba0a691f09ce",
+        "source": "山东省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,地点副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11563993",
+      "source": "题庄真题 · 湖南省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I want to go ___ .",
+      "passage": "【题干原文】\nI want to go ___ .\n\n【考点】形容词,地点副词\n【出处】湖南省期末题 · 2012 · 题庄题号 11563993",
+      "options": [
+        {
+          "key": "A",
+          "text": "to somewhere interesting",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "to interesting somewhere",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "somewhere interesting",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "interesting somewhere",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b5b156bd0b966f5e1b04a2353ef6cd3c",
+      "raw": {
+        "id": 11563993,
+        "title_html": "I want to go <u>  ___   </u>. <br><div align=\"right\">[     ]</div><br>A. to somewhere interesting        <br>B. to interesting somewhere<br>C. somewhere interesting          <br>D. interesting somewhere",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "b5b156bd0b966f5e1b04a2353ef6cd3c",
+        "source": "湖南省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "形容词,地点副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571103",
+      "source": "题庄真题 · 月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "______we listen to the teacher, ______we understand.",
+      "passage": "【题干原文】\n______we listen to the teacher, ______we understand.\n\n【考点】副词的比较级，副词的最高级\n【出处】月考题 · 2012 · 题庄题号 11571103",
+      "options": [
+        {
+          "key": "A",
+          "text": "More; more",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "The most; the most",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "The more; more",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "The more; the more",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4efc1c4f06f3b9d62144d0c831d4f325",
+      "raw": {
+        "id": 11571103,
+        "title_html": "______we listen to the teacher, ______we understand.   <br><div align=\"right\">[     ]</div><br>A. More; more                                              <br>B. The most; the most   <br>C. The more; more                                      <br>D. The more; the more",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "4efc1c4f06f3b9d62144d0c831d4f325",
+        "source": "月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "副词的比较级，副词的最高级",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571148",
+      "source": "题庄真题 · 月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "—I think people will use bicycles _____ in 10 years.\n—I agree. More and more people will go to work by car.",
+      "passage": "【题干原文】\n—I think people will use bicycles _____ in 10 years.\n—I agree. More and more people will go to work by car.\n\n【考点】副词的比较级，副词的最高级\n【出处】月考题 · 2012 · 题庄题号 11571148",
+      "options": [
+        {
+          "key": "A",
+          "text": "fewer",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "more",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "less",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "much",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7397198b396585fe3b5e79c9d051bdfe",
+      "raw": {
+        "id": 11571148,
+        "title_html": "—I think people will use bicycles _____ in 10 years.<br>—I agree. More and more people will go to work by car.   <br><div align=\"right\">[     ]</div><br>A. fewer            <br>B. more              <br>C. less              <br>D. much",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C<br><br>",
+        "analysis_html": "",
+        "content_hash": "7397198b396585fe3b5e79c9d051bdfe",
+        "source": "月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "副词的比较级，副词的最高级",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571281",
+      "source": "题庄真题 · 安徽省月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "You must drive______next time, or there maybe another accident.",
+      "passage": "【题干原文】\nYou must drive______next time, or there maybe another accident.\n\n【考点】副词的比较级，副词的最高级\n【出处】安徽省月考题 · 2012 · 题庄题号 11571281",
+      "options": [
+        {
+          "key": "A",
+          "text": "more careful",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "much careful",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "more carefully",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "much more careful",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "0482fb32caad9f475bfd6ebe95551f1e",
+      "raw": {
+        "id": 11571281,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tYou must drive______next time, or there maybe another accident.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. more careful                  <br>B. much careful  <br>C. more carefully                <br>D. much more careful  \t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "0482fb32caad9f475bfd6ebe95551f1e",
+        "source": "安徽省月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "副词的比较级，副词的最高级",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571436",
+      "source": "题庄真题 · 江苏月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "Linda writes _____ than _____ girl in her class.",
+      "passage": "【题干原文】\nLinda writes _____ than _____ girl in her class.\n\n【考点】副词的比较级，副词的最高级,形容词\n【出处】江苏月考题 · 2012 · 题庄题号 11571436",
+      "options": [
+        {
+          "key": "A",
+          "text": "more careful; any other",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "more carefully; any other",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "more carefully; the other",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "more careful; the other",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "919d517e546e447a28168eb2f582fe47",
+      "raw": {
+        "id": 11571436,
+        "title_html": "Linda writes _____ than _____ girl in her class.   <br><div align=\"right\">[     ]</div><br>A. more careful; any other                   <br>B. more carefully; any other   <br>C. more carefully; the other                  <br>D. more careful; the other",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "919d517e546e447a28168eb2f582fe47",
+        "source": "江苏月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "副词的比较级，副词的最高级,形容词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571837",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "Can you tell me ______ to use the computer?",
+      "passage": "【题干原文】\nCan you tell me ______ to use the computer?\n\n【考点】连接副词\n【出处】期末题 · 2010 · 题庄题号 11571837",
+      "options": [
+        {
+          "key": "A",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4c9a5cdbf11a4d39586756762c90abe5",
+      "raw": {
+        "id": 11571837,
+        "title_html": "Can you tell me ______ to use the computer? <br><div align=\"right\">[     ]</div><br>A. what <br>B. how <br>C. which <br>D. when",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "4c9a5cdbf11a4d39586756762c90abe5",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11571893",
+      "source": "题庄真题 · 江苏期中题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "宾语从句",
+      "mode": "single",
+      "stem": "Can you show me _____ to start the computer?",
+      "passage": "【题干原文】\nCan you show me _____ to start the computer?\n\n【考点】连接副词,宾语从句\n【出处】江苏期中题        · 2011 · 题庄题号 11571893",
+      "options": [
+        {
+          "key": "A",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "宾语从句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "64dd45146d470d035172d8bae664fe0f",
+      "raw": {
+        "id": 11571893,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tCan you show me _____ to start the computer?\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. what <br>B. where<br>C. how <br>D. which\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "64dd45146d470d035172d8bae664fe0f",
+        "source": "江苏期中题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词,宾语从句",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ11571911",
+      "source": "题庄真题 · 期末题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "宾语从句",
+      "mode": "single",
+      "stem": "I can't find my eraser. Do you know ______?",
+      "passage": "【题干原文】\nI can't find my eraser. Do you know ______?\n\n【考点】连接副词,宾语从句\n【出处】期末题        · 2010 · 题庄题号 11571911",
+      "options": [
+        {
+          "key": "A",
+          "text": "what it is",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "what is it",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "where it is",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "where is it",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "宾语从句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e7499baaaea99c1a431913963b001e18",
+      "raw": {
+        "id": 11571911,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI can&#x27;t find my eraser. Do you know ______?\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. what it is<br>B. what is it <br>C. where it is<br>D. where is it\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "e7499baaaea99c1a431913963b001e18",
+        "source": "期末题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词,宾语从句",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11571930",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "It's up to you to decide _______ you are going there, by plane or by train.",
+      "passage": "【题干原文】\nIt's up to you to decide _______ you are going there, by plane or by train.\n\n【考点】连接副词\n【出处】期中题 · 2012 · 题庄题号 11571930",
+      "options": [
+        {
+          "key": "A",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "that",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "84ecda07bf37119f329bc7b4bc7570a5",
+      "raw": {
+        "id": 11571930,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tIt&#x27;s up to you to decide _______ you are going there, by plane or by train.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. how <br>B. why<br>C. that <br>D. when\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "84ecda07bf37119f329bc7b4bc7570a5",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571960",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "—Can you tell me _____ people can make less garbage?\n—By using the reusable things again and again.",
+      "passage": "【题干原文】\n—Can you tell me _____ people can make less garbage?\n—By using the reusable things again and again.\n\n【考点】连接副词\n【出处】期末题 · 2012 · 题庄题号 11571960",
+      "options": [
+        {
+          "key": "A",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b8beb06dde1e7d4357d2a23ff3f65462",
+      "raw": {
+        "id": 11571960,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Can you tell me _____ people can make less garbage?<br>—By using the reusable things again and again.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. why<br>B. where <br>C. how <br>D. when\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "b8beb06dde1e7d4357d2a23ff3f65462",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571976",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "不定式表目的",
+      "mode": "single",
+      "stem": "She______ her homework at home. She didn't know ______ to do.",
+      "passage": "【题干原文】\nShe______ her homework at home. She didn't know ______ to do.\n\n【考点】连接副词,实义动词\n【出处】期末题 · 2012 · 题庄题号 11571976",
+      "options": [
+        {
+          "key": "A",
+          "text": "forgot; how",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "left; what",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "forgot; what",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "left; how",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "不定式表目的",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "71dcf40fa3fb781746cbe044d88a6164",
+      "raw": {
+        "id": 11571976,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tShe______ her homework at home. She didn&#x27;t know ______ to do.     \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<span style=\"line-height:1.5\">A. forgot; how        </span><br>B. left; what<br>C. forgot; what       <br>D. left; how \t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "71dcf40fa3fb781746cbe044d88a6164",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词,实义动词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11571994",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "My mother asked me I could pass the English exam.",
+      "passage": "【题干原文】\nMy mother asked me I could pass the English exam.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11571994",
+      "options": [
+        {
+          "key": "A",
+          "text": "that",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "whether",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "which",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2566a0f3755bca8ed91c2fdc75fc43fb",
+      "raw": {
+        "id": 11571994,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tMy mother asked me <u>        </u> I could pass the English exam.   \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. that        <br>B. what       <br>C. whether   <br>D. which\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "2566a0f3755bca8ed91c2fdc75fc43fb",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572006",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "Tom's mother is good at cooking and she knows ______ to make food.",
+      "passage": "【题干原文】\nTom's mother is good at cooking and she knows ______ to make food.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572006",
+      "options": [
+        {
+          "key": "A",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "810e2007e1167dde8ca5b82ad371967d",
+      "raw": {
+        "id": 11572006,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tTom&#x27;s mother is good at cooking and she knows ______ to make food.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. what <br>B. how   <br>C. why <br>D. when\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "810e2007e1167dde8ca5b82ad371967d",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572016",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I wonder ________ they finished so many different jobs in such a short time.",
+      "passage": "【题干原文】\nI wonder ________ they finished so many different jobs in such a short time.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572016",
+      "options": [
+        {
+          "key": "A",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "199b79a9fb735822dc2d0463bedb94d4",
+      "raw": {
+        "id": 11572016,
+        "title_html": "I wonder ________ they finished so many different jobs in such a short time.<br><div align=\"right\">[     ]</div><br>A.why<br>B.how<br>C.when<br>D.where",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "199b79a9fb735822dc2d0463bedb94d4",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572028",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "—Do you remember _____ he came?\n—Yes, I do, he came by car.",
+      "passage": "【题干原文】\n—Do you remember _____ he came?\n—Yes, I do, he came by car.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572028",
+      "options": [
+        {
+          "key": "A",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "that",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "if",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "dc742ac4520fa6a39a6131549b0df84b",
+      "raw": {
+        "id": 11572028,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Do you remember _____ he came?<br>—Yes, I do, he came by car.    \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. how      <br>B. when      <br>C. that      <br>D. if\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "dc742ac4520fa6a39a6131549b0df84b",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572038",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I'm sure to get the prize no matter _____ hard should work for it.",
+      "passage": "【题干原文】\nI'm sure to get the prize no matter _____ hard should work for it.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572038",
+      "options": [
+        {
+          "key": "A",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "ea9a86293a6064edb48da3b3a5645067",
+      "raw": {
+        "id": 11572038,
+        "title_html": "I&#x27;m sure to get the prize no matter _____ hard should work for it.      <br><div align=\"right\">[     ]</div><br>A. what      <br>B. how      <br>C. when      <br>D. where",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "ea9a86293a6064edb48da3b3a5645067",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572049",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I wonder ______ do next.",
+      "passage": "【题干原文】\nI wonder ______ do next.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572049",
+      "options": [
+        {
+          "key": "A",
+          "text": "how to",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "where to",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "what to",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "when to",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "51fd5584047223757bc5df1d387f37df",
+      "raw": {
+        "id": 11572049,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI wonder ______ do next.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. how to <br>B. where to  <br>C. what to <br>D. when to\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "51fd5584047223757bc5df1d387f37df",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572061",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "宾语从句",
+      "mode": "single",
+      "stem": "—Do you remember she came here?\n—Of course I do. She rode her new bike here.",
+      "passage": "【题干原文】\n—Do you remember she came here?\n—Of course I do. She rode her new bike here.\n\n【考点】连接副词,宾语从句\n【出处】同步题 · 2012 · 题庄题号 11572061",
+      "options": [
+        {
+          "key": "A",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "宾语从句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e45582daeb40d2983f0d37b63de88460",
+      "raw": {
+        "id": 11572061,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Do you remember<u>         </u>she came here?        <br>—Of course I do. She rode her new bike here.         \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. why    <br>B. when   <br>C. how    <br>D. what\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "e45582daeb40d2983f0d37b63de88460",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词,宾语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572078",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "We arrived at Disneyland last Sunday, _______, we couldn't get in.",
+      "passage": "【题干原文】\nWe arrived at Disneyland last Sunday, _______, we couldn't get in.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572078",
+      "options": [
+        {
+          "key": "A",
+          "text": "and",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "because",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "however",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "so",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "73fb432393c5400eb9b37cccacf4db69",
+      "raw": {
+        "id": 11572078,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tWe arrived at Disneyland last Sunday, _______, we couldn&#x27;t get in.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. and       <br>B. because      <br>C. however      <br>D. so\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "73fb432393c5400eb9b37cccacf4db69",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572087",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "从句",
+      "grammar_point": "状语从句",
+      "mode": "single",
+      "stem": "No matter __________ he will be, he is always my son.",
+      "passage": "【题干原文】\nNo matter __________ he will be, he is always my son.\n\n【考点】连接副词,状语从句\n【出处】同步题 · 2012 · 题庄题号 11572087",
+      "options": [
+        {
+          "key": "A",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "关系词误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "状语从句",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7431fe556e2bc2778d38af44e8bf91c0",
+      "raw": {
+        "id": 11572087,
+        "title_html": "No matter __________ he will be, he is always my son.    <br><div align=\"right\">[     ]</div><br>A. how         <br>B. what        <br>C. when       <br>D. why",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "7431fe556e2bc2778d38af44e8bf91c0",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词,状语从句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572130",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "—Do you know _____ he came here?\n—By car.",
+      "passage": "【题干原文】\n—Do you know _____ he came here?\n—By car.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572130",
+      "options": [
+        {
+          "key": "A",
+          "text": "when",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "why",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "de8bff90d2092abed36eb0d31a074c46",
+      "raw": {
+        "id": 11572130,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Do you know _____ he came here?    <br>—By car.    \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. when   <br>B. how     <br>C. why     <br>D. where\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "de8bff90d2092abed36eb0d31a074c46",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572144",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "—I really want to know _____ those kids are.\n—It is said that they have enough food and clothes.",
+      "passage": "【题干原文】\n—I really want to know _____ those kids are.\n—It is said that they have enough food and clothes.\n\n【考点】连接副词\n【出处】同步题 · 2012 · 题庄题号 11572144",
+      "options": [
+        {
+          "key": "A",
+          "text": "how",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "what",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "where",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Who",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b6eb5c8e8985d86e803219188b24f799",
+      "raw": {
+        "id": 11572144,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—I really want to know _____ those kids are.<br>—It is said that they have enough food and clothes.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. how<br>B. what<br>C. where<br>D. Who\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "b6eb5c8e8985d86e803219188b24f799",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "连接副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572157",
+      "source": "题庄真题 · 0103    月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "They are going to the beach ______ next week.",
+      "passage": "【题干原文】\nThey are going to the beach ______ next week.\n\n【考点】时间副词\n【出处】0103    月考题 · 2010 · 题庄题号 11572157",
+      "options": [
+        {
+          "key": "A",
+          "text": "sometime",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "sometimes",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "some times",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "some time",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4497ed1aa82c5be7396031273fa449c2",
+      "raw": {
+        "id": 11572157,
+        "title_html": "They are going to the beach ______ next week. <br><div align=\"right\">[     ]</div><br>A. sometime <br>B. sometimes<br>C. some times <br>D. some time",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "4497ed1aa82c5be7396031273fa449c2",
+        "source": "0103    月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时间副词",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11572168",
+      "source": "题庄真题 · 浙江省期末题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "— When are you going to Taiwan?\n— I'm going ______.",
+      "passage": "【题干原文】\n— When are you going to Taiwan?\n— I'm going ______.\n\n【考点】时间副词,现在进行时\n【出处】浙江省期末题        · 2010 · 题庄题号 11572168",
+      "options": [
+        {
+          "key": "A",
+          "text": "last week",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "next Sunday",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "in Monday morning",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "3 days ago",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a4223738059b3472dd887b59b8a4005f",
+      "raw": {
+        "id": 11572168,
+        "title_html": "— When are you going to Taiwan? <br>— I&#x27;m going ______. <br><div align=\"right\">[     ]</div><br>A. last week <br>B. next Sunday <br>C. in Monday morning <br>D. 3 days ago",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "a4223738059b3472dd887b59b8a4005f",
+        "source": "浙江省期末题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时间副词,现在进行时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11572223",
+      "source": "题庄真题 · 期末题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "Auther is going to visit his parents _____.",
+      "passage": "【题干原文】\nAuther is going to visit his parents _____.\n\n【考点】时间副词\n【出处】期末题        · 2011 · 题庄题号 11572223",
+      "options": [
+        {
+          "key": "A",
+          "text": "yesterday",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "this morning",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "just now",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "next week",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "57818577720f09e57a2709e8153edf8e",
+      "raw": {
+        "id": 11572223,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tAuther is going to visit his parents _____.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. yesterday <br>B. this morning<br>C. just now <br>D. next week\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "57818577720f09e57a2709e8153edf8e",
+        "source": "期末题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时间副词",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ11572316",
+      "source": "题庄真题 · 黑龙江省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I began to teach English _______.",
+      "passage": "【题干原文】\nI began to teach English _______.\n\n【考点】时间副词\n【出处】黑龙江省期末题 · 2012 · 题庄题号 11572316",
+      "options": [
+        {
+          "key": "A",
+          "text": "for two years",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "three years ago",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "in two years",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "three years before",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "b3119128d2519228aaf2312a71e15438",
+      "raw": {
+        "id": 11572316,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI began to teach English _______.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. for two years <br>B. three years ago <br>C. in two years <br>D. three years before\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "b3119128d2519228aaf2312a71e15438",
+        "source": "黑龙江省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时间副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572327",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I hope you'll show it to me _______.",
+      "passage": "【题干原文】\nI hope you'll show it to me _______.\n\n【考点】时间副词\n【出处】期中题 · 2012 · 题庄题号 11572327",
+      "options": [
+        {
+          "key": "A",
+          "text": "some times",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "sometime",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "sometimes",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "some time",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "582552962d7426896609ccf3aeeaeaf1",
+      "raw": {
+        "id": 11572327,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI hope you&#x27;ll show it to me _______.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. some times <br>B. sometime <br>C. sometimes<br>D. some time\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "582552962d7426896609ccf3aeeaeaf1",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时间副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11572371",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I hope I can see the famous man _____ in the future.",
+      "passage": "【题干原文】\nI hope I can see the famous man _____ in the future.\n\n【考点】时间副词\n【出处】期中题 · 2012 · 题庄题号 11572371",
+      "options": [
+        {
+          "key": "A",
+          "text": "times",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "sometimes",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "some times",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "sometime",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "9c50344e2bf1cea2e76e3afb08ec2217",
+      "raw": {
+        "id": 11572371,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI hope I can see the famous man _____ in the future.   \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. times     <br>B. sometimes      <br>C. some times     <br>D. sometime\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "9c50344e2bf1cea2e76e3afb08ec2217",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "时间副词",
         "year": 2012
       }
     }

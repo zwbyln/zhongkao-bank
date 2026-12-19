@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-18T00:29:19.551620+00:00",
+  "generatedAt": "2026-12-19T00:24:41.983551+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 76,
-    "skipped": 0,
-    "thisRun": 10,
-    "added": 10
+    "usable": 85,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
   },
   "items": [
     {
@@ -5850,6 +5850,699 @@
         "is_auto_gradable": true,
         "knowledges": "名誉权、肖像权、姓名权、荣誉权",
         "year": 2011
+      }
+    },
+    {
+      "id": "TZ10409186",
+      "source": "题庄真题 · 2011—2012学年山东省潍坊市八年级第二学期期中检测思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2011年12月3日，青年导报网报道，在如今的中国男篮联赛里，北京队不是天赋最佳的球队，也不是实力最强的球队，却是外界反映最好的球队，队员各司其职，彼此相信，头脑冷静，目标明确，也许这就是他们五连胜的秘密。你认为北京队取得五连胜的原因是\n①依靠团队就可以克服所有的困难\n②集体的发展离不开每个成员的努力\n③集体的团结可以把每个成员的长处集中起来，形成强大的合力\n④集体的团结能够形成强大的合力，战胜个人无法战胜的困难",
+      "passage": "【题干原文】\n2011年12月3日，青年导报网报道，在如今的中国男篮联赛里，北京队不是天赋最佳的球队，也不是实力最强的球队，却是外界反映最好的球队，队员各司其职，彼此相信，头脑冷静，目标明确，也许这就是他们五连胜的秘密。你认为北京队取得五连胜的原因是\n①依靠团队就可以克服所有的困难\n②集体的发展离不开每个成员的努力\n③集体的团结可以把每个成员的长处集中起来，形成强大的合力\n④集体的团结能够形成强大的合力，战胜个人无法战胜的困难\n\n【考点】善于团结\n【出处】2011—2012学年山东省潍坊市八年级第二学期期中检测思想品德试卷（带解析） · 2011 · 题庄题号 10409186",
+      "options": [
+        {
+          "key": "A",
+          "text": "②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "60c062360ab3e2198f964bf15a500cab",
+      "raw": {
+        "id": 10409186,
+        "title_html": "2011年12月3日，青年导报网报道，在如今的中国男篮联赛里，北京队不是天赋最佳的球队，也不是实力最强的球队，却是外界反映最好的球队，队员各司其职，彼此相信，头脑冷静，目标明确，也许这就是他们五连胜的秘密。你认为北京队取得五连胜的原因是<br>①依靠团队就可以克服所有的困难<br>②集体的发展离不开每个成员的努力<br>③集体的团结可以把每个成员的长处集中起来，形成强大的合力<br>④集体的团结能够形成强大的合力，战胜个人无法战胜的困难",
+        "options_html": {
+          "A": "②③④",
+          "B": "①②③",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "60c062360ab3e2198f964bf15a500cab",
+        "source": "2011—2012学年山东省潍坊市八年级第二学期期中检测思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "善于团结",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10412182",
+      "source": "题庄真题 · 2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“没有成功，人生便暗淡无光；没有自信，人们便失去成功的可能；失去自信，就像一把潮湿的火柴，永远点不燃成功的火焰。”自信如此重要，是因为 （ ）\n①自信使人勇敢\n②自信使人有克服困难的勇气和自强不息的力量\n③自信能使人发挥自己的潜能\n④自信一定能使人成功",
+      "passage": "【题干原文】\n“没有成功，人生便暗淡无光；没有自信，人们便失去成功的可能；失去自信，就像一把潮湿的火柴，永远点不燃成功的火焰。”自信如此重要，是因为 （ ）\n①自信使人勇敢\n②自信使人有克服困难的勇气和自强不息的力量\n③自信能使人发挥自己的潜能\n④自信一定能使人成功\n\n【考点】唱响自信之歌\n【出处】2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析） · 2011 · 题庄题号 10412182",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "370748faed44573280da86ba487f3f5f",
+      "raw": {
+        "id": 10412182,
+        "title_html": "“没有成功，人生便暗淡无光；没有自信，人们便失去成功的可能；失去自信，就像一把潮湿的火柴，永远点不燃成功的火焰。”自信如此重要，是因为 （  ）  <br>①自信使人勇敢<br>②自信使人有克服困难的勇气和自强不息的力量<br>③自信能使人发挥自己的潜能<br>④自信一定能使人成功  ",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②③④",
+          "C": "②③④",
+          "D": "①②"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "370748faed44573280da86ba487f3f5f",
+        "source": "2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10412203",
+      "source": "题庄真题 · 2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在现实生活中，存在一个普遍现象：别人的永远是最好的。一些人总是羡慕别人的生活过得好，对自己拥有的东西不满意，喜欢欣赏别人的风景。对此一位哲人说过：“羡慕别人所得到的，不如珍惜自己所拥有的。”你的看法是（ ）",
+      "passage": "【题干原文】\n在现实生活中，存在一个普遍现象：别人的永远是最好的。一些人总是羡慕别人的生活过得好，对自己拥有的东西不满意，喜欢欣赏别人的风景。对此一位哲人说过：“羡慕别人所得到的，不如珍惜自己所拥有的。”你的看法是（ ）\n\n【考点】唱响自信之歌\n【出处】2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析） · 2011 · 题庄题号 10412203",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个人都会有缺陷，没有人是十全十美的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "要努力追求完美的人生",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自己拥有的是最美好的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自信所以美丽",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "afdfcba5480dd1fc38070ea340739c89",
+      "raw": {
+        "id": 10412203,
+        "title_html": "在现实生活中，存在一个普遍现象：别人的永远是最好的。一些人总是羡慕别人的生活过得好，对自己拥有的东西不满意，喜欢欣赏别人的风景。对此一位哲人说过：“羡慕别人所得到的，不如珍惜自己所拥有的。”你的看法是（         ）",
+        "options_html": {
+          "A": "每个人都会有缺陷，没有人是十全十美的",
+          "B": "要努力追求完美的人生",
+          "C": "自己拥有的是最美好的",
+          "D": "自信所以美丽"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "afdfcba5480dd1fc38070ea340739c89",
+        "source": "2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10412222",
+      "source": "题庄真题 · 2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "《管子》中说道：“以众人之力起事者，无不成也。”这句话说明了（ ）",
+      "passage": "【题干原文】\n《管子》中说道：“以众人之力起事者，无不成也。”这句话说明了（ ）\n\n【考点】合作和团队精神\n【出处】2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析） · 2011 · 题庄题号 10412222",
+      "options": [
+        {
+          "key": "A",
+          "text": "合作的重要性",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "成就大事的重要性",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "奋斗的重要性",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "事业的重要性",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "498ed04893b0b37cc8185d2bcef7c841",
+      "raw": {
+        "id": 10412222,
+        "title_html": "《管子》中说道：“以众人之力起事者，无不成也。”这句话说明了（   ）",
+        "options_html": {
+          "A": "合作的重要性",
+          "B": "成就大事的重要性",
+          "C": "奋斗的重要性",
+          "D": "事业的重要性"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "498ed04893b0b37cc8185d2bcef7c841",
+        "source": "2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "合作和团队精神",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10412328",
+      "source": "题庄真题 · 2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "《谁来融化医患关系之间的坚冰》告诉我们：从合作的角度看，要化解“医患坚冰”，就：（ ）",
+      "passage": "【题干原文】\n《谁来融化医患关系之间的坚冰》告诉我们：从合作的角度看，要化解“医患坚冰”，就：（ ）\n\n【考点】规则：道德、纪律、法律\n【出处】2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析） · 2011 · 题庄题号 10412328",
+      "options": [
+        {
+          "key": "A",
+          "text": "需要双方各吹各的号，各唱各的调",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "仅需医方尽自己的责任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "患者必须为医方着想",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "需要双方共同遵守道德和法律规范",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ad558f3688691fc373f77ce7ce147aa2",
+      "raw": {
+        "id": 10412328,
+        "title_html": "《谁来融化医患关系之间的坚冰》告诉我们：从合作的角度看，要化解“医患坚冰”，就：（   ）",
+        "options_html": {
+          "A": "需要双方各吹各的号，各唱各的调",
+          "B": "仅需医方尽自己的责任",
+          "C": "患者必须为医方着想",
+          "D": "需要双方共同遵守道德和法律规范"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "ad558f3688691fc373f77ce7ce147aa2",
+        "source": "2011—2012学年云南玉溪洛河民族中学初二下学期期中政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "规则：道德、纪律、法律",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10416672",
+      "source": "题庄真题 · 2011—2012学年黑龙江兰西北安中学八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "王某因为学习成绩不好，同桌给他起名称为“笨猪”，该同学的行为侵犯了王某的（ ）",
+      "passage": "【题干原文】\n王某因为学习成绩不好，同桌给他起名称为“笨猪”，该同学的行为侵犯了王某的（ ）\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2011—2012学年黑龙江兰西北安中学八年级下学期期中考试政治试卷（带解析） · 2011 · 题庄题号 10416672",
+      "options": [
+        {
+          "key": "A",
+          "text": "姓名权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "人格尊严权",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "人身自由权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "生命健康权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "4609a786ef5f43e48319a12b4ef970cc",
+      "raw": {
+        "id": 10416672,
+        "title_html": "王某因为学习成绩不好，同桌给他起名称为“笨猪”，该同学的行为侵犯了王某的（  ） ",
+        "options_html": {
+          "A": "姓名权",
+          "B": "人格尊严权",
+          "C": "人身自由权",
+          "D": "生命健康权"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4609a786ef5f43e48319a12b4ef970cc",
+        "source": "2011—2012学年黑龙江兰西北安中学八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10419954",
+      "source": "题庄真题 · 2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "马克思在创立政治经济学时，正是他在经济上最贫困的时候。恩格斯经常慷慨解囊帮助他摆脱经济上的困境，并鼓励他战胜困难完成创作。对此，马克思十分感激。当《资本论》出版后，马克思写了一封信表示他的衷心谢意：“这件事之所以成为可能，我只有归功于你！没有你对我的牺牲精神，我绝对不能完成那三卷的巨著。”两人友好相处，患难与共长达40年之久。列宁曾盛赞这两位革命导师的友谊“超过了一切古老的传说中最动人的友谊故事。”这动人的友谊故事告诉我们（ ）\n①人是需要关怀和帮助的，尤其要十分珍惜在自己困境中得到的关怀和帮助\n②好朋友是我们一生的财富\n③帮助别人不一定是物质上的帮助，简单的举手之劳或关怀的话语，就能让别人产生久久的激动\n④获得朋友的帮助才能成功",
+      "passage": "【题干原文】\n马克思在创立政治经济学时，正是他在经济上最贫困的时候。恩格斯经常慷慨解囊帮助他摆脱经济上的困境，并鼓励他战胜困难完成创作。对此，马克思十分感激。当《资本论》出版后，马克思写了一封信表示他的衷心谢意：“这件事之所以成为可能，我只有归功于你！没有你对我的牺牲精神，我绝对不能完成那三卷的巨著。”两人友好相处，患难与共长达40年之久。列宁曾盛赞这两位革命导师的友谊“超过了一切古老的传说中最动人的友谊故事。”这动人的友谊故事告诉我们（ ）\n①人是需要关怀和帮助的，尤其要十分珍惜在自己困境中得到的关怀和帮助\n②好朋友是我们一生的财富\n③帮助别人不一定是物质上的帮助，简单的举手之劳或关怀的话语，就能让别人产生久久的激动\n④获得朋友的帮助才能成功\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析） · 2012 · 题庄题号 10419954",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "aaf975586632d09e3131fb05e0329db5",
+      "raw": {
+        "id": 10419954,
+        "title_html": "马克思在创立政治经济学时，正是他在经济上最贫困的时候。恩格斯经常慷慨解囊帮助他摆脱经济上的困境，并鼓励他战胜困难完成创作。对此，马克思十分感激。当《资本论》出版后，马克思写了一封信表示他的衷心谢意：“这件事之所以成为可能，我只有归功于你！没有你对我的牺牲精神，我绝对不能完成那三卷的巨著。”两人友好相处，患难与共长达40年之久。列宁曾盛赞这两位革命导师的友谊“超过了一切古老的传说中最动人的友谊故事。”这动人的友谊故事告诉我们（     ）<br>①人是需要关怀和帮助的，尤其要十分珍惜在自己困境中得到的关怀和帮助<br>②好朋友是我们一生的财富<br>③帮助别人不一定是物质上的帮助，简单的举手之劳或关怀的话语，就能让别人产生久久的激动<br>④获得朋友的帮助才能成功",
+        "options_html": {
+          "A": "①③④",
+          "B": "①②④",
+          "C": "①②③",
+          "D": "①②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "aaf975586632d09e3131fb05e0329db5",
+        "source": "2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10419964",
+      "source": "题庄真题 · 2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "过去文文性格孤僻，不爱和别人交往。课下总是一个人坐在位子上埋头看书，在家也不愿意和父母交流自己对周围事物的看法。遇到学习上的难题既不敢向老师请教，也不愿请同学帮助。结果学习越来越吃力，自己整天闷闷不乐。后来经过心理辅导老师的帮助和指导，使她明白了必须克服自己性格上的弱点，主动和家长、老师、同学交往。文文逐渐变得开朗了，乐于和大家在一起交流思想、探讨问题了，学习成绩也逐渐提高了。文文的转变说明了（ ）\n①交往是获得朋友帮助的好途径\n②积极交往、有利于自己健康成长\n③交往能实现心灵沟通，保持心情愉快\n④交往中结识的朋友各有所长和不足",
+      "passage": "【题干原文】\n过去文文性格孤僻，不爱和别人交往。课下总是一个人坐在位子上埋头看书，在家也不愿意和父母交流自己对周围事物的看法。遇到学习上的难题既不敢向老师请教，也不愿请同学帮助。结果学习越来越吃力，自己整天闷闷不乐。后来经过心理辅导老师的帮助和指导，使她明白了必须克服自己性格上的弱点，主动和家长、老师、同学交往。文文逐渐变得开朗了，乐于和大家在一起交流思想、探讨问题了，学习成绩也逐渐提高了。文文的转变说明了（ ）\n①交往是获得朋友帮助的好途径\n②积极交往、有利于自己健康成长\n③交往能实现心灵沟通，保持心情愉快\n④交往中结识的朋友各有所长和不足\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析） · 2012 · 题庄题号 10419964",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "072e09535a9c79a5217568c66687818a",
+      "raw": {
+        "id": 10419964,
+        "title_html": "过去文文性格孤僻，不爱和别人交往。课下总是一个人坐在位子上埋头看书，在家也不愿意和父母交流自己对周围事物的看法。遇到学习上的难题既不敢向老师请教，也不愿请同学帮助。结果学习越来越吃力，自己整天闷闷不乐。后来经过心理辅导老师的帮助和指导，使她明白了必须克服自己性格上的弱点，主动和家长、老师、同学交往。文文逐渐变得开朗了，乐于和大家在一起交流思想、探讨问题了，学习成绩也逐渐提高了。文文的转变说明了（   ）<br>①交往是获得朋友帮助的好途径<br>②积极交往、有利于自己健康成长 <br>③交往能实现心灵沟通，保持心情愉快<br>④交往中结识的朋友各有所长和不足",
+        "options_html": {
+          "A": "①③④",
+          "B": "①②④",
+          "C": "①②③",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "072e09535a9c79a5217568c66687818a",
+        "source": "2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10419975",
+      "source": "题庄真题 · 2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "晓静辛苦了一段时间，满以为学习上会有起色，不料成绩还是不理想。父母和好朋友都找她谈心，晓静的下列做法中，你认为不妥的是（ ）\n①对朋友不屑一顾\n②不耐烦听父母的意见，满怀委屈却不做声\n③感谢朋友的关心和鼓励\n④与父母和朋友一起分析原因，注意自己做得不够的地方",
+      "passage": "【题干原文】\n晓静辛苦了一段时间，满以为学习上会有起色，不料成绩还是不理想。父母和好朋友都找她谈心，晓静的下列做法中，你认为不妥的是（ ）\n①对朋友不屑一顾\n②不耐烦听父母的意见，满怀委屈却不做声\n③感谢朋友的关心和鼓励\n④与父母和朋友一起分析原因，注意自己做得不够的地方\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析） · 2012 · 题庄题号 10419975",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "dda756f1f41060fc6d846a9329dddcd4",
+      "raw": {
+        "id": 10419975,
+        "title_html": "晓静辛苦了一段时间，满以为学习上会有起色，不料成绩还是不理想。父母和好朋友都找她谈心，晓静的下列做法中，你认为不妥的是（     ）<br>①对朋友不屑一顾<br>②不耐烦听父母的意见，满怀委屈却不做声<br>③感谢朋友的关心和鼓励<br>④与父母和朋友一起分析原因，注意自己做得不够的地方",
+        "options_html": {
+          "A": "①②",
+          "B": "①③",
+          "C": "①④",
+          "D": "③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "dda756f1f41060fc6d846a9329dddcd4",
+        "source": "2011-2012学年山东临淄外国语实验学校八年级下学期期中考试政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
       }
     }
   ]
