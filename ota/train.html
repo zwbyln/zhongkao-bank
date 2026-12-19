@@ -24171,7 +24171,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.43';
+  var BANK_VERSION = 'v2.44';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -36919,10 +36919,13 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v);
       var W = 520, H = 300, x0 = 90, y0 = 60, w = 300, h = 170;
-      var frac = c.G > 0 ? Math.min(1, c.F / c.G) : 0;
+      /* 2.44：物体的「浸没深度」必须由滑块 V排 决定，不能用 F/G——
+         否则拖密度改变了 F 却没动 V排，物体位置会乱跳，还出现「沉底物体浮在液面上」。
+         液面固定在容器 40% 高度；物体高度固定，V排 越大浸得越深。 */
       var boxH = 70, boxW = 90;
-      var boxTop = y0 + frac * 80;          /* 浮得越高，顶面越靠上 */
-      var lvl = y0 + h * 0.35 + (1 - frac) * 60;
+      var lvl = y0 + h * 0.40;                       /* 液面固定 */
+      var maxSubmerge = clamp(v.v / 200, 0, 1);       /* 浸入体积占满量程的比例 */
+      var boxTop = lvl - boxH + maxSubmerge * boxH * 0.92;  /* 浸得越深，顶面越靠近/低于液面 */
       return svg(W, H,
         '<defs><marker id="ah-e8592a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">' +
         '<path d="M0,0 L6,3 L0,6 z" fill="#e8592a"/></marker>' +
@@ -37161,6 +37164,7 @@ window.SCI_ANIM = (function () {
         '<rect x="' + (cx + l2 - 22) + '" y="' + (y + 62) + '" width="44" height="26" rx="5" fill="#e8592a" opacity="0.15" stroke="#e8592a"/>' +
         '<text x="' + (cx + l2) + '" y="' + (y + 80) + '" text-anchor="middle" font-size="12" fill="#e8592a">F₂=' + n(v.F2, 1) + 'N</text>' +
         '<text x="' + (cx + l2) + '" y="' + (y + 116) + '" text-anchor="middle" font-size="12" fill="#5a6478">l₂=' + n(c.l2, 2) + '格</text>' +
+        (c.l2 > 7.5 ? '<text x="20" y="52" font-size="11" fill="#c0761b">l₂=' + n(c.l2, 1) + ' 格超出画布，图上按比例缩到 7.5 格示意</text>' : '') +
         '<text x="20" y="30" font-size="13" font-weight="700" fill="' + (c.ok ? '#4a8f3c' : '#e8592a') + '">' +
         (c.ok ? '✓ 平衡：' : '要平衡需要 l₂ = ') + (c.ok ? 'F₁l₁ = F₂l₂' : n(c.l2, 2) + ' 格') + '</text>'
       );
@@ -37280,8 +37284,13 @@ window.SCI_ANIM = (function () {
         out.push('<line x1="' + ux + '" y1="' + TY + '" x2="' + (cx + 130) + '" y2="' + yOnRefract(cx + 130) + '" stroke="#4a8f3c" stroke-width="1.8" opacity="0.85"/>');
         out.push('<text x="' + (cx + 60) + '" y="' + (axis - 30) + '" font-size="12" fill="#4a8f3c">折射后成平行光，不成像</text>');
       } else {
-        var ivx = cx + c.v * SC;                                    /* 像的 x（v<0 时在透镜左侧=同侧） */
-        var ih = c.mag * objH;                                     /* 像高（px） */
+        /* 2.44：u 接近 f 时像距极大（u=11 → v=110cm），按比例画会冲出画布。
+           此时把像画在画布边缘并标注真实像距，避免出界光线误导。 */
+        var realIvx = cx + c.v * SC;                                /* 像的 x（v<0 时在透镜左侧=同侧） */
+        var realIh = c.mag * objH;                                  /* 像高（px，未截断） */
+        var offscreen = Math.abs(realIvx - cx) > 228 || realIh > 108;
+        var ivx = clamp(realIvx, 40, 490);                          /* 像的 x（截断到画布内） */
+        var ih = Math.min(realIh, 108);                             /* 像高（截断） */
         /* 像：实像倒立在异侧（y 从轴向下），虚像正立在同侧（y 从轴向上） */
         var iy = axis + (c.virtual ? -ih : ih);
         /* 线① 平行 → 透镜 (cx, TY) → 过 F′ */
@@ -37306,6 +37315,10 @@ window.SCI_ANIM = (function () {
         /* 像 */
         out.push('<line x1="' + ivx + '" y1="' + axis + '" x2="' + ivx + '" y2="' + iy + '" stroke="' + (c.virtual ? '#e8592a' : '#4a8f3c') + '" stroke-width="3.5" stroke-linecap="round"' + (c.virtual ? ' stroke-dasharray="5 4"' : '') + '/>');
         out.push('<text x="' + ivx + '" y="' + (iy + (c.virtual ? -6 : 14)) + '" text-anchor="middle" font-size="11" fill="' + (c.virtual ? '#e8592a' : '#4a8f3c') + '">像</text>');
+        if (offscreen) {
+          out.push('<text x="' + (W - 16) + '" y="' + (axis - 6) + '" text-anchor="end" font-size="12" font-weight="700" fill="#c0761b">' +
+            (c.virtual ? '虚像在左侧很远处（画面外）' : '实像在右侧很远处（画面外）') + '，像距 ' + n(Math.abs(c.v), 0) + ' cm</text>');
+        }
       }
       out.push('<text x="16" y="24" font-size="12.5" font-weight="800" fill="#1f2a3d">' + esc(c.kind) + '</text>');
       return svg(W, H, out.join(''));
@@ -37338,13 +37351,13 @@ window.SCI_ANIM = (function () {
     ],
     /* 时间轴：跑完 s 用 t 秒（演示按真实秒数走，太快时按比例放慢：演示总时长 = clamp(t, 1.5, 8) 秒） */
     calc: function (v) { return { v: v.s / v.t }; },
-    run: function (v) { return v._pos != null ? v._pos < 1 : true; },
+    run: function (v) { return true; },   /* 2.44：循环演示，跑完回到起点再跑一遍（与 hint 一致） */
     tick: function (v, dt) {
       var sm = A.sim('phy-speed');
       if (sm.pos == null) sm.pos = 0;
       var dur = clamp(v.t, 1.5, 8);          /* 演示走完全程的秒数 */
       sm.pos += dt / dur;
-      if (sm.pos >= 1) sm.pos = 1;
+      if (sm.pos >= 1) sm.pos = 0;           /* 到终点回到起点重跑，方便反复观察匀速 */
       v._pos = sm.pos;
       return true;
     },
@@ -37571,19 +37584,27 @@ window.SCI_ANIM = (function () {
       var path = pts.length ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="3"/>' : '';
       var mark = '';
       if (!c.linear) {
-        mark += '<circle cx="' + X(c.xs) + '" cy="' + Y(c.yv) + '" r="6" fill="#e8592a"/>' +
-          '<text x="' + (X(c.xs) + 10) + '" y="' + (Y(c.yv) - 8) + '" font-size="12" fill="#e8592a">顶点 (' + n(c.xs, 2) + ', ' + n(c.yv, 2) + ')</text>';
+        /* 2.44：顶点/根超出坐标范围时不画标注，避免出界（读数区仍有完整数值） */
+        var vpx = X(c.xs), vpy = Y(c.yv);
+        var inView = function (x, y) { return x >= 34 && x <= W - 34 && y >= 6 && y <= H - 6; };
+        if (inView(vpx, vpy)) {
+          mark += '<circle cx="' + vpx + '" cy="' + vpy + '" r="6" fill="#e8592a"/>' +
+            '<text x="' + Math.min(vpx + 10, W - 120) + '" y="' + (vpy - 8) + '" font-size="12" fill="#e8592a">顶点 (' + n(c.xs, 2) + ', ' + n(c.yv, 2) + ')</text>';
+        }
         if (c.D >= 0) {
-          mark += '<circle cx="' + X(c.r1) + '" cy="' + Y(0) + '" r="5" fill="#4a8f3c"/>' +
-            '<circle cx="' + X(c.r2) + '" cy="' + Y(0) + '" r="5" fill="#4a8f3c"/>' +
-            '<text x="' + X(c.r1) + '" y="' + Y(0) + '" dy="-8" text-anchor="middle" font-size="11" fill="#4a8f3c">x₁=' + n(c.r1, 2) + '</text>' +
-            '<text x="' + X(c.r2) + '" y="' + Y(0) + '" dy="18" text-anchor="middle" font-size="11" fill="#4a8f3c">x₂=' + n(c.r2, 2) + '</text>';
+          [c.r1, c.r2].forEach(function (r, idx) {
+            var rx = X(r);
+            if (rx >= 34 && rx <= W - 34) {
+              mark += '<circle cx="' + rx + '" cy="' + Y(0) + '" r="5" fill="#4a8f3c"/>' +
+                '<text x="' + rx + '" y="' + Y(0) + '" dy="' + (idx ? 18 : -8) + '" text-anchor="middle" font-size="11" fill="#4a8f3c">x' + (idx ? '₂' : '₁') + '=' + n(r, 2) + '</text>';
+            }
+          });
         }
       }
       /* 网格 + 坐标轴 */
       var g = '';
       for (var i = -8; i <= 8; i++) g += '<line x1="' + X(i) + '" y1="10" x2="' + X(i) + '" y2="' + (H - 10) + '" stroke="#eef1f6"/>';
-      for (var j = -5; j <= 9; j++) g += '<line x1="30" y1="' + Y(j) + '" x2="' + (W - 30) + '" y2="' + Y(j) + '" stroke="#eef1f6"/>';
+      for (var j = -5; j <= 8; j++) g += '<line x1="30" y1="' + Y(j) + '" x2="' + (W - 30) + '" y2="' + Y(j) + '" stroke="#eef1f6"/>';
       return svg(W, H,
         g +
         '<line x1="30" y1="' + Y(0) + '" x2="' + (W - 30) + '" y2="' + Y(0) + '" stroke="#8a94a6" stroke-width="1.8"/>' +
@@ -37628,7 +37649,8 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 540, H = 420, ox = 130, oy = 320, s = 22;
+      /* 2.44：a=b=8 时三个正方形要都在画布内——缩小比例、加大画布、圆心右移上移 */
+      var W = 540, H = 440, ox = 160, oy = 300, s = 16;
       var a = v.a * s, b = v.b * s;          /* 竖边 a（左），横边 b（下） */
       /* 三角形 O(ox,oy) 直角点；A 向上 (ox, oy−a)；B 向右 (ox+b, oy)；斜边 AB */
       var Ax = ox, Ay = oy - a, Bx = ox + b, By = oy;
@@ -37699,7 +37721,10 @@ window.SCI_ANIM = (function () {
         var yr = k / xr;
         if (Math.abs(yr) <= 6.5) b2.push(X(xr).toFixed(1) + ',' + Y(yr).toFixed(1));
       }
-      var px = X(v.x0), py = Y(k / v.x0);
+      var realY = k / v.x0;
+      /* 2.44：k/x0 太大时点会冲出画布（k=6,x0=0.5 → y=12），把显示点 clamp 到画布内，标注仍用真实值 */
+      var px = X(v.x0), py = clamp(Y(realY), 16, H - 16);
+      var tx = Math.min(px + 8, W - 96);
       return svg(W, H,
         grid(W, H, ox, oy, step, 7) +
         '<line x1="0" y1="' + oy + '" x2="' + W + '" y2="' + oy + '" stroke="#8a94a6" stroke-width="1.8"/>' +
@@ -37709,7 +37734,7 @@ window.SCI_ANIM = (function () {
         /* xy=k 的矩形 */
         '<rect x="' + Math.min(ox, px) + '" y="' + Math.min(oy, py) + '" width="' + Math.abs(px - ox) + '" height="' + Math.abs(py - oy) + '" fill="#e8592a" opacity="0.12" stroke="#e8592a" stroke-dasharray="4 3"/>' +
         '<circle cx="' + px + '" cy="' + py + '" r="6" fill="#e8592a"/>' +
-        '<text x="' + (px + 8) + '" y="' + (py - 8) + '" font-size="12" fill="#e8592a">(' + n(v.x0, 1) + ', ' + n(k / v.x0, 2) + ')</text>' +
+        '<text x="' + tx + '" y="' + (py - 8) + '" font-size="12" fill="#e8592a">(' + n(v.x0, 1) + ', ' + n(realY, 2) + ')</text>' +
         '<text x="' + (ox + 10) + '" y="' + (oy + 20) + '" font-size="12" fill="#5a6478">' + (k > 0 ? 'k>0 在一、三象限' : 'k<0 在二、四象限') + '</text>'
       );
     },
@@ -37874,15 +37899,25 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 330, cx = 260, cy = 190, R = 110;
+      var W = 520, H = 330, cx = 260, cy = 190;
+      /* 2.44：半径 R 必须随滑块 r 变化（原来写死 110，拖 r 图不动）；
+         1 cm → 22 px，r=5 → 110px，正好放得下 */
+      var R = v.r * 22;
       var rad = v.n * Math.PI / 180;
       var ex = cx + R * Math.sin(rad), ey = cy - R * Math.cos(rad);
       var large = v.n > 180 ? 1 : 0;
       var sx = cx, sy = cy - R;
+      /* n=360° 时起点终点重合，SVG 弧线画不出来 → 用整圆特判 */
+      var sectorFill = v.n >= 360
+        ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#2f6fed" opacity="0.18" stroke="#2f6fed" stroke-width="2"/>'
+        : '<path d="M' + cx + ' ' + cy + ' L' + sx + ' ' + sy + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + ex + ' ' + ey + ' Z" fill="#2f6fed" opacity="0.18" stroke="#2f6fed" stroke-width="2"/>';
+      var arcLine = v.n >= 360
+        ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#e8592a" stroke-width="4"/>'
+        : '<path d="M' + sx + ' ' + sy + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + ex + ' ' + ey + '" fill="none" stroke="#e8592a" stroke-width="4"/>';
       return svg(W, H,
         '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#c3cad6" stroke-width="1.5" stroke-dasharray="4 4"/>' +
-        '<path d="M' + cx + ' ' + cy + ' L' + sx + ' ' + sy + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + ex + ' ' + ey + ' Z" fill="#2f6fed" opacity="0.18" stroke="#2f6fed" stroke-width="2"/>' +
-        '<path d="M' + sx + ' ' + sy + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + ex + ' ' + ey + '" fill="none" stroke="#e8592a" stroke-width="4"/>' +
+        sectorFill + arcLine +
+        (v.n >= 360 ? '' : '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex + '" y2="' + ey + '" stroke="#2f6fed" stroke-width="2"/>') +
         '<text x="' + (cx + 20) + '" y="' + (cy - 14) + '" font-size="13" fill="#1f2a3d">n = ' + n(v.n) + '°</text>' +
         '<text x="' + (cx + 26) + '" y="' + (cy - 56) + '" font-size="13" fill="#2f6fed">r = ' + n(v.r, 1) + ' cm</text>' +
         '<text x="' + (cx + 60) + '" y="' + (cy + 36) + '" font-size="12" fill="#e8592a">l = ' + n(c.l, 2) + ' cm</text>'
@@ -38459,40 +38494,59 @@ window.SCI_ANIM = (function () {
     calc: function (v) {
       var n1 = v.rev ? 1.33 : 1.0, n2 = v.rev ? 1.0 : 1.33;
       var sinr = Math.sin(v.i * Math.PI / 180) * n1 / n2;
-      var r = Math.asin(clamp(sinr, -1, 1)) * 180 / Math.PI;
-      return { r: r };
+      /* 2.44：水→空气且 i 超过临界角(≈48.8°)时 sinr>1 → 全反射，无折射光 */
+      var total = sinr > 1 + 1e-9;
+      var r = total ? null : Math.asin(Math.min(1, sinr)) * 180 / Math.PI;
+      return { r: r, total: total };
     },
     draw: function (v) {
       var c = this.calc(v);
       var W = 520, H = 280, ox = 260, oy = 150;
       var L = 130;
-      var iR = v.i * Math.PI / 180, rR = c.r * Math.PI / 180;
-      /* 入射光从某侧射向 O */
-      var ix = ox - Math.sin(iR) * L, iy = oy - Math.cos(iR) * L;
-      /* 折射光进入另一介质 */
-      var rx = ox + Math.sin(rR) * L, ry = oy + Math.cos(rR) * L;
-      return svg(W, H,
-        '<rect x="40" y="' + oy + '" width="440" height="120" fill="#7fb8e8" opacity="0.35"/>' +
-        '<line x1="40" y1="' + oy + '" x2="480" y2="' + oy + '" stroke="#3d8fd4" stroke-width="2"/>' +
-        '<text x="58" y="' + (oy - 8) + '" font-size="12" fill="#3d8fd4">空气</text>' +
-        '<text x="58" y="' + (oy + 22) + '" font-size="12" fill="#3d8fd4">' + (v.rev ? '水' : '水') + '</text>' +
-        '<line x1="' + ox + '" y1="' + (oy - 120) + '" x2="' + ox + '" y2="' + (oy + 120) + '" stroke="#5a6478" stroke-dasharray="6 4"/>' +
-        '<line x1="' + ix + '" y1="' + iy + '" x2="' + ox + '" y2="' + oy + '" stroke="#2f6fed" stroke-width="2.5"/>' +
-        '<line x1="' + ox + '" y1="' + oy + '" x2="' + rx + '" y2="' + ry + '" stroke="#e8592a" stroke-width="2.5"/>' +
-        '<text x="' + (ox - 60) + '" y="' + (oy - 12) + '" font-size="13" font-weight="700" fill="#2f6fed">i = ' + n(v.i) + '°</text>' +
-        '<text x="' + (ox + 20) + '" y="' + (oy + 24) + '" font-size="13" font-weight="700" fill="#e8592a">r = ' + n(c.r, 1) + '°</text>' +
-        (v.i === 0 ? '<text x="' + (ox + 16) + '" y="' + (oy - 30) + '" font-size="13" fill="#4a8f3c">垂直入射时传播方向不变</text>' : '') +
-        '<text x="380" y="46" font-size="13" fill="#5a6478">' + (v.rev ? '水→空气' : '空气→水') + (v.i > 0 ? '：' + (v.rev ? '折射角 > 入射角' : '折射角 < 入射角') : '') + '</text>'
-      );
+      var iR = v.i * Math.PI / 180;
+      var rR = c.total ? 0 : (c.r * Math.PI / 180);
+      /* 2.44：入射光始终从「入射介质」射向界面：
+         空气→水：入射光在上方(空气)、折射光在下方(水)；
+         水→空气：入射光在下方(水)、折射光在上方(空气)——方向必须翻转。 */
+      var incAbove = !v.rev;
+      var iSign = incAbove ? -1 : 1;          /* 入射光端点相对界面的 y 方向 */
+      var oSign = incAbove ? 1 : -1;          /* 折射/反射光端点相对界面的 y 方向 */
+      var ix = ox - Math.sin(iR) * L, iy = oy + iSign * Math.cos(iR) * L;
+      var out = [];
+      /* 介质：上空气、下水 */
+      out.push('<rect x="40" y="' + oy + '" width="440" height="120" fill="#7fb8e8" opacity="0.35"/>');
+      out.push('<line x1="40" y1="' + oy + '" x2="480" y2="' + oy + '" stroke="#3d8fd4" stroke-width="2"/>');
+      out.push('<text x="58" y="' + (oy - 8) + '" font-size="12" fill="#3d8fd4">空气</text>');
+      out.push('<text x="58" y="' + (oy + 22) + '" font-size="12" fill="#3d8fd4">水</text>');
+      /* 法线 */
+      out.push('<line x1="' + ox + '" y1="' + (oy - 118) + '" x2="' + ox + '" y2="' + (oy + 118) + '" stroke="#5a6478" stroke-dasharray="6 4"/>');
+      out.push('<text x="' + (ox + 6) + '" y="' + (oy - 108) + '" font-size="11" fill="#5a6478">法线</text>');
+      /* 入射光 */
+      out.push('<line x1="' + ix + '" y1="' + iy + '" x2="' + ox + '" y2="' + oy + '" stroke="#2f6fed" stroke-width="2.5"/>');
+      out.push('<text x="' + (ox - 66) + '" y="' + (incAbove ? iy - 6 : iy + 16) + '" font-size="13" font-weight="700" fill="#2f6fed">i = ' + n(v.i) + '°</text>');
+      if (c.total) {
+        /* 全反射：折射光消失，反射光留在入射介质（水）里，反射角=入射角 */
+        var fx = ox + Math.sin(iR) * L, fy = oy + oSign * Math.cos(iR) * L;
+        out.push('<line x1="' + ox + '" y1="' + oy + '" x2="' + fx + '" y2="' + fy + '" stroke="#e8592a" stroke-width="2.5"/>');
+        out.push('<text x="495" y="46" text-anchor="end" font-size="13" fill="#e8592a">水→空气：i 超过临界角，发生全反射（无折射光）</text>');
+      } else {
+        var rx = ox + Math.sin(rR) * L, ry = oy + oSign * Math.cos(rR) * L;
+        out.push('<line x1="' + ox + '" y1="' + oy + '" x2="' + rx + '" y2="' + ry + '" stroke="#e8592a" stroke-width="2.5"/>');
+        out.push('<text x="' + (ox + 20) + '" y="' + (oy + (incAbove ? 24 : -12)) + '" font-size="13" font-weight="700" fill="#e8592a">r = ' + n(c.r, 1) + '°</text>');
+        out.push('<text x="495" y="46" text-anchor="end" font-size="13" fill="#5a6478">' + (v.rev ? '水→空气：折射角 > 入射角' : '空气→水：折射角 < 入射角') + '</text>');
+      }
+      if (v.i === 0 && !c.total) out.push('<text x="' + (ox + 16) + '" y="' + (oy - 30) + '" font-size="13" fill="#4a8f3c">垂直入射时传播方向不变</text>');
+      return svg(W, H, out.join(''));
     },
     readouts: function (v) {
       var c = this.calc(v);
-      return '<div class="sa-kv">入射角 i = <b>' + n(v.i) + '°</b> → 折射角 r = <b>' + n(c.r, 1) + '°</b></div>' +
-        '<div class="sa-kv">' + (v.rev ? '光从水斜射入空气，折射角比入射角大' : '光从空气斜射入水，折射角比入射角小') + '</div>' +
+      return '<div class="sa-kv">入射角 i = <b>' + n(v.i) + '°</b> → ' +
+        (c.total ? '<b>发生全反射，无折射光</b>' : '折射角 r = <b>' + n(c.r, 1) + '°</b>') + '</div>' +
+        '<div class="sa-kv">' + (v.rev ? '光从水斜射入空气，折射角比入射角大；超过临界角会全反射' : '光从空气斜射入水，折射角比入射角小') + '</div>' +
         '<div class="sa-kv">' + (v.i === 0 ? '垂直入射：传播方向不改变' : '空气中的那个角总是大的') + '</div>';
     },
     note: function () {
-      return '光从一种介质斜射入另一种介质时会发生偏折（折射）。<b>空气中的角总是较大</b>——所以从水里看空气的物体像变高，插在水里的筷子看起来「折断向上」。';
+      return '光从一种介质斜射入另一种介质时会发生偏折（折射）。<b>空气中的角总是较大</b>——所以从水里看空气的物体像变高，插在水里的筷子看起来「折断向上」。水→空气且入射角太大（超过约 49°）时会发生全反射，没有折射光射出水面。';
     }
   });
 
@@ -38898,21 +38952,31 @@ window.SCI_ANIM = (function () {
       /* 活动性序号（越小越活泼）：K/Ca/Na 0，Mg 1，Al 1.5，Zn 2，Fe 3，Sn 4，Pb 5，(H) 6，Cu 7，Hg 8，Ag 9，Pt 10，Au 11
          注意：Na 不能置换盐溶液里的金属（先与水反应），单独处理。 */
       var act = { Mg: 1, Zn: 2, Fe: 3, Cu: 7, Ag: 9, Na: 0 };
-      var ions = [ { name: 'Cu²⁺', act: 7, out: 'Cu', sol: 'CuSO₄' },
-                   { name: 'Zn²⁺', act: 2, out: 'Zn', sol: 'ZnSO₄' },
-                   { name: 'Ag⁺',  act: 9, out: 'Ag', sol: 'AgNO₃' },
-                   { name: 'H⁺',   act: 6, out: 'H₂', sol: '稀盐酸' } ];
+      var ions = [ { name: 'Cu²⁺', act: 7, out: 'Cu', sol: 'CuSO₄', salt: 'SO₄' },
+                   { name: 'Zn²⁺', act: 2, out: 'Zn', sol: 'ZnSO₄', salt: 'SO₄' },
+                   { name: 'Ag⁺',  act: 9, out: 'Ag', sol: 'AgNO₃', salt: 'NO₃' },
+                   { name: 'H⁺',   act: 6, out: 'H₂', sol: '稀盐酸', salt: 'Cl' } ];
       var m = ['Mg', 'Zn', 'Fe', 'Cu', 'Ag', 'Na'][Math.round(v.metal)];
       var io = ions[Math.round(v.sol)];
       var acidic = Math.round(v.sol) === 3;
-      var tooActive = false;   /* 2.43：初中阶段不把 Na 单列为例外，统一按活动性顺序判定 */
-      var react = act[m] < io.act;
+      /* 2.44：Na 投入盐溶液先与水反应，不能置换盐里的金属——由 hint/note 一致，恢复这个例外 */
+      var tooActive = (m === 'Na' && !acidic);
+      var react = !tooActive && act[m] < io.act;
       var product = '';   /* 生成物说明 */
       if (react) {
-        var mCl = { Mg: 'MgCl₂', Zn: 'ZnCl₂', Fe: 'FeCl₂' };
-        var salts = { Cu: 'Cu(NO₃)₂', Zn: 'Zn(NO₃)₂', Ag: 'AgNO₃' };
-        if (acidic) product = m + ' + 2HCl → ' + (mCl[m] || m + 'Cl₂') + ' + H₂↑（有气泡，氢气可燃烧）';
-        else product = m + ' + ' + io.sol + ' → ' + salts[io.out] + ' + ' + io.out + '（析出 ' + io.out + '）';
+        /* 生成的盐由「放入的金属」决定，不是由被置换出的金属决定：
+           Mg + CuSO₄ → MgSO₄ + Cu（不是 Cu(NO₃)₂！）
+           Ag⁺ 为一价，硝酸银盐是 M(NO₃)n，系数按离子价配平。 */
+        var mCl = { Mg: 'MgCl₂', Zn: 'ZnCl₂', Fe: 'FeCl₂', Na: 'NaCl' };
+        var val = { Mg: 2, Zn: 2, Fe: 2, Cu: 2, Ag: 1, Na: 1 };  /* 金属离子价态 */
+        var nv = val[m] || 2;
+        if (acidic) product = (m === 'Na' ? '2Na + 2HCl → 2NaCl' : m + ' + 2HCl → ' + (mCl[m] || m + 'Cl₂')) + ' + H₂↑（有气泡，氢气可燃烧）';
+        else {
+          var newSalt = io.salt === 'SO₄' ? (m + 'SO₄')
+                      : io.salt === 'NO₃' ? (m + (nv === 1 ? 'NO₃' : '(NO₃)₂'))
+                      : (m + 'Cl₂');
+          product = m + ' + ' + io.sol + ' → ' + newSalt + ' + ' + io.out + '（析出 ' + io.out + '）';
+        }
       }
       return { m: m, io: io, acidic: acidic, tooActive: tooActive, react: react, product: product,
                actM: act[m], actIone: io.act };
