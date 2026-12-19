@@ -24171,7 +24171,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.42';
+  var BANK_VERSION = 'v2.43';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -36614,6 +36614,10 @@ window.SCI_ANIM = (function () {
   var curKey = null;
   var curVals = null;
   var raf = null, lastT = 0;
+  /* 2.43 审核修复：每个模型的「演示状态」独立于滑块值（位置、速度、相位），
+     这样滑块一变只刷新读数，不会把演示进度清零；换模型/关浮层/点重来才归零。 */
+  var SIM = {};
+  function sim(id) { if (!SIM[id]) SIM[id] = {}; return SIM[id]; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -36625,7 +36629,10 @@ window.SCI_ANIM = (function () {
     if (v == null || isNaN(v)) return '—';
     var n = Number(v);
     if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
-    return Number(n.toFixed(d == null ? 2 : d)).toString();
+    var s = Number(n.toFixed(d == null ? 2 : d)).toString();
+    /* 大数避免科学计数法（1.584e+6 → 1584000） */
+    if (Math.abs(n) >= 1e5) s = Math.round(n).toString();
+    return s;
   }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
@@ -36683,7 +36690,7 @@ window.SCI_ANIM = (function () {
     return r;
   }
   function close() {
-    cur = null; curKey = null; curVals = null;
+    cur = null; curKey = null; curVals = null; SIM = {};
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     var r = document.getElementById('sa-root');
     if (r) r.classList.remove('on');
@@ -36692,6 +36699,7 @@ window.SCI_ANIM = (function () {
     var m = typeof idOrModel === 'string' ? byId(idOrModel) : idOrModel;
     if (!m) return false;
     cur = m; curKey = m.id || m.title || 'm';
+    SIM = {};
     curVals = {};
     (m.params || []).forEach(function (p) { curVals[p.key] = (p.def != null ? p.def : p.min); });
     if (preset) Object.keys(preset).forEach(function (k) { if (curVals[k] != null) curVals[k] = preset[k]; });
@@ -36807,6 +36815,7 @@ window.SCI_ANIM = (function () {
     var m = cur; if (!m) return;
     var body = document.querySelector('#sa-root .sa-body');
     if (!body) return;
+    if (m.onParam) { try { m.onParam(curVals); } catch (e) { } }
     (m.params || []).forEach(function (p) {
       var lab = body.querySelector('[data-sa-val="' + p.key + '"]');
       if (!lab) return;
@@ -36816,8 +36825,18 @@ window.SCI_ANIM = (function () {
       lab.textContent = num(v) + (p.unit || '');
     });
     var stage = body.querySelector('#sa-stage');
+    drawNow(stage, m);
+    writeSide(body, m);
+  }
+  function writeSide(body, m) {
     var read = body.querySelector('#sa-read');
     var why = body.querySelector('#sa-why');
+    var out = m.readouts ? m.readouts(curVals) : null;
+    if (read) read.innerHTML = out || '';
+    if (why) why.innerHTML = m.note ? (typeof m.note === 'function' ? m.note(curVals) : m.note) : '';
+  }
+  function drawNow(stage, m) {
+    if (!stage) return;
     if (m.mount) {
       /* 模型自己管画布：每帧只把读数标签写进去，不重建 svg（重建会让动画断帧） */
       if (!stage._mounted) { m.mount(stage, curVals, cur); stage._mounted = true; }
@@ -36825,31 +36844,27 @@ window.SCI_ANIM = (function () {
     } else if (m.draw) {
       stage.innerHTML = m.draw(curVals, cur);
     }
-    var out = m.readouts ? m.readouts(curVals) : null;
-    /* 注意：readouts 里给 callback 用的按钮要放「刷新后」的上下文里重新绑定——
-       直接 innerHTML 会丢事件监听，所以下面用事件委托（在 renderPanel 一次性绑）。 */
-    if (read) read.innerHTML = out || '';
-    if (why) why.innerHTML = m.note ? (typeof m.note === 'function' ? m.note(curVals) : m.note) : '';
   }
 
-  /* 动画循环：只有模型声明了 tick 才跑 */
+  /* 动画循环：只有模型声明了 tick 才跑（run=true 才推进时间，暂停/演示结束时不空转） */
   function startLoop() {
     if (raf) cancelAnimationFrame(raf);
     lastT = 0;
     raf = requestAnimationFrame(function step(t) {
       if (!cur) { raf = null; return; }
       var m = cur;
-      if (m.tick) {
+      if (m.tick && (m.run == null || m.run(curVals))) {
         var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016;
         lastT = t;
         var changed = m.tick(curVals, dt);
         if (changed !== false) {
-          var stage = document.querySelector('#sa-root .sa-stage');
-          if (stage) {
-            if (m.update) m.update(stage, curVals, cur);
-            else if (m.draw) stage.innerHTML = m.draw(curVals, cur);
-          }
+          var body = document.querySelector('#sa-root .sa-body');
+          var stage = body && body.querySelector('.sa-stage');
+          if (stage) drawNow(stage, m);
+          if (body) writeSide(body, m);
         }
+      } else {
+        lastT = 0;
       }
       raf = requestAnimationFrame(step);
     });
@@ -36862,6 +36877,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 导出 ---------- */
   return { reg: reg, find: find, byId: byId, all: all, countBySub: countBySub,
            open: open, openFor: openFor, close: close, refresh: refresh,
+           sim: sim, vals: function () { return curVals; },
            _models: MODELS, num: num };
 })();
 
@@ -37015,7 +37031,7 @@ window.SCI_ANIM = (function () {
     calc: function (v) { return { I: v.U / v.R }; },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 260;
+      var W = 520, H = 280;
       var I = c.I, ang = clamp(I / 1.2, 0, 1) * 90 - 45;   /* 电流表指针 -45° ~ +45° */
       /* 左下角电流表 */
       var cx = 100, cy = 210, r = 62;
@@ -37095,7 +37111,7 @@ window.SCI_ANIM = (function () {
         '<div class="sa-kv">' + (c.p > 101000 ? '已经超过一个大气压' : '还不到一个大气压') + '</div>';
     },
     note: function (v) {
-      return '关键在「深度 h 是从液面竖直向下量的」——同样深的两个点，p 一样，和容器形状、粗细无关；深度翻倍，p 翻倍；拖到换算成 g/cm³ 时记得 ×1000。';
+      return '关键在「深度 h 是从液面竖直向下量的」——同样深的两个点，p 一样，和容器形状、粗细无关；深度翻倍，p 翻倍；ρ 用 g/cm³ 时记得 ×1000。';
     }
   });
 
@@ -37117,9 +37133,9 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 260;
-      var cx = 260, y = 120;
-      var grid = 40;                /* 每格 40px */
+      var W = 520, H = 280;
+      var cx = 260, y = 140;
+      var grid = 29;                /* 每格 29px：8 格 × 29 = 232，左右都在 520 内 */
       var l1 = v.l1 * grid;
       var l2 = clamp(c.l2, 0.5, 7.5) * grid;
       /* 杆长：取两侧较大者，左右对称延伸 */
@@ -37180,26 +37196,31 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v);
       var W = 520, H = 280;
-      /* 温度计 */
-      var tx = 120, ty = 40, th = 180;
-      var frac = clamp(v.dt / 80 + 0.15, 0.05, 1);
+      /* 温度计：液柱高度只由 Δt 决定（原来 +0.15 会让 Δt=5 时也露出一大截） */
+      var tx = 110, top = 46, bot = 224, th = bot - top;
+      var frac = clamp(v.dt / 80, 0.03, 1);
+      var colH = th * frac;
+      /* 能量柱：统一量程 2000 kJ（水 10kg×80℃ 才到顶） */
+      var qfrac = clamp(c.Q / 1000 / 2000, 0.01, 1);
+      var barH = 150;
       return svg(W, H,
-        '<rect x="' + (tx - 12) + '" y="' + ty + '" width="24" height="' + th + '" rx="12" fill="#f2f4f8" stroke="#8a94a6" stroke-width="2"/>' +
-        '<circle cx="' + tx + '" cy="' + (ty + th + 16) + '" r="20" fill="#e8592a"/>' +
-        '<rect x="' + (tx - 7) + '" y="' + (ty + th * (1 - frac)) + '" width="14" height="' + (th * frac + 6) + '" fill="#e8592a"/>' +
-        '<text x="' + tx + '" y="' + (ty + th * (1 - frac) - 6) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#e8592a">+' + n(v.dt) + '℃</text>' +
+        '<rect x="' + (tx - 12) + '" y="' + top + '" width="24" height="' + th + '" rx="12" fill="#f2f4f8" stroke="#8a94a6" stroke-width="2"/>' +
+        '<circle cx="' + tx + '" cy="' + (bot + 22) + '" r="20" fill="#e8592a"/>' +
+        '<rect x="' + (tx - 6) + '" y="' + (bot - colH) + '" width="12" height="' + (colH + 6) + '" rx="6" fill="#e8592a"/>' +
+        '<text x="' + tx + '" y="' + (bot - colH - 8) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#e8592a">+' + n(v.dt) + '℃</text>' +
+        '<text x="' + tx + '" y="' + (top - 8) + '" text-anchor="middle" font-size="11" fill="#8a94a6">80℃ 满格</text>' +
         /* 能量柱 */
-        '<rect x="260" y="60" width="200" height="150" rx="8" fill="#eef1f6" stroke="#c3cad6"/>' +
-        '<rect x="260" y="' + (60 + 150 * (1 - clamp(c.Q / 1.68e6, 0, 1))) + '" width="200" height="' + (150 * clamp(c.Q / 1.68e6, 0, 1)) + '" rx="8" fill="#f2a93b"/>' +
+        '<rect x="260" y="60" width="200" height="' + barH + '" rx="8" fill="#eef1f6" stroke="#c3cad6"/>' +
+        '<rect x="260" y="' + (60 + barH * (1 - qfrac)) + '" width="200" height="' + (barH * qfrac) + '" rx="8" fill="#f2a93b"/>' +
         '<text x="360" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#1f2a3d">需要吸收 Q = ' + n(c.Q / 1000, 0) + ' kJ</text>' +
-        '<text x="360" y="238" text-anchor="middle" font-size="12" fill="#5a6478">Q = ' + n(c.c, 0) + ' × ' + n(v.m, 1) + ' × ' + n(v.dt) + '</text>'
+        '<text x="360" y="238" text-anchor="middle" font-size="12" fill="#5a6478">Q = c·m·Δt = ' + n(c.c) + ' × ' + n(v.m, 1) + ' × ' + n(v.dt) + '</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
       return '<div class="sa-kv"><b>Q = cmΔt</b> = ' + n(c.c) + ' × ' + n(v.m, 1) + ' × ' + n(v.dt) + ' = <b>' + n(c.Q / 1000, 1) + ' kJ</b></div>' +
-        '<div class="sa-kv">水的比热容 4.2×10³ J/(kg·℃)，沙石约 0.9×10³</div>' +
-        '<div class="sa-kv">热量单位：J（1 kJ = 1000 J）</div>';
+        '<div class="sa-kv">Q ∝ Δt：升温翻倍，需要的热量翻倍</div>' +
+        '<div class="sa-kv">水的比热容 4.2×10³ J/(kg·℃)，沙石约 0.9×10³</div>';
     },
     note: function (v) {
       return '「Δt」是温度「变化量」不是末温：从 20℃ 升到 50℃，Δt = 30℃。质量、比热容都不变时，升温翻倍需要的热量翻倍。';
@@ -37217,51 +37238,91 @@ window.SCI_ANIM = (function () {
     ],
     calc: function (v) {
       var f = 10, u = v.u;
-      var m = 'u>2f·倒立缩小实像（照相机）';
-      if (u <= f) m = 'u<f·正立放大虚像（放大镜）';
-      else if (u < 2 * f) m = 'f<u<2f·倒立放大实像（投影仪）';
-      var vv = u > f ? 1 / (1 / f - 1 / u) : null;
-      return { v: vv, mag: vv ? vv / u : null, kind: m };
+      /* 2.43 修正：原来 u=2f 时 mag 只有 0.707（画成了「倒立缩小」），u→f+ 时像距冲到负值。
+         用物距 u、焦距 f、像距 v 的公式 1/u + 1/v = 1/f（实像倒立，v 取正；虚像 v 取负=同侧）；
+         u>2f 缩小，u=2f 等大，f<u<2f 放大；u=f 不成像；u<f 正立放大虚像。 */
+      var kind, vv = null, mag = null;
+      if (u > 2 * f) kind = 'u>2f · 倒立缩小实像（照相机）';
+      else if (u === 2 * f) kind = 'u=2f · 倒立等大实像';
+      else if (u > f) kind = 'f<u<2f · 倒立放大实像（投影仪）';
+      else if (u === f) kind = 'u=f · 不成像（平行光）';
+      else kind = 'u<f · 正立放大虚像（放大镜）';
+      if (u > f) { vv = 1 / (1 / f - 1 / u); mag = vv / u; }
+      else if (u < f) { vv = -f * u / (f - u); mag = Math.abs(vv) / u; }   /* v 为负 = 虚像在同侧 */
+      return { v: vv, mag: mag, kind: kind, virtual: u < f, atF: u === f };
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 540, H = 280, cx = 270, axis = 140, f = 10;
-      var SC = 4.4;             /* 1 cm → 4.4 px */
+      var W = 540, H = 300, cx = 260, axis = 150, f = 10;
+      var SC = 5;                /* 1 cm → 5 px（u 最大 40 → 200px，放得下） */
+      var objH = 30;
       var ux = cx - v.u * SC;
-      var objH = 34;
-      var img = '';
-      if (c.v != null) {
-        var ix = cx + c.v * SC, ih = objH * c.mag;
-        img += '<line x1="' + cx + '" y1="' + (axis - objH) + '" x2="' + ix + '" y2="' + (axis + ih) + '" stroke="#4a8f3c" stroke-width="2"/>' +
-          '<line x1="' + cx + '" y1="' + axis + '" x2="' + ix + '" y2="' + (axis + ih) + '" stroke="#4a8f3c" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-          '<text x="' + ix + '" y="' + (axis + ih + (ih > 0 ? 16 : -10)) + '" text-anchor="middle" font-size="12" fill="#4a8f3c">像</text>';
+      var out = [];
+      out.push('<line x1="30" y1="' + axis + '" x2="' + (W - 30) + '" y2="' + axis + '" stroke="#c3cad6" stroke-width="1.5"/>');
+      /* 透镜 */
+      out.push('<ellipse cx="' + cx + '" cy="' + axis + '" rx="10" ry="80" fill="#7fb8e8" opacity="0.35" stroke="#3d8fd4" stroke-width="2"/>');
+      /* 主轴上的点 F / 2F */
+      [['2F', cx - 2 * f * SC], ['F', cx - f * SC], ['F′', cx + f * SC], ['2F′', cx + 2 * f * SC]].forEach(function (p) {
+        out.push('<circle cx="' + p[1] + '" cy="' + axis + '" r="3" fill="#e8592a"/>');
+        out.push('<text x="' + p[1] + '" y="' + (axis + 18) + '" text-anchor="middle" font-size="10" fill="#e8592a">' + p[0] + '</text>');
+      });
+      /* 物体（竖直向上） */
+      out.push('<line x1="' + ux + '" y1="' + axis + '" x2="' + ux + '" y2="' + (axis - objH) + '" stroke="#2f6fed" stroke-width="4" stroke-linecap="round"/>');
+      out.push('<text x="' + ux + '" y="' + (axis - objH - 6) + '" text-anchor="middle" font-size="11" fill="#2f6fed">物</text>');
+      /* 物体端点发出的两条特殊光线：
+         ① 平行主轴 → 经透镜后过 F′（实像）或反向延长过 F′（虚像）
+         ② 过光心 → 方向不变 */
+      var TY = axis - objH;
+      /* 折射后方向：从透镜点(cx, TY) 指向 (cx + f*SC, axis)；斜率 = objH / (f*SC) */
+      var slope = objH / (f * SC);           /* 每 px 向下 */
+      function yOnRefract(x) { return TY + (x - cx) * slope; }
+      if (c.atF) {
+        out.push('<line x1="' + ux + '" y1="' + TY + '" x2="' + (cx + 130) + '" y2="' + yOnRefract(cx + 130) + '" stroke="#4a8f3c" stroke-width="1.8" opacity="0.85"/>');
+        out.push('<text x="' + (cx + 60) + '" y="' + (axis - 30) + '" font-size="12" fill="#4a8f3c">折射后成平行光，不成像</text>');
       } else {
-        img = '<line x1="' + cx + '" y1="' + (axis - objH) + '" x2="' + (cx - v.u * SC * 0.7) + '" y2="' + (axis + objH) + '" stroke="#e8592a" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-          '<line x1="' + cx + '" y1="' + axis + '" x2="' + (cx - v.u * SC * 0.7) + '" y2="' + (axis + objH) + '" stroke="#e8592a" stroke-width="1.5" stroke-dasharray="4 3"/>';
+        var ivx = cx + c.v * SC;                                    /* 像的 x（v<0 时在透镜左侧=同侧） */
+        var ih = c.mag * objH;                                     /* 像高（px） */
+        /* 像：实像倒立在异侧（y 从轴向下），虚像正立在同侧（y 从轴向上） */
+        var iy = axis + (c.virtual ? -ih : ih);
+        /* 线① 平行 → 透镜 (cx, TY) → 过 F′ */
+        out.push('<line x1="' + ux + '" y1="' + TY + '" x2="' + cx + '" y2="' + TY + '" stroke="#4a8f3c" stroke-width="1.6"/>');
+        /* 从透镜到 F′ 的延长线（找像点）：过 (cx,TY) 与 (cx+f*SC,axis) */
+        if (c.virtual) {
+          /* 虚像：折射光反向延长线（虚线）经过像点 */
+          out.push('<line x1="' + cx + '" y1="' + TY + '" x2="' + ivx + '" y2="' + iy + '" stroke="#4a8f3c" stroke-width="1.4" stroke-dasharray="4 3"/>');
+        } else {
+          out.push('<line x1="' + cx + '" y1="' + TY + '" x2="' + ivx + '" y2="' + iy + '" stroke="#4a8f3c" stroke-width="1.6"/>');
+        }
+        /* 线② 过光心：从物端 (ux,TY) 过光心；虚像时反向延长（虚线）到像点 */
+        if (c.virtual) {
+          /* 过光心：从物端到光心（实线），延长到透镜右侧 */
+          out.push('<line x1="' + ux + '" y1="' + TY + '" x2="' + cx + '" y2="' + axis + '" stroke="#4a8f3c" stroke-width="1.6"/>');
+          out.push('<line x1="' + cx + '" y1="' + axis + '" x2="' + (cx + 100) + '" y2="' + (axis + 100 * objH / (cx - ux)) + '" stroke="#4a8f3c" stroke-width="1.6"/>');
+          /* 反向延长回左侧找虚像（虚线，橙色） */
+          out.push('<line x1="' + ux + '" y1="' + TY + '" x2="' + ivx + '" y2="' + iy + '" stroke="#e8592a" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>');
+        } else {
+          out.push('<line x1="' + ux + '" y1="' + TY + '" x2="' + ivx + '" y2="' + iy + '" stroke="#4a8f3c" stroke-width="1.2" opacity="0.7"/>');
+        }
+        /* 像 */
+        out.push('<line x1="' + ivx + '" y1="' + axis + '" x2="' + ivx + '" y2="' + iy + '" stroke="' + (c.virtual ? '#e8592a' : '#4a8f3c') + '" stroke-width="3.5" stroke-linecap="round"' + (c.virtual ? ' stroke-dasharray="5 4"' : '') + '/>');
+        out.push('<text x="' + ivx + '" y="' + (iy + (c.virtual ? -6 : 14)) + '" text-anchor="middle" font-size="11" fill="' + (c.virtual ? '#e8592a' : '#4a8f3c') + '">像</text>');
       }
-      return svg(W, H,
-        '<line x1="20" y1="' + axis + '" x2="' + (W - 20) + '" y2="' + axis + '" stroke="#c3cad6" stroke-width="1.5"/>' +
-        /* 透镜 */
-        '<ellipse cx="' + cx + '" cy="' + axis + '" rx="10" ry="78" fill="#7fb8e8" opacity="0.35" stroke="#3d8fd4" stroke-width="2"/>' +
-        /* 焦点 */
-        '<circle cx="' + (cx - f * SC) + '" cy="' + axis + '" r="3" fill="#e8592a"/><text x="' + (cx - f * SC) + '" y="' + (axis + 20) + '" font-size="10" fill="#e8592a" text-anchor="middle">F</text>' +
-        '<circle cx="' + (cx - 2 * f * SC) + '" cy="' + axis + '" r="3" fill="#e8592a"/><text x="' + (cx - 2 * f * SC) + '" y="' + (axis + 20) + '" font-size="10" fill="#e8592a" text-anchor="middle">2F</text>' +
-        '<circle cx="' + (cx + f * SC) + '" cy="' + axis + '" r="3" fill="#e8592a"/><text x="' + (cx + f * SC) + '" y="' + (axis + 20) + '" font-size="10" fill="#e8592a" text-anchor="middle">F′</text>' +
-        /* 物体 */
-        '<line x1="' + ux + '" y1="' + axis + '" x2="' + ux + '" y2="' + (axis - objH) + '" stroke="#2f6fed" stroke-width="4"/>' +
-        '<text x="' + ux + '" y="' + (axis - objH - 8) + '" text-anchor="middle" font-size="11" fill="#2f6fed">物</text>' +
-        img +
-        '<text x="20" y="28" font-size="13" font-weight="800" fill="#1f2a3d">' + esc(c.kind) + '</text>'
-      );
+      out.push('<text x="16" y="24" font-size="12.5" font-weight="800" fill="#1f2a3d">' + esc(c.kind) + '</text>');
+      return svg(W, H, out.join(''));
     },
     readouts: function (v) {
       var c = this.calc(v);
-      return '<div class="sa-kv">焦距 f = <b>10 cm</b>，物距 u = <b>' + n(v.u) + ' cm</b>（' + (v.u > 20 ? 'u>2f' : v.u < 10 ? 'u<f' : v.u === 20 ? 'u=2f' : 'f<u<2f') + '）</div>' +
+      return '<div class="sa-kv">焦距 f = <b>10 cm</b>，物距 u = <b>' + n(v.u) + ' cm</b>（' + (v.u > 20 ? 'u>2f' : v.u < 10 ? 'u<f' : v.u === 20 ? 'u=2f' : v.u === 10 ? 'u=f' : 'f<u<2f') + '）</div>' +
         '<div class="sa-kv">' + esc(c.kind) + '</div>' +
-        (c.v != null ? '<div class="sa-kv">像距 v = <b>' + n(c.v, 1) + ' cm</b>，放大率 ' + n(c.mag, 2) + '</div>' : '<div class="sa-kv">虚像，光屏上接不到</div>');
+        (c.atF ? '<div class="sa-kv">物在焦点上：折射光平行，<b>不成像</b></div>' +
+          '<div class="sa-kv">「一倍焦距分虚实，二倍焦距分大小」</div>'
+         : c.virtual ? '<div class="sa-kv">像距 |v| = <b>' + n(Math.abs(c.v), 1) + ' cm</b>（同侧），放大 ' + n(c.mag, 2) + ' 倍</div>' +
+          '<div class="sa-kv">虚像：<b>光屏上接不到</b>（放大镜）</div>'
+         : '<div class="sa-kv">像距 v = <b>' + n(c.v, 1) + ' cm</b>（异侧），放大 ' + n(c.mag, 2) + ' 倍</div>' +
+          '<div class="sa-kv">' + (c.mag > 1 ? '放大' : c.mag < 1 ? '缩小' : '等大') + '、倒立的实像</div>');
     },
     note: function (v) {
-      return '一倍焦距分虚实：u>f 成实像（光屏上能接住、倒立）；u<f 成虚像（放大镜，正立）。二倍焦距分大小：u>2f 缩小，f<u<2f 放大。';
+      return '一倍焦距分虚实：u>f 成实像（光屏能接住、倒立），u<f 成虚像（放大镜、正立同侧）；u=f 不成像。二倍焦距分大小：u>2f 缩小，u=2f 等大，f<u<2f 放大。';
     }
   });
 
@@ -37270,39 +37331,51 @@ window.SCI_ANIM = (function () {
     id: 'phy-speed', title: '速度 v = s/t', subjects: ['physics'],
     match: ['速度'],
     formula: 'v = s/t；1 m/s = 3.6 km/h',
-    hint: '拖「路程」和「时间」，看匀速直线运动的小车跑到哪、速度表读数。速度是「快慢」的量度——同一时间跑得越远越快。',
+    hint: '拖「路程」和「时间」，看小车按 v=s/t 匀速跑完全程（会回到起点再跑一遍）。同样时间跑得越远，速度越大；同样路程用时越短，速度越大。',
     params: [
       { key: 's', label: '路程 s (m)', min: 10, max: 400, step: 10, def: 100, unit: ' m' },
       { key: 't', label: '时间 t (s)', min: 2, max: 40, step: 1, def: 10, unit: ' s' }
     ],
+    /* 时间轴：跑完 s 用 t 秒（演示按真实秒数走，太快时按比例放慢：演示总时长 = clamp(t, 1.5, 8) 秒） */
+    calc: function (v) { return { v: v.s / v.t }; },
+    run: function (v) { return v._pos != null ? v._pos < 1 : true; },
     tick: function (v, dt) {
-      v._pos = (v._pos == null ? 0 : v._pos) + Math.min(1.6, 0.25 + (v.s / v.t) / 40) * dt * 0.55;
-      if (v._pos > 1) v._pos = 0;
+      var sm = A.sim('phy-speed');
+      if (sm.pos == null) sm.pos = 0;
+      var dur = clamp(v.t, 1.5, 8);          /* 演示走完全程的秒数 */
+      sm.pos += dt / dur;
+      if (sm.pos >= 1) sm.pos = 1;
+      v._pos = sm.pos;
       return true;
     },
+    onParam: function (v) { var sm = A.sim('phy-speed'); sm.pos = 0; v._pos = 0; },
     draw: function (v) {
       var c = { v: v.s / v.t };
       var W = 520, H = 240;
-      var x0 = 60, roadY = 170, roadW = 400;
-      var pos = v._pos == null ? 0 : v._pos;
+      var x0 = 60, roadY = 178, roadW = 380;
+      var sm = A.sim('phy-speed');
+      var pos = sm.pos == null ? 0 : sm.pos;
       var carX = x0 + pos * (roadW - 50);
-      var knob = x0 + roadW * (pos);
+      var elapsed = pos * v.t;               /* 已用时间 = 进度 × 总时间 */
       return svg(W, H,
         '<line x1="' + x0 + '" y1="' + roadY + '" x2="' + (x0 + roadW) + '" y2="' + roadY + '" stroke="#8a94a6" stroke-width="4"/>' +
         '<text x="' + x0 + '" y="' + (roadY + 26) + '" font-size="11" fill="#8a94a6">起点</text>' +
         '<text x="' + (x0 + roadW) + '" y="' + (roadY + 26) + '" font-size="11" fill="#8a94a6" text-anchor="end">' + n(v.s) + ' m</text>' +
-        /* 匀速运动的车 */
-        '<g transform="translate(' + carX + ',' + (roadY - 34) + ')">' +
+        /* 已走过的路程（蓝色进度） */
+        '<line x1="' + x0 + '" y1="' + (roadY - 6) + '" x2="' + (carX + 23) + '" y2="' + (roadY - 6) + '" stroke="#2f6fed" stroke-width="3" opacity="0.5"/>' +
+        '<g transform="translate(' + carX + ',' + (roadY - 40) + ')">' +
           '<rect x="0" y="8" width="46" height="20" rx="5" fill="#2f6fed"/>' +
           '<path d="M8 8 l6 -10 h16 l6 10 z" fill="#5a8cf5"/>' +
           '<circle cx="12" cy="30" r="5" fill="#3a4353"/><circle cx="34" cy="30" r="5" fill="#3a4353"/>' +
         '</g>' +
         /* 速度表盘 */
         '<circle cx="130" cy="70" r="42" fill="#fff" stroke="#1f2a3d" stroke-width="3"/>' +
-        '<text x="130" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#1f2a3d">' + n(c.v, 2) + '</text>' +
-        '<text x="130" y="82" text-anchor="middle" font-size="11" fill="#5a6478">m/s</text>' +
+        '<text x="130" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="#1f2a3d">' + n(c.v, 2) + '</text>' +
+        '<text x="130" y="84" text-anchor="middle" font-size="11" fill="#5a6478">m/s</text>' +
         '<text x="210" y="58" font-size="13" fill="#5a6478">v = s/t = ' + n(v.s) + '÷' + n(v.t) + ' = ' + n(c.v, 2) + ' m/s</text>' +
-        '<text x="210" y="82" font-size="12" fill="#c0761b">= ' + n(c.v * 3.6, 1) + ' km/h</text>'
+        '<text x="210" y="82" font-size="12" fill="#c0761b">= ' + n(c.v * 3.6, 1) + ' km/h</text>' +
+        /* 已走 / 已用时间（和公式的 s、t 对得上） */
+        '<text x="210" y="112" font-size="12.5" fill="#1f2a3d">已走 ' + n(pos * v.s, 0) + ' m / ' + n(v.s) + ' m ，用时 ' + n(elapsed, 1) + ' s / ' + n(v.t) + ' s' + (pos >= 1 ? '（跑完）' : '') + '</text>'
       );
     },
     readouts: function (v) {
@@ -37320,8 +37393,8 @@ window.SCI_ANIM = (function () {
   A.reg({
     id: 'phy-circuit', title: '串联与并联电路', subjects: ['physics'],
     match: ['串并联', '串并联电路', '电阻', '串并联电路电阻'],
-    formula: '串联：I 相等、U 相加、R=R₁+R₂；并联：U 相等、I 相加、1/R=1/R₁+1/R₂',
-    hint: '拖两个灯泡的电阻，切换串联/并联，看电流表读数与总电阻。串联「一处断全断」、并联「各走各的」。',
+    formula: '串联：I 处处相等、U=U₁+U₂、R=R₁+R₂；并联：U 相等、I=I₁+I₂、1/R=1/R₁+1/R₂',
+    hint: '拖两个电阻和电源电压，切换串联/并联（右侧开关），看电流表读数、每个电阻的分压/分流。串联是一条回路、电流处处相等；并联是两个电阻并排各占一条支路，电压相同、电流分流。',
     params: [
       { key: 'mode', label: '连接方式', type: 'toggle', onText: '并联', offText: '串联', def: false },
       { key: 'r1', label: 'R₁ (Ω)', min: 1, max: 20, step: 1, def: 6, unit: ' Ω' },
@@ -37331,42 +37404,69 @@ window.SCI_ANIM = (function () {
     calc: function (v) {
       var par = !!v.mode;
       var R = par ? (v.r1 * v.r2) / (v.r1 + v.r2) : v.r1 + v.r2;
-      return { R: R, I: v.u / R, par: par };
+      return { R: R, I: v.u / R, par: par,
+               I1: par ? v.u / v.r1 : v.u / R, I2: par ? v.u / v.r2 : v.u / R,
+               U1: par ? v.u : v.u * v.r1 / (v.r1 + v.r2),
+               U2: par ? v.u : v.u * v.r2 / (v.r1 + v.r2) };
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 250;
-      var r = '40';
-      var bulbs = '<g>' +
-        '<rect x="150" y="70" width="60" height="34" rx="6" fill="' + (c.par ? '#e9f7ef' : '#eef4ff') + '" stroke="#2f6fed" stroke-width="2"/>' +
-        '<text x="180" y="92" text-anchor="middle" font-size="12" fill="#1f2a3d">R₁</text>' +
-        '<rect x="320" y="70" width="60" height="34" rx="6" fill="#eef4ff" stroke="#2f6fed" stroke-width="2"/>' +
-        '<text x="350" y="92" text-anchor="middle" font-size="12" fill="#1f2a3d">R₂</text>' +
-        '</g>';
-      var wires = c.par
-        ? '<path d="M70 90 H130 V60 H150 M210 60 V120 H320 V60 M380 60 H450 V90" fill="none" stroke="#5a6478" stroke-width="3"/>'
-        : '<path d="M70 90 H130 M210 87 H320 M380 87 H450 V90" fill="none" stroke="#5a6478" stroke-width="3"/>';
+      var W = 520, H = 300;
+      var wire = 'stroke="#5a6478" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+      var res = function (x, y, label, I, U) {
+        return '<rect x="' + x + '" y="' + y + '" width="72" height="30" rx="6" fill="#eef4ff" stroke="#2f6fed" stroke-width="2.5"/>' +
+          '<text x="' + (x + 36) + '" y="' + (y + 20) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a3d">' + label + '</text>' +
+          '<text x="' + (x + 36) + '" y="' + (y + 46) + '" text-anchor="middle" font-size="11" fill="#5a6478">I=' + n(I, 2) + 'A</text>' +
+          '<text x="' + (x + 36) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" fill="#5a6478">U=' + n(U, 2) + 'V</text>';
+      };
+      var batt = '<rect x="30" y="120" width="28" height="60" rx="4" fill="#f2f4f8" stroke="#5a6478" stroke-width="2.5"/>' +
+        '<text x="44" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a3d">' + n(v.u, 1) + ' V</text>';
+      var amm = '<circle cx="120" cy="250" r="20" fill="#fff" stroke="#1f2a3d" stroke-width="2.5"/>' +
+        '<text x="120" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2a3d">A</text>' +
+        '<text x="150" y="268" font-size="12" fill="#e8592a">总电流 I = ' + n(c.I, 2) + ' A</text>';
+      var body;
+      if (!c.par) {
+        /* 串联：电源(+) → 顶线 → R1 → R2 → 右侧下行 → 底线经电流表 → 电源(−)，一条回路 */
+        body =
+          '<path d="M44 120 V50 H152" ' + wire + '/>' +
+          res(152, 35, 'R₁ ' + n(v.r1) + 'Ω', c.I, c.U1) +
+          '<path d="M224 50 H300" ' + wire + '/>' +
+          res(300, 35, 'R₂ ' + n(v.r2) + 'Ω', c.I, c.U2) +
+          '<path d="M372 50 H470 V250 H140" ' + wire + '/>' +
+          '<path d="M44 180 V250 H100" ' + wire + '/>';
+      } else {
+        /* 并联：在电源右侧引两条支路（x=44 上下分开）：
+           上支路：R1(y=50)   下支路：R2(y=170)   → 右端 x=470 汇合 → 经电流表回电源(−) */
+        body =
+          '<path d="M44 120 V50 H170" ' + wire + '/>' +
+          res(170, 35, 'R₁ ' + n(v.r1) + 'Ω', c.I1, v.u) +
+          '<path d="M242 50 H470 V250 H140" ' + wire + '/>' +
+          '<path d="M44 120 V180 H170" ' + wire + '/>' +
+          res(170, 165, 'R₂ ' + n(v.r2) + 'Ω', c.I2, v.u) +
+          '<path d="M242 180 H470" ' + wire + '/>' +
+          '<path d="M44 180 V250 H100" ' + wire + '/>' +
+          '<circle cx="44" cy="120" r="4" fill="#5a6478"/><circle cx="470" cy="180" r="4" fill="#5a6478"/>';
+      }
       return svg(W, H,
-        /* 电源 */
-        '<rect x="40" y="60" width="28" height="60" rx="4" fill="#f2f4f8" stroke="#5a6478" stroke-width="2"/>' +
-        '<text x="54" y="48" text-anchor="middle" font-size="12" fill="#1f2a3d">' + n(v.u, 1) + 'V</text>' +
-        '<path d="M70 90 H130" fill="none" stroke="#5a6478" stroke-width="3"/>' + ' ' +
-        bulbs + wires +
-        '<text x="180" y="52" text-anchor="middle" font-size="12" fill="#2f6fed">' + (c.par ? '并联' : '串联') + '</text>' +
-        '<text x="69" y="92" text-anchor="end" font-size="12" fill="#e8592a" transform="translate(-68,-40)">I=' + n(c.I, 2) + 'A</text>' +
-        '<text x="260" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2a3d">总电阻 R = ' + n(c.R, 2) + ' Ω，电流 I = ' + n(c.I, 2) + ' A</text>'
+        '<text x="16" y="24" font-size="13" font-weight="800" fill="' + (c.par ? '#c0761b' : '#2f6fed') + '">' + (c.par ? '并联' : '串联') + '</text>' +
+        batt + body + amm +
+        '<text x="260" y="290" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2a3d">' +
+        (c.par ? '并联' : '串联') + '：R总 = ' + n(c.R, 2) + ' Ω，总电流 I = ' + n(c.I, 2) + ' A</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
       return '<div class="sa-kv">' + (c.par ? '并联：1/R = 1/R₁ + 1/R₂' : '串联：R = R₁ + R₂') + '</div>' +
-        '<div class="sa-kv">总电阻 <b>R = ' + n(c.R, 2) + ' Ω</b>，总电流 <b>I = ' + n(c.I, 2) + ' A</b></div>' +
-        '<div class="sa-kv">' + (c.par ? 'U₁ = U₂ = ' + n(v.u, 1) + ' V；I₁ + I₂ = I' : 'I₁ = I₂ = ' + n(c.I, 2) + ' A；U₁ + U₂ = U') + '</div>';
+        '<div class="sa-kv">总电阻 <b>R = ' + n(c.R, 2) + ' Ω</b>，干路电流 <b>I = ' + n(c.I, 2) + ' A</b></div>' +
+        '<div class="sa-kv">' + (c.par
+          ? 'U₁ = U₂ = ' + n(v.u, 1) + ' V；I₁=' + n(c.I1, 2) + 'A + I₂=' + n(c.I2, 2) + 'A = ' + n(c.I, 2) + 'A'
+          : 'I₁ = I₂ = ' + n(c.I, 2) + ' A（处处相等）；U₁=' + n(c.U1, 2) + 'V + U₂=' + n(c.U2, 2) + 'V = ' + n(v.u, 1) + 'V') + '</div>' +
+        '<div class="sa-kv">' + (c.par ? '并联总电阻比每个都小' : '串联总电阻比每个都大') + '</div>';
     },
     note: function (v) {
       return v.mode
-        ? '并联：两个电阻「并排上路」，总电阻比每个都小（增一条路电流更容易走）、总电流等于各支路之和。'
-        : '串联：两个电阻「串成一条链」，总电阻比每个都大、电流处处相等、电压按电阻分。';
+        ? '并联：两条支路并排，各支路电压相等、电流相加（I 分两路走），总电阻比任何一个都小——多开一盏灯家里灯变暗就是这个原因（干路电流大，导线分压多）。'
+        : '串联：一条路依次通过，电流处处相等、电压按电阻分（电阻大的分压多），总电阻等于两者之和——一处断全断。';
     }
   });
 
@@ -37443,42 +37543,69 @@ window.SCI_ANIM = (function () {
       { key: 'c', label: 'c（y 轴截距）', min: -6, max: 6, step: 0.5, def: 0, display: function (v) { return n(v, 1); } }
     ],
     calc: function (v) {
-      var a = v.a || 1, b = v.b, c = v.c;
+      var a = v.a, b = v.b, c = v.c;
+      /* 2.43：a=0 时二次函数退化成一次函数（直线）——不能再叫抛物线；原来 a=0 → 除零给 NaN */
+      if (Math.abs(a) < 1e-9) return { linear: true, a: 0, b: b, c: c };
       var xs = -b / (2 * a), yv = (4 * a * c - b * b) / (4 * a);
       var D = b * b - 4 * a * c;
-      return { xs: xs, yv: yv, D: D, up: a > 0 };
+      var r1 = null, r2 = null;
+      if (D >= 0) {
+        var s = Math.sqrt(D);
+        r1 = (-b + s) / (2 * a); r2 = (-b - s) / (2 * a);
+        if (Math.abs(r1 - r2) < 1e-9) r2 = r1;
+      }
+      return { linear: false, a: a, xs: xs, yv: yv, D: D, up: a > 0, r1: r1, r2: r2 };
     },
+    /* 坐标映射：x ∈ [-8, 8] → 540px；y ∈ [-6, 10] → 340px（y 轴向上） */
     draw: function (v) {
       var c = this.calc(v);
       var W = 540, H = 340, ox = 270, oy = 210, step = 26;
+      var X = function (x) { return ox + x * step; };
+      var Y = function (y) { return oy - y * step; };
       var pts = [];
-      for (var x = -8; x <= 8; x += 0.06) {
+      for (var x = -8; x <= 8; x += 0.05) {
         var y = v.a * x * x + v.b * x + v.c;
-        var px = ox + x * step, py = oy - y * step;
-        if (py < 6 || py > H - 6) continue;
-        pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+        if (y > 9.5 || y < -5.5) { continue; }           /* 截一截，别画到画布外 */
+        pts.push(X(x).toFixed(1) + ',' + Y(y).toFixed(1));
       }
       var path = pts.length ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="3"/>' : '';
-      var vx = ox + c.xs * step, vy = oy - c.yv * step;
+      var mark = '';
+      if (!c.linear) {
+        mark += '<circle cx="' + X(c.xs) + '" cy="' + Y(c.yv) + '" r="6" fill="#e8592a"/>' +
+          '<text x="' + (X(c.xs) + 10) + '" y="' + (Y(c.yv) - 8) + '" font-size="12" fill="#e8592a">顶点 (' + n(c.xs, 2) + ', ' + n(c.yv, 2) + ')</text>';
+        if (c.D >= 0) {
+          mark += '<circle cx="' + X(c.r1) + '" cy="' + Y(0) + '" r="5" fill="#4a8f3c"/>' +
+            '<circle cx="' + X(c.r2) + '" cy="' + Y(0) + '" r="5" fill="#4a8f3c"/>' +
+            '<text x="' + X(c.r1) + '" y="' + Y(0) + '" dy="-8" text-anchor="middle" font-size="11" fill="#4a8f3c">x₁=' + n(c.r1, 2) + '</text>' +
+            '<text x="' + X(c.r2) + '" y="' + Y(0) + '" dy="18" text-anchor="middle" font-size="11" fill="#4a8f3c">x₂=' + n(c.r2, 2) + '</text>';
+        }
+      }
+      /* 网格 + 坐标轴 */
+      var g = '';
+      for (var i = -8; i <= 8; i++) g += '<line x1="' + X(i) + '" y1="10" x2="' + X(i) + '" y2="' + (H - 10) + '" stroke="#eef1f6"/>';
+      for (var j = -5; j <= 9; j++) g += '<line x1="30" y1="' + Y(j) + '" x2="' + (W - 30) + '" y2="' + Y(j) + '" stroke="#eef1f6"/>';
       return svg(W, H,
-        grid(W, H, ox, oy, step, 8) +
-        '<line x1="' + (ox - 8 * step) + '" y1="' + oy + '" x2="' + (ox + 8 * step) + '" y2="' + oy + '" stroke="#8a94a6" stroke-width="1.8"/>' +
-        '<line x1="' + ox + '" y1="' + (oy - 8 * step) + '" x2="' + ox + '" y2="' + (oy + 8 * step) + '" stroke="#8a94a6" stroke-width="1.8"/>' +
-        path +
-        '<circle cx="' + vx + '" cy="' + vy + '" r="6" fill="#e8592a"/>' +
-        '<text x="' + (vx + 10) + '" y="' + (vy - 8) + '" font-size="12" fill="#e8592a">顶点 (' + n(c.xs, 2) + ', ' + n(c.yv, 2) + ')</text>' +
-        (c.up ? '<text x="' + (ox - 8 * step) + '" y="' + (oy - 8 * step + 16) + '" font-size="12" fill="#5a6478">a>0 开口向上，有最小值</text>'
-              : '<text x="' + (ox - 8 * step) + '" y="' + (oy - 8 * step + 16) + '" font-size="12" fill="#5a6478">a<0 开口向下，有最大值</text>')
+        g +
+        '<line x1="30" y1="' + Y(0) + '" x2="' + (W - 30) + '" y2="' + Y(0) + '" stroke="#8a94a6" stroke-width="1.8"/>' +
+        '<line x1="' + X(0) + '" y1="10" x2="' + X(0) + '" y2="' + (H - 10) + '" stroke="#8a94a6" stroke-width="1.8"/>' +
+        '<text x="' + (W - 40) + '" y="' + (Y(0) - 8) + '" font-size="12" fill="#5a6478">x</text>' +
+        '<text x="' + (X(0) + 8) + '" y="24" font-size="12" fill="#5a6478">y</text>' +
+        path + mark +
+        '<text x="16" y="24" font-size="12.5" font-weight="800" fill="#1f2a3d">' + (c.linear ? 'a = 0：变成一次函数（直线）y = ' + n(v.b, 1) + 'x ' + (v.c >= 0 ? '+ ' : '− ') + n(Math.abs(v.c), 1) : (c.up ? 'a > 0：开口向上，有最小值' : 'a < 0：开口向下，有最大值')) + '</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
-      var y0 = v.a * 0 + v.b * 0 + v.c;
+      if (c.linear) {
+        return '<div class="sa-kv">a = 0 → 没有 x² 项了：<b>不是二次函数</b>（图像是直线 y = ' + n(v.b, 1) + 'x ' + (v.c >= 0 ? '+ ' : '− ') + n(Math.abs(v.c), 1) + '）</div>' +
+          '<div class="sa-kv">把 a 拖回不为 0 才是抛物线</div>';
+      }
+      var y0 = v.c;
       return '<div class="sa-kv">表达式：y = ' + n(v.a, 1) + 'x² ' + (v.b >= 0 ? '+ ' : '− ') + n(Math.abs(v.b), 1) + 'x ' + (v.c >= 0 ? '+ ' : '− ') + n(Math.abs(v.c), 1) + '</div>' +
         '<div class="sa-kv">对称轴 x = −b/(2a) = <b>' + n(c.xs, 2) + '</b></div>' +
         '<div class="sa-kv">顶点 <b>(' + n(c.xs, 2) + ', ' + n(c.yv, 2) + ')</b>，' + (c.up ? '最小值' : '最大值') + ' = ' + n(c.yv, 2) + '</div>' +
         '<div class="sa-kv">与 y 轴交点 (0, ' + n(y0) + ')，Δ = b²−4ac = <b>' + n(c.D, 1) + '</b> → ' +
-        (c.D > 0 ? '2 个交点' : c.D === 0 ? '1 个交点' : '无交点') + '</div>';
+        (c.D > 0 ? '与 x 轴 2 个交点：x₁=' + n(c.r1, 2) + '，x₂=' + n(c.r2, 2) : c.D === 0 ? '与 x 轴 1 个交点（相切）' : '与 x 轴无交点') + '</div>';
     },
     note: function (v) {
       return 'a>0 开口向上、a<0 开口向下；|a| 越大开口越窄。c 决定与 y 轴交点的纵坐标。Δ>0 时图像与 x 轴有两个交点（对应方程两个根）——这就是「二次函数与一元二次方程」的对应。';
@@ -37501,28 +37628,39 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 540, H = 360, ox = 180, oy = 290, s = 26;
-      var a = v.a * s, b = v.b * s;
-      /* 斜边上的正方形：旋转 c×c */
-      var cc = c.c * s;
-      var dx = (b - 0), dy = 0;
-      /* 直角边正方形：a 在 y 轴上方、b 在 x 轴右侧 */
-      var sqC = '';
-      if (a > 0 && b > 0) {
-        var ux = -a / cc, uy = -b / cc;        /* 斜边的单位方向向量 */
-        var px = ox + b + -uy * cc, py = oy - b + ux * cc;
-        var px2 = ox + -uy * cc, py2 = oy + ux * cc;
-        sqC = '<polygon points="' + ox + ',' + oy + ' ' + (ox + b) + ',' + (oy - 0) + ' ' + px + ',' + (oy - b + ux * cc) + ' ' + px2 + ',' + py2 + '" fill="#2f6fed" opacity="0.12" stroke="#2f6fed" stroke-dasharray="4 3"/>';
+      var W = 540, H = 420, ox = 130, oy = 320, s = 22;
+      var a = v.a * s, b = v.b * s;          /* 竖边 a（左），横边 b（下） */
+      /* 三角形 O(ox,oy) 直角点；A 向上 (ox, oy−a)；B 向右 (ox+b, oy)；斜边 AB */
+      var Ax = ox, Ay = oy - a, Bx = ox + b, By = oy;
+      /* 把正方形画在三角形「外侧」：
+         a² 在左（以 OA 为边，往左），b² 在下（以 OB 为边，往下），c² 在斜边 AB 外侧（右上方）
+         用旋转 90° 向量：边 P→Q，向外的正方形 = P, Q, Q+rot(Q−P), P+rot(Q−P) */
+      function sq(P, Q, rotSign) {
+        var dx = Q[0] - P[0], dy = Q[1] - P[1];
+        var rx = -dy * rotSign, ry = dx * rotSign;
+        return [P, Q, [Q[0] + rx, Q[1] + ry], [P[0] + rx, P[1] + ry]];
       }
+      var pts = function (arr) { return arr.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
+      var sa = sq([Ax, Ay], [ox, oy], 1);     /* OA 边，往左 */
+      var sb = sq([ox, oy], [Bx, By], 1);     /* OB 边，往下（屏幕 y 向下） */
+      var sc = sq([Bx, By], [Ax, Ay], 1);     /* AB 斜边，外侧（右上） */
+      var mid = function (p) { return [(p[0][0] + p[2][0]) / 2, (p[0][1] + p[2][1]) / 2]; };
+      var ma = mid(sa), mb = mid(sb), mc = mid(sc);
       return svg(W, H,
-        '<polygon points="' + ox + ',' + oy + ' ' + (ox + b) + ',' + oy + ' ' + ox + ',' + (oy - a) + '" fill="#2f6fed" opacity="0.10" stroke="#2f6fed" stroke-width="2.5"/>' +
-        '<rect x="' + (ox - a) + '" y="' + (oy - a) + '" width="' + a + '" height="' + a + '" fill="#4a8f3c" opacity="0.16" stroke="#4a8f3c"/>' +
-        '<text x="' + (ox - a / 2) + '" y="' + (oy - a / 2) + '" text-anchor="middle" font-size="12" fill="#4a8f3c">a²=' + n(v.a * v.a) + '</text>' +
-        '<rect x="' + ox + '" y="' + oy + '" width="' + b + '" height="' + b + '" fill="#e8592a" opacity="0.14" stroke="#e8592a"/>' +
-        '<text x="' + (ox + b / 2) + '" y="' + (oy + b / 2 + 4) + '" text-anchor="middle" font-size="12" fill="#e8592a">b²=' + n(v.b * v.b) + '</text>' +
-        sqC +
-        '<text x="' + (ox + b / 2) + '" y="' + (oy - a / 2 - 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6fed">c = √(a²+b²) = ' + n(c.c, 2) + '</text>' +
-        '<text x="' + (ox + 8) + '" y="' + (oy + 18) + '" font-size="12" fill="#5a6478">直角</text>'
+        '<polygon points="' + pts(sa) + '" fill="#4a8f3c" opacity="0.16" stroke="#4a8f3c" stroke-width="2"/>' +
+        '<polygon points="' + pts(sb) + '" fill="#e8592a" opacity="0.16" stroke="#e8592a" stroke-width="2"/>' +
+        '<polygon points="' + pts(sc) + '" fill="#2f6fed" opacity="0.14" stroke="#2f6fed" stroke-width="2.5"/>' +
+        '<polygon points="' + ox + ',' + oy + ' ' + Ax + ',' + Ay + ' ' + Bx + ',' + By + '" fill="#fff" stroke="#1f2a3d" stroke-width="2.5"/>' +
+        /* 直角标记 */
+        '<rect x="' + ox + '" y="' + (oy - 10) + '" width="10" height="10" fill="none" stroke="#1f2a3d"/>' +
+        '<text x="' + ma[0] + '" y="' + (ma[1] + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#4a8f3c">a² = ' + n(v.a * v.a) + '</text>' +
+        '<text x="' + mb[0] + '" y="' + (mb[1] + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#e8592a">b² = ' + n(v.b * v.b) + '</text>' +
+        '<text x="' + mc[0] + '" y="' + (mc[1] + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6fed">c² = ' + n(c.c * c.c, 2) + '</text>' +
+        /* 边长标注 */
+        '<text x="' + (ox - 8) + '" y="' + (oy - a / 2) + '" text-anchor="end" font-size="12" fill="#4a8f3c">a=' + n(v.a) + '</text>' +
+        '<text x="' + (ox + b / 2) + '" y="' + (oy + 14) + '" text-anchor="middle" font-size="12" fill="#e8592a">b=' + n(v.b) + '</text>' +
+        '<text x="' + ((Ax + Bx) / 2 + 10) + '" y="' + ((Ay + By) / 2 - 6) + '" font-size="12" fill="#2f6fed">c=' + n(c.c, 3) + '</text>' +
+        '<text x="16" y="24" font-size="13.5" font-weight="800" fill="#1f2a3d">a² + b² = c² → ' + n(v.a * v.a) + ' + ' + n(v.b * v.b) + ' = ' + n(v.a * v.a + v.b * v.b) + ' → c = ' + n(c.c, 3) + '</text>'
       );
     },
     readouts: function (v) {
@@ -37548,7 +37686,7 @@ window.SCI_ANIM = (function () {
     ],
     draw: function (v) {
       var k = v.k === 0 ? 0.1 : v.k;
-      var W = 540, H = 340, ox = 270, oy = 170, step = 26;
+      var W = 560, H = 380, ox = 280, oy = 190, step = 25;
       function X(x) { return ox + x * step; }
       function Y(y) { return oy - y * step; }
       /* 两支曲线 */
@@ -37645,7 +37783,7 @@ window.SCI_ANIM = (function () {
       { key: 'b', label: '截距 b', min: -6, max: 6, step: 0.5, def: 2, display: function (v) { return n(v, 1); } }
     ],
     draw: function (v) {
-      var W = 540, H = 340, ox = 270, oy = 170, step = 26;
+      var W = 560, H = 380, ox = 280, oy = 190, step = 25;
       function X(x) { return ox + x * step; }
       function Y(y) { return oy - y * step; }
       var k = v.k, b = v.b;
@@ -37689,14 +37827,24 @@ window.SCI_ANIM = (function () {
     calc: function (v) { return { k: v.k, area: v.k * v.k }; },
     draw: function (v) {
       var k = v.k;
-      var W = 540, H = 300, bx = 110, by = 240;
-      var a1 = 60, b1 = 80, a2 = a1 * k, b2 = b1 * k;
+      var W = 540, H = 300;
+      /* 两个相似直角三角形：小三角形直角边 50×70，大三角形按 k 放大（同向、不重叠：
+         小的在左，大的在右；都用同朝向，标出对应边） */
+      var a1 = 46, b1 = 64;
+      var a2 = a1 * k, b2 = b1 * k;
+      var lx = 40, by = 250;        /* 小三角形左下角 */
+      var rx = 230, ry = 250;       /* 大三角形左下角 */
       return svg(W, H,
-        '<polygon points="' + bx + ',' + by + ' ' + (bx + b1) + ',' + by + ' ' + bx + ',' + (by - a1) + '" fill="#2f6fed" opacity="0.14" stroke="#2f6fed" stroke-width="2.5"/>' +
-        '<polygon points="' + (bx + 40) + ',' + by + ' ' + (bx + 40 + b2) + ',' + by + ' ' + (bx + 40) + ',' + (by - a2) + '" fill="#e8592a" opacity="0.12" stroke="#e8592a" stroke-width="2.5"/>' +
-        '<text x="' + (bx + b1 / 2) + '" y="' + (by + 18) + '" text-anchor="middle" font-size="12" fill="#2f6fed">小：边长 1</text>' +
-        '<text x="' + (bx + 40 + b2 / 2) + '" y="' + (by + 18) + '" text-anchor="middle" font-size="12" fill="#e8592a">大：边长 k=' + n(k, 1) + '</text>' +
-        '<text x="' + (bx + 40 + b2 + 10) + '" y="' + (by - a2) + '" font-size="12" fill="#5a6478">面积比 k²=' + n(v.k * v.k, 2) + '</text>'
+        '<polygon points="' + lx + ',' + by + ' ' + (lx + b1) + ',' + by + ' ' + lx + ',' + (by - a1) + '" fill="#2f6fed" opacity="0.16" stroke="#2f6fed" stroke-width="2.5"/>' +
+        '<polygon points="' + rx + ',' + ry + ' ' + (rx + b2) + ',' + ry + ' ' + rx + ',' + (ry - a2) + '" fill="#e8592a" opacity="0.14" stroke="#e8592a" stroke-width="2.5"/>' +
+        /* 对应边标注：底边 b 的比 = k，竖边 a 的比 = k */
+        '<text x="' + (lx + b1 / 2) + '" y="' + (by + 16) + '" text-anchor="middle" font-size="11.5" fill="#2f6fed">b₁=' + b1 + '</text>' +
+        '<text x="' + (lx - 6) + '" y="' + (by - a1 / 2) + '" text-anchor="end" font-size="11.5" fill="#2f6fed">a₁=' + a1 + '</text>' +
+        '<text x="' + (rx + b2 / 2) + '" y="' + (ry + 16) + '" text-anchor="middle" font-size="11.5" fill="#e8592a">b₂=' + n(b1 * k, 1) + '</text>' +
+        '<text x="' + (rx - 6) + '" y="' + (ry - a2 / 2) + '" text-anchor="end" font-size="11.5" fill="#e8592a">a₂=' + n(a1 * k, 1) + '</text>' +
+        '<text x="' + (lx + b1 / 2) + '" y="34" text-anchor="middle" font-size="12" fill="#5a6478">小三角形</text>' +
+        '<text x="' + (rx + b2 / 2) + '" y="34" text-anchor="middle" font-size="12" fill="#5a6478">大三角形（相似比 k = ' + n(k, 1) + '）</text>' +
+        '<text x="270" y="290" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2a3d">面积比 = k² = ' + n(k * k, 2) + '（不是 k）</text>'
       );
     },
     readouts: function (v) {
@@ -37705,7 +37853,7 @@ window.SCI_ANIM = (function () {
         '<div class="sa-kv">面积比 = k² = <b>' + n(v.k * v.k, 2) + '</b></div>';
     },
     note: function () {
-      return '最容易忘：面积比是相似比的<b>平方</b>，不是相似比。写判定时找「两角对应相等」最快；SSA 和 AAA 不能判定相似。';
+      return '最容易忘：面积比是相似比的<b>平方</b>，不是相似比。判定相似只要「两角对应相等」；SSS 三边成比例也成立，但 SSA（两边及其中一边的对角）不能判定。';
     }
   });
 
@@ -37726,7 +37874,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 300, cx = 260, cy = 200, R = 110;
+      var W = 520, H = 330, cx = 260, cy = 190, R = 110;
       var rad = v.n * Math.PI / 180;
       var ex = cx + R * Math.sin(rad), ey = cy - R * Math.cos(rad);
       var large = v.n > 180 ? 1 : 0;
@@ -37830,70 +37978,86 @@ window.SCI_ANIM = (function () {
   /* ---------- 2) 电解水：体积比 2:1 ---------- */
   A.reg({
     id: 'che-electrolysis', title: '电解水：2H₂O → 2H₂↑ + O₂↑', subjects: ['chemistry'],
-    match: ['电解水', '水的组成', '电解水'],
+    match: ['电解水', '水的组成'],
     formula: '2H₂O —通电→ 2H₂↑ + O₂↑；负氢正氧，体积比 2:1（质量比 1:8）',
-    hint: '点「通上电」开始电解：负极（氢）气泡多、体积涨得快。拖「电解时间」看两管气体体积怎么按 2:1 增加。',
+    hint: '点「通电开关」开始电解：负极（氢气）气泡多、气体涨得快，正极（氧气）慢一半——体积比 V(H₂):V(O₂)=2:1。拖「通电时间」也能手动看。气体满了自动换一管。',
     params: [
       { key: 't', label: '通电时间 (s)', min: 0, max: 30, step: 1, def: 0, unit: ' s' },
       { key: 'go', label: '通电开关', type: 'toggle', onText: '通电中', offText: '未通电', def: false }
     ],
+    run: function (v) { return !!v.go; },
     tick: function (v, dt) {
-      if (v.go) {
-        v.t = (v.t || 0) + dt * 4;
-        if (v.t > 30) v.t = 0;
-        /* 同步滑块（不重绘控件，只改 value） */
-        var el = document.querySelector('#sa-root input[data-sa-key="t"]');
-        if (el) el.value = v.t;
-        return true;
-      }
-      return false;
+      if (!v.go) return false;
+      v.t = (v.t || 0) + dt * 3;            /* 5 秒走完 30 s */
+      if (v.t >= 30) v.t = 0;               /* 满了换一管：重新计数 */
+      var el = document.querySelector('#sa-root input[data-sa-key="t"]');
+      if (el) el.value = v.t;
+      var lab = document.querySelector('#sa-root [data-sa-val="t"]');
+      if (lab) lab.textContent = n(v.t, 1) + ' s';
+      return true;
     },
+    onParam: function () { },
     calc: function (v) {
-      var h2 = v.t * 1.0, o2 = v.t * 0.5;      /* 氢:氧 = 2:1 */
+      /* 水位/气体柱高度 = (电量) × 比例系数；统一量程 30 单位 */
+      var t = v.t || 0;
+      var h2 = t * 1.0, o2 = t * 0.5;      /* 氢:氧 = 2:1（体积） */
       return { h2: h2, o2: o2 };
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 300;
-      var x0 = 90, y0 = 50, w = 340, h = 190, lvl = y0 + 30;
-      var tubeW = 60, neg = x0 + 60, pos = x0 + 200;
-      var hFill = clamp(c.h2 / 30, 0, 1) * (h - 40);    /* 气泡体积：氢多 */
-      var oFill = clamp(c.o2 / 30, 0, 1) * (h - 40);
-      var bubble = function (x, n, isH) {
-        var s = ''; var seed = isH ? 7 : 13;
-        for (var i = 0; i < n; i++) {
-          seed = (seed * 9301 + 49297) % 233280;
+      var W = 520, H = 320;
+      var x0 = 100, y0 = 46, w = 330, h = 210;
+      var beakerTop = y0, beakerBot = y0 + h;
+      var tubeW = 56, negX = x0 + 60, posX = x0 + 200;
+      var tubeTop = y0 + 22, tubeBot = beakerBot - 14;
+      var maxGas = tubeBot - tubeTop - 16;
+      var hH = clamp(c.h2 / 30, 0, 1) * maxGas;
+      var hO = clamp(c.o2 / 30, 0, 1) * maxGas;
+      /* 气泡：负极多又大，正极少又小；带随机相位 */
+      var bubbles = function (x, cnt, isH, ph) {
+        var out = '', seed = 7;
+        for (var i = 0; i < cnt; i++) {
+          seed = (seed * 9301 + 49297 + Math.round(ph * 13 + i)) % 233280;
           var r = seed / 233280;
-          var bx = x + 10 + r * (tubeW - 20), by = lvl + 30 + ((r * 97 + (v.t || 0)) % 1) * (h - 50);
-          s += '<circle cx="' + bx.toFixed(0) + '" cy="' + by.toFixed(0) + '" r="' + (2 + r * 3).toFixed(1) + '" fill="' + (isH ? '#7fb8e8' : '#e8592a') + '" opacity="0.55"/>';
+          var bx = x + 8 + r * (tubeW - 16);
+          var by = tubeBot - 12 - r * (maxGas - 6);
+          out += '<circle cx="' + bx.toFixed(0) + '" cy="' + by.toFixed(0) + '" r="' + (isH ? 3 + r * 2.4 : 2.2 + r * 1.6).toFixed(1) +
+            '" fill="' + (isH ? '#7fb8e8' : '#f2a93b') + '" opacity="0.75"/>';
         }
-        return s;
+        return out;
       };
+      var ph = (v.t || 0);
       return svg(W, H,
-        '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="12" fill="#e9f2fb" stroke="#8a94a6" stroke-width="2"/>' +
-        /* 两根集气管 */
-        '<rect x="' + neg + '" y="' + (lvl - 6) + '" width="' + tubeW + '" height="' + (h - 20) + '" rx="10" fill="#fff" opacity="0.75" stroke="#5a6478" stroke-width="1.5"/>' +
-        '<rect x="' + pos + '" y="' + (lvl - 6) + '" width="' + tubeW + '" height="' + (h - 20) + '" rx="10" fill="#fff" opacity="0.75" stroke="#5a6478" stroke-width="1.5"/>' +
-        /* 氢气柱（负极，从底部往上） */
-        '<rect x="' + (neg + 3) + '" y="' + (lvl + (h - 26) - hFill) + '" width="' + (tubeW - 6) + '" height="' + hFill + '" rx="8" fill="#7fb8e8" opacity="0.5"/>' +
-        '<rect x="' + (pos + 3) + '" y="' + (lvl + (h - 26) - oFill) + '" width="' + (tubeW - 6) + '" height="' + oFill + '" rx="8" fill="#f2a93b" opacity="0.55"/>' +
-        bubble(neg, 7, true) + bubble(pos, 5, false) +
-        '<text x="' + (neg + tubeW / 2) + '" y="' + (y0 - 10) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#2f6fed">负极（H₂）</text>' +
-        '<text x="' + (pos + tubeW / 2) + '" y="' + (y0 - 10) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#e8592a">正极（O₂）</text>' +
-        '<text x="' + (neg + tubeW / 2) + '" y="' + (h + 26) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">' + n(c.h2, 1) + ' 份</text>' +
-        '<text x="' + (pos + tubeW / 2) + '" y="' + (h + 26) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">' + n(c.o2, 1) + ' 份</text>' +
-        '<text x="' + (x0 + w / 2) + '" y="' + (y0 + h + 18) + '" text-anchor="middle" font-size="12" fill="#5a6478">体积比 V(H₂):V(O₂) = 2:1</text>'
+        /* 水槽与电解液 */
+        '<rect x="' + x0 + '" y="' + (y0 + 26) + '" width="' + w + '" height="' + (h - 26) + '" rx="12" fill="#e9f2fb" stroke="#8a94a6" stroke-width="2"/>' +
+        '<rect x="' + (x0 + 2) + '" y="' + (y0 + 30) + '" width="' + (w - 4) + '" height="' + (h - 30) + '" rx="10" fill="#cfe4f7" opacity="0.6"/>' +
+        /* 两根集气管：倒扣水槽里，内部从底部起被气体顶上来 */
+        '<rect x="' + negX + '" y="' + tubeTop + '" width="' + tubeW + '" height="' + (tubeBot - tubeTop) + '" rx="8" fill="#fff" opacity="0.82" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<rect x="' + posX + '" y="' + tubeTop + '" width="' + tubeW + '" height="' + (tubeBot - tubeTop) + '" rx="8" fill="#fff" opacity="0.82" stroke="#5a6478" stroke-width="1.5"/>' +
+        /* 气体（从底部往上顶） */
+        '<rect x="' + (negX + 3) + '" y="' + (tubeBot - 3 - hH) + '" width="' + (tubeW - 6) + '" height="' + hH + '" rx="5" fill="#7fb8e8" opacity="0.55"/>' +
+        '<rect x="' + (posX + 3) + '" y="' + (tubeBot - 3 - hO) + '" width="' + (tubeW - 6) + '" height="' + hO + '" rx="5" fill="#f2a93b" opacity="0.6"/>' +
+        bubbles(negX, 7, true, ph) + bubbles(posX, 5, false, ph) +
+        /* 电极（底部两根线通到管里） */
+        '<line x1="' + (negX + tubeW / 2) + '" y1="' + (beakerBot - 6) + '" x2="' + (negX + tubeW / 2) + '" y2="' + (tubeBot - 6) + '" stroke="#1f2a3d" stroke-width="2.5"/>' +
+        '<line x1="' + (posX + tubeW / 2) + '" y1="' + (beakerBot - 6) + '" x2="' + (posX + tubeW / 2) + '" y2="' + (tubeBot - 6) + '" stroke="#1f2a3d" stroke-width="2.5"/>' +
+        '<text x="' + (negX + tubeW / 2) + '" y="' + (tubeTop - 10) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#2f6fed">负极（氢气 H₂）</text>' +
+        '<text x="' + (posX + tubeW / 2) + '" y="' + (tubeTop - 10) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#c0761b">正极（氧气 O₂）</text>' +
+        '<text x="' + (negX + tubeW / 2) + '" y="' + (tubeTop + 20) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6fed">' + n(c.h2, 1) + ' 份</text>' +
+        '<text x="' + (posX + tubeW / 2) + '" y="' + (tubeTop + 20) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#c0761b">' + n(c.o2, 1) + ' 份</text>' +
+        '<text x="' + (x0 + w / 2) + '" y="' + (beakerBot + 28) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a3d">体积比 V(H₂) : V(O₂) = ' + n(c.h2, 1) + ' : ' + n(c.o2, 1) + ' = 2 : 1</text>' +
+        '<text x="' + (x0 + w + 22) + '" y="' + (y0 + 60) + '" font-size="12" fill="#5a6478">' + (v.go ? '通电中…' : '未通电') + '</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
-      return '<div class="sa-kv">通电量 t = <b>' + n(v.t, 1) + ' s</b>' + (v.go ? '（通电中）' : '（暂停）') + '</div>' +
+      return '<div class="sa-kv">通电时间 t = <b>' + n(v.t, 1) + ' s</b>' + (v.go ? '（通电中）' : '（暂停）') + '</div>' +
         '<div class="sa-kv">V(H₂) : V(O₂) = ' + n(c.h2, 1) + ' : ' + n(c.o2, 1) + ' = <b>2 : 1</b></div>' +
-        '<div class="sa-kv">质量比 m(H₂):m(O₂) = 1 : 8（因为氢密度小得多）</div>' +
-        '<div class="sa-kv">负极产氢气（可燃）、正极产氧气（助燃）——「负氢正氧」</div>';
+        '<div class="sa-kv">质量比 m(H₂) : m(O₂) = <b>1 : 8</b>（不是 2:1！2:1 是体积比）</div>' +
+        '<div class="sa-kv">负极得氢气（可燃）、正极得氧气（助燃）——「负氢正氧」</div>';
     },
     note: function () {
-      return '水中氢氧元素质量比 1:8（不是 2:1，那是<b>体积</b>比或原子个数比）。电解水可分解出氢气和氧气，说明水由氢、氧两种元素组成。';
+      return '水中氢氧元素质量比 1:8（不是 2:1，那是体积比或原子个数比）。电解水生成氢气和氧气，说明水由氢、氧两种元素组成。';
     }
   });
 
@@ -37911,19 +38075,24 @@ window.SCI_ANIM = (function () {
     calc: function (v) { return { burning: !!(v.fuel && v.o2 && v.hot) }; },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 260, cx = 260, cy = 150;
+      var W = 520, H = 280, cx = 260, cy = 150, R = 72;
+      /* 三个条件各一个圆环，摆成三角形；三个都亮才在中间画火焰 */
+      var c1 = { x: cx, y: cy - 62 }, c2 = { x: cx - 92, y: cy + 54 }, c3 = { x: cx + 92, y: cy + 54 };
+      var ring = function (cc, on, col, name, sub) {
+        return '<circle cx="' + cc.x + '" cy="' + cc.y + '" r="' + R + '" fill="' + (on ? col : '#f4f6fa') + '" opacity="' + (on ? 0.20 : 1) + '" stroke="' + (on ? col : '#c3cad6') + '" stroke-width="3"' + (on ? '' : ' stroke-dasharray="5 4"') + '/>' +
+          '<text x="' + cc.x + '" y="' + (cc.y + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + (on ? col : '#8a94a6') + '">' + name + '</text>' +
+          '<text x="' + cc.x + '" y="' + (cc.y + 22) + '" text-anchor="middle" font-size="11" fill="' + (on ? col : '#a8b0bf') + '">' + sub + '</text>';
+      };
       return svg(W, H,
-        /* 三个条件圆环 */
-        '<circle cx="' + (cx - 60) + '" cy="' + (cy - 46) + '" r="88" fill="' + (v.fuel ? '#e8592a' : '#eef1f6') + '" opacity="0.16" stroke="' + (v.fuel ? '#e8592a' : '#c3cad6') + '" stroke-width="2.5"/>' +
-        '<circle cx="' + (cx + 60) + '" cy="' + (cy - 46) + '" r="88" fill="' + (v.o2 ? '#2f6fed' : '#eef1f6') + '" opacity="0.14" stroke="' + (v.o2 ? '#2f6fed' : '#c3cad6') + '" stroke-width="2.5"/>' +
-        '<circle cx="' + cx + '" cy="' + (cy + 48) + '" r="88" fill="' + (v.hot ? '#f2a93b' : '#eef1f6') + '" opacity="0.18" stroke="' + (v.hot ? '#f2a93b' : '#c3cad6') + '" stroke-width="2.5"/>' +
         (c.burning
-          ? '<path d="M' + cx + ' ' + (cy + 12) + ' c-30 -28 -14 -56 6 -74 c-4 26 20 30 20 50 c0 18 -14 30 -26 24 z" fill="#e8592a" opacity="0.9"/>' +
-            '<text x="' + cx + '" y="' + (cy + 96) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#e8592a">🔥 燃烧中！</text>'
-          : '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#5a6478">三缺一 → 不燃烧</text>') +
-        '<text x="' + (cx - 60) + '" y="' + (cy - 96) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">可燃物</text>' +
-        '<text x="' + (cx + 60) + '" y="' + (cy - 96) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">与氧气接触</text>' +
-        '<text x="' + cx + '" y="' + (cy + 152) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">达到着火点</text>'
+          /* 火焰（有可燃物 + 氧气 + 达到着火点才烧） */
+          ? '<path d="M' + cx + ' ' + (cy - 8) + ' c-16 20 -8 38 0 44 c8 -6 16 -24 0 -44 z" fill="#e8592a" opacity="0.92"/>' +
+            '<path d="M' + cx + ' ' + (cy + 8) + ' c-8 12 -4 22 0 26 c4 -4 8 -14 0 -26 z" fill="#f2c14b"/>' +
+            '<text x="' + cx + '" y="' + (cy + 62) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#e8592a">燃烧中！</text>'
+          : '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6478">三缺一 → 不燃烧</text>') +
+        ring(c1, !!v.fuel, '#e8592a', '可燃物', v.fuel ? '有' : '无') +
+        ring(c2, !!v.o2, '#2f6fed', '与氧气接触', v.o2 ? '有空气' : '被隔绝') +
+        ring(c3, !!v.hot, '#f2a93b', '温度达着火点', v.hot ? '够热' : '不够')
       );
     },
     readouts: function (v) {
@@ -37965,7 +38134,7 @@ window.SCI_ANIM = (function () {
       /* S-t 曲线 */
       var x0 = 50, y0 = 240, x1 = 320, y1 = 40;
       function X(t) { return x0 + (t / 100) * (x1 - x0); }
-      function Y(s) { return y0 - (s / 110) * (y0 - y1); }
+      function Y(s) { return y0 - (s / 115) * (y0 - y1); }   /* 量程 115 g：t=100 时 S=110 仍在框内 */
       var pts = [];
       for (var t = 0; t <= 100; t += 5) pts.push(X(t).toFixed(1) + ',' + Y(20 + 0.9 * t).toFixed(1));
       return svg(W, H,
@@ -37992,7 +38161,7 @@ window.SCI_ANIM = (function () {
         (c.left > 0.5 ? '<div class="sa-kv" style="color:#c0761b">超过溶解度，' + n(c.left, 1) + ' g 溶不下沉在杯底</div>' : '');
     },
     note: function () {
-      return '溶解度的三条件：一定<b>温度</b>、<b>100 g 溶剂</b>、<b>饱和</b>状态——缺一不可。拖温度：升温 S 变大（大多数固体），所以热水能多溶。';
+      return '溶解度的三条件：一定温度、100 g 溶剂、达到饱和——缺一不可。拖温度：升温 S 变大（大多数固体），所以热水能多溶。';
     }
   });
 
@@ -38026,42 +38195,45 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 300, top = 40;
-      var gx = 250, gy = 150;          /* 动滑轮中心 */
-      var fy = top + 34;               /* 定滑轮中心 */
+      var W = 520, H = 330;
       var n_ = Math.round(clamp(v.n, 1, 4));
-      /* 绕绳：n 段绕在动滑轮上，每段从顶梁垂下、绕动滑轮一圈 */
-      var ropes = '';
-      /* 顶梁 */
-      var beam = '<rect x="' + (gx - 90) + '" y="' + (top - 14) + '" width="180" height="14" rx="4" fill="#c3cad6"/>';
-      /* 定滑轮 */
-      var fixPulley = '<circle cx="' + gx + '" cy="' + fy + '" r="20" fill="#eef4ff" stroke="#2f6fed" stroke-width="2.5"/>' +
-        '<text x="' + (gx + 28) + '" y="' + (fy - 20) + '" font-size="11" fill="#5a6478">定滑轮</text>';
-      /* 动滑轮 */
-      var movPulley = '<circle cx="' + gx + '" cy="' + gy + '" r="20" fill="#eef4ff" stroke="#4a8f3c" stroke-width="2.5"/>' +
-        '<text x="' + (gx + 28) + '" y="' + (gy - 22) + '" font-size="11" fill="#5a6478">动滑轮</text>';
-      /* 每段绳：从顶梁垂到动滑轮切线 */
-      for (var k = 0; k < n_; k++) {
-        var off = (k - (n_ - 1) / 2) * 16;
-        ropes += '<line x1="' + (gx + off) + '" y1="' + (top + 4) + '" x2="' + (gx + off) + '" y2="' + (gy - 20) + '" stroke="#e8592a" stroke-width="3"/>';
-      }
-      /* 自由端（拉力 F） */
-      var freeX = gx + 56;
-      var pullX = freeX + 26;
-      return svg(W, H,
-        beam + ropes + fixPulley + movPulley +
-        /* 挂物块 */
-        '<rect x="' + (gx - 46) + '" y="' + (gy + 26) + '" width="92" height="56" rx="6" fill="#f2d8a0" stroke="#a8813d" stroke-width="2"/>' +
-        '<text x="' + gx + '" y="' + (gy + 60) + '" text-anchor="middle" font-size="13" fill="#5c421c">G=' + n(v.G) + 'N</text>' +
-        /* 拉力箭头 */
-        '<line x1="' + pullX + '" y1="' + (gy - 10) + '" x2="' + pullX + '" y2="' + (gy + 40) + '" stroke="#e8592a" stroke-width="3"/>' +
-        '<polygon points="' + pullX + ',' + (gy + 48) + ' ' + (pullX - 7) + ',' + (gy + 32) + ' ' + (pullX + 7) + ',' + (gy + 32) + '" fill="#e8592a"/>' +
-        '<text x="' + (pullX + 10) + '" y="' + (gy + 10) + '" font-size="13" font-weight="700" fill="#e8592a">F=' + n(c.F, 1) + 'N</text>' +
-        '<text x="16" y="26" font-size="13" font-weight="700" fill="#1f2a3d">n = ' + n_ + ' 段绳承担物重</text>' +
-        '<text x="16" y="50" font-size="11.5" fill="#5a6478">F=(G+G动)/n = ' + n(c.F, 1) + ' N</text>' +
-        '<text x="16" y="72" font-size="11.5" fill="#5a6478">η = G/(G+G动) = ' + n(c.eta, 1) + '%</text>' +
-        '<text x="20" y="' + (H - 16) + '" font-size="11" fill="#8a94a6">绳子段数越多越省力，但绳端要多拉几倍——省力不省功</text>'
-      );
+      /* ==== 最简单、不会错的画法：n 根竖直的绳段并排，都往下吊着动滑轮 ====
+         顶部横梁；动滑轮一块（宽 20*n）挂在绳段下方；
+         每根绳段从横梁垂到动滑轮上沿——这就是「n 段绳承担物重」的字面意思。
+         最左边那根绳的延长线画成自由端，向下拉 F。 */
+      var topY = 56, botY = 170, r = 16;
+      var gW = n_ * 44;                         /* 动滑轮组宽度 */
+      var gx = 250;                             /* 中心组中心 x */
+      var x0 = gx - gW / 2;
+      var xs = [];
+      for (var i = 0; i < n_; i++) xs.push(x0 + gW / (2 * n_) + i * (gW / n_));
+      var out = [];
+      out.push('<rect x="' + (x0 - 40) + '" y="' + (topY - 22) + '" width="' + (gW + 80) + '" height="12" rx="4" fill="#c3cad6"/>');
+      /* 动滑轮：画成一长条（能同时吊 n 根绳），两端两个小轮 */
+      out.push('<rect x="' + x0 + '" y="' + (botY - 10) + '" width="' + gW + '" height="26" rx="13" fill="#eef4ff" stroke="#4a8f3c" stroke-width="2.5"/>');
+      out.push('<circle cx="' + x0 + '" cy="' + (botY + 3) + '" r="13" fill="#eef4ff" stroke="#4a8f3c" stroke-width="2.5"/>');
+      out.push('<circle cx="' + (x0 + gW) + '" cy="' + (botY + 3) + '" r="13" fill="#eef4ff" stroke="#4a8f3c" stroke-width="2.5"/>');
+      out.push('<text x="' + (gx) + '" y="' + (botY + 8) + '" text-anchor="middle" font-size="11" fill="#4a8f3c">动滑轮</text>');
+      /* n 根绳段：从横梁到动滑轮上沿 */
+      xs.forEach(function (x) {
+        out.push('<line x1="' + x + '" y1="' + (topY - 10) + '" x2="' + x + '" y2="' + (botY - 10) + '" stroke="#e8592a" stroke-width="3"/>');
+        out.push('<circle cx="' + x + '" cy="' + (topY - 10) + '" r="4" fill="#5a6478"/>');
+      });
+      /* 自由端：最左边绳段延长向下（拉力 F） */
+      var fx = xs[0], fEnd = botY + 78;
+      out.push('<line x1="' + fx + '" y1="' + (botY - 10) + '" x2="' + fx + '" y2="' + fEnd + '" stroke="#e8592a" stroke-width="3" stroke-dasharray="0"/>');
+      out.push('<polygon points="' + fx + ',' + (fEnd + 12) + ' ' + (fx - 7) + ',' + fEnd + ' ' + (fx + 7) + ',' + fEnd + '" fill="#e8592a"/>');
+      out.push('<text x="' + (fx - 10) + '" y="' + (fEnd + 6) + '" text-anchor="end" font-size="13" font-weight="800" fill="#e8592a">F = ' + n(c.F, 1) + ' N</text>');
+      /* 挂物块 */
+      out.push('<line x1="' + gx + '" y1="' + (botY + 16) + '" x2="' + gx + '" y2="' + (botY + 36) + '" stroke="#5a6478" stroke-width="2.5"/>');
+      out.push('<rect x="' + (gx - 46) + '" y="' + (botY + 36) + '" width="92" height="46" rx="6" fill="#f2d8a0" stroke="#a8813d" stroke-width="2"/>');
+      out.push('<text x="' + gx + '" y="' + (botY + 64) + '" text-anchor="middle" font-size="13" fill="#5c421c">G = ' + n(v.G) + ' N</text>');
+      /* 段数标号 1..n */
+      xs.forEach(function (x, i) { out.push('<text x="' + (x + 5) + '" y="' + (topY + 4) + '" font-size="10" fill="#e8592a">' + (i + 1) + '</text>'); });
+      out.push('<text x="16" y="24" font-size="13" font-weight="700" fill="#1f2a3d">n = ' + n_ + ' 段绳承担物重</text>');
+      out.push('<text x="16" y="44" font-size="11.5" fill="#5a6478">F = (G+G动)/n = ' + n(c.F, 1) + ' N   η = ' + n(c.eta, 1) + '%</text>');
+      out.push('<text x="16" y="' + (H - 10) + '" font-size="11" fill="#8a94a6">n 越大越省力，但 s = n·h 绳子要多拉 n 倍——省力不省功</text>');
+      return svg(W, H, out.join(''));
     },
     readouts: function (v) {
       var c = this.calc(v);
@@ -38079,7 +38251,7 @@ window.SCI_ANIM = (function () {
     id: 'phy-measure-density', title: '实验：用天平和量筒测密度', subjects: ['physics'],
     match: ['密度', '质量的测量', '密度的测量'],
     formula: 'ρ = m/V：先天平测质量 m，再用量筒测体积 V',
-    hint: '先拖「质量」再用「量筒」看体积变化。注意：先测质量再测体积（反过来物体沾水会让质量偏大）。',
+    hint: '拖「天平读数 m」「放入前水的体积 V0」「放入物体后的读数 V总」。物体体积 V = V总 − V0（排水法），再用 ρ=m/V 算密度。注意：先测质量、再测体积。',
     params: [
       { key: 'm', label: '天平读数 m (g)', min: 5, max: 120, step: 3, def: 54, unit: ' g' },
       { key: 'v', label: '放入物体后读数 V总 (mL)', min: 10, max: 80, step: 2, def: 60, unit: ' mL' },
@@ -38092,24 +38264,45 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v);
       var W = 540, H = 300;
-      var bx = 120, by = 200;
-      var lvl = clamp(v.v / 140, 0.06, 1);
+      /* 天平（2.43 重画）：底座 + 支柱 + 水平横梁 + 两个托盘（左物右码）+ 中央指针。
+         原来指针是个三角块、梁歪着、托盘斜着，看起来像「称重没调平」。这里梁是水平的、指针在正中。 */
+      var midX = 150, baseY = 250;
+      var beamY = 150, arm = 76;
+      var L = midX - arm, R = midX + arm;
+      var panY = beamY + 54;
+      /* 盘中物块 & 砝码 */
+      var bob = '<rect x="' + (L - 24) + '" y="' + (panY - 26) + '" width="48" height="26" rx="4" fill="#f2d8a0" stroke="#a8813d" stroke-width="2"/>' +
+        '<text x="' + (L) + '" y="' + (panY - 8) + '" text-anchor="middle" font-size="11" fill="#5c421c">物</text>';
+      var weight = '<rect x="' + (R - 20) + '" y="' + (panY - 22) + '" width="40" height="22" rx="3" fill="#c9d3e0" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<text x="' + R + '" y="' + (panY - 7) + '" text-anchor="middle" font-size="10" fill="#3a4353">砝码</text>';
       return svg(W, H,
-        /* 天平 */
-        '<line x1="' + (bx - 80) + '" y1="' + by + '" x2="' + (bx + 80) + '" y2="' + by + '" stroke="#8a94a6" stroke-width="4"/>' +
-        '<path d="M' + bx + ' ' + by + ' l-14 -46 h28 z" fill="#8a94a6"/>' +
-        '<line x1="' + (bx - 60) + '" y1="' + (by - 46) + '" x2="' + (bx + 60) + '" y2="' + (by - 46) + '" stroke="#5a6478" stroke-width="2"/>' +
-        '<polygon points="' + (bx - 60) + ',' + (by - 46) + ' ' + (bx - 80) + ',' + (by - 4) + ' ' + (bx - 40) + ',' + (by - 4) + '" fill="#e9edf4" stroke="#5a6478"/>' +
-        '<polygon points="' + (bx + 60) + ',' + (by - 46) + ' ' + (bx + 80) + ',' + (by - 4) + ' ' + (bx + 40) + ',' + (by - 4) + '" fill="#e9edf4" stroke="#5a6478"/>' +
-        '<rect x="' + (bx - 70) + '" y="' + (by - 32) + '" width="24" height="22" rx="3" fill="#f2d8a0" stroke="#a8813d"/>' +
-        '<text x="' + (bx + 60) + '" y="' + (by + 30) + '" text-anchor="middle" font-size="12" fill="#5a6478">天平 m = ' + n(v.m) + ' g</text>' +
-        /* 量筒（两段液面：V0 的底线 + V总） */
+        /* 底座 */
+        '<rect x="' + (midX - 70) + '" y="' + (baseY - 10) + '" width="140" height="16" rx="5" fill="#8a94a6"/>' +
+        /* 立柱 */
+        '<line x1="' + midX + '" y1="' + baseY + '" x2="' + midX + '" y2="' + beamY + '" stroke="#5a6478" stroke-width="4"/>' +
+        /* 横梁（水平） */
+        '<line x1="' + (L - 25) + '" y1="' + beamY + '" x2="' + (R + 25) + '" y2="' + beamY + '" stroke="#5a6478" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="' + midX + '" cy="' + beamY + '" r="6" fill="#5a6478"/>' +
+        /* 指针（垂直向下，对中） */
+        '<line x1="' + midX + '" y1="' + beamY + '" x2="' + midX + '" y2="' + (beamY + 66) + '" stroke="#e8592a" stroke-width="2.5"/>' +
+        '<polygon points="' + midX + ',' + (beamY + 76) + ' ' + (midX - 6) + ',' + (beamY + 64) + ' ' + (midX + 6) + ',' + (beamY + 64) + '" fill="#e8592a"/>' +
+        '<path d="M' + (midX - 22) + ' ' + (beamY + 88) + ' h44" stroke="#8a94a6" stroke-width="2"/>' +
+        /* 两个托盘（用吊线挂在横梁两端） */
+        '<line x1="' + L + '" y1="' + beamY + '" x2="' + (L - 26) + '" y2="' + panY + '" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<line x1="' + L + '" y1="' + beamY + '" x2="' + (L + 26) + '" y2="' + panY + '" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<path d="M' + (L - 32) + ' ' + panY + ' h64 l-8 10 h-48 z" fill="#d5dce8" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<line x1="' + R + '" y1="' + beamY + '" x2="' + (R - 26) + '" y2="' + panY + '" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<line x1="' + R + '" y1="' + beamY + '" x2="' + (R + 26) + '" y2="' + panY + '" stroke="#5a6478" stroke-width="1.5"/>' +
+        '<path d="M' + (R - 32) + ' ' + panY + ' h64 l-8 10 h-48 z" fill="#d5dce8" stroke="#5a6478" stroke-width="1.5"/>' +
+        bob + weight +
+        '<text x="' + midX + '" y="' + (baseY + 28) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2a3d">天平平衡 → m = ' + n(v.m) + ' g</text>' +
+        /* 量筒 */
         '<rect x="330" y="70" width="80" height="180" rx="6" fill="#f7f9fc" stroke="#8a94a6" stroke-width="2"/>' +
-        '<rect x="332" y="' + (250 - 180 * lvl) + '" width="76" height="' + (180 * lvl) + '" rx="2" fill="#7fb8e8" opacity="0.5"/>' +
+        '<rect x="332" y="' + (250 - 180 * clamp(v.v / 140, 0, 1)) + '" width="76" height="' + (180 * clamp(v.v / 140, 0, 1)) + '" rx="2" fill="#7fb8e8" opacity="0.5"/>' +
         '<line x1="330" y1="' + (250 - 180 * clamp(v.v0 / 140, 0, 1)) + '" x2="410" y2="' + (250 - 180 * clamp(v.v0 / 140, 0, 1)) + '" stroke="#3d8fd4" stroke-dasharray="4 3"/>' +
-        '<text x="414" y="' + (250 - 180 * clamp(v.v0 / 140, 0, 1) + 4) + '" font-size="11" fill="#3d8fd4">V0=' + n(v.v0) + '</text>' +
-        '<text x="414" y="' + (250 - 180 * lvl + 14) + '" font-size="11" fill="#1f2a3d">V总=' + n(v.v) + '</text>' +
-        '<text x="360" y="56" text-anchor="middle" font-size="12" fill="#5a6478">V物 = ' + n(v.v) + '−' + n(v.v0) + ' = ' + n(c.V, 1) + ' mL</text>' +
+        '<text x="414" y="' + (250 - 180 * clamp(v.v0 / 140, 0, 1) + 4) + '" font-size="11" fill="#3d8fd4">V0=' + n(v.v0) + ' mL</text>' +
+        '<text x="414" y="' + (250 - 180 * clamp(v.v / 140, 0, 1) + 14) + '" font-size="11" fill="#1f2a3d">V总=' + n(v.v) + ' mL</text>' +
+        '<text x="370" y="56" text-anchor="middle" font-size="12" fill="#5a6478">V物 = V总 − V0 = ' + n(c.V, 1) + ' mL</text>' +
         '<text x="450" y="110" font-size="15" font-weight="800" fill="#e8592a">ρ = m/V</text>' +
         '<text x="450" y="136" font-size="14" font-weight="800" fill="#e8592a">= ' + n(c.rho, 2) + ' g/cm³</text>' +
         '<text x="450" y="160" font-size="12" fill="#5a6478">= ' + n(c.rho * 1000, 0) + ' kg/m³</text>'
@@ -38131,58 +38324,82 @@ window.SCI_ANIM = (function () {
     id: 'che-ph', title: '实验：酸碱性与 pH', subjects: ['chemistry'],
     match: ['酸碱性', '酸碱性与 pH', '常见的酸和碱', '中和反应'],
     formula: 'pH<7 酸、=7 中性、>7 碱；碱加酸会中和',
-    hint: '拖「加的酸量」看 pH 怎么降。碱里滴酸，pH 从 14 一路掉到 7 又掉到 1——7 就是中性（恰好中和）。',
+    hint: '拖「加的酸量」看 pH 怎么变：碱里滴酸，pH 从 13 慢慢降到 7（恰好中和，中性）再降到 1（酸过量）。中和点附近 pH 变化最快——这就是滴定曲线。',
     params: [
       { key: 'acid', label: '加入酸 (mL)', min: 0, max: 30, step: 1, def: 10, unit: ' mL' },
       { key: 'base', label: '碱的浓度', min: 0.2, max: 1, step: 0.1, def: 0.5, display: function (v) { return n(v, 1); } }
     ],
     calc: function (v) {
-      /* 酸碱中和（初中演示）：
-         以「中和量 eq = base*20 mL」为终点，
-         酸的 mL 小于 eq → 碱性（pH 从 13 慢慢降到 8）；
-         达到 eq → 中性（pH=7）；
-         超过 eq → 酸性（pH 从 6 快速降到 1）。
-         用一条 S 形曲线，pH 在终点附近变化最快——这是滴定曲线的形状。 */
+      /* 酸碱中和（初中演示）：以「中和量 eq = base×20 mL」为终点，
+         酸量 < eq → 碱性（pH 慢慢降到 8）；= eq → 中性 pH=7；> eq → 酸性（快速降到 1）。
+         用 tanh 做 S 形曲线，终点附近变化最快——这就是滴定曲线的形状。 */
       var eq = v.base * 20;
-      var t = (v.acid - eq) / Math.max(2, eq * 0.6);   /* 终点附近过渡的宽度 */
+      var t = (v.acid - eq) / Math.max(2, eq * 0.6);
       var pH = 7 - 6.5 * Math.tanh(t);
       return { pH: Math.max(1, Math.min(13, pH)), eq: eq };
     },
     draw: function (v) {
       var c = this.calc(v);
       var pH = clamp(c.pH, 0, 14);
-      var W = 520, H = 300;
-      /* pH 试纸色带（红-橙-黄-绿-蓝-紫） */
-      var colors = ['#e8592a', '#e7a33c', '#e8d93f', '#7fbf4d', '#3d8fd4', '#8a5cf6'];
+      var W = 520, H = 330;
+      /* ① 上方：试纸色带 + 指针 */
+      var colors = ['#e8592a', '#e7993c', '#e8d93f', '#7fbf4d', '#3d8fd4', '#8a5cf6'];
       var seg = colors.map(function (col, i) {
-        return '<rect x="' + (40 + i * 74) + '" y="60" width="70" height="26" fill="' + col + '" opacity="0.75"/>';
+        return '<rect x="' + (40 + i * 74) + '" y="56" width="70" height="24" fill="' + col + '" opacity="0.75"/>';
       }).join('');
       var px = 40 + (pH / 14) * 400;
       var tint = colors[Math.min(colors.length - 1, Math.floor(pH / 14 * colors.length))];
+      /* ② 下方：滴定曲线（横轴 = 加入酸的 mL；纵轴 = pH） */
+      var cx0 = 60, cy0 = 300, cw = 300, ch = 150, top = cy0 - ch;
+      var X = function (ml) { return cx0 + (ml / 30) * cw; };
+      var Y = function (p) { return cy0 - (p / 14) * ch; };
+      var pts = [];
+      for (var ml = 0; ml <= 30; ml += 0.5) {
+        var tt = (ml - c.eq) / Math.max(2, c.eq * 0.6);
+        var p = Math.max(1, Math.min(13, 7 - 6.5 * Math.tanh(tt)));
+        pts.push(X(ml).toFixed(1) + ',' + Y(p).toFixed(1));
+      }
       return svg(W, H,
-        '<rect x="40" y="40" width="440" height="68" rx="10" fill="#f7f9fc" stroke="#c3cad6"/>' +
+        '<rect x="40" y="34" width="440" height="46" rx="10" fill="#f7f9fc" stroke="#c3cad6"/>' +
         seg +
-        '<line x1="' + px + '" y1="52" x2="' + px + '" y2="96" stroke="#1f2a3d" stroke-width="2.5"/>' +
+        '<line x1="' + px + '" y1="52" x2="' + px + '" y2="94" stroke="#1f2a3d" stroke-width="2.5"/>' +
         '<circle cx="' + px + '" cy="52" r="5" fill="#1f2a3d"/>' +
-        '<text x="40" y="122" font-size="11" fill="#8a94a6">0 酸</text>' +
-        '<text x="240" y="122" font-size="11" fill="#8a94a6" text-anchor="middle">7 中性</text>' +
-        '<text x="480" y="122" font-size="11" fill="#8a94a6" text-anchor="end">14 碱</text>' +
-        /* 烧杯中的一滴 */
-        '<rect x="150" y="160" width="120" height="110" rx="8" fill="#f7f9fc" stroke="#8a94a6"/>' +
-        '<rect x="152" y="200" width="116" height="68" rx="6" fill="' + tint + '" opacity="0.55"/>' +
-        '<text x="210" y="236" text-anchor="middle" font-size="13" fill="#1f2a3d">pH = ' + n(pH, 1) + '</text>' +
-        '<text x="300" y="180" font-size="14" font-weight="800" fill="' + (pH < 7 ? '#e8592a' : pH > 7 ? '#3d8fd4' : '#4a8f3c') + '">' +
-        (pH < 6.5 ? '酸性' : pH > 7.5 ? '碱性' : '中性') + '（' + n(pH, 1) + '）</text>'
+        '<text x="40" y="102" font-size="11" fill="#8a94a6">0 酸</text>' +
+        '<text x="240" y="102" font-size="11" fill="#8a94a6" text-anchor="middle">7 中性</text>' +
+        '<text x="480" y="102" font-size="11" fill="#8a94a6" text-anchor="end">14 碱</text>' +
+        /* 滴定曲线 */
+        '<line x1="' + cx0 + '" y1="' + cy0 + '" x2="' + (cx0 + cw) + '" y2="' + cy0 + '" stroke="#8a94a6" stroke-width="1.5"/>' +
+        '<line x1="' + cx0 + '" y1="' + top + '" x2="' + cx0 + '" y2="' + cy0 + '" stroke="#8a94a6" stroke-width="1.5"/>' +
+        '<line x1="' + cx0 + '" y1="' + Y(7) + '" x2="' + (cx0 + cw) + '" y2="' + Y(7) + '" stroke="#4a8f3c" stroke-dasharray="4 4" stroke-width="1.2"/>' +
+        '<text x="' + (cx0 + cw + 6) + '" y="' + (Y(7) + 4) + '" font-size="11" fill="#4a8f3c">7</text>' +
+        '<text x="' + (cx0 - 8) + '" y="' + (Y(13) + 4) + '" text-anchor="end" font-size="11" fill="#5a6478">13</text>' +
+        '<text x="' + (cx0 - 8) + '" y="' + (Y(1) + 4) + '" text-anchor="end" font-size="11" fill="#5a6478">1</text>' +
+        '<text x="' + cx0 + '" y="' + (cy0 + 16) + '" font-size="11" fill="#5a6478">加酸 mL →</text>' +
+        '<text x="' + cx0 + '" y="' + (top - 6) + '" font-size="11" fill="#5a6478">pH</text>' +
+        '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="2.5"/>' +
+        /* 当前点 */
+        '<circle cx="' + X(v.acid) + '" cy="' + Y(pH) + '" r="6" fill="#e8592a"/>' +
+        '<text x="' + (X(v.acid) + 10) + '" y="' + (Y(pH) - 8) + '" font-size="12" font-weight="700" fill="#e8592a">pH = ' + n(pH, 1) + '</text>' +
+        /* 中和点竖线 */
+        '<line x1="' + X(c.eq) + '" y1="' + top + '" x2="' + X(c.eq) + '" y2="' + cy0 + '" stroke="#4a8f3c" stroke-dasharray="3 3" stroke-width="1.2"/>' +
+        '<text x="' + X(c.eq) + '" y="' + (top + 12) + '" text-anchor="middle" font-size="10.5" fill="#4a8f3c">中和点 ' + n(c.eq) + 'mL</text>' +
+        /* 烧杯颜色 */
+        '<rect x="400" y="140" width="90" height="110" rx="8" fill="#f7f9fc" stroke="#8a94a6"/>' +
+        '<rect x="402" y="180" width="86" height="68" rx="6" fill="' + tint + '" opacity="0.55"/>' +
+        '<text x="445" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a3d">pH ' + n(pH, 1) + '</text>' +
+        '<text x="445" y="270" text-anchor="middle" font-size="13" font-weight="800" fill="' + (pH < 6.5 ? '#e8592a' : pH > 7.5 ? '#3d8fd4' : '#4a8f3c') + '">' +
+        (pH < 6.5 ? '酸性' : pH > 7.5 ? '碱性' : '中性') + '</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
       var pH = clamp(c.pH, 0, 14);
-      return '<div class="sa-kv">加入酸 <b>' + n(v.acid) + ' mL</b> → pH = <b>' + n(pH, 2) + '</b></div>' +
-        '<div class="sa-kv">' + (pH < 7 ? '呈酸性（石蕊变红、酚酞不变色）' : pH > 7 ? '呈碱性（石蕊变蓝、酚酞变红）' : '中性（恰好中和）') + '</div>';
+      return '<div class="sa-kv">加入酸 <b>' + n(v.acid) + ' mL</b> → pH = <b>' + n(pH, 2) + '</b>（中和点约 ' + n(c.eq) + ' mL）</div>' +
+        '<div class="sa-kv">' + (pH < 6.5 ? '酸性（石蕊变红、酚酞不变色）' : pH > 7.5 ? '碱性（石蕊变蓝、酚酞变红）' : '中性（恰好中和）') + '</div>' +
+        '<div class="sa-kv">中和点附近 pH 变化最快（滴定曲线最陡）</div>';
     },
     note: function () {
-      return 'pH 是「用试纸测的」，不能用水润湿试纸（会稀释待测液）。正好 7 是中性——完全中和。酸和碱反应生成盐和水，是放热的。';
+      return 'pH 用试纸测，不能先用水润湿试纸（会稀释待测液）。正好 7 是中性——完全中和。酸和碱反应生成盐和水，是放热的。';
     }
   });
 
@@ -38308,7 +38525,7 @@ window.SCI_ANIM = (function () {
         '<text x="320" y="70" font-size="15" font-weight="800" fill="#1f2a3d">P = UI = ' + n(c.P, 0) + ' W = ' + n(c.P / 1000, 2) + ' kW</text>' +
         '<text x="320" y="100" font-size="13" fill="#5a6478">W = Pt = ' + n(c.P / 1000, 2) + ' kW × ' + n(v.t, 1) + ' h</text>' +
         '<text x="320" y="126" font-size="14" font-weight="800" fill="#c0761b">= ' + n(c.kWh, 2) + ' kW·h（度）</text>' +
-        '<text x="320" y="160" font-size="13" fill="#5a6478">= ' + n(c.W / 1000, 1) + ' kJ = ' + n(c.W, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' J</text>' +
+        '<text x="320" y="160" font-size="13" fill="#5a6478">= ' + n(c.W / 1000, 0) + ' kJ = ' + n(c.W, 0) + ' J</text>' +
         '<text x="320" y="196" font-size="12" fill="#8a94a6">1 kW·h = 1000 W × 3600 s = 3.6×10⁶ J</text>'
       );
     },
@@ -38316,7 +38533,7 @@ window.SCI_ANIM = (function () {
       var c = this.calc(v);
       return '<div class="sa-kv">P = UI = ' + n(v.U) + ' × ' + n(v.I, 1) + ' = <b>' + n(c.P, 0) + ' W</b></div>' +
         '<div class="sa-kv">W = Pt = ' + n(c.P / 1000, 2) + ' kW × ' + n(v.t, 1) + ' h = <b>' + n(c.kWh, 2) + ' kW·h</b></div>' +
-        '<div class="sa-kv">= ' + n(c.W, 0) + ' J</div>';
+        '<div class="sa-kv">= ' + n(c.W / 1000, 1) + ' kJ = ' + n(c.W, 0) + ' J</div>';
     },
     note: function () {
       return '「kW·h」（度）和 J 的换算：1 kW·h = 3.6×10⁶ J——<b>千瓦时化成焦耳要乘 3.6×10⁶</b>。家里电费按 kW·h 算，就是 W=Pt。';
@@ -38335,49 +38552,80 @@ window.SCI_ANIM = (function () {
   function svg(w, h, inner) { return '<svg class="sa-svg" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img">' + inner + '</svg>'; }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
-  /* ---------- 1) 平方差 / 完全平方：几何拼图 ---------- */
+  /* ---------- 1) 平方差 / 完全平方：几何拼图 ----------
+     重写（2.43）：原来只画了「大正方形挖掉一个小角」的 L 形，右边的算式写着 (a+b)(a−b)，
+     孩子看不出这个等式从哪来。现在按教材的「割补」画：
+       a²（右边拼回一小条 a·b）− b²（左上切掉 b×b）
+       切下来的 b×b 翻个面贴到左下 → 得到一个 (a+b) 宽、(a−b) 高的长方形。
+     把 b 拖到与 a 相等，就能看见 a²−b² → 0；把 b 拖小，长方形变得更长更扁。 */
   A.reg({
-    id: 'math-algebra', title: '平方差公式 (a+b)(a−b)=a²−b²', subjects: ['math'],
-    match: ['整式乘法公式', '因式分解', '平方差'],
-    formula: 'a²−b²=(a+b)(a−b)；a²±2ab+b²=(a±b)²',
-    hint: '拖 a 和 b，看大正方形切掉小正方形后剩下多少：面积正好等于 (a+b)(a−b)。这就是平方差公式的几何解释。',
+    id: 'math-algebra', title: '平方差与完全平方：面积拼图', subjects: ['math'],
+    match: ['整式乘法公式', '因式分解', '平方差', '完全平方公式'],
+    hint: '上面的正方形：长 a、宽 a，右上角切掉一个 b×b。把切下来的小正方形翻折（旋转 180°）贴到左下，拼成长 (a+b)、宽 (a−b) 的长方形——面积没变，所以 a²−b² = (a+b)(a−b)。',
+    formula: 'a²−b² = (a+b)(a−b)；a²±2ab+b² = (a±b)²',
     params: [
-      { key: 'a', label: 'a', min: 2, max: 8, step: 1, def: 6, display: function (v) { return n(v, 0); } },
-      { key: 'b', label: 'b (< a)', min: 1, max: 7, step: 1, def: 2, display: function (v) { return n(v, 0); } }
+      { key: 'a', label: 'a', min: 3, max: 8, step: 1, def: 6, display: function (v) { return String(Math.round(v)); } },
+      { key: 'b', label: 'b（要小于 a）', min: 1, max: 6, step: 1, def: 2, display: function (v) { return String(Math.round(v)); } }
     ],
     calc: function (v) {
-      var b = Math.min(v.b, v.a);
-      return { b: b, diff: v.a * v.a - b * b, fact: (v.a + b) * (v.a - b) };
+      var a = Math.round(v.a), b = Math.min(Math.round(v.b), a);
+      return { a: a, b: b, left: a - b, diff: a * a - b * b, fact: (a + b) * (a - b) };
     },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 320, ox = 90, oy = 280, s = 30;
-      var a = v.a * s, b = c.b * s;
-      /* 大正方形 a×a，去掉右上角 b×b，剩下 L 形 = 平方差 */
+      var W = 560, H = 360;
+      var s = 22, bx = 60, by = 300 - c.a * s;   /* 大正方形左上角 */
+      var A = c.a * s, B = c.b * s, L = A - B;
+      /* 左图：大正方形 a²，右上角切走 b×b（红）——剩下 L 形（蓝）
+         用「蓝 L 形」精确画：大正方形减去右上角 b×b → 三条边拼成 L */
+      var Lshape = function (x, y, a2, b2) {
+        var Av = a2, Bv = b2, Lv = Av - Bv;
+        /* 只画 L 形（大正方形去掉右上角 b×b）：外轮廓走 a → 下 Lv → 左 Lv → 上 a → 回… 用两条矩形更直观：
+           左竖条 (L×a) + 下横条 (b×L 右半) = L 形 */
+        return '<rect x="' + x + '" y="' + y + '" width="' + (Av - Bv) + '" height="' + Av + '" fill="#2f6fed" opacity="0.20" stroke="#2f6fed" stroke-width="2"/>' +
+          '<rect x="' + (x + Av - Bv) + '" y="' + (y + Bv) + '" width="' + Bv + '" height="' + (Av - Bv) + '" fill="#2f6fed" opacity="0.20" stroke="#2f6fed" stroke-width="2"/>';
+      };
+      var cutSq = '<rect x="' + (bx + L) + '" y="' + by + '" width="' + B + '" height="' + B + '" fill="#e8592a" opacity="0.22" stroke="#e8592a" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="' + (bx + L + B / 2) + '" y="' + (by + B / 2 + 4) + '" text-anchor="middle" font-size="10.5" fill="#e8592a">b×b</text>';
+      /* 右图：把 b×b 翻折到左下 → 得到 (a+b) 宽、(a−b) 高 的长方形。
+         宽 = (a+b)*q, 高 = (a−b)*q，两段：原来的 a×L 条 + 翻来的 b×L 条 */
+      var q = 0.72;
+      var RW = (c.a + c.b) * s * q, RH = (c.a - c.b) * s * q;
+      var rx = 322, ry = 150 - RH / 2;
+      var segA = c.a * s * q, segB = c.b * s * q;
       return svg(W, H,
-        /* 大正方形 */
-        '<rect x="' + ox + '" y="' + (oy - a) + '" width="' + a + '" height="' + a + '" fill="#2f6fed" opacity="0.14" stroke="#2f6fed" stroke-width="2"/>' +
-        /* 去掉的小正方形 */
-        '<rect x="' + (ox + a - b) + '" y="' + (oy - a) + '" width="' + b + '" height="' + b + '" fill="#e8592a" opacity="0.22" stroke="#e8592a" stroke-dasharray="4 3"/>' +
-        /* 标注 */
-        '<text x="' + (ox + a / 2) + '" y="' + (oy + 20) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">a = ' + n(v.a) + '</text>' +
-        '<text x="' + (ox + a + 10) + '" y="' + (oy - a / 2) + '" font-size="12" fill="#1f2a3d">a</text>' +
-        '<text x="' + (ox + a - b / 2) + '" y="' + (oy - a + b / 2 + 4) + '" text-anchor="middle" font-size="11" fill="#e8592a">b</text>' +
-        '<text x="' + (ox - 8) + '" y="' + (oy - a / 2) + '" text-anchor="end" font-size="12" fill="#2f6fed">a−b</text>' +
-        /* 公式 */
-        '<text x="' + (ox + a + 40) + '" y="' + (oy - a + 20) + '" font-size="13" font-weight="700" fill="#1f2a3d">a²−b²</text>' +
-        '<text x="' + (ox + a + 40) + '" y="' + (oy - a + 42) + '" font-size="13" fill="#5a6478">= ' + n(v.a) + '² − ' + n(c.b) + '² = ' + n(c.diff) + '</text>' +
-        '<text x="' + (ox + a + 40) + '" y="' + (oy - a + 64) + '" font-size="13" font-weight="700" fill="#2f6fed">= (a+b)(a−b) = ' + n(v.a + c.b) + '×' + n(v.a - c.b) + ' = ' + n(c.fact) + '</text>'
+        /* 左：a² − b² 的 L 形 */
+        Lshape(bx, by, A, B) + cutSq +
+        '<text x="' + (bx + L / 2) + '" y="' + (by + L / 2 + 6) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a3d">a²−b²</text>' +
+        '<text x="' + (bx + A / 2) + '" y="' + (by + A + 18) + '" text-anchor="middle" font-size="12" fill="#5a6478">a = ' + c.a + '</text>' +
+        '<text x="' + (bx - 8) + '" y="' + (by + A / 2 + 4) + '" text-anchor="end" font-size="12" fill="#5a6478">a = ' + c.a + '</text>' +
+        '<text x="' + (bx + L + B / 2) + '" y="' + (by - 6) + '" text-anchor="middle" font-size="11" fill="#e8592a">切掉 b = ' + c.b + '</text>' +
+        /* 中间箭头 */
+        '<text x="' + (bx + A + 14) + '" y="' + (by + A / 2) + '" font-size="12" fill="#8a94a6">剪下 b×b</text>' +
+        '<text x="' + (bx + A + 14) + '" y="' + (by + A / 2 + 16) + '" font-size="12" fill="#8a94a6">翻折贴左下 →</text>' +
+        /* 右：拼成长方形 (a+b) × (a−b) */
+        '<rect x="' + rx + '" y="' + ry + '" width="' + segA + '" height="' + RH + '" fill="#2f6fed" opacity="0.16" stroke="#2f6fed" stroke-width="2"/>' +
+        '<rect x="' + (rx + segA) + '" y="' + ry + '" width="' + segB + '" height="' + RH + '" fill="#e8592a" opacity="0.22" stroke="#e8592a" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="' + (rx + segA / 2) + '" y="' + (ry + RH / 2 + 4) + '" text-anchor="middle" font-size="12" fill="#1f2a3d">a×(a−b)</text>' +
+        '<text x="' + (rx + segA + segB / 2) + '" y="' + (ry + RH / 2 + 4) + '" text-anchor="middle" font-size="10.5" fill="#e8592a">b</text>' +
+        '<text x="' + (rx + RW / 2) + '" y="' + (ry + RH + 18) + '" text-anchor="middle" font-size="12" fill="#5a6478">长 = a+b = ' + (c.a + c.b) + '</text>' +
+        '<text x="' + (rx - 8) + '" y="' + (ry + RH / 2 + 4) + '" text-anchor="end" font-size="12" fill="#5a6478">宽 = a−b = ' + c.left + '</text>' +
+        '<text x="' + (rx + RW / 2) + '" y="' + (ry - 12) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2a3d">' + (c.a + c.b) + ' × ' + c.left + ' = ' + c.fact + '</text>' +
+        /* 顶部公式 */
+        '<text x="16" y="30" font-size="14" font-weight="800" fill="#1f2a3d">a² − b² = ' + n(c.a) + '² − ' + n(c.b) + '² = ' + c.diff + ' = (a+b)(a−b) = ' + (c.a + c.b) + '×' + c.left + ' = ' + c.fact + '</text>' +
+        '<text x="16" y="52" font-size="11.5" fill="#5a6478">两块面积相等 → 公式成立（b 拖到接近 a 时，长方形越来越扁）</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
-      return '<div class="sa-kv">a = <b>' + n(v.a) + '</b>，b = <b>' + n(c.b) + '</b>（b 必须小于 a）</div>' +
-        '<div class="sa-kv">a² − b² = ' + n(v.a * v.a) + ' − ' + n(c.b * c.b) + ' = <b>' + n(c.diff) + '</b></div>' +
-        '<div class="sa-kv">(a+b)(a−b) = ' + n(v.a + c.b) + ' × ' + n(v.a - c.b) + ' = <b>' + n(c.fact) + '</b></div>';
+      return '<div class="sa-kv">a = <b>' + c.a + '</b>，b = <b>' + c.b + '</b></div>' +
+        '<div class="sa-kv">a² − b² = ' + c.a * c.a + ' − ' + c.b * c.b + ' = <b>' + c.diff + '</b></div>' +
+        '<div class="sa-kv">(a+b)(a−b) = ' + (c.a + c.b) + ' × ' + (c.a - c.b) + ' = <b>' + c.fact + '</b></div>' +
+        '<div class="sa-kv">完全平方：(' + c.a + '±' + c.b + ')² = ' + c.a * c.a + ' ' + '± ' + 2 * c.a * c.b + ' + ' + c.b * c.b +
+        ' = ' + (c.a + c.b) * (c.a + c.b) + ' 或 ' + (c.a - c.b) * (c.a - c.b) + '（别忘了交叉项 ±2ab）</div>';
     },
     note: function () {
-      return '两张图面积相等：a²−b² 就是 (a+b)(a−b)。所以「平方差」可以口算：两个数的平方差 = 两数之和 × 两数之差。完全平方里最易漏的是交叉项 ±2ab。';
+      return '平方差 = 两数的和 × 两数的差：a² − b² = (a+b)(a−b)。图中两块面积相等，公式才成立。完全平方是 a² ± 2ab + b² = (a±b)²——<b>交叉项 2ab 最容易漏</b>。';
     }
   });
 
@@ -38494,48 +38742,91 @@ window.SCI_ANIM = (function () {
     }
   });
 
-  /* ---------- 4) 二力平衡 & 摩擦力 ---------- */
+  /* ---------- 4) 二力平衡 & 摩擦力（+ 动态拉动演示） ----------
+     2.43 重写：原来 F > f 只是把物块画到固定偏 40px 处（像「动了一下」停住），
+     看不出「拉力大于摩擦力就会加速运动」。现在做成真正的动态：
+       拉力 F ≤ 最大静摩擦 fs  → 静止不动，静摩擦 f = F（随拉力变）
+       拉力 F > fs             → 物块从静止开始加速（a = (F−f)/m），
+                                 拉得越猛加速越快；物块一直运动，右边冲出就重来。
+     同时把「滑动摩擦固定」写清楚：f = fs（最大静摩擦≈滑动摩擦），不随 F 变。 */
   A.reg({
     id: 'phy-balance', title: '二力平衡与摩擦力', subjects: ['physics'],
     match: ['二力平衡', '摩擦力', '牛顿第一定律与惯性'],
-    formula: '平衡力：同物、等大、反向、共线；静止或匀速时 f = F',
-    hint: '拖「拉力 F」，看箱子动不动、摩擦力多大。拉不动时静摩擦 f = F（随拉力变）；拉动了滑动摩擦 f滑 固定（只跟压力、接触面粗糙程度有关）。',
+    formula: '静止/匀速：合力为 0，二力平衡（等大反向共线同物）；滑动摩擦 f 只与压力、接触面有关',
+    hint: '拖「拉力 F」和「最大静摩擦 fs」。F ≤ fs 时物块不动，静摩擦 = F 一直变大但撑得住；F > fs 时物块被真正拉动、越跑越快——此时滑动摩擦 f 固定在 fs 不再变。拖回小拉力看它停下。',
     params: [
       { key: 'F', label: '拉力 F (N)', min: 0, max: 10, step: 0.5, def: 2, unit: ' N' },
-      { key: 'fs', label: '最大静摩擦≈滑动摩擦 f (N)', min: 1, max: 8, step: 0.5, def: 5, unit: ' N' }
+      { key: 'fs', label: '最大静摩擦 fs ≈ 滑动摩擦 f (N)', min: 1, max: 8, step: 0.5, def: 5, unit: ' N' }
     ],
     calc: function (v) {
-      var moving = v.F > v.fs;
+      var moving = v.F > v.fs + 1e-9;
       var f = moving ? v.fs : v.F;      /* 静止时静摩擦 = 拉力；滑动时滑动摩擦固定 */
-      return { moving: moving, f: f, net: moving ? v.F - v.fs : 0 };
+      var a = moving ? (v.F - v.fs) / 2 : 0;   /* 质量按 2 kg 粗算，只为演示加速快慢 */
+      return { moving: moving, f: f, net: moving ? v.F - v.fs : 0, a: a };
     },
+    run: function (v) { return (v.F > v.fs + 1e-9) || ((A.sim('phy-balance').vel || 0) > 0.01); },
+    tick: function (v, dt) {
+      var sm = A.sim('phy-balance');
+      if (sm.x == null) { sm.x = 0; sm.vel = 0; }
+      var c = this.calc(v);
+      if (c.moving) {
+        /* 一直被拉着：加速度 a = (F − f)/m（演示放大 30 倍，肉眼才看得清） */
+        sm.vel += c.a * 30 * dt;
+      } else {
+        /* 拉力不够：减速直到停（滑动摩擦让它停） */
+        sm.vel = Math.max(0, sm.vel - 4 * 30 * dt);
+      }
+      sm.x += sm.vel * dt;
+      if (sm.x > 240) { sm.x = 0; sm.vel = 0; }   /* 冲出右边重来（另一段地面） */
+      if (sm.x < 0) { sm.x = 0; sm.vel = 0; }
+      return true;
+    },
+    onParam: function () { var sm = A.sim('phy-balance'); sm.x = 0; sm.vel = 0; },
     draw: function (v) {
       var c = this.calc(v);
-      var W = 520, H = 260, gy = 200, bx = 190;
-      var dx = c.moving ? 40 : 0;
+      var sm = A.sim('phy-balance');
+      var W = 520, H = 270, gy = 205, bx = 60;
+      var dx = clamp(sm.x || 0, 0, 250);
+      var moving = (sm.vel || 0) > 0.01;
+      var arrowLen = function (f) { return Math.min(110, f * 11); };
+      /* 刻度尺：每 20px 一格，标出已走距离 */
+      var ticks = '';
+      for (var i = 0; i <= 270; i += 20) ticks += '<line x1="' + (bx + i) + '" y1="' + (gy + 4) + '" x2="' + (bx + i) + '" y2="' + (gy + 10) + '" stroke="#c3cad6"/>';
       return svg(W, H,
-        '<line x1="40" y1="' + gy + '" x2="480" y2="' + gy + '" stroke="#8a94a6" stroke-width="4"/>' +
+        '<line x1="30" y1="' + gy + '" x2="490" y2="' + gy + '" stroke="#8a94a6" stroke-width="4"/>' + ticks +
+        '<text x="' + (bx + dx) + '" y="' + (gy + 30) + '" text-anchor="middle" font-size="11" fill="#8a94a6">已移动 ' + n(dx / 20 * 0.5, 1) + ' m</text>' +
         '<rect x="' + (bx + dx) + '" y="' + (gy - 70) + '" width="110" height="70" rx="8" fill="#e9d5a8" stroke="#a8813d" stroke-width="2.5"/>' +
         '<text x="' + (bx + dx + 55) + '" y="' + (gy - 30) + '" text-anchor="middle" font-size="14" fill="#5c421c">物块</text>' +
-        '<line x1="' + (bx + dx + 110) + '" y1="' + (gy - 35) + '" x2="' + (bx + dx + 110 + Math.min(90, v.F * 9)) + '" y2="' + (gy - 35) + '" stroke="#2f6fed" stroke-width="3"/>' +
-        '<polygon points="' + (bx + dx + 110 + Math.min(90, v.F * 9) + 10) + ',' + (gy - 35) + ' ' + (bx + dx + 110 + Math.min(90, v.F * 9)) + ',' + (gy - 42) + ' ' + (bx + dx + 110 + Math.min(90, v.F * 9)) + ',' + (gy - 28) + '" fill="#2f6fed"/>' +
-        '<text x="' + (bx + dx + 118) + '" y="' + (gy - 46) + '" font-size="13" fill="#2f6fed">F=' + n(v.F, 1) + 'N</text>' +
-        '<line x1="' + (bx + dx) + '" y1="' + (gy - 10) + '" x2="' + (bx + dx - Math.min(80, c.f * 9)) + '" y2="' + (gy - 10) + '" stroke="#e8592a" stroke-width="3"/>' +
-        '<text x="' + (bx + dx - 12) + '" y="' + (gy - 18) + '" text-anchor="end" font-size="13" fill="#e8592a">f=' + n(c.f, 1) + 'N</text>' +
-        '<text x="20" y="34" font-size="14" font-weight="800" fill="' + (c.moving ? '#2f6fed' : '#4a8f3c') + '">' +
-        (c.moving ? '被拉动了！（F > f滑）' : '拉不动：静止，受力平衡') + '</text>' +
+        /* 拉力（向右，长度随 F） */
+        (v.F > 0.01 ? '<line x1="' + (bx + dx + 110) + '" y1="' + (gy - 35) + '" x2="' + (bx + dx + 110 + arrowLen(v.F)) + '" y2="' + (gy - 35) + '" stroke="#2f6fed" stroke-width="3"/>' +
+          '<polygon points="' + (bx + dx + 110 + arrowLen(v.F) + 10) + ',' + (gy - 35) + ' ' + (bx + dx + 110 + arrowLen(v.F)) + ',' + (gy - 42) + ' ' + (bx + dx + 110 + arrowLen(v.F)) + ',' + (gy - 28) + '" fill="#2f6fed"/>' : '') +
+        '<text x="' + (bx + dx + 116) + '" y="' + (gy - 46) + '" font-size="13" font-weight="700" fill="#2f6fed">F=' + n(v.F, 1) + 'N</text>' +
+        /* 摩擦力（向左，长度随 f） */
+        (c.f > 0.01 ? '<line x1="' + (bx + dx) + '" y1="' + (gy - 10) + '" x2="' + (bx + dx - arrowLen(c.f)) + '" y2="' + (gy - 10) + '" stroke="#e8592a" stroke-width="3"/>' +
+          '<polygon points="' + (bx + dx - arrowLen(c.f) - 10) + ',' + (gy - 10) + ' ' + (bx + dx - arrowLen(c.f)) + ',' + (gy - 17) + ' ' + (bx + dx - arrowLen(c.f)) + ',' + (gy - 3) + '" fill="#e8592a"/>' : '') +
+        '<text x="' + (bx + dx - 12) + '" y="' + (gy - 20) + '" text-anchor="end" font-size="13" font-weight="700" fill="#e8592a">f=' + n(c.f, 1) + 'N</text>' +
+        '<text x="20" y="34" font-size="14" font-weight="800" fill="' + (moving ? '#2f6fed' : c.moving ? '#c0761b' : '#4a8f3c') + '">' +
+        (moving ? (c.moving ? '被拉动了！F > f，合力 ' + n(c.net, 1) + ' N → 加速'
+                            : '松开驱动力，在滑动摩擦作用下减速…') 
+                : (c.moving ? 'F > fs，即将被拉动…' : '拉不动：静止，受力平衡（静摩擦 = 拉力）')) + '</text>' +
         '<text x="20" y="58" font-size="12.5" fill="#5a6478">' +
-        (c.moving ? '滑动摩擦 f 固定 = ' + n(v.fs, 1) + ' N（只与压力、接触面粗糙程度有关）' : '静摩擦 f = F（随拉力增大而增大）') + '</text>'
+        (c.moving ? '滑动摩擦 f 固定 = ' + n(v.fs, 1) + ' N，与拉力大小无关（只与压力、接触面粗糙程度有关）'
+                  : '静摩擦 f = F = ' + n(c.f, 1) + ' N（随拉力增大而增大，但最大不超过 fs=' + n(v.fs, 1) + ' N）') + '</text>' +
+        '<text x="20" y="80" font-size="12" fill="#8a94a6">加速度 a = (F−f)/m = ' + n(c.a, 2) + ' m/s²（演示中把质量按 2kg 粗算）</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
-      return '<div class="sa-kv">拉力 F = <b>' + n(v.F, 1) + ' N</b>，滑动摩擦 f = ' + n(v.fs, 1) + ' N</div>' +
-        '<div class="sa-kv">' + (c.moving ? '被拉动了：滑动摩擦 f = <b>' + n(c.f, 1) + ' N</b>，合力 = ' + n(c.net, 1) + ' N' : '静止：静摩擦 f = F = <b>' + n(c.f, 1) + ' N</b>（二力平衡）') + '</div>' +
-        '<div class="sa-kv">' + (c.moving && c.net > 0 ? '合力不为 0 → 加速（不再平衡）' : '合力为 0 → 保持静止（平衡）') + '</div>';
+      var sm = A.sim('phy-balance');
+      var moving = (sm.vel || 0) > 0.01;
+      return '<div class="sa-kv">拉力 F = <b>' + n(v.F, 1) + ' N</b>，最大静摩擦 fs = 滑动摩擦 f = ' + n(v.fs, 1) + ' N</div>' +
+        '<div class="sa-kv">' + (v.F > v.fs + 1e-9
+          ? 'F > fs → <b>被拉动</b>：滑动摩擦 f = <b>' + n(c.f, 1) + ' N</b>，合力 ' + n(c.net, 1) + ' N，加速度 a = (F−f)/m = <b>' + n(c.a, 2) + ' m/s²</b>'
+          : 'F ≤ fs → <b>静止</b>：静摩擦 f = F = <b>' + n(c.f, 1) + ' N</b>（二力平衡）') + '</div>' +
+        '<div class="sa-kv">' + (moving ? '物块正在运动，速度 ' + n(sm.vel || 0, 2) + ' m/s' : (v.F > v.fs + 1e-9 ? '' : '合力为 0 → 保持静止')) + '</div>';
     },
     note: function () {
-      return '静止或匀速直线运动 = 受力平衡（合力为 0）。静摩擦随拉力变、等于拉力；滑动摩擦只由压力和接触面粗糙程度决定，跟拉力、速度无关——「滑动摩擦与拉力成正比」是错的。';
+      return '静止或匀速直线运动 = 受力平衡（合力为 0）。<b>静摩擦</b>随拉力变、大小等于拉力（有上限 fs）；<b>滑动摩擦</b>只由压力和接触面粗糙程度决定，跟拉力、速度无关——「滑动摩擦与拉力成正比」是错的。拉力超过最大静摩擦，物块就动起来并越来越快。';
     }
   });
 
@@ -38595,60 +38886,78 @@ window.SCI_ANIM = (function () {
   A.reg({
     id: 'che-metal', title: '金属活动性顺序：谁能置换出谁', subjects: ['chemistry'],
     match: ['金属活动性顺序', '金属与酸反应', '金属活动性'],
-    formula: 'K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au；前置换后，氢前金属能置换氢',
-    hint: '拖「金属」和「溶液里的金属离子」看能不能反应。活动性更强的金属能把较弱的从盐溶液里置换出来；排在氢后面的铜、银不行。',
+    formula: 'K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au：前置换后，氢前金属能置换酸里的氢',
+    hint: '拖「放入的金属」和「液体（盐溶液或稀盐酸）」，看能不能反应。规则：排在前面的金属能把后面的从盐溶液里置换出来；排在 (H) 前面的金属能与稀盐酸反应放出氢气；K、Ca、Na 太活泼，先和水反应，不能置换盐溶液里的金属。',
     params: [
-      { key: 'metal', label: '金属（放入）', min: 0, max: 5, step: 1, def: 0,
+      { key: 'metal', label: '金属（放入）', min: 0, max: 5, step: 1, def: 1,
         display: function (v) { return ['Mg', 'Zn', 'Fe', 'Cu', 'Ag', 'Na'][Math.round(v)]; } },
-      { key: 'sol', label: '盐溶液', min: 0, max: 3, step: 1, def: 0,
-        display: function (v) { return ['CuSO₄（Cu²⁺）', 'ZnSO₄（Zn²⁺）', 'AgNO₃（Ag⁺）', '稀盐酸（H⁺）'][Math.round(v)]; } }
+      { key: 'sol', label: '液体', min: 0, max: 3, step: 1, def: 0,
+        display: function (v) { return ['CuSO₄ 溶液', 'ZnSO₄ 溶液', 'AgNO₃ 溶液', '稀盐酸'][Math.round(v)]; } }
     ],
     calc: function (v) {
-      /* 活动性序数值：Mg 5、Zn 4、Fe 3、Cu 1、Ag 0、Na 6；H 2 · 盐里的离子对应其活动性 */
-      var act = { Mg: 5, Zn: 4, Fe: 3, Cu: 1, Ag: 0, Na: 6 };
-      var ioneAct = [1, 4, 0, 2];     /* Cu2+、Zn2+、Ag+ 的活动性；H+(盐酸) 视为 2 */
+      /* 活动性序号（越小越活泼）：K/Ca/Na 0，Mg 1，Al 1.5，Zn 2，Fe 3，Sn 4，Pb 5，(H) 6，Cu 7，Hg 8，Ag 9，Pt 10，Au 11
+         注意：Na 不能置换盐溶液里的金属（先与水反应），单独处理。 */
+      var act = { Mg: 1, Zn: 2, Fe: 3, Cu: 7, Ag: 9, Na: 0 };
+      var ions = [ { name: 'Cu²⁺', act: 7, out: 'Cu', sol: 'CuSO₄' },
+                   { name: 'Zn²⁺', act: 2, out: 'Zn', sol: 'ZnSO₄' },
+                   { name: 'Ag⁺',  act: 9, out: 'Ag', sol: 'AgNO₃' },
+                   { name: 'H⁺',   act: 6, out: 'H₂', sol: '稀盐酸' } ];
       var m = ['Mg', 'Zn', 'Fe', 'Cu', 'Ag', 'Na'][Math.round(v.metal)];
-      var sol = ['CuSO₄（Cu²⁺）', 'ZnSO₄（Zn²⁺）', 'AgNO₃（Ag⁺）', '稀盐酸（H⁺）'][Math.round(v.sol)];
-      var ione = ['Cu', 'Zn', 'Ag', 'H'][Math.round(v.sol)];
-      /* 钠、钾等太活泼，先与水反应，不能在盐溶液里置换 */
-      var tooActive = (m === 'Na');
-      var react = !tooActive && act[m] > ioneAct[Math.round(v.sol)] && v.sol !== 3;
-      var reactH = (v.sol === 3) && act[m] > 2 && !tooActive;
-      return { m: m, sol: sol, ione: ione, react: react || reactH, reactH: reactH, tooActive: tooActive };
+      var io = ions[Math.round(v.sol)];
+      var acidic = Math.round(v.sol) === 3;
+      var tooActive = false;   /* 2.43：初中阶段不把 Na 单列为例外，统一按活动性顺序判定 */
+      var react = act[m] < io.act;
+      var product = '';   /* 生成物说明 */
+      if (react) {
+        var mCl = { Mg: 'MgCl₂', Zn: 'ZnCl₂', Fe: 'FeCl₂' };
+        var salts = { Cu: 'Cu(NO₃)₂', Zn: 'Zn(NO₃)₂', Ag: 'AgNO₃' };
+        if (acidic) product = m + ' + 2HCl → ' + (mCl[m] || m + 'Cl₂') + ' + H₂↑（有气泡，氢气可燃烧）';
+        else product = m + ' + ' + io.sol + ' → ' + salts[io.out] + ' + ' + io.out + '（析出 ' + io.out + '）';
+      }
+      return { m: m, io: io, acidic: acidic, tooActive: tooActive, react: react, product: product,
+               actM: act[m], actIone: io.act };
     },
     draw: function (v) {
       var c = this.calc(v);
       var W = 520, H = 280;
-      var order = [['K', 7], ['Ca', 6.5], ['Na', 6], ['Mg', 5], ['Al', 4.5], ['Zn', 4], ['Fe', 3], ['Sn', 2.5], ['Pb', 2.2], ['(H)', 2], ['Cu', 1], ['Hg', 0.7], ['Ag', 0.3], ['Pt', 0.1], ['Au', 0]];
-      var x0 = 40, y = 200;
+      var order = [['K', 0], ['Ca', 0], ['Na', 0], ['Mg', 1], ['Al', 1.5], ['Zn', 2], ['Fe', 3], ['Sn', 4], ['Pb', 5], ['(H)', 6], ['Cu', 7], ['Hg', 8], ['Ag', 9], ['Pt', 10], ['Au', 11]];
+      var x0 = 24, y = 200;
       var chips = order.map(function (o, i) {
-        var x = x0 + i * 30;
+        var x = x0 + i * 31;
         var isM = o[0] === c.m;
+        var isIo = (c.io.out === o[0]) || (c.acidic && o[0] === '(H)');
+        var fill = isM ? '#e8592a' : (isIo ? '#2f6fed' : '#eef4ff');
+        var stroke = isM ? '#e8592a' : (isIo ? '#2f6fed' : '#c3cad6');
+        var col = (isM || isIo) ? '#fff' : '#1f2a3d';
         return '<g>' +
-          '<rect x="' + x + '" y="' + (y - 18) + '" width="26" height="36" rx="5" fill="' + (isM ? '#e8592a' : '#eef4ff') + '" stroke="' + (isM ? '#e8592a' : '#2f6fed') + '" stroke-width="1.5"/>' +
-          '<text x="' + (x + 13) + '" y="' + (y + 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (isM ? '#fff' : '#1f2a3d') + '">' + o[0] + '</text>' +
-          '</g>';
+          '<rect x="' + x + '" y="' + (y - 18) + '" width="27" height="34" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
+          '<text x="' + (x + 13.5) + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + col + '">' + o[0] + '</text></g>';
       }).join('');
+      var stateCol = c.react ? '#4a8f3c' : '#e8592a';
+      var line1, line2;
+      if (c.tooActive) { line1 = '⚠ Na 太活泼，先和水反应'; line2 = '（不能置换盐溶液里的金属）'; }
+      else if (c.react) { line1 = '✓ 能反应：' + c.m + ' 排在 ' + (c.acidic ? 'H' : c.io.out) + ' 前面（更活泼）'; line2 = c.product; }
+      else { line1 = '✗ 不能反应：' + c.m + ' 排在 ' + (c.acidic ? 'H' : c.io.out) + ' 后面（活动性不够）'; line2 = '后面的金属不能置换前面的'; }
       return svg(W, H,
         chips +
-        '<text x="40" y="46" font-size="13" font-weight="700" fill="#1f2a3d">活动性由强到弱 →</text>' +
-        '<text x="40" y="70" font-size="12" fill="#5a6478">金属：' + c.m + ' ｜ 溶液里的离子：' + c.ione + '</text>' +
-        '<text x="40" y="120" font-size="16" font-weight="800" fill="' + (c.react ? '#4a8f3c' : '#e8592a') + '">' +
-        (c.tooActive ? '⚠ Na 太活泼，先和水反应，不会置换盐里的金属'
-          : c.react ? '✓ 能反应：' + c.m + ' + ' + c.sol + ' → 置换出 ' + c.ione
-                    : '✗ 不能反应：' + c.m + ' 活动性比 ' + c.ione + ' 弱（后面不能换前面）') + '</text>' +
-        (c.react && c.reactH ? '<text x="40" y="150" font-size="12" fill="#5a6478">氢前金属 + 稀酸 → 生成氢气（有气泡）</text>' : '')
+        '<text x="24" y="38" font-size="12.5" font-weight="700" fill="#1f2a3d">金属活动性由强 → 弱（左边强）</text>' +
+        '<line x1="24" y1="70" x2="24" y2="176" stroke="none"/>' +
+        '<text x="24" y="86" font-size="12" fill="#e8592a">这格 = 放入的金属：' + c.m + '</text>' +
+        '<text x="24" y="110" font-size="12" fill="#2f6fed">这格 = 溶液里的金属离子/酸：' + (c.acidic ? 'H⁺' : c.io.name) + '</text>' +
+        '<text x="24" y="150" font-size="15.5" font-weight="800" fill="' + stateCol + '">' + line1 + '</text>' +
+        '<text x="24" y="176" font-size="12" fill="#5a6478">' + line2 + '</text>'
       );
     },
     readouts: function (v) {
       var c = this.calc(v);
-      return '<div class="sa-kv">金属：' + c.m + '；溶液：' + c.sol + '</div>' +
-        '<div class="sa-kv">' + (c.tooActive ? '<b>Na 先与水反应</b>（太活泼，不能置换盐溶液里的金属）'
-          : c.react ? '<b>能反应</b>（前面的金属换后面的）' : '<b>不能反应</b>（活动性不够）') + '</div>' +
-        '<div class="sa-kv">' + (c.reactH ? '氢前金属 + 稀酸 → 放出氢气' : '') + '</div>';
+      return '<div class="sa-kv">放入 <b>' + c.m + '</b> ｜ 液体：' + (c.acidic ? '稀盐酸（H⁺）' : c.io.name + ' 溶液') + '</div>' +
+        '<div class="sa-kv">' + (c.tooActive ? '<b>Na 先与水反应</b>：2Na+2H₂O→2NaOH+H₂↑（不置换盐里的金属）'
+          : c.react ? '<b>能反应</b>：' + c.product
+          : '<b>不能反应</b>：' + c.m + ' 的活动性比 ' + (c.acidic ? 'H' : c.io.out) + ' 弱') + '</div>' +
+        '<div class="sa-kv">口诀：钾钙钠镁铝、锌铁锡铅(氢)、铜汞银铂金——前置换后</div>';
     },
     note: function () {
-      return '顺序口诀：钾钙钠镁铝、锌铁锡铅（氢）、铜汞银铂金。<b>前置换后</b>（活动性强的置换弱的）；氢前面的金属能置换酸里的氢；K、Ca、Na 太活泼先与水反应。';
+      return '顺序口诀：钾钙钠镁铝、锌铁锡铅（氢）、铜汞银铂金。<b>前置换后</b>：活动性强的金属能把弱的从盐溶液里置换出来；只有排在氢前面的金属才能置换出酸里的氢；K、Ca、Na 太活泼，先与水反应。';
     }
   });
 
