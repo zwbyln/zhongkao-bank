@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T23:51:06.393178+00:00",
+  "generatedAt": "2026-12-20T22:50:49.018545+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 94,
-    "skipped": 0,
-    "thisRun": 10,
-    "added": 10
+    "usable": 102,
+    "skipped": 2,
+    "thisRun": 8,
+    "added": 8
   },
   "items": [
     {
@@ -7242,6 +7242,622 @@
         "analysis_html": "",
         "content_hash": "9d859013294f169f841cc5de210bb966",
         "source": "2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406475",
+      "source": "题庄真题 · 2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "撑起信心的最重要支柱是（ ）",
+      "passage": "【题干原文】\n撑起信心的最重要支柱是（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析） · 2012 · 题庄题号 10406475",
+      "options": [
+        {
+          "key": "A",
+          "text": "经济",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "实力",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "精神",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "心态",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "abfd549001a2afcbe36317cc6b79a0a5",
+      "raw": {
+        "id": 10406475,
+        "title_html": "撑起信心的最重要支柱是（   ）",
+        "options_html": {
+          "A": "经济",
+          "B": "实力",
+          "C": "精神",
+          "D": "心态"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "abfd549001a2afcbe36317cc6b79a0a5",
+        "source": "2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10406540",
+      "source": "题庄真题 · 2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "芬兰总理的女儿在瑞典上学，由于瑞典物价比芬兰高，父亲给她的费用只够她日常费用的2／3她在业余时间到餐馆打工，以补不足。以下对此理解错误的是（ ）",
+      "passage": "【题干原文】\n芬兰总理的女儿在瑞典上学，由于瑞典物价比芬兰高，父亲给她的费用只够她日常费用的2／3她在业余时间到餐馆打工，以补不足。以下对此理解错误的是（ ）\n\n【考点】告别依赖 走向自立\n【出处】2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析） · 2012 · 题庄题号 10406540",
+      "options": [
+        {
+          "key": "A",
+          "text": "要告别依赖，走向自立",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "拒绝父母的帮助",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "要在社会生活中锻炼自立能力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "要做自立自强的人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "30040d1d37e1a976451e189a37428581",
+      "raw": {
+        "id": 10406540,
+        "title_html": "芬兰总理的女儿在瑞典上学，由于瑞典物价比芬兰高，父亲给她的费用只够她日常费用的2／3她在业余时间到餐馆打工，以补不足。以下对此理解错误的是（    ）",
+        "options_html": {
+          "A": "要告别依赖，走向自立",
+          "B": "拒绝父母的帮助",
+          "C": "要在社会生活中锻炼自立能力",
+          "D": "要做自立自强的人"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "30040d1d37e1a976451e189a37428581",
+        "source": "2011-2012学年福建福州凤城中学教研片初一下学期期中检查政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "告别依赖 走向自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10407793",
+      "source": "题庄真题 · 2011—2012学年山东临清大辛庄办事处中学七年级下学期期中考试思想品德试卷",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小明见别人学篮球，自己也跟着学篮球。没过多久，他又觉得别人画画不错，自己马上买来画笔、画夹学画画。谁知还没坚持几天他又随着别人去学弹琴去了。结果一年下来，小明什么也没学成，还浪费了不少时间和精力。小明的做法",
+      "passage": "【题干原文】\n小明见别人学篮球，自己也跟着学篮球。没过多久，他又觉得别人画画不错，自己马上买来画笔、画夹学画画。谁知还没坚持几天他又随着别人去学弹琴去了。结果一年下来，小明什么也没学成，还浪费了不少时间和精力。小明的做法\n\n【考点】从众\n【出处】2011—2012学年山东临清大辛庄办事处中学七年级下学期期中考试思想品德试卷 · 2011 · 题庄题号 10407793",
+      "options": [
+        {
+          "key": "A",
+          "text": "有利于培养高雅情趣",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "是兴趣广泛的表现",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "是盲目从众的表现",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "是培养高雅情趣的过程中不可缺少的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "2be3a442d2fda3df3bb451a4c5485d11",
+      "raw": {
+        "id": 10407793,
+        "title_html": "小明见别人学篮球，自己也跟着学篮球。没过多久，他又觉得别人画画不错，自己马上买来画笔、画夹学画画。谁知还没坚持几天他又随着别人去学弹琴去了。结果一年下来，小明什么也没学成，还浪费了不少时间和精力。小明的做法",
+        "options_html": {
+          "A": "有利于培养高雅情趣",
+          "B": "是兴趣广泛的表现",
+          "C": "是盲目从众的表现",
+          "D": "是培养高雅情趣的过程中不可缺少的"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "2be3a442d2fda3df3bb451a4c5485d11",
+        "source": "2011—2012学年山东临清大辛庄办事处中学七年级下学期期中考试思想品德试卷",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "从众",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10412933",
+      "source": "题庄真题 · 2011-2012学年河南驻马店市二中七年级下学期期中测试思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "著名教育家陶行知先生说：“淌自己的汗，吃自己的饭，自己的事情自己干，靠人靠天靠祖上，不算是好汉!”陶先生的这句话要求我们（ ）",
+      "passage": "【题干原文】\n著名教育家陶行知先生说：“淌自己的汗，吃自己的饭，自己的事情自己干，靠人靠天靠祖上，不算是好汉!”陶先生的这句话要求我们（ ）\n\n【考点】告别依赖 走向自立\n【出处】2011-2012学年河南驻马店市二中七年级下学期期中测试思想品德试卷（带解析） · 2012 · 题庄题号 10412933",
+      "options": [
+        {
+          "key": "A",
+          "text": "依赖自尊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "自立自强",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "自尊自信",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自怜自爱",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "44d49b64b3d17f857bf9119b31df6361",
+      "raw": {
+        "id": 10412933,
+        "title_html": "著名教育家陶行知先生说：“淌自己的汗，吃自己的饭，自己的事情自己干，靠人靠天靠祖上，不算是好汉!”陶先生的这句话要求我们（     ）",
+        "options_html": {
+          "A": "依赖自尊",
+          "B": "自立自强",
+          "C": "自尊自信",
+          "D": "自怜自爱"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "44d49b64b3d17f857bf9119b31df6361",
+        "source": "2011-2012学年河南驻马店市二中七年级下学期期中测试思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "告别依赖 走向自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10415320",
+      "source": "题庄真题 · 2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列事例不是依赖的是（ ）",
+      "passage": "【题干原文】\n下列事例不是依赖的是（ ）\n\n【考点】告别依赖 走向自立\n【出处】2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10415320",
+      "options": [
+        {
+          "key": "A",
+          "text": "13岁的纤纤过着衣来伸口，饭来张口",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "娟子每天早上都得父母叫她起床上学，否则她就会迟到",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "蒙蒙遇到事情不能自已拿主意，人云亦云",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "小明在决定自己重大事情时要征求父母的意见",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "0ccce64889a9a707e70d9995f2bbc384",
+      "raw": {
+        "id": 10415320,
+        "title_html": "下列事例不是依赖的是（    ）",
+        "options_html": {
+          "A": "13岁的纤纤过着衣来伸口，饭来张口",
+          "B": "娟子每天早上都得父母叫她起床上学，否则她就会迟到",
+          "C": "蒙蒙遇到事情不能自已拿主意，人云亦云",
+          "D": "小明在决定自己重大事情时要征求父母的意见"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "0ccce64889a9a707e70d9995f2bbc384",
+        "source": "2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "告别依赖 走向自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10415340",
+      "source": "题庄真题 · 2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "支撑信心最重要的杠杆是：（ ）",
+      "passage": "【题干原文】\n支撑信心最重要的杠杆是：（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10415340",
+      "options": [
+        {
+          "key": "A",
+          "text": "长处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "成绩",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "实力",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "自尊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "90d644ad772c51231fc7a2e09236ea0d",
+      "raw": {
+        "id": 10415340,
+        "title_html": "支撑信心最重要的杠杆是：（    ）",
+        "options_html": {
+          "A": "长处",
+          "B": "成绩",
+          "C": "实力",
+          "D": "自尊"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "90d644ad772c51231fc7a2e09236ea0d",
+        "source": "2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10415435",
+      "source": "题庄真题 · 2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "你认为自立自理的关键是( )",
+      "passage": "【题干原文】\n你认为自立自理的关键是( )\n\n【考点】人生需自立\n【出处】2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10415435",
+      "options": [
+        {
+          "key": "A",
+          "text": "需要别人的帮助引导",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "学会独立生活",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "自己的事情自己负责",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "自主",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a45cc40d1945f6424b0aa211641e8587",
+      "raw": {
+        "id": 10415435,
+        "title_html": "你认为自立自理的关键是(       )",
+        "options_html": {
+          "A": "需要别人的帮助引导",
+          "B": "学会独立生活",
+          "C": "自己的事情自己负责",
+          "D": "自主"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "a45cc40d1945f6424b0aa211641e8587",
+        "source": "2011-2012学年山西省大同市实验中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生需自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10416180",
+      "source": "题庄真题 · 2011-2012学年黑龙江八五〇学校中学初一下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "生物学家童第周回忆自己的成功经历说：“有两件事对我影响很大，一件是我在中学时第一次得了100分，让我知道我并不比别人笨……另一件是在比利时我第一次完成了剥除青蛙卵膜的手术，让我懂得了中国人也不比外国人笨。”他的话说明了（ ）\n①自信来自成功的体验\n②自信就是认为自己比任何人都高明\n③自信要发现自己的优势，找到自信的支点\n④自信是走向成功的基石",
+      "passage": "【题干原文】\n生物学家童第周回忆自己的成功经历说：“有两件事对我影响很大，一件是我在中学时第一次得了100分，让我知道我并不比别人笨……另一件是在比利时我第一次完成了剥除青蛙卵膜的手术，让我懂得了中国人也不比外国人笨。”他的话说明了（ ）\n①自信来自成功的体验\n②自信就是认为自己比任何人都高明\n③自信要发现自己的优势，找到自信的支点\n④自信是走向成功的基石\n\n【考点】唱响自信之歌\n【出处】2011-2012学年黑龙江八五〇学校中学初一下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10416180",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 100,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "6d97f2d2f3a81634318ebbaf3241a254",
+      "raw": {
+        "id": 10416180,
+        "title_html": "生物学家童第周回忆自己的成功经历说：“有两件事对我影响很大，一件是我在中学时第一次得了100分，让我知道我并不比别人笨……另一件是在比利时我第一次完成了剥除青蛙卵膜的手术，让我懂得了中国人也不比外国人笨。”他的话说明了（   ）                      <br>①自信来自成功的体验<br>②自信就是认为自己比任何人都高明<br>③自信要发现自己的优势，找到自信的支点<br>④自信是走向成功的基石",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "6d97f2d2f3a81634318ebbaf3241a254",
+        "source": "2011-2012学年黑龙江八五〇学校中学初一下学期期中考试政治试卷（带解析）",
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "唱响自信之歌",

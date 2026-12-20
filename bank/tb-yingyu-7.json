@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T23:51:30.782447+00:00",
+  "generatedAt": "2026-12-20T22:51:03.182815+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 89,
-    "skipped": 25,
-    "thisRun": 0,
-    "added": 0
+    "usable": 90,
+    "skipped": 24,
+    "thisRun": 1,
+    "added": 1
   },
   "items": [
     {
@@ -6836,6 +6836,78 @@
         "is_auto_gradable": true,
         "knowledges": "主谓一致",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ7633936",
+      "source": "题庄真题 · 不详",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "George spent _____ studying.",
+      "passage": "【题干原文】\nGeorge spent _____ studying.\n\n【考点】名词,可数名词及其单复数,集合名词\n【出处】不详 · 2014 · 题庄题号 7633936",
+      "options": [
+        {
+          "key": "A",
+          "text": "the whole day",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "all during the day",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "altogether a day",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "entirely a day",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "8ddd3e7508aaf5e785bdd6034edcda42",
+      "raw": {
+        "id": 7633936,
+        "title_html": "<div>George spent _____ studying. <table cellpadding=\"0\" cellspacing=\"0\"><tr><td>A．the whole day </td><td>B．all during the day </td><td>C．altogether a day </td><td>D．entirely a day</td></tr></table></div>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<div>A</div><div>略</div>",
+        "analysis_html": "",
+        "content_hash": "8ddd3e7508aaf5e785bdd6034edcda42",
+        "source": "不详",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名词,可数名词及其单复数,集合名词",
+        "year": 2014
       }
     }
   ]

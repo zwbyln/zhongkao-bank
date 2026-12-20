@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T23:51:09.697792+00:00",
+  "generatedAt": "2026-12-20T22:50:54.646024+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 92,
-    "skipped": 3,
-    "thisRun": 7,
-    "added": 7
+    "usable": 101,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
   },
   "items": [
     {
@@ -7081,6 +7081,699 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "唱响自信之歌；自尊和尊重别人",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437321",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "学会欣赏自然，能开拓我们的视野，学会欣赏他人则是一种取之不尽的人生财富。“欣赏是一种取之不尽的人生财富”是因为( )",
+      "passage": "【题干原文】\n学会欣赏自然，能开拓我们的视野，学会欣赏他人则是一种取之不尽的人生财富。“欣赏是一种取之不尽的人生财富”是因为( )\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437321",
+      "options": [
+        {
+          "key": "A",
+          "text": "欣赏别人能使我们得到好处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "它能使人们心灵保持积极和愉悦，让生活充满乐趣和希望",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "所有的人都需要被人欣赏",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "人人都有欣赏他人的能力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1371a421b273a7b644d5f036a896c7e0",
+      "raw": {
+        "id": 10437321,
+        "title_html": "学会欣赏自然，能开拓我们的视野，学会欣赏他人则是一种取之不尽的人生财富。“欣赏是一种取之不尽的人生财富”是因为(       )",
+        "options_html": {
+          "A": "欣赏别人能使我们得到好处",
+          "B": "它能使人们心灵保持积极和愉悦，让生活充满乐趣和希望",
+          "C": "所有的人都需要被人欣赏",
+          "D": "人人都有欣赏他人的能力"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "1371a421b273a7b644d5f036a896c7e0",
+        "source": "2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437331",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "有些青少年盲目地“随大流”或模仿他人，看到他人吸烟，他也吸，看到别人崇拜明星，他也去“追星”。这些青少年( )",
+      "passage": "【题干原文】\n有些青少年盲目地“随大流”或模仿他人，看到他人吸烟，他也吸，看到别人崇拜明星，他也去“追星”。这些青少年( )\n\n【考点】从众\n【出处】2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437331",
+      "options": [
+        {
+          "key": "A",
+          "text": "视野越来越开阔",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "受从众心理推动，盲目效仿追随",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "热衷于参加集体活动",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "愿意同他人分享快乐",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e4c68a3cd9df4adb5ab2b1626ae18a37",
+      "raw": {
+        "id": 10437331,
+        "title_html": "有些青少年盲目地“随大流”或模仿他人，看到他人吸烟，他也吸，看到别人崇拜明星，他也去“追星”。这些青少年(       )",
+        "options_html": {
+          "A": "视野越来越开阔",
+          "B": "受从众心理推动，盲目效仿追随",
+          "C": "热衷于参加集体活动",
+          "D": "愿意同他人分享快乐"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "e4c68a3cd9df4adb5ab2b1626ae18a37",
+        "source": "2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "从众",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10437380",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "当今时代，可口可乐、麦当劳、肯德基等外来品牌逐渐被国人所熟悉，甚至成了一些中国人生活中不可缺少的一部分，随之而来的还有西方的生活方式。这对我们的启示是( )",
+      "passage": "【题干原文】\n当今时代，可口可乐、麦当劳、肯德基等外来品牌逐渐被国人所熟悉，甚至成了一些中国人生活中不可缺少的一部分，随之而来的还有西方的生活方式。这对我们的启示是( )\n\n【考点】世界文化的多样性和丰富性、正确对待外来文化、中华文化\n【出处】2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析） · 2012 · 题庄题号 10437380",
+      "options": [
+        {
+          "key": "A",
+          "text": "中国文化已不能延续，随着时代的发展将逐渐被外来文化所替代",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "外来文化较之中国文化的确都很优秀",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "多元的世界文化丰富了我们的生活，但我们应更珍爱自己的精神家园",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "当今时代是一个五彩缤纷的世界，我们真的无比幸福",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1634adc0cca46a565ec76902830b0ce7",
+      "raw": {
+        "id": 10437380,
+        "title_html": "当今时代，可口可乐、麦当劳、肯德基等外来品牌逐渐被国人所熟悉，甚至成了一些中国人生活中不可缺少的一部分，随之而来的还有西方的生活方式。这对我们的启示是(       )",
+        "options_html": {
+          "A": "中国文化已不能延续，随着时代的发展将逐渐被外来文化所替代",
+          "B": "外来文化较之中国文化的确都很优秀",
+          "C": "多元的世界文化丰富了我们的生活，但我们应更珍爱自己的精神家园",
+          "D": "当今时代是一个五彩缤纷的世界，我们真的无比幸福"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "1634adc0cca46a565ec76902830b0ce7",
+        "source": "2011-2012学年广东省湛江市八年级上学期第四次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "世界文化的多样性和丰富性；正确对待外来文化；中华文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10441533",
+      "source": "题庄真题 · 2011-2012学年广东省湛江市八年级第一次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "有些青少年盲目“随大流”，或模仿他人，学明星的穿着，甚至逃学去听明星的演唱会，其原因是( )",
+      "passage": "【题干原文】\n有些青少年盲目“随大流”，或模仿他人，学明星的穿着，甚至逃学去听明星的演唱会，其原因是( )\n\n【考点】从众\n【出处】2011-2012学年广东省湛江市八年级第一次月考思想品德试卷（带解析） · 2012 · 题庄题号 10441533",
+      "options": [
+        {
+          "key": "A",
+          "text": "热衷于参加集体活动",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "受从众心理的影响",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "无心向学",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "愿意和同伴一起分享快、分担痛苦",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2f6601906bada404cd3773bebaac8ecf",
+      "raw": {
+        "id": 10441533,
+        "title_html": "有些青少年盲目“随大流”，或模仿他人，学明星的穿着，甚至逃学去听明星的演唱会，其原因是(      )",
+        "options_html": {
+          "A": "热衷于参加集体活动",
+          "B": "受从众心理的影响",
+          "C": "无心向学",
+          "D": "愿意和同伴一起分享快、分担痛苦"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "2f6601906bada404cd3773bebaac8ecf",
+        "source": "2011-2012学年广东省湛江市八年级第一次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "从众",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10442812",
+      "source": "题庄真题 · 2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“择其善者而从之，其不善者而改之。”这句话说明——\n①不要盲目从众 ②要有明确的是非观念，能够独立思考\n③人云亦云，随波逐流 ④无论正确与否，始终坚持自己的看法",
+      "passage": "【题干原文】\n“择其善者而从之，其不善者而改之。”这句话说明——\n①不要盲目从众 ②要有明确的是非观念，能够独立思考\n③人云亦云，随波逐流 ④无论正确与否，始终坚持自己的看法\n\n【考点】从众、辩是非 分善恶\n【出处】2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10442812",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "7ef52a9453f6509561de083a15936c25",
+      "raw": {
+        "id": 10442812,
+        "title_html": "“择其善者而从之，其不善者而改之。”这句话说明——<br>①不要盲目从众           ②要有明确的是非观念，能够独立思考<br>③人云亦云，随波逐流     ④无论正确与否，始终坚持自己的看法",
+        "options_html": {
+          "A": "①③",
+          "B": "①②",
+          "C": "③④",
+          "D": "①④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "7ef52a9453f6509561de083a15936c25",
+        "source": "2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "从众；辩是非 分善恶",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10442919",
+      "source": "题庄真题 · 2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "关于违法行为下列说法错误的是",
+      "passage": "【题干原文】\n关于违法行为下列说法错误的是\n\n【考点】违法行为的含义及类型\n【出处】2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10442919",
+      "options": [
+        {
+          "key": "A",
+          "text": "不履行法律规定义务的行为",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "所有的犯罪行为都是违法行为",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "做出法律所禁止的行为",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "所有违反道德的行为都是违法行为",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "5e7b5e74ff9a136aaad480374b3f824a",
+      "raw": {
+        "id": 10442919,
+        "title_html": "关于违法行为下列说法错误的是",
+        "options_html": {
+          "A": "不履行法律规定义务的行为",
+          "B": "所有的犯罪行为都是违法行为",
+          "C": "做出法律所禁止的行为",
+          "D": "所有违反道德的行为都是违法行为"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "5e7b5e74ff9a136aaad480374b3f824a",
+        "source": "2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "违法行为的含义及类型",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10442950",
+      "source": "题庄真题 · 2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "当今世界，科技实力和创新能力越来越决定着各国在全球政治、经济舞台上的地位和尊严。为此，我国必须（ ）\n①实施科教兴国战略 ②实施人才强国战略\n③早日实现中华民族的伟大复兴 ④加强科技创新和教育创新",
+      "passage": "【题干原文】\n当今世界，科技实力和创新能力越来越决定着各国在全球政治、经济舞台上的地位和尊严。为此，我国必须（ ）\n①实施科教兴国战略 ②实施人才强国战略\n③早日实现中华民族的伟大复兴 ④加强科技创新和教育创新\n\n【考点】科技是第一生产力、科教兴国是我国的重大战略、加强我国的科技创新能力\n【出处】2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10442950",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "4f6314c6ef308f001a257e64b09a5263",
+      "raw": {
+        "id": 10442950,
+        "title_html": "当今世界，科技实力和创新能力越来越决定着各国在全球政治、经济舞台上的地位和尊严。为此，我国必须（   ）<br>①实施科教兴国战略            ②实施人才强国战略<br>③早日实现中华民族的伟大复兴  ④加强科技创新和教育创新",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "4f6314c6ef308f001a257e64b09a5263",
+        "source": "2011-2012学年江苏泰州海陵八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "科技是第一生产力；科教兴国是我国的重大战略；加强我国的科技创新能力",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10445199",
+      "source": "题庄真题 · 2011-2012学年浙江乐清市盐盆一中八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "高考结束后，刘某迟迟未收到大学录取通知书，后来才得知张某冒名顶替自己上了大学。刘某愤然将张某告上法庭，因为张某侵犯了他的 ( )\n①受教育权 ②姓名权 ③荣誉权 ④肖像权 ⑤隐私权",
+      "passage": "【题干原文】\n高考结束后，刘某迟迟未收到大学录取通知书，后来才得知张某冒名顶替自己上了大学。刘某愤然将张某告上法庭，因为张某侵犯了他的 ( )\n①受教育权 ②姓名权 ③荣誉权 ④肖像权 ⑤隐私权\n\n【考点】受教育权、名誉权、肖像权、姓名权、荣誉权\n【出处】2011-2012学年浙江乐清市盐盆一中八年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10445199",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9ac77228fe88ac719d50167d2831a54a",
+      "raw": {
+        "id": 10445199,
+        "title_html": "高考结束后，刘某迟迟未收到大学录取通知书，后来才得知张某冒名顶替自己上了大学。刘某愤然将张某告上法庭，因为张某侵犯了他的 (    )<br>①受教育权   ②姓名权   ③荣誉权   ④肖像权   ⑤隐私权",
+        "options_html": {
+          "A": "①③",
+          "B": "②④",
+          "C": "①②",
+          "D": "④⑤"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "9ac77228fe88ac719d50167d2831a54a",
+        "source": "2011-2012学年浙江乐清市盐盆一中八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "受教育权；名誉权、肖像权、姓名权、荣誉权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10445498",
+      "source": "题庄真题 · 2011-2012学年江西省新余九中八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "比尔盖茨把“生活是不公平的，你要去适应它”这句话作为给人们的11点忠告之首，其目的是告诫人们（ ）\n①公平是相对的，社会生活中没有绝对的公平\n②要学会面对生活中的不公平\n③理智面对生活中的不公平，才能更好的生活\n④不公平的现象随处可见",
+      "passage": "【题干原文】\n比尔盖茨把“生活是不公平的，你要去适应它”这句话作为给人们的11点忠告之首，其目的是告诫人们（ ）\n①公平是相对的，社会生活中没有绝对的公平\n②要学会面对生活中的不公平\n③理智面对生活中的不公平，才能更好的生活\n④不公平的现象随处可见\n\n【考点】公平是相对的\n【出处】2011-2012学年江西省新余九中八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10445498",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "766bee124e2aad06fca0ebf65eb9da03",
+      "raw": {
+        "id": 10445498,
+        "title_html": "比尔盖茨把“生活是不公平的，你要去适应它”这句话作为给人们的11点忠告之首，其目的是告诫人们（ ）<br>①公平是相对的，社会生活中没有绝对的公平<br>②要学会面对生活中的不公平<br>③理智面对生活中的不公平，才能更好的生活<br>④不公平的现象随处可见",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "766bee124e2aad06fca0ebf65eb9da03",
+        "source": "2011-2012学年江西省新余九中八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "公平是相对的",
         "year": 2012
       }
     }

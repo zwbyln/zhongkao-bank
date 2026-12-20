@@ -2,39 +2,39 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2831548,
+      "id": 2832426,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-______ is the population of the city？\n-About 1.2million．（ ）",
+      "title": "The boy is ______to take care of himself．（ ）",
       "answer": "C",
-      "analysis": "【分析】--这个城市人口是多少？\n--大约120万．"
+      "analysis": "【分析】这个男子足够大能照顾他自己．"
     },
     {
-      "id": 2831780,
+      "id": 2832630,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "---________have you stayed in Beijing？\n---For more than five months．（ ）",
+      "title": "-What should we do first if we want to develop our village？\n-A lot of new roads_____，I think．（ ）",
+      "answer": "C",
+      "analysis": "【分析】--如果我们想发展本村，首先我们应该做什么？\n--我认为必须修许多新路．"
+    },
+    {
+      "id": 2832649,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "-He hardly hurt himself in the accident，did he﹖\n-_______ He is always careless．（ ）",
       "answer": "B",
-      "analysis": "【分析】你在北京已经呆了多长时间了？--5个多月．"
+      "analysis": "【分析】--他在事故中几乎没有受伤，是吗？\n--是的，他没有．他总是粗心．"
     },
     {
-      "id": 2832119,
+      "id": 2832764,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Wei Hua runs ______ than Ji Hui．（ ）",
+      "title": "I’m different from my twin sister．I love dancing，___ she is interested in reading．（ ）",
       "answer": "C",
-      "analysis": "【分析】魏华跑得比季晖慢多了．"
+      "analysis": "【分析】我跟我的双胞胎姐姐不同，我喜欢跳舞，但是她对阅读感兴趣．"
     },
     {
-      "id": 2832121,
+      "id": 2832772,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Do more exercise，________ you'll have a strong body．（ ）",
+      "title": "“I've made some coffee．Would you like_________？““That would be fine．“（ ）",
       "answer": "C",
-      "analysis": "【分析】多做运动，你将会有一个强壮的身体．"
-    },
-    {
-      "id": 2832233,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "Yesterday afternoon David hurried to school his chemistry book，so he had to share Betty’s．（ ）",
-      "answer": "C",
-      "analysis": "【分析】昨天下午David匆忙去上学，没有带化学书，所以他不得不分享贝蒂的．"
+      "analysis": "【分析】我煮了一些咖啡，你想喝点吗？那太好了．"
     }
   ]
 }
