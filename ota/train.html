@@ -24177,7 +24177,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.52';
+  var BANK_VERSION = 'v2.53';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -38676,7 +38676,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 2) 密度测量：天平 + 量筒 ---------- */
   A.reg({
     id: 'phy-measure-density', title: '实验：用天平和量筒测密度', subjects: ['physics'],
-    match: ['密度', '质量的测量', '密度的测量'],
+    match: ['密度', '密度的测量'],
     formula: 'ρ = m/V：先天平测质量 m，再用量筒测体积 V',
     hint: '拖「天平读数 m」「放入前水的体积 V0」「放入物体后的读数 V总」。物体体积 V = V总 − V0（排水法），再用 ρ=m/V 算密度。注意：先测质量、再测体积。',
     params: [
@@ -39219,7 +39219,7 @@ window.SCI_ANIM = (function () {
      同时把「滑动摩擦固定」写清楚：f = fs（最大静摩擦≈滑动摩擦），不随 F 变。 */
   A.reg({
     id: 'phy-balance', title: '二力平衡与摩擦力', subjects: ['physics'],
-    match: ['二力平衡', '摩擦力', '牛顿第一定律与惯性'],
+    match: ['二力平衡', '摩擦力'],
     formula: '静止/匀速：合力为 0，二力平衡（等大反向共线同物）；滑动摩擦 f 只与压力、接触面有关',
     hint: '拖「拉力 F」和「最大静摩擦 fs」。F ≤ fs 时物块不动，静摩擦 = F 一直变大但撑得住；F > fs 时物块被真正拉动、越跑越快——此时滑动摩擦 f 固定在 fs 不再变。拖回小拉力看它停下。',
     params: [
@@ -39357,7 +39357,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 6) 金属活动性顺序 ---------- */
   A.reg({
     id: 'che-metal', title: '金属活动性顺序：谁能置换出谁', subjects: ['chemistry'],
-    match: ['金属活动性顺序', '金属与酸反应', '金属活动性'],
+    match: ['金属活动性顺序', '金属活动性'],
     formula: 'K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au：前置换后，氢前金属能置换酸里的氢',
     hint: '拖「放入的金属」和「液体（盐溶液或稀盐酸）」，看能不能反应。规则：排在前面的金属能把后面的从盐溶液里置换出来；排在 (H) 前面的金属能与稀盐酸反应放出氢气；K、Ca、Na 太活泼，先和水反应，不能置换盐溶液里的金属。',
     params: [
@@ -39934,7 +39934,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 6) 简谐运动（弹簧振子） ---------- */
   A.reg({
     id: 'phy-shm', title: '简谐运动：弹簧振子与 x-t 图像', subjects: ['physics'],
-    match: ['简谐运动', '弹簧振子', '单摆周期', '机械振动', '回复力'],
+    match: ['简谐运动', '弹簧振子', '机械振动', '回复力'],
     formula: 'F = −kx；a = −(k/m)x；周期 T = 2π√(m/k)；x = A cos(ωt)，ω = √(k/m)',
     hint: '拖振幅 A 和时间 t，看振子怎么来回振动、x-t 图怎么画出来。' +
         '<b>回复力总指向平衡位置</b>（F=−kx），所以振子总被拉回中间——这是简谐运动的定义。',
@@ -40202,14 +40202,16 @@ window.SCI_ANIM = (function () {
 
   /* ---------- 9) 安培力与洛伦兹力 ---------- */
   A.reg({
-    id: 'phy-ampere', title: '安培力 F = BIL 与洛伦兹力 f = qvB', subjects: ['physics'],
-    match: ['安培力', '洛伦兹力', '磁场对通电导线的作用', '磁场对电流的作用', '通电导线在磁场中受力', '带电粒子在磁场中运动'],
-    formula: '安培力 F = BIL·sinθ（左手定则）；洛伦兹力 f = qvB·sinθ，f ⊥ v，不做功',
+    id: 'phy-ampere', title: '安培力 F = BIL·sinθ（左手定则）', subjects: ['physics'],
+    /* 洛伦兹力/带电粒子由专门模型 phy-s123、phy-s124 负责，此处不再抢词，避免搜「洛伦兹力」却只看到安培力导线 */
+    match: ['安培力', '磁场对通电导线的作用', '磁场对电流的作用', '通电导线在磁场中受力'],
+    formula: '安培力 F = BIL·sinθ（左手定则）；θ=90° 力最大，θ=0°/180° 力为 0',
     hint: '拖磁感应强度 B、电流 I、导线长度 L 和夹角 θ，看安培力怎么变。' +
       '图中<b>灰色箭头是磁场 B</b>，与导线的夹角就是 θ。' +
-      'F = I·L×B，<b>安培力同时垂直于电流和磁场</b>——图中用 ⊙（垂直纸面向外）表示。' +
+      'F = I·L×B，<b>安培力同时垂直于电流和磁场</b>——图中用 ⊗（垂直纸面向里）表示：' +
+      '磁场竖直向下、电流向右，按左手定则安培力指向纸面内。' +
       'θ=90° 时力最大，θ=0°/180° 时力为 0。' +
-      '注意：<b>洛伦兹力永远垂直于速度，所以永不做功</b>——它只改变方向、不改变速率（匀速圆周运动）。',
+      '想看安培力的微观本质（运动电荷受的洛伦兹力 f=qvB），请搜索「洛伦兹力」查看专门模型。',
     params: [
       { key: 'B', label: '磁感应强度 B (T)', min: 0.1, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' T'; } },
       { key: 'I', label: '电流 I (A)', min: 0, max: 10, step: 0.5, def: 4, display: function (v) { return n(v, 1) + ' A'; } },
@@ -40242,13 +40244,16 @@ window.SCI_ANIM = (function () {
       out.push('<line x1="80" y1="' + cy + '" x2="420" y2="' + cy + '" stroke="#e8592a" stroke-width="6" stroke-linecap="round"/>');
       out.push(arrow(100, cy, 150, cy, '#fff', 3));
       out.push('<text x="140" y="' + (cy - 12) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#e8592a">电流 I = ' + n(v.I, 1) + ' A</text>');
-      /* 安培力 F = I·L×B：电流和磁场都在纸面内 → F 垂直纸面向外（⊙） */
+      /* 安培力 F = I·L×B：电流向右(+x)、磁场竖直向下(−y) → F = x̂×(−y)=−z，垂直纸面向里（⊗）。
+         ⊗ 画法：圆圈内画叉（两条对角短线）；⊙（点）表示向外，方向相反，不能用。 */
       if (c.F > 0.01) {
         var fr = 8 + clamp(c.F * 5, 0, 26);
+        var d = fr * 0.62;
         out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + fr.toFixed(1) + '" fill="#fff" stroke="#4a8f3c" stroke-width="3"/>');
-        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (fr * 0.32).toFixed(1) + '" fill="#4a8f3c"/>');
+        out.push('<line x1="' + (cx - d).toFixed(1) + '" y1="' + (cy - d).toFixed(1) + '" x2="' + (cx + d).toFixed(1) + '" y2="' + (cy + d).toFixed(1) + '" stroke="#4a8f3c" stroke-width="2.2"/>');
+        out.push('<line x1="' + (cx - d).toFixed(1) + '" y1="' + (cy + d).toFixed(1) + '" x2="' + (cx + d).toFixed(1) + '" y2="' + (cy - d).toFixed(1) + '" stroke="#4a8f3c" stroke-width="2.2"/>');
         out.push('<text x="' + (cx + fr + 12) + '" y="' + (cy - 8) + '" font-size="13" font-weight="800" fill="#4a8f3c">F安 = ' + n(c.F, 2) + ' N</text>');
-        out.push('<text x="' + (cx + fr + 12) + '" y="' + (cy + 12) + '" font-size="11.5" fill="#4a8f3c">⊙ 垂直纸面向外（圆越大力越大）</text>');
+        out.push('<text x="' + (cx + fr + 12) + '" y="' + (cy + 12) + '" font-size="11.5" fill="#4a8f3c">⊗ 垂直纸面向里（圆越大力越大）</text>');
       } else {
         out.push('<text x="' + (cx - 20) + '" y="' + (cy + 34) + '" font-size="12.5" font-weight="800" fill="#e8592a">F安 = 0：电流与磁场平行，不受力</text>');
       }
@@ -41580,7 +41585,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 5) 立体几何：体积与表面积 ---------- */
   A.reg({
     id: 'math-solid', title: '立体几何：柱锥台球的体积与表面积', subjects: ['math'],
-    match: ['立体几何', '体积', '表面积', '圆柱', '圆锥', '球', '空间几何体', '柱锥台球体积', '旋转体'],
+    match: ['立体几何', '体积', '表面积', '圆柱', '圆锥', '球', '空间几何体', '柱锥台球体积'],
     formula: '柱：V = Sh；锥：V = Sh/3；台：V = h(S₁+√(S₁S₂)+S₂)/3；球：V = 4πr³/3，S = 4πr²；圆锥侧面积 S = πrl',
     hint: '选几何体、拖底面半径和高，看体积和表面积怎么算。' +
       '<b>等底等高的圆锥体积是圆柱的 1/3</b>——这是最常考的结论；' +
@@ -42405,7 +42410,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 6 椭圆定义 ---------- */
   A.reg({
     id: 'math99-ellipse-def', title: '椭圆定义：PF₁ + PF₂ = 2a', subjects: ['math'],
-    match: ['椭圆定义', '椭圆的标准方程', '椭圆离心率', '椭圆'],
+    match: ['椭圆定义', '椭圆的标准方程', '椭圆'],
     formula: '|PF₁| + |PF₂| = 2a（2a > 2c），b² = a² − c²，e = c/a',
     hint: '拖 θ 让 P 绕椭圆走，看两段距离之和恒为 2a。' +
       '<b>箭头方向</b>：F₁→P、F₂→P，终点都在 P。',
@@ -42495,6 +42500,7 @@ window.SCI_ANIM = (function () {
       var axLine = Math.min(6, 4.4 / (c.b / c.a));
       o.push('<line x1="' + n(X(-axLine), 1) + '" y1="' + n(Y((c.b / c.a) * axLine), 1) + '" x2="' + n(X(axLine), 1) + '" y2="' + n(Y(-(c.b / c.a) * axLine), 1) + '" stroke="#c3cad8" stroke-width="1.6" stroke-dasharray="6 5"/>');
       o.push('<line x1="' + n(X(-axLine), 1) + '" y1="' + n(Y(-(c.b / c.a) * axLine), 1) + '" x2="' + n(X(axLine), 1) + '" y2="' + n(Y((c.b / c.a) * axLine), 1) + '" stroke="#c3cad8" stroke-width="1.6" stroke-dasharray="6 5"/>');
+      o.push(txt(X(axLine) - 84, Y((c.b / c.a) * axLine) - 4, '渐近线 y=±(b/a)x', '#98a2b3', 10.5, 600));
       o.push(dot(X(-c.c), oy, '#7b61ff', 5));
       o.push(dot(X(c.c), oy, '#7b61ff', 5));
       o.push(dot(X(c.px), Y(c.py), '#e8592a', 5));
@@ -42542,6 +42548,7 @@ window.SCI_ANIM = (function () {
       }
       var o = [axes(W, H, ox, oy, step, 6), curve(pts, '#2f6fed', 3)];
       o.push('<line x1="' + X(c.qx) + '" y1="20" x2="' + X(c.qx) + '" y2="' + (H - 20) + '" stroke="#7b61ff" stroke-width="2.4" stroke-dasharray="7 5"/>');
+      o.push(txt(X(c.qx) + 7, 36, '准线 x=−p/2', '#7b61ff', 11, 700));
       o.push(dot(X(c.fx), oy, '#e8592a', 5));
       o.push(dot(X(c.px), Y(c.py), '#1f2a3d', 5));
       o.push(dot(X(c.qx), Y(c.py), '#7b61ff', 5));
@@ -42564,7 +42571,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 9 直线与圆位置关系 ---------- */
   A.reg({
     id: 'math99-line-circle', title: '直线与圆：相交 · 相切 · 相离', subjects: ['math'],
-    match: ['直线与圆位置关系', '直线与圆', '点到直线距离与圆', '圆的切线'],
+    match: ['直线与圆位置关系', '直线与圆', '点到直线距离与圆'],
     formula: '圆心到直线距离 d 与半径 r：d<r 相交（弦长 2√(r²−d²)），d=r 相切，d>r 相离',
     hint: '拖 d 看直线平移，拖 θ 看方向变化。' +
       '<b>箭头 O→H</b> 表示圆心到直线的垂距，终点 H 在直线上。',
@@ -42592,12 +42599,21 @@ window.SCI_ANIM = (function () {
       var p1x = c.hx - 6 * tx, p1y = c.hy - 6 * ty, p2x = c.hx + 6 * tx, p2y = c.hy + 6 * ty;
       var sg = clipSeg(X(p1x), Y(p1y), X(p2x), Y(p2y), 14, W - 14, 14, H - 14);
       if (sg) o.push('<line x1="' + n(sg[0], 1) + '" y1="' + n(sg[1], 1) + '" x2="' + n(sg[2], 1) + '" y2="' + n(sg[3], 1) + '" stroke="#7b61ff" stroke-width="2.8"/>');
+      /* 相交时画出弦：过 H、方向为切向 t=(-ny,nx)，半弦长 √(r²−d²)，端点落在圆上 */
+      if (c.chord > 0 && c.d < c.r - 1e-6) {
+        var half = Math.sqrt(Math.max(0, c.r * c.r - c.d * c.d));
+        var tax = -c.ny, tay = c.nx;
+        var e1x = X(c.hx - half * tax), e1y = Y(c.hy - half * tay);
+        var e2x = X(c.hx + half * tax), e2y = Y(c.hy + half * tay);
+        o.push('<line x1="' + n(e1x, 1) + '" y1="' + n(e1y, 1) + '" x2="' + n(e2x, 1) + '" y2="' + n(e2y, 1) + '" stroke="#4a8f3c" stroke-width="3.2"/>');
+        o.push(txt(clamp((e1x + e2x) / 2 + 8, 10, W - 96), clamp((e1y + e2y) / 2 - 8, 44, H - 22), '弦长 ' + n(c.chord, 2), '#4a8f3c', 11.5, 700));
+      }
       o.push(dot(ox, oy, '#1f2a3d', 4));
       o.push(dot(X(c.hx), Y(c.hy), '#e8592a', 5));
       o.push(arrow(ox, oy, X(c.hx), Y(c.hy), '#e8592a', 2.6, true));
       o.push(txt(ox + 8, oy + 18, 'O', '#1f2a3d', 12, 800));
       o.push(txt(clamp(X(c.hx) + 8, 10, W - 30), clamp(Y(c.hy) - 8, 44, H - 22), 'H', '#e8592a', 13, 800));
-      o.push(txt(16, 28, c.rel + '：d = ' + n(c.d, 2) + '，r = ' + n(c.r, 2), '#1f2a3d', 13, 800));
+      o.push(txt(16, 28, c.rel + '：d = ' + n(c.d, 2) + '，r = ' + n(c.r, 2) + (c.chord > 0 && c.d < c.r - 1e-6 ? '，弦长 2√(r²−d²) = ' + n(c.chord, 2) : ''), '#1f2a3d', 13, 800));
       return svg(W, H, o.join(''));
     },
     readouts: function (v) {
@@ -44824,59 +44840,134 @@ window.SCI_ANIM = (function () {
   });
 
   /* ---------- 48 三视图还原 m99-solid-views ----------
-     验证算例：长方体 4×3×5 ⇒ 主视图 4×5、左视图 3×5、俯视图 4×3。
-     圆柱 d=4,h=5 ⇒ 主/左视图 4×5 矩形，俯视图直径 4 的圆。 */
+     统一入口：长方体 / 圆柱 / 6 种小正方体组合体，三视图同步对照。
+     长方体 4×3×5 ⇒ 主 4×5、左 3×5、俯 4×3；圆柱 d=4,h=5 ⇒ 主/左 4×5、俯圆 Ø4。 */
   A.reg({
-    id: 'm99-solid-views', title: '三视图还原：长方体与圆柱', subjects: ['math'],
+    id: 'm99-solid-views', title: '三视图还原：长方体、圆柱与组合体', subjects: ['math'],
     match: ['三视图', '主视图左视图俯视图', '由三视图还原几何体', '三视图还原'],
-    formula: '长方体：主视图 a×h、左视图 b×h、俯视图 a×b；圆柱：主/左视图 d×h、俯视图圆 Ød',
-    hint: '切换形体并拖尺寸。<b>主视图与俯视图长对正、主视图与左视图高平齐、俯视图与左视图宽相等</b>。',
+    formula: '长方体：主 a×h、左 b×h、俯 a×b；圆柱：主/左 d×h、俯圆 Ød；组合体：每列/每行取最大高度',
+    hint: '左侧是<b>斜二测立体图</b>，右侧是三视图。切换形体：长方体与圆柱拖尺寸；<b>正方体组合体</b>切换 6 种堆叠并逐层观察。主俯长对正、主左高平齐、俯左宽相等。',
     params: [
-      { key: 'shape', label: '形体', min: 0, max: 1, step: 1, def: 0, type: 'toggle', onText: '圆柱', offText: '长方体' },
+      { key: 'shape', label: '形体', min: 0, max: 2, step: 1, def: 0,
+        display: function (v) { return ['长方体', '圆柱', '正方体组合体'][clamp(Math.round(v), 0, 2)]; } },
       { key: 'len', label: '长 / 直径 d', min: 2, max: 6, step: 0.5, def: 4, display: function (v) { return n(v, 1); } },
       { key: 'wid', label: '宽 b', min: 2, max: 6, step: 0.5, def: 3, display: function (v) { return n(v, 1); } },
-      { key: 'hgt', label: '高 h', min: 2, max: 6, step: 0.5, def: 5, display: function (v) { return n(v, 1); } }
+      { key: 'hgt', label: '高 h', min: 2, max: 6, step: 0.5, def: 5, display: function (v) { return n(v, 1); } },
+      { key: 'form', label: '组合体形态', min: 0, max: 5, step: 1, def: 0,
+        display: function (v) { return A.SV ? A.SV.FORMS[clamp(Math.round(v), 0, 5)].name : String(v | 0); } },
+      { key: 'layers', label: '显示层数（组合体）', min: 1, max: 3, step: 1, def: 3,
+        display: function (v) { return '前 ' + (v | 0) + ' 层'; } }
     ],
     calc: function (v) {
-      return { shape: v.shape ? 1 : 0, len: v.len, wid: v.wid, hgt: v.hgt };
+      var shape = clamp(Math.round(v.shape), 0, 2);
+      if (shape === 2 && A.SV) {
+        var SV = A.SV, g = SV.gridOf(v), front = SV.colHeights(g, true), left = SV.colHeights(g, false);
+        var total = 0, top = 0, x, y;
+        for (x = 0; x < 3; x++) for (y = 0; y < 3; y++) { total += g[y][x]; if (g[y][x] > 0) top++; }
+        return { shape: shape, g: g, front: front, left: left, total: total, top: top,
+                 form: clamp(Math.round(v.form), 0, 5) };
+      }
+      return { shape: shape, len: v.len, wid: v.wid, hgt: v.hgt };
     },
     draw: function (v) {
-      var c = this.calc(v), o = [title('三视图：' + (c.shape ? '圆柱' : '长方体'))];
-      var sc = 16;
-      function rect(x, y, w, h) {
-        o.push(seg(x, y, x + w, y, '#2f6fed', 2.2));
-        o.push(seg(x + w, y, x + w, y + h, '#2f6fed', 2.2));
-        o.push(seg(x + w, y + h, x, y + h, '#2f6fed', 2.2));
-        o.push(seg(x, y + h, x, y, '#2f6fed', 2.2));
+      var c = this.calc(v), o;
+      if (c.shape === 2 && A.SV) {
+        var SV = A.SV;
+        o = [title('三视图：' + SV.FORMS[c.form].name)];
+        SV.drawIso(o, c.g, [26, 52, 272, 300]);
+        o.push(txt(149, 316, '立体图（等轴测）', '#5a6478', 11, 700, 'middle'));
+        o.push(txt(339, 70, '主视图（前视）', '#1f2a3d', 12, 700, 'middle'));
+        SV.drawBars(o, c.front, 303, 152, 24);
+        /* 标准左视图：左=后、右=前，故 [前,中,后] 反转为 [后,中,前] */
+        o.push(txt(449, 70, '左视图（后→前）', '#1f2a3d', 12, 700, 'middle'));
+        SV.drawBars(o, c.left.slice().reverse(), 413, 152, 24);
+        o.push(txt(339, 178, '俯视图（上后下前）', '#1f2a3d', 11, 700, 'middle'));
+        SV.drawTop(o, c.g, 303, 252, 24);
+        o.push(txt(440, 232, '格内数字 = 叠放块数', '#8a94a6', 10, 500, 'middle'));
+        return svg(W, H, o.join(''));
       }
-      function circleScreen(x, y, r, dash) {
-        var pts = [], t;
-        for (t = 0; t <= Math.PI * 2 + 1e-6; t += Math.PI / 24)
-          pts.push((x + r * Math.cos(t)).toFixed(1) + ',' + (y + r * Math.sin(t)).toFixed(1));
+      o = [title('三视图：' + (c.shape ? '圆柱' : '长方体'))];
+      /* ===== 左侧：斜二测立体图（与前/右/上观察方向一致，隐藏棱虚线） ===== */
+      var isoBox = [26, 62, 272, 300], i, Pj;
+      if (!c.shape) {
+        /* 长方体：底面 (0,0,0)-(L,W,0)，顶面 z=H；y=W 为后侧 */
+        var L = c.len, Wd = c.wid, Hh = c.hgt;
+        var base = [[0, 0, 0], [L, 0, 0], [L, Wd, 0], [0, Wd, 0]];
+        var topv = [[0, 0, Hh], [L, 0, Hh], [L, Wd, Hh], [0, Wd, Hh]];
+        var projB = makeProj(base.concat(topv), isoBox);
+        var tq = topv.map(function (p) { return projB(p); });
+        o.push('<polygon points="' + tq.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') + '" fill="#dbeaff" stroke="none"/>');
+        for (i = 0; i < 4; i++) edge(o, projB, base[i], topv[i], base[i][1] > Wd / 2);
+        for (i = 0; i < 4; i++) edge(o, projB, topv[i], topv[(i + 1) % 4], false);
+        for (i = 0; i < 4; i++) {
+          var bp = base[i], bq = base[(i + 1) % 4];
+          edge(o, projB, bp, bq, (bp[1] + bq[1]) / 2 > Wd / 2);
+        }
+      } else {
+        /* 圆柱：d=len, r=d/2, h=hgt；水平圆画成扁椭圆，后半底圆虚线 */
+        var rr = c.len / 2, hh = c.hgt, tt, allc = [];
+        for (tt = 0; tt < Math.PI * 2; tt += Math.PI / 12) {
+          allc.push([rr * Math.cos(tt), rr * Math.sin(tt), 0]);
+          allc.push([rr * Math.cos(tt), rr * Math.sin(tt), hh]);
+        }
+        var projC = makeProj(allc, isoBox);
+        function arc3Iso(z, t0, t1, col, dash) {
+          var pts = [], k, kt;
+          for (k = 0; k <= 24; k++) {
+            kt = t0 + (t1 - t0) * k / 24;
+            var p = projC([rr * Math.cos(kt), rr * Math.sin(kt), z]);
+            pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+          }
+          o.push(curve(pts, col, 2, dash));
+        }
+        arc3Iso(0, 0, Math.PI, '#9aa6bb', true);
+        arc3Iso(0, Math.PI, 2 * Math.PI, '#2f6fed', false);
+        var bl = projC([-rr, 0, 0]), br = projC([rr, 0, 0]);
+        var tl = projC([-rr, 0, hh]), tr = projC([rr, 0, hh]);
+        o.push(seg(tl[0], tl[1], bl[0], bl[1], '#2f6fed', 2.2));
+        o.push(seg(tr[0], tr[1], br[0], br[1], '#2f6fed', 2.2));
+        arc3Iso(hh, 0, 2 * Math.PI, '#2f6fed', false);
+      }
+      o.push(txt(149, 316, '立体图（斜二测）', '#5a6478', 11, 700, 'middle'));
+      /* ===== 右侧：三视图（主/左在上，俯在下） ===== */
+      var sc = 13;
+      function rect(x, y, w, hgt2) {
+        o.push(seg(x, y, x + w, y, '#2f6fed', 2.2));
+        o.push(seg(x + w, y, x + w, y + hgt2, '#2f6fed', 2.2));
+        o.push(seg(x + w, y + hgt2, x, y + hgt2, '#2f6fed', 2.2));
+        o.push(seg(x, y + hgt2, x, y, '#2f6fed', 2.2));
+      }
+      function circleScreen(x, y, r2, dash) {
+        var pts = [], t2;
+        for (t2 = 0; t2 <= Math.PI * 2 + 1e-6; t2 += Math.PI / 24)
+          pts.push((x + r2 * Math.cos(t2)).toFixed(1) + ',' + (y + r2 * Math.sin(t2)).toFixed(1));
         o.push(curve(pts, '#2f6fed', 2.2, dash));
       }
       var wMain = c.len * sc, hMain = c.hgt * sc;
       if (!c.shape) {
         var wLeft = c.wid * sc, hTop = c.wid * sc;
-        rect(60, 75, wMain, hMain);
-        rect(300, 75, wLeft, hMain);
-        rect(60, 215, wMain, hTop);
-        o.push(txt(60 + wMain / 2, 70, '主视图 ' + n(c.len, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 12, 700, 'middle'));
-        o.push(txt(300 + wLeft / 2, 70, '左视图 ' + n(c.wid, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 12, 700, 'middle'));
-        o.push(txt(60 + wMain / 2, 210, '俯视图 ' + n(c.len, 1) + '×' + n(c.wid, 1), '#1f2a3d', 12, 700, 'middle'));
+        rect(303, 95, wMain, hMain);
+        rect(413, 95, wLeft, hMain);
+        rect(303, 218, wMain, hTop);
+        o.push(txt(339, 70, '主视图 ' + n(c.len, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 11, 700, 'middle'));
+        o.push(txt(449, 70, '左视图 ' + n(c.wid, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 11, 700, 'middle'));
+        o.push(txt(339, 195, '俯视图 ' + n(c.len, 1) + '×' + n(c.wid, 1), '#1f2a3d', 11, 700, 'middle'));
       } else {
-        rect(60, 75, wMain, hMain);
-        rect(300, 75, wMain, hMain);
-        var r = c.len * sc / 2, cy = 215 + r;
-        circleScreen(60 + r, cy, r);
-        o.push(txt(60 + r, 70, '主视图 ' + n(c.len, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 12, 700, 'middle'));
-        o.push(txt(300 + r, 70, '左视图 ' + n(c.len, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 12, 700, 'middle'));
-        o.push(txt(60 + r, 210, '俯视图 Ø' + n(c.len, 1), '#1f2a3d', 12, 700, 'middle'));
+        rect(303, 95, wMain, hMain);
+        rect(413, 95, wMain, hMain);
+        var r2 = c.len * sc / 2, cy2 = 218 + r2;
+        circleScreen(303 + r2, cy2, r2);
+        o.push(txt(339, 70, '主视图 ' + n(c.len, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 11, 700, 'middle'));
+        o.push(txt(449, 70, '左视图 ' + n(c.len, 1) + '×' + n(c.hgt, 1), '#1f2a3d', 11, 700, 'middle'));
+        o.push(txt(339, 195, '俯视图 Ø' + n(c.len, 1), '#1f2a3d', 11, 700, 'middle'));
       }
       return svg(W, H, o.join(''));
     },
     readouts: function (v) {
       var c = this.calc(v);
+      if (c.shape === 2)
+        return kv('组合体', A.SV.FORMS[c.form].name) + kv('小正方体总数', c.total + ' 块') +
+               kv('主视图各列高', c.front.join('、')) + kv('俯视图占格', c.top + ' 格');
       if (!c.shape)
         return kv('主视图', n(c.len, 1) + ' × ' + n(c.hgt, 1)) +
                kv('左视图', n(c.wid, 1) + ' × ' + n(c.hgt, 1)) +
@@ -44885,7 +44976,7 @@ window.SCI_ANIM = (function () {
              kv('左视图', n(c.len, 1) + ' × ' + n(c.hgt, 1) + ' 矩形') +
              kv('俯视图', '圆，直径 ' + n(c.len, 1));
     },
-    note: '三视图满足“长对正、高平齐、宽相等”：主俯同长、主左同高、俯左同宽；圆柱俯视图是圆，主/左视图都是矩形。'
+    note: '左侧立体图用斜二测投影（虚线为被遮挡的后侧棱），右侧三视图满足"长对正、高平齐、宽相等"：主俯同长、主左同高、俯左同宽。圆柱俯视图是圆，主/左视图都是矩形；正方体组合体的主视图每列取前后最大高度，左视图每行取左右最大高度。凹字形中间一列凹下一层（俯视图 9 格全满、中间格标"·"），不是把中心挖空。'
   });
 
   /* ---------- 49 棱柱体积表面积 m99-solid-prism ----------
@@ -45330,6 +45421,618 @@ window.SCI_ANIM = (function () {
              kv('sinθ = |a·n|/(|a||n|)', n(c.sinT,3)) + kv('线面角 θ', n(c.theta,1) + '°');
     },
     note: '线面角是斜线与其在平面内射影的夹角；用法向量算：sinθ=|a·n|/(|a||n|)。a₃→0 时斜线贴平面、θ→0。'
+  });
+})();
+
+/* 三视图拓展批（编号 57–58）
+   57 m99-solid-views-cubes：小正方体组合体的立体图 + 三视图同步对照
+   58 m99-solid-views-count：由主视图/左视图反推小正方体最少/最多块数（DP 精确求解）
+   风格沿用 SCI_ANIM + 共享工具库 U；所有箭头 U.arrow；极值不出 viewBox；
+   每模型含 params/calc/draw/readouts/note，calc 无 NaN/Infinity。 */
+(function () {
+  var A = window.SCI_ANIM, U = A && A.U;
+  if (!U) return;
+  var n = U.n, clamp = U.clamp, svg = U.svg, txt = U.txt, seg = U.seg,
+      title = U.title, kv = U.kv, arrow = U.arrow;
+  var W = 540, H = 340;
+
+  /* ---------- 通用：多边形、等轴测立方体堆 ---------- */
+  function poly(o, pts, fill, stroke, sw) {
+    o.push('<polygon points="' + pts.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') +
+      '" fill="' + fill + '" stroke="' + (stroke || '#2f6fed') + '" stroke-width="' + (sw || 0.9) + '"/>');
+  }
+  function boxRect(o, x, y, w, h, fill, stroke, sw) {
+    o.push('<rect x="' + n(x, 1) + '" y="' + n(y, 1) + '" width="' + n(w, 1) + '" height="' + n(h, 1) +
+      '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (sw || 1.2) + '"/>');
+  }
+  /* 正等轴测：物体坐标 x=左→右、y=前→后、z=下→上；观察者从「前-右-上」(+x,−y,+z) 看，
+     故可见面为顶面(z+1)、前面(y=0)、右面(x+1)——与「主视图从前看」方向一致。
+     投影：+x→右下，+y(向后)→右上，+z→上；绘制按 (x−y+z) 升序（远→近）保证遮挡正确。 */
+  function drawIso(o, g, box) {
+    var ax = 16, ay = 9, hz = 18, cubes = [], x, y, z;
+    function P(a, b, c) { return [(a + b) * ax, (a - b) * ay - c * hz]; }
+    var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+    for (y = 0; y < 3; y++) for (x = 0; x < 3; x++) for (z = 0; z < g[y][x]; z++) {
+      cubes.push([x, y, z]);
+      [[x, y, z], [x + 1, y, z], [x + 1, y + 1, z], [x, y + 1, z],
+       [x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]].forEach(function (p) {
+        var q = P(p[0], p[1], p[2]);
+        if (q[0] < minx) minx = q[0]; if (q[0] > maxx) maxx = q[0];
+        if (q[1] < miny) miny = q[1]; if (q[1] > maxy) maxy = q[1];
+      });
+    }
+    if (!cubes.length) return;
+    var availW = box[2] - box[0] - 16, availH = box[3] - box[1] - 16;
+    var s = Math.min(availW / Math.max(1, maxx - minx), availH / Math.max(1, maxy - miny), 1.45);
+    var ox = box[0] + 8 + (availW - (maxx - minx) * s) / 2 - minx * s;
+    var oy = box[1] + 8 + (availH - (maxy - miny) * s) / 2 - miny * s;
+    function S(a, b, c) { var q = P(a, b, c); return [ox + q[0] * s, oy + q[1] * s]; }
+    cubes.sort(function (a, b) { return (a[0] - a[1] + a[2]) - (b[0] - b[1] + b[2]); });
+    cubes.forEach(function (c) {
+      var x = c[0], y = c[1], z = c[2];
+      /* 顶面(z+1) + 前面(y=0) + 右面(x+1)：三个朝向「前-右-上」观察者的面 */
+      poly(o, [S(x, y, z + 1), S(x + 1, y, z + 1), S(x + 1, y + 1, z + 1), S(x, y + 1, z + 1)], '#dbeaff', '#2f6fed', 1.1);
+      poly(o, [S(x, y, z), S(x + 1, y, z), S(x + 1, y, z + 1), S(x, y, z + 1)], '#a8c7f4', '#2f6fed', 1.1);
+      poly(o, [S(x + 1, y, z), S(x + 1, y + 1, z), S(x + 1, y + 1, z + 1), S(x + 1, y, z + 1)], '#7ba8e8', '#2f6fed', 1.1);
+    });
+  }
+  /* 主视图/左视图：每列高度条（3 列 × 3 层） */
+  function drawBars(o, hs, bx, by, step) {
+    var i, k;
+    for (i = 0; i <= 3; i++) {
+      o.push(seg(bx + i * step, by, bx + i * step, by - 3 * step, '#e6eaf2', 1));
+      o.push(seg(bx, by - i * step, bx + 3 * step, by - i * step, '#e6eaf2', 1));
+    }
+    for (i = 0; i < 3; i++) for (k = 0; k < hs[i]; k++)
+      boxRect(o, bx + i * step, by - (k + 1) * step, step, step, '#eaf2ff', '#2f6fed', 1.2);
+  }
+  /* 俯视图：3×3 网格，y=0(前) 画在下方；格内数字为该处叠放块数 */
+  function drawTop(o, g, bx, by, step) {
+    var x, y;
+    for (y = 0; y < 3; y++) for (x = 0; x < 3; x++) {
+      var px = bx + x * step, py = by + (2 - y) * step, h = g[y][x];
+      boxRect(o, px, py, step, step, h ? '#eaf2ff' : '#ffffff', h ? '#2f6fed' : '#c9d2e0', 1.2);
+      if (h > 1) o.push(txt(px + step / 2, py + step / 2 + 4, String(h), '#1f2a3d', 11, 700, 'middle'));
+      if (h === 1) o.push(txt(px + step / 2, py + step / 2 + 4, '·', '#2f6fed', 13, 700, 'middle'));
+    }
+  }
+  function colHeights(g, isFront) {
+    var r = [0, 0, 0], x, y;
+    for (x = 0; x < 3; x++) for (y = 0; y < 3; y++) {
+      if (isFront) { if (g[y][x] > r[x]) r[x] = g[y][x]; }
+      else { if (g[y][x] > r[y]) r[y] = g[y][x]; }
+    }
+    return r;
+  }
+
+  /* ---------- 57 小正方体组合体三视图 ---------- */
+  var FORMS = [
+    { name: 'L 形底座', grid: [[1, 1, 1], [1, 0, 0], [1, 0, 0]] },
+    { name: '三级阶梯', grid: [[1, 2, 3], [1, 2, 3], [1, 2, 3]] },
+    { name: '金字塔', grid: [[0, 1, 0], [1, 2, 1], [0, 1, 0]] },
+    { name: '双柱', grid: [[2, 0, 2], [2, 0, 2], [0, 0, 0]] },
+    /* 凹字形：中间一列凹下一层（有积木、仅低一层），主视图 2-1-2 呈"凹"形，
+       俯视图 9 格全满（中间列标"·"）——不能把中心挖成 0，否则变成"回字形"且俯视图少一块。 */
+    { name: '凹字形', grid: [[2, 1, 2], [2, 1, 2], [2, 1, 2]] },
+    { name: '十字塔', grid: [[0, 1, 0], [1, 3, 1], [0, 1, 0]] }
+  ];
+  function gridOf(v) {
+    var f = FORMS[clamp(Math.round(v.form), 0, 5)], L = clamp(Math.round(v.layers), 1, 3), g = [], x, y;
+    for (y = 0; y < 3; y++) { g[y] = []; for (x = 0; x < 3; x++) g[y][x] = Math.min(f.grid[y][x], L); }
+    return g;
+  }
+  A.reg({
+    id: 'm99-solid-views-cubes', title: '小正方体组合体的三视图', subjects: ['math'],
+    match: ['小正方体三视图', '组合体三视图', '由小正方体画三视图', '正方体组合体', '立体图形的三视图'],
+    formula: '主视图：每列取前后方向最大高度；左视图：每行取左右方向最大高度；俯视图：有方块的格子画正方形',
+    hint: '切换 6 种组合体、拖「显示层数」逐层观察。<b>主俯长对正、主左高平齐、俯左宽相等</b>。',
+    params: [
+      { key: 'form', label: '组合体', min: 0, max: 5, step: 1, def: 0,
+        display: function (v) { return FORMS[clamp(Math.round(v), 0, 5)].name; } },
+      { key: 'layers', label: '显示层数', min: 1, max: 3, step: 1, def: 3,
+        display: function (v) { return '前 ' + (v | 0) + ' 层'; } }
+    ],
+    calc: function (v) {
+      var g = gridOf(v), front = colHeights(g, true), left = colHeights(g, false);
+      var total = 0, top = 0, x, y;
+      for (x = 0; x < 3; x++) for (y = 0; y < 3; y++) { total += g[y][x]; if (g[y][x] > 0) top++; }
+      return { g: g, front: front, left: left, total: total, top: top, form: clamp(Math.round(v.form), 0, 5) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), o = [title('组合体三视图：' + FORMS[c.form].name)];
+      drawIso(o, c.g, [26, 52, 272, 300]);
+      o.push(txt(149, 316, '立体图（等轴测）', '#5a6478', 11, 700, 'middle'));
+      /* 主视图：横轴=物体左右(x 左→右)，从前看每列取前后最大高 */
+      o.push(txt(339, 70, '主视图（前视）', '#1f2a3d', 12, 700, 'middle'));
+      drawBars(o, c.front, 303, 152, 24);
+      /* 左视图：横轴=物体前后，标准「左=后、右=前」，故把 [前,中,后] 反转为 [后,中,前] */
+      o.push(txt(449, 70, '左视图（后→前）', '#1f2a3d', 12, 700, 'middle'));
+      drawBars(o, c.left.slice().reverse(), 413, 152, 24);
+      o.push(txt(339, 178, '俯视图（上后下前）', '#1f2a3d', 11, 700, 'middle'));
+      /* 俯视图横轴=x(左→右)，纵轴：上=后、下=前（drawTop 已按此画） */
+      drawTop(o, c.g, 303, 252, 24);
+      o.push(txt(440, 232, '格内数字 = 叠放块数', '#8a94a6', 10, 500, 'middle'));
+      return svg(W, H, o.join(''));
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('小正方体总数', c.total + ' 块') +
+             kv('主视图各列高（左→右）', c.front.join('、')) +
+             kv('左视图各列高（后→前）', c.left.slice().reverse().join('、')) +
+             kv('俯视图占格', c.top + ' 格');
+    },
+    note: '主视图每列高度 = 该列前后方向的最大值；左视图每行高度 = 该行左右方向的最大值；俯视图只记录"哪些位置有方块"。三视图满足长对正、高平齐、宽相等。'
+  });
+
+  /* ---------- 58 由三视图反推最少/最多块数 ---------- */
+  function seqOf(H, t) {
+    if (t === 0) return [H, H, H];
+    if (t === 1) return [H, Math.max(1, H - 1), Math.max(1, H - 2)];
+    if (t === 2) return [H, 1, 1];
+    return [H, H, 1];
+  }
+  /* DP 精确求最少块数：3×3 矩阵 h[x][y]∈[1,min(A[x],B[y])]，行最大=B[y]、列最大=A[x]。
+     状态为各列当前最大值 (0..H)，逐行转移；最后要求列最大恰为 A。 */
+  function solveMin(A, B, H) {
+    var INF = 1e9, key = function (a, b, c) { return a * (H + 1) * (H + 1) + b * (H + 1) + c; };
+    var dp = {}, i, j, k, a, b, c, h0, h1, h2;
+    dp[key(0, 0, 0)] = { cost: 0, path: [] };
+    for (j = 0; j < 3; j++) {
+      var nd = {};
+      for (var ks in dp) {
+        var st = dp[ks], cur = [Math.floor(ks / ((H + 1) * (H + 1))),
+          Math.floor(ks / (H + 1)) % (H + 1), ks % (H + 1)];
+        for (h0 = 1; h0 <= Math.min(A[0], B[j]); h0++)
+          for (h1 = 1; h1 <= Math.min(A[1], B[j]); h1++)
+            for (h2 = 1; h2 <= Math.min(A[2], B[j]); h2++) {
+              if (Math.max(h0, h1, h2) !== B[j]) continue;
+              var nx = [Math.max(cur[0], h0), Math.max(cur[1], h1), Math.max(cur[2], h2)];
+              var nk = key(nx[0], nx[1], nx[2]), cost = st.cost + h0 + h1 + h2;
+              if (!nd[nk] || cost < nd[nk].cost)
+                nd[nk] = { cost: cost, path: st.path.concat([[h0, h1, h2]]) };
+            }
+      }
+      dp = nd;
+    }
+    var best = null;
+    for (var ks2 in dp) {
+      var s2 = dp[ks2], t2 = [Math.floor(ks2 / ((H + 1) * (H + 1))),
+        Math.floor(ks2 / (H + 1)) % (H + 1), ks2 % (H + 1)];
+      if (t2[0] === A[0] && t2[1] === A[1] && t2[2] === A[2] && (!best || s2.cost < best.cost)) best = s2;
+    }
+    return best ? { total: best.cost, g: best.path } : null;
+  }
+  A.reg({
+    id: 'm99-solid-views-count', title: '由三视图求小正方体最少与最多块数', subjects: ['math'],
+    match: ['三视图求块数', '由三视图确定小正方体个数', '最少最多小正方体', '小正方体个数', '三视图还原小正方体'],
+    formula: '最多：每格 h(x,y)=min(主视列高A_x, 左视行高B_y)；最少：在行最大=B_y、列最大=A_x 约束下求 Σh 最小',
+    hint: '拖「最高层数」和两种视图形态。俯视图每个位置<b>至少 1 块</b>；左图是最少摆法，右图是最多摆法。',
+    params: [
+      { key: 'H', label: '最高层数', min: 2, max: 4, step: 1, def: 3, display: function (v) { return (v | 0) + ' 层'; } },
+      { key: 'pa', label: '主视图形态', min: 0, max: 3, step: 1, def: 1,
+        display: function (v) { return ['平顶', '阶梯', '尖峰', '双峰'][v | 0]; } },
+      { key: 'pb', label: '左视图形态', min: 0, max: 3, step: 1, def: 2,
+        display: function (v) { return ['平顶', '阶梯', '尖峰', '双峰'][v | 0]; } }
+    ],
+    calc: function (v) {
+      var H = clamp(Math.round(v.H), 2, 4), A3 = seqOf(H, clamp(Math.round(v.pa), 0, 3)),
+          B3 = seqOf(H, clamp(Math.round(v.pb), 0, 3)), x, y;
+      var gMax = [], gMin = null, maxTotal = 0;
+      for (y = 0; y < 3; y++) { gMax[y] = []; for (x = 0; x < 3; x++) { gMax[y][x] = Math.min(A3[x], B3[y]); maxTotal += gMax[y][x]; } }
+      var sol = solveMin(A3, B3, H);
+      gMin = sol ? sol.g : gMax;
+      return { H: H, A: A3, B: B3, gMin: gMin, gMax: gMax,
+               minTotal: sol ? sol.total : maxTotal, maxTotal: maxTotal };
+    },
+    draw: function (v) {
+      var c = this.calc(v), o = [title('三视图求块数：主视图 ' + c.A.join('/') + '，左视图 ' + c.B.join('/'))];
+      o.push(txt(92, 68, '主视图', '#1f2a3d', 12, 700, 'middle'));
+      drawBars(o, c.A, 56, 158, 26);
+      o.push(txt(203, 68, '左视图', '#1f2a3d', 12, 700, 'middle'));
+      drawBars(o, c.B, 167, 158, 26);
+      o.push(txt(105, 206, '最少摆法（俯视格内为块数）', '#1f2a3d', 11, 700, 'middle'));
+      drawTop(o, c.gMin, 63, 210, 24);
+      o.push(txt(340, 206, '最多摆法（俯视格内为块数）', '#1f2a3d', 11, 700, 'middle'));
+      drawTop(o, c.gMax, 298, 210, 24);
+      /* 最少/最多之间用箭头连接，tip 指向最多一侧 */
+      o.push(arrow(240, 250, 290, 250, '#e8592a', 2.2));
+      o.push(txt(265, 240, '可增', '#e8592a', 10, 700, 'middle'));
+      return svg(W, H, o.join(''));
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('主视图各列高 A', c.A.join('、')) + kv('左视图各列高 B', c.B.join('、')) +
+             kv('最少块数', '<b>' + c.minTotal + '</b> 块') + kv('最多块数', '<b>' + c.maxTotal + '</b> 块');
+    },
+    note: '每个俯视格至少放 1 块。最多时每格取 min(A列,B行)；最少时在"列最大值恰为 A、行最大值恰为 B"的约束下求总和最小，图中给出一种可行摆法。'
+  });
+  /* 暴露给原三视图模型（m99-solid-views）复用，使其成为多形体统一入口 */
+  A.SV = { FORMS: FORMS, gridOf: gridOf, drawIso: drawIso,
+           drawBars: drawBars, drawTop: drawTop, colHeights: colHeights };
+})();
+
+/* 立体几何多视角批（编号 59）m99-solid-net：立体图形的展开图与折叠
+   精确折叠算法：用整数向量 (u,v,w) 表示每个面的局部坐标，BFS 折叠求法向；
+   法向相反的两面即相对面。正方体给出 3 种典型展开图（一四一/二三一/二二二）。 */
+(function () {
+  var A = window.SCI_ANIM, U = A && A.U;
+  if (!U) return;
+  var n = U.n, clamp = U.clamp, svg = U.svg, txt = U.txt, seg = U.seg,
+      title = U.title, kv = U.kv, arrow = U.arrow;
+  var W = 540, H = 340;
+  var PI = Math.PI;
+
+  function poly(o, pts, fill, stroke, sw) {
+    o.push('<polygon points="' + pts.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') +
+      '" fill="' + fill + '" stroke="' + (stroke || '#2f6fed') + '" stroke-width="' + (sw || 1) + '"/>');
+  }
+  function boxRect(o, x, y, w, h, fill, stroke, sw) {
+    o.push('<rect x="' + n(x, 1) + '" y="' + n(y, 1) + '" width="' + n(w, 1) + '" height="' + n(h, 1) +
+      '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (sw || 1.2) + '"/>');
+  }
+  function circle(o, x, y, r, fill, stroke, sw) {
+    o.push('<circle cx="' + n(x, 1) + '" cy="' + n(y, 1) + '" r="' + n(r, 1) +
+      '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (sw || 1.6) + '"/>');
+  }
+  function neg(a) { return [-a[0], -a[1], -a[2]]; }
+  function vkey(a) { return a[0] + ',' + a[1] + ',' + a[2]; }
+  /* BFS 折叠：起始面 u=(1,0,0),v=(0,1,0),w=(0,0,1)
+     右邻 u'=-w,v'=v,w'=u；左邻 u'=w,v'=v,w'=-u；
+     下邻 u'=u,v'=w,w'=-v；上邻 u'=u,v'=-w,w'=v */
+  function fold(cells) {
+    var map = {}, start = cells[0], queue = [start], dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    map[start[0] + ',' + start[1]] = { u: [1, 0, 0], v: [0, 1, 0], w: [0, 0, 1] };
+    while (queue.length) {
+      var cur = queue.shift(), f = map[cur[0] + ',' + cur[1]];
+      dirs.forEach(function (d) {
+        var nx = cur[0] + d[0], ny = cur[1] + d[1], k = nx + ',' + ny;
+        var exists = cells.some(function (c) { return c[0] === nx && c[1] === ny; });
+        if (map[k] || !exists) return;
+        var r;
+        if (d[0] === 1) r = { u: neg(f.w), v: f.v, w: f.u };
+        else if (d[0] === -1) r = { u: f.w, v: f.v, w: neg(f.u) };
+        else if (d[1] === 1) r = { u: f.u, v: f.w, w: neg(f.v) };
+        else r = { u: f.u, v: neg(f.w), w: f.v };
+        map[k] = r; queue.push([nx, ny]);
+      });
+    }
+    /* 相对面：法向相反。用颜色编号标记 3 组相对面 */
+    var col = {}, used = {}, i, j, c1, c2, groupCounter = 0;
+    for (i = 0; i < cells.length; i++) {
+      c1 = cells[i]; if (used[c1[0] + ',' + c1[1]]) continue;
+      var w1 = map[c1[0] + ',' + c1[1]].w, gid = groupCounter++;
+      for (j = i; j < cells.length; j++) {
+        c2 = cells[j]; if (used[c2[0] + ',' + c2[1]]) continue;
+        if (vkey(map[c2[0] + ',' + c2[1]].w) === vkey(w1) || vkey(map[c2[0] + ',' + c2[1]].w) === vkey(neg(w1))) {
+          used[c2[0] + ',' + c2[1]] = true; col[c2[0] + ',' + c2[1]] = gid;
+        }
+      }
+    }
+    var bad = false, seen = {};
+    cells.forEach(function (c) { var k = vkey(map[c[0] + ',' + c[1]].w); if (seen[k]) bad = true; seen[k] = true; });
+    return { map: map, col: col, valid: !bad };
+  }
+  var CUBE_NETS = [
+    { name: '一四一型', cells: [[0, 0], [1, 0], [2, 0], [3, 0], [1, -1], [1, 1]] },
+    { name: '二三一型', cells: [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [2, 2]] },
+    { name: '二二二型', cells: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3]] }
+  ];
+  var COLS = ['#dbeaff', '#ffe0c2', '#d9f2dd'];
+
+  A.reg({
+    id: 'm99-solid-net', title: '立体图形的展开图与折叠', subjects: ['math'],
+    match: ['展开图', '正方体展开图', '圆柱展开图', '棱柱展开图', '折叠展开图', '几何体展开图'],
+    formula: '正方体 S=6a²；圆柱 S=2πr²+2πrh（侧面矩形长=底面周长 2πr）；三棱柱 S=底面周长×h+2S底',
+    hint: '切换形体与展开方式。<b>同色两面折起后互为相对面</b>；圆柱侧面展开矩形的长等于底面周长。',
+    params: [
+      { key: 'shape', label: '形体', min: 0, max: 2, step: 1, def: 0,
+        display: function (v) { return ['正方体', '圆柱', '三棱柱'][v | 0]; } },
+      { key: 'type', label: '展开方式', min: 0, max: 2, step: 1, def: 0,
+        display: function (v) { return ['一四一', '二三一', '二二二'][v | 0]; } },
+      { key: 'size', label: '边长 / 半径', min: 1, max: 3, step: 0.5, def: 2, display: function (v) { return n(v, 1); } }
+    ],
+    calc: function (v) {
+      var shape = clamp(Math.round(v.shape), 0, 2), type = clamp(Math.round(v.type), 0, 2), a = v.size;
+      var h = 2.4 * a, area;
+      if (shape === 0) area = 6 * a * a;
+      else if (shape === 1) area = 2 * PI * a * a + 2 * PI * a * h;
+      else area = 3 * a * h + 2 * (Math.sqrt(3) / 4 * a * a);
+      var net = shape === 0 ? fold(CUBE_NETS[type].cells) : null;
+      return { shape: shape, type: type, a: a, h: h, area: area, net: net,
+               netName: shape === 0 ? CUBE_NETS[type].name : (shape === 1 ? '侧面矩形+两底圆' : '三矩形+两三角形') };
+    },
+    draw: function (v) {
+      var c = this.calc(v), o = [title('展开图：' + ['正方体', '圆柱', '三棱柱'][c.shape] + '（' + c.netName + '）')];
+      o.push(txt(140, 60, '立体图', '#1f2a3d', 12, 700, 'middle'));
+      o.push(txt(392, 60, '展开图', '#1f2a3d', 12, 700, 'middle'));
+      var a = c.a, cx = 140, cy = 190;
+      if (c.shape === 0) {
+        var q = function (x, y, z) { return [cx + (x - y) * 8 * a, cy + (x + y) * 4.5 * a - z * 9 * a]; };
+        poly(o, [q(0, 0, 1), q(1, 0, 1), q(1, 1, 1), q(0, 1, 1)], '#dbeaff', '#2f6fed', 1.6);
+        poly(o, [q(0, 1, 0), q(1, 1, 0), q(1, 1, 1), q(0, 1, 1)], '#b6d2f7', '#2f6fed', 1.6);
+        poly(o, [q(1, 0, 0), q(1, 1, 0), q(1, 1, 1), q(1, 0, 1)], '#8fb8ee', '#2f6fed', 1.6);
+        var cells = CUBE_NETS[c.type].cells, cmap = c.net.map, col = c.net.col, u = 10 * a;
+        var xs = cells.map(function (t) { return t[0]; }), ys = cells.map(function (t) { return t[1]; });
+        var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
+        var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+        var bx = 392 - (maxx - minx + 1) * u / 2 - minx * u;
+        var by = 185 - (maxy - miny + 1) * u / 2 - miny * u;
+        cells.forEach(function (cell) {
+          var x = bx + cell[0] * u, y = by + cell[1] * u, g = col[cell[0] + ',' + cell[1]] || 0;
+          boxRect(o, x, y, u, u, COLS[g % 3], '#2f6fed', 1.3);
+          var w = cmap[cell[0] + ',' + cell[1]].w;
+          o.push(txt(x + u / 2, y + u / 2 + 4,
+            ['±x', '±y', '±z'][Math.abs(w[0]) > 0.5 ? 0 : (Math.abs(w[1]) > 0.5 ? 1 : 2)],
+            '#1f2a3d', 10, 700, 'middle'));
+        });
+        o.push(txt(392, 275, '同色为相对面（折起后不相邻）', '#8a94a6', 10, 500, 'middle'));
+      } else if (c.shape === 1) {
+        var cw = 12 * a, ch = 30 * a, rx = 140, ry = 190;
+        o.push(seg(rx - cw, ry - ch / 2, rx - cw, ry + ch / 2, '#2f6fed', 1.8));
+        o.push(seg(rx + cw, ry - ch / 2, rx + cw, ry + ch / 2, '#2f6fed', 1.8));
+        o.push('<ellipse cx="' + rx + '" cy="' + n(ry + ch / 2, 1) + '" rx="' + n(cw, 1) + '" ry="' + n(cw * 0.28, 1) + '" fill="#dbeaff" stroke="#2f6fed" stroke-width="1.6"/>');
+        o.push('<ellipse cx="' + rx + '" cy="' + n(ry - ch / 2, 1) + '" rx="' + n(cw, 1) + '" ry="' + n(cw * 0.28, 1) + '" fill="#eaf2ff" stroke="#2f6fed" stroke-width="1.6"/>');
+        var rw = Math.min(160, 2 * PI * a * 5), rh = 18 * a, bx2 = 392 - rw / 2, by2 = 185 - rh / 2;
+        boxRect(o, bx2, by2, rw, rh, '#dbeaff', '#2f6fed', 1.4);
+        o.push(txt(bx2 + rw / 2, by2 + rh / 2 - 4, '侧面', '#1f2a3d', 10, 700, 'middle'));
+        o.push(txt(bx2 + rw / 2, by2 + rh / 2 + 10, '2πr × h', '#5a6478', 9, 600, 'middle'));
+        var rr = 6 * a;
+        circle(o, bx2 + rr + 4, by2 - rr - 6, rr, '#ffe0c2', '#e8592a', 1.3);
+        circle(o, bx2 + rw - rr - 4, by2 + rh + rr + 6, rr, '#ffe0c2', '#e8592a', 1.3);
+        o.push(txt(392, 275, '两圆为上下底面', '#8a94a6', 10, 500, 'middle'));
+      } else {
+        var sw = 14 * a, sh = 28 * a, px = 140, py = 190;
+        var A1 = [px, py - sh + 16], B1 = [px - sw, py - sh - 10], Cc = [px + sw, py - sh - 10];
+        var A2 = [px, py + 16], B2 = [px - sw, py - 10], C2 = [px + sw, py - 10];
+        poly(o, [A1, B1, Cc], '#dbeaff', '#2f6fed', 1.5);
+        poly(o, [B1, B2, C2, Cc], '#b6d2f7', '#2f6fed', 1.5);
+        poly(o, [A1, Cc, C2, A2], '#8fb8ee', '#2f6fed', 1.5);
+        poly(o, [A1, B1, B2, A2], '#cfe0fa', '#2f6fed', 1.5);
+        var mw = 10 * a, mh = 22 * a, bx3 = 392 - 1.5 * mw, by3 = 185 - mh / 2;
+        for (var i = 0; i < 3; i++) boxRect(o, bx3 + i * mw, by3, mw, mh, COLS[i % 3], '#2f6fed', 1.3);
+        var triH = mw * 0.866;
+        poly(o, [[bx3 + mw, by3 - triH - 6], [bx3 + 2 * mw, by3 - triH - 6], [bx3 + 1.5 * mw, by3 - 6]], '#ffe0c2', '#e8592a', 1.3);
+        poly(o, [[bx3 + mw, by3 + mh + triH + 6], [bx3 + 2 * mw, by3 + mh + triH + 6], [bx3 + 1.5 * mw, by3 + mh + 6]], '#ffe0c2', '#e8592a', 1.3);
+        o.push(txt(392, 275, '三矩形为侧面，两三角形为底面', '#8a94a6', 10, 500, 'middle'));
+      }
+      return svg(W, H, o.join(''));
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('形体', ['正方体', '圆柱', '三棱柱'][c.shape]) +
+             kv('展开方式', c.netName) +
+             kv('表面积公式', c.shape === 0 ? 'S = 6a²' : (c.shape === 1 ? 'S = 2πr²+2πrh' : 'S = 3ah+2S底')) +
+             kv('表面积', n(c.area, 2));
+    },
+    note: '把立体沿棱剪开摊平即得展开图。正方体展开图有 11 种，同色两面折起后相对；圆柱侧面展开是矩形，长等于底面周长 2πr，宽等于高；表面展开图面积等于立体表面积。'
+  });
+})();
+
+/* 立体几何多视角批（编号 60–61）
+   60 m99-solid-section：平面截正方体/圆柱，截面形状与面积精确计算
+   61 m99-solid-rotation：平面图形绕轴旋转成圆柱/圆锥/球/圆台，旋转角可拖
+   箭头一律 U.arrow；极值不出 viewBox；calc 无 NaN/Infinity。 */
+(function () {
+  var A = window.SCI_ANIM, U = A && A.U;
+  if (!U) return;
+  var n = U.n, clamp = U.clamp, svg = U.svg, txt = U.txt, seg = U.seg,
+      title = U.title, kv = U.kv, arrow = U.arrow;
+  var W = 540, H = 340, PI = Math.PI;
+
+  function poly(o, pts, fill, stroke, sw) {
+    o.push('<polygon points="' + pts.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') +
+      '" fill="' + fill + '" stroke="' + (stroke || '#2f6fed') + '" stroke-width="' + (sw || 1) + '"/>');
+  }
+  function line3(o, p, q, ox, oy, col, w, dash) {
+    var a = P3(p, ox, oy), b = P3(q, ox, oy);
+    o.push(seg(a[0], a[1], b[0], b[1], col || '#2f6fed', w || 1.6, !!dash));
+  }
+  /* 等轴测：+x 右下、+y 向后左下、+z 向上 */
+  function P3(p, ox, oy) { return [ox + (p[0] - p[1]) * 16, oy + (p[0] + p[1]) * 8 - p[2] * 14]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function norm(a) { var L = Math.sqrt(dot3(a, a)) || 1; return [a[0] / L, a[1] / L, a[2] / L]; }
+
+  /* ---------- 60 截面 ---------- */
+  /* 平面 n·p=0 与正方体 [-s,s]³ 的 12 条棱求交，返回截面多边形顶点 */
+  function cubeCut(nv, s) {
+    var pts = [], f1, f2, s1, s2, va = 0, P0, P1, d0, dd, t, q, i;
+    for (f1 = 0; f1 < 3; f1++) for (f2 = f1 + 1; f2 < 3; f2++) {
+      va = 3 - f1 - f2;
+      for (s1 = -1; s1 <= 1; s1 += 2) for (s2 = -1; s2 <= 1; s2 += 2) {
+        P0 = [0, 0, 0]; P1 = [0, 0, 0];
+        P0[f1] = P1[f1] = s1 * s; P0[f2] = P1[f2] = s2 * s;
+        P0[va] = -s; P1[va] = s;
+        d0 = dot3(nv, P0); dd = dot3(nv, [P1[0] - P0[0], P1[1] - P0[1], P1[2] - P0[2]]);
+        if (Math.abs(dd) < 1e-9) continue;
+        t = -d0 / dd;
+        if (t >= -1e-9 && t <= 1 + 1e-9) {
+          q = [P0[0] + t * (P1[0] - P0[0]), P0[1] + t * (P1[1] - P0[1]), P0[2] + t * (P1[2] - P0[2])];
+          var dup = false;
+          for (i = 0; i < pts.length; i++)
+            if (Math.abs(pts[i][0] - q[0]) + Math.abs(pts[i][1] - q[1]) + Math.abs(pts[i][2] - q[2]) < 1e-6) dup = true;
+          if (!dup) pts.push(q);
+        }
+      }
+    }
+    return pts;
+  }
+  function sectionCoords(pts, tilt, turn) {
+    var T = tilt * PI / 180, R = turn * PI / 180;
+    var nv = [Math.sin(T) * Math.cos(R), Math.sin(T) * Math.sin(R), Math.cos(T)];
+    var e1 = [-Math.sin(R), Math.cos(R), 0], e2 = [-Math.cos(T) * Math.cos(R), -Math.cos(T) * Math.sin(R), Math.sin(T)];
+    var out = pts.map(function (p) { return [dot3(p, e1), dot3(p, e2), p]; });
+    out.sort(function (a, b) { return Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]); });
+    var area = 0, i, j;
+    for (i = 0; i < out.length; i++) { j = (i + 1) % out.length; area += out[i][0] * out[j][1] - out[j][0] * out[i][1]; }
+    return { list: out, area: Math.abs(area) / 2, n: nv };
+  }
+  function cylSection(r, tilt) {
+    var T = tilt * PI / 180, a = r / Math.cos(T), b = r, pts = [], i, t;
+    for (i = 0; i <= 72; i++) {
+      t = 2 * PI * i / 72;
+      /* 长轴 (cosT,0,-sinT)，短轴 (0,1,0) */
+      pts.push({ p: [a * Math.cos(t) * Math.cos(T), b * Math.sin(t), -a * Math.cos(t) * Math.sin(T)],
+                 uv: [b * Math.sin(t), -a * Math.cos(t)] });
+    }
+    return { pts: pts, a: a, b: b, area: PI * a * b };
+  }
+  A.reg({
+    id: 'm99-solid-section', title: '截一个几何体：截面形状与面积', subjects: ['math'],
+    match: ['截面', '截一个几何体', '正方体截面', '圆柱截面', '平面截几何体', '截面面积'],
+    formula: '正方体：平面与棱的交点组成截面多边形；圆柱过中心倾斜角 θ：椭圆长半轴 a=r/cosθ、短半轴 b=r，S=πr²/cosθ',
+    hint: '拖「截面倾角」「方位角」「尺寸」。倾角 0° 时圆柱截面是圆、正方体截面是正方形；倾斜后变椭圆/多边形。',
+    params: [
+      { key: 'shape', label: '几何体', min: 0, max: 1, step: 1, def: 0, display: function (v) { return ['正方体', '圆柱'][v | 0]; } },
+      { key: 'tilt', label: '截面倾角', min: 0, max: 50, step: 5, def: 20, display: function (v) { return (v | 0) + '°'; } },
+      { key: 'turn', label: '方位角（正方体）', min: 0, max: 90, step: 15, def: 0, display: function (v) { return (v | 0) + '°'; } },
+      { key: 'size', label: '尺寸', min: 1, max: 3, step: 0.5, def: 2, display: function (v) { return n(v, 1); } }
+    ],
+    calc: function (v) {
+      var shape = clamp(Math.round(v.shape), 0, 1), tilt = clamp(Math.round(v.tilt), 0, 50),
+          turn = clamp(Math.round(v.turn), 0, 90), s = v.size;
+      if (shape === 0) {
+        var T = tilt * PI / 180, R = turn * PI / 180;
+        var nv = [Math.sin(T) * Math.cos(R), Math.sin(T) * Math.sin(R), Math.cos(T)];
+        var sec = sectionCoords(cubeCut(nv, s), tilt, turn);
+        return { shape: shape, tilt: tilt, turn: turn, size: s, sec: sec,
+                 sides: sec.list.length, area: sec.area,
+                 name: ['', '线段', '线段', '三角形', '四边形', '五边形', '六边形'][Math.min(6, sec.list.length)] };
+      }
+      var cs = cylSection(s, tilt);
+      return { shape: shape, tilt: tilt, turn: turn, size: s, sec: cs, sides: 0, area: cs.area,
+               name: tilt === 0 ? '圆' : '椭圆' };
+    },
+    draw: function (v) {
+      var c = this.calc(v), o = [title('截面：' + ['正方体', '圆柱'][c.shape] + '，倾角 ' + c.tilt + '° ⇒ ' + c.name)];
+      var ox = 140, oy = 190, s = c.size;
+      if (c.shape === 0) {
+        var V = [[-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],[-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s]];
+        var E = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+        E.forEach(function (e, i) { line3(o, V[e[0]], V[e[1]], ox, oy, i >= 8 ? '#9aa6bb' : '#2f6fed', i >= 8 ? 1.2 : 1.7, i >= 8); });
+        var uv = c.sec.list, pts3 = uv.map(function (q) { return q[2]; });
+        var sp = pts3.map(function (p) { return P3(p, ox, oy); });
+        poly(o, sp, 'rgba(232,89,42,0.18)', '#e8592a', 2.2);
+      } else {
+        var r = s, h = 2.4 * s, k, t;
+        var top = [], bot = [];
+        for (k = 0; k <= 48; k++) {
+          t = 2 * PI * k / 48;
+          top.push(P3([r * Math.cos(t), r * Math.sin(t), h / 2], ox, oy));
+          bot.push(P3([r * Math.cos(t), r * Math.sin(t), -h / 2], ox, oy));
+        }
+        o.push('<polyline points="' + top.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="1.7"/>');
+        o.push('<polyline points="' + bot.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="1.7"/>');
+        line3(o, [-r, 0, -h / 2], [-r, 0, h / 2], ox, oy, '#2f6fed', 1.7);
+        line3(o, [r, 0, -h / 2], [r, 0, h / 2], ox, oy, '#2f6fed', 1.7);
+        var sp2 = c.sec.pts.map(function (q) { return P3(q.p, ox, oy); });
+        poly(o, sp2, 'rgba(232,89,42,0.20)', '#e8592a', 2.2);
+      }
+      /* 右侧：截面真实形状 */
+      o.push(txt(400, 60, '截面真实形状', '#1f2a3d', 12, 700, 'middle'));
+      var uv2 = c.shape === 0 ? c.sec.list.map(function (q) { return [q[0], q[1]]; })
+                              : c.sec.pts.map(function (q) { return q.uv; });
+      var maxR = 1e-6;
+      uv2.forEach(function (q) { maxR = Math.max(maxR, Math.abs(q[0]), Math.abs(q[1])); });
+      var sc = Math.min(72 / maxR, 72 / maxR), cx2 = 400, cy2 = 190;
+      var screen = uv2.map(function (q) { return [cx2 + q[0] * sc, cy2 - q[1] * sc]; });
+      poly(o, screen, '#ffe6d6', '#e8592a', 2.2);
+      o.push(txt(400, 286, c.shape === 0 ? (c.sides + ' 边形，面积按比例示意') : (c.name + '，a=' + n(c.sec.a, 2) + '，b=' + n(c.sec.b, 2)),
+        '#5a6478', 10, 600, 'middle'));
+      return svg(W, H, o.join(''));
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('几何体', ['正方体', '圆柱'][c.shape]) + kv('截面', c.name) +
+             kv('倾角', c.tilt + '°') + kv('截面积', n(c.area, 2) + ' 平方单位');
+    },
+    note: '截面是平面与几何体相交得到的图形。正方体截面边数取决于平面切到几条棱（3～6 边）；圆柱过中心倾斜切割得椭圆，长半轴 a=r/cosθ，倾角越大椭圆越扁，θ=0 时为圆。'
+  });
+
+  /* ---------- 61 旋转体 ---------- */
+  function generatrix(shape, r, h) {
+    var pts = [], i, z, x;
+    /* 统一以 z=0 为中心，母线 z 范围 [-h/2, h/2]，与轴、轮廓一致 */
+    if (shape === 0) { pts = [[r, -h / 2], [r, h / 2]]; }
+    else if (shape === 1) { pts = [[r, -h / 2], [0, h / 2]]; }
+    else if (shape === 2) {
+      for (i = 0; i <= 48; i++) { z = -r + 2 * r * i / 48; x = Math.sqrt(Math.max(0, r * r - z * z)); pts.push([x, z]); }
+    } else { pts = [[r, -h / 2], [r / 2, h / 2]]; }
+    return pts;
+  }
+  function rotatePt(p, ang) {
+    var a = ang * PI / 180;
+    return [p[0] * Math.cos(a), p[0] * Math.sin(a), p[1]];
+  }
+  A.reg({
+    id: 'm99-solid-rotation', title: '旋转体：平面图形绕轴旋转成体', subjects: ['math'],
+    match: ['旋转体', '面动成体', '矩形绕边旋转成圆柱', '直角三角形旋转成圆锥', '半圆旋转成球', '直角梯形旋转成圆台'],
+    formula: '圆柱 V=πr²h；圆锥 V=πr²h/3；球 V=4πr³/3；圆台 V=πh(r₁²+r₁r₂+r₂²)/3',
+    hint: '拖「旋转角」看母线绕轴扫出曲面；拖「尺寸」看体积如何变化。0° 只有一条母线，360° 得到完整旋转体。',
+    params: [
+      { key: 'shape', label: '母线图形', min: 0, max: 3, step: 1, def: 1,
+        display: function (v) { return ['矩形→圆柱', '直角三角形→圆锥', '半圆→球', '直角梯形→圆台'][v | 0]; } },
+      { key: 'spin', label: '旋转角', min: 0, max: 360, step: 15, def: 180, display: function (v) { return (v | 0) + '°'; } },
+      { key: 'size', label: '尺寸 r', min: 1, max: 3, step: 0.5, def: 2, display: function (v) { return n(v, 1); } }
+    ],
+    calc: function (v) {
+      var shape = clamp(Math.round(v.shape), 0, 3), spin = clamp(Math.round(v.spin), 0, 360), r = v.size;
+      var h = 2 * r, r2 = r / 2, vol, name, formula;
+      if (shape === 0) { vol = PI * r * r * h; name = '圆柱'; formula = 'πr²h'; }
+      else if (shape === 1) { vol = PI * r * r * h / 3; name = '圆锥'; formula = 'πr²h/3'; }
+      else if (shape === 2) { vol = 4 * PI * r * r * r / 3; name = '球'; formula = '4πr³/3'; }
+      else { vol = PI * h * (r * r + r * r2 + r2 * r2) / 3; name = '圆台'; formula = 'πh(r₁²+r₁r₂+r₂²)/3'; }
+      return { shape: shape, spin: spin, r: r, h: h, r2: r2, vol: vol, name: name, formula: formula,
+               gen: generatrix(shape, r, h) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), o = [title('旋转体：' + ['矩形', '直角三角形', '半圆', '直角梯形'][c.shape] + ' 绕轴旋转 ' + c.spin + '°')];
+      var ox = 145, oy = 200;
+      /* 旋转轴（z 轴） */
+      line3(o, [0, 0, -c.h / 2 - 6], [0, 0, c.h / 2 + 6], ox, oy, '#8a94a6', 1.4, true);
+      o.push(txt(P3([0, 0, c.h / 2 + 6], ox, oy)[0] + 6, P3([0, 0, c.h / 2 + 6], ox, oy)[1], '轴', '#8a94a6', 10, 600));
+      /* 母线（0°）用橙色高亮 */
+      var g0 = c.gen.map(function (p) { return P3(p, ox, oy); });
+      o.push('<polyline points="' + g0.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') + '" fill="none" stroke="#e8592a" stroke-width="3"/>');
+      /* 旋转扫出的经线：每 30° 一条，直到 spin */
+      var stepDeg = 30, a, k, gp;
+      for (a = stepDeg; a <= c.spin; a += stepDeg) {
+        gp = c.gen.map(function (p) { return P3(rotatePt(p, a), ox, oy); });
+        o.push('<polyline points="' + gp.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="1.2" opacity="0.62"/>');
+      }
+      /* 旋转方向箭头（tip 在旋转终点一侧） */
+      if (c.spin >= 30) {
+        var pa = P3(rotatePt([c.r, 0, c.h * 0.58], 0), ox, oy);
+        var pb = P3(rotatePt([c.r, 0, c.h * 0.58], Math.min(60, c.spin)), ox, oy);
+        o.push(arrow(pa[0], pa[1], pb[0], pb[1], '#e8592a', 2));
+      }
+      /* 顶底轮廓（完整旋转体时画椭圆） */
+      if (c.spin >= 300) {
+        var rTop = (c.shape === 1 || c.shape === 2) ? 0 : (c.shape === 3 ? c.r2 : c.r);
+        var rBot = (c.shape === 2) ? 0 : c.r;
+        [[rTop, c.h / 2], [rBot, -c.h / 2]].forEach(function (cfg) {
+          if (cfg[0] <= 0.01) return;
+          var ell = [], j, t;
+          for (j = 0; j <= 48; j++) { t = 2 * PI * j / 48; ell.push(P3([cfg[0] * Math.cos(t), cfg[0] * Math.sin(t), cfg[1]], ox, oy)); }
+          o.push('<polyline points="' + ell.map(function (p) { return n(p[0], 1) + ',' + n(p[1], 1); }).join(' ') + '" fill="none" stroke="#2f6fed" stroke-width="1.6"/>');
+        });
+      }
+      /* 右侧：轴截面（母线与其镜像） */
+      o.push(txt(405, 60, '轴截面', '#1f2a3d', 12, 700, 'middle'));
+      var mid = 190, sc = 16, rp = c.r * sc, hp = c.h * sc;
+      var g1 = c.gen.map(function (p) { return [405 + p[0] * sc, mid - p[1] * sc / 2]; });
+      var g2 = c.gen.map(function (p) { return [405 - p[0] * sc, mid - p[1] * sc / 2]; });
+      /* 轴截面须闭合：母线 + 镜像 + 上下底边，不能用两条开放折线冒充三角形 */
+      poly(o, g1.concat(g2.slice().reverse()), 'rgba(255,224,194,0.45)', '#e8592a', 1.8);
+      o.push(seg(405, mid - hp / 2 - 8, 405, mid + hp / 2 + 8, '#8a94a6', 1.2, true));
+      return svg(W, H, o.join(''));
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('旋转体', c.name) + kv('旋转角', c.spin + '°') +
+             kv('体积公式', 'V = ' + c.formula) + kv('体积', n(c.vol, 2) + ' 立方单位');
+    },
+    note: '一个平面图形绕它平面内的一条直线旋转一周，得到旋转体。矩形绕一边得圆柱、直角三角形绕直角边得圆锥、半圆绕直径得球、直角梯形绕直角腰得圆台；旋转轴截面由母线及其镜像组成。'
   });
 })();
 
@@ -54201,7 +54904,9 @@ window.SCI_ANIM = (function () {
       g += txt(Bx - 6, By + 20, 'B ' + n(c.baseAngle, 0) + '°', '#5a6478', 12, 700);
       g += txt(Cx - 6, Cy + 20, 'C ' + n(c.baseAngle, 0) + '°', '#5a6478', 12, 700);
       g += txt(Ax - 10, Ay - 12, 'A ' + n(v.A, 0) + '°', '#5a6478', 12, 700);
-      g += txt(Mx + 10, (Ay + My) / 2, '三线合一', '#e8592a', 11, 700);
+      /* 这条红线同时是：顶角平分线 = 底边中线 = 底边高线（三线合一），在画面上明确标注三种身份 */
+      g += txt(Mx + 10, (Ay + My) / 2 - 12, '三线合一', '#e8592a', 11, 700);
+      g += txt(Mx + 10, (Ay + My) / 2 + 3, '角平分线·中线·高线', '#e8592a', 10.5, 600);
       g += txt(16, 24, '∠B = ∠C = (180°−' + n(v.A, 0) + '°)/2 = ' + n(c.baseAngle, 0) + '°（等边对等角）', '#1f2a3d', 12.5, 800);
       return svg(W, H, g);
     },
@@ -54466,6 +55171,97 @@ window.SCI_ANIM = (function () {
         U.kv('位置关系', 'DE <b>平行于</b> BC');
     },
     note: function () { return '连接三角形两边中点的线段叫<b>中位线</b>。中位线定理：三角形的中位线<b>平行于第三边</b>，并且等于第三边的<b>一半</b>。常用来证明平行与线段倍数关系。'; }
+  });
+
+  /* ---------- 八上补) 三角形的高、中线、角平分线（三条线对比） ----------
+     验证算例：B=50°,C=70° ⇒ A=60°，高足/中点/角平分足落在 BC 上三个不同点；
+     等腰 B=C ⇒ 三线重合（三线合一）。三条线都真正画出并带几何记号。 */
+  A.reg({
+    id: 'jm-triangle-lines', title: '三角形的高·中线·角平分线', subjects: ['math'],
+    match: ['三角形的高', '高线', '三角形的中线', '中线', '角平分线', '三角形的角平分线',
+            '三角形三条重要线段', '三角形三条线', '高线中线角平分线'],
+    formula: '高 AD：AD⊥BC；中线 AE：BE=EC；角平分线 AF：∠BAF=∠FAC=A/2',
+    hint: '拖两个底角 B、C 改变三角形形状，观察从顶点 A 引出的<b>高、中线、角平分线</b>三条线的落点区别。当 B=C（AB=AC）时三线合一。',
+    params: [
+      { key: 'B', label: '底角 B (°)', min: 35, max: 65, step: 1, def: 40, display: function (v) { return n(v, 0) + '°'; } },
+      { key: 'C', label: '底角 C (°)', min: 35, max: 65, step: 1, def: 65, display: function (v) { return n(v, 0) + '°'; } }
+    ],
+    calc: function (v) {
+      var B = clamp(v.B, 35, 65), C = clamp(v.C, 35, 65), A = 180 - B - C;
+      var Br = B * Math.PI / 180, Cr = C * Math.PI / 180;
+      var L = 190, cotB = 1 / Math.tan(Br), cotC = 1 / Math.tan(Cr);
+      var h = L / (cotB + cotC);                 /* 高（像素，与本单元同比例） */
+      var AB = h / Math.sin(Br), AC = h / Math.sin(Cr);
+      var xD = cotB / (cotB + cotC);             /* 高足：A 的垂足位置比例 */
+      var xE = 0.5;                              /* 中点 */
+      var xF = AB / (AB + AC);                   /* 角平分足：BF/FC = AB/AC */
+      return { A: A, B: B, C: C, L: L, h: h, AB: AB, AC: AC, xD: xD, xE: xE, xF: xF,
+               AD: h, AE: Math.sqrt((xD - xE) * L * (xD - xE) * L + h * h),
+               AF: Math.sqrt((xD - xF) * L * (xD - xF) * L + h * h) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), W = 540, H = 340;
+      var L = c.L, Bx = 165, By = 295, Cx = Bx + L, Cy = By;
+      var Ax = Bx + c.xD * L, Ay = By - c.h;
+      var Dx = Ax, Dy = By, Ex = Bx + c.xE * L, Ey = By, Fx = Bx + c.xF * L, Fy = By;
+      var g = [txt(16, 26, '三角形三条重要线段：高 AD · 中线 AE · 角平分线 AF', '#1f2a3d', 13, 800)];
+      /* 三角形本体 */
+      g.push('<polygon points="' + n(Ax, 1) + ',' + n(Ay, 1) + ' ' + n(Bx, 1) + ',' + By + ' ' +
+        n(Cx, 1) + ',' + Cy + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.6"/>');
+      g.push(U.dot(Ax, Ay, '#2f6fed', 4) + U.dot(Bx, By, '#2f6fed', 4) + U.dot(Cx, Cy, '#2f6fed', 4));
+      /* 高 AD：红色虚线 + 直角符号 */
+      g.push(seg(Ax, Ay, Dx, Dy, '#e8592a', 2.6, true));
+      var rs = 9;
+      g.push(seg(Dx, Dy - rs, Dx + rs, Dy - rs, '#e8592a', 1.8));
+      g.push(seg(Dx + rs, Dy - rs, Dx + rs, Dy, '#e8592a', 1.8));
+      /* 中线 AE：橙色实线 + BE/EC 等长刻痕 */
+      g.push(seg(Ax, Ay, Ex, Ey, '#d98a00', 2.6));
+      var t1 = (Bx + Ex) / 2, t2 = (Ex + Cx) / 2, tk = 7;
+      g.push(seg(t1, By - tk, t1, By + tk, '#d98a00', 2));
+      g.push(seg(t2, By - tk, t2, By + tk, '#d98a00', 2));
+      /* 角平分线 AF：绿色 + 顶角两段等角弧 */
+      g.push(seg(Ax, Ay, Fx, Fy, '#4a8f3c', 2.8));
+      var angAB = Math.atan2(By - Ay, Bx - Ax), angAF = Math.atan2(Fy - Ay, Fx - Ax),
+          angAC = Math.atan2(Cy - Ay, Cx - Ax), rArc = 26;
+      function arcPts(a0, a1) {
+        var pts = [], i, t;
+        for (i = 0; i <= 12; i++) { t = a0 + (a1 - a0) * i / 12; pts.push(n(Ax + rArc * Math.cos(t), 1) + ',' + n(Ay + rArc * Math.sin(t), 1)); }
+        return pts;
+      }
+      g.push(U.curve(arcPts(angAB, angAF), '#4a8f3c', 1.8));
+      g.push(U.curve(arcPts(angAF, angAC), '#4a8f3c', 1.8));
+      /* 角平分线等角标记：两段弧各加一个小圆点，强调相等 */
+      /* 标注 */
+      g.push(txt(Ax - 6, Ay - 10, 'A', '#1f2a3d', 12, 700));
+      g.push(txt(Bx - 14, By + 18, 'B ' + n(c.B, 0) + '°', '#5a6478', 11, 700));
+      g.push(txt(Cx - 2, Cy + 18, 'C ' + n(c.C, 0) + '°', '#5a6478', 11, 700));
+      if (c.B === c.C) {
+        /* 三线合一：三个落点重合，只标一个，避免文字堆叠 */
+        g.push(txt(Dx + 12, Dy - 14, 'D=E=F 三线合一', '#e8592a', 10, 700));
+        g.push(txt(Ex - 30, By + 34, 'BE=EC', '#d98a00', 10, 700));
+      } else {
+        /* 不等边：三个落点分离，标签分三层错开 */
+        g.push(txt(Dx + 10, Dy - 12, 'D 高', '#e8592a', 10, 700));
+        g.push(txt(Ex - 16, By + 34, 'E 中点', '#d98a00', 10, 700));
+        g.push(txt(Fx - 34, Fy - 14, 'F 角分', '#4a8f3c', 10, 700));
+      }
+      /* 图例（放在左侧空白处） */
+      g.push(txt(16, 120, '高 AD：AD ⊥ BC', '#e8592a', 10.5, 700));
+      g.push(txt(16, 140, '直角记号在 D', '#e8592a', 10, 500));
+      g.push(txt(16, 174, '中线 AE：BE = EC', '#d98a00', 10.5, 700));
+      g.push(txt(16, 194, '等长刻痕在 BC', '#d98a00', 10, 500));
+      g.push(txt(16, 228, '角平分 AF：∠BAF=∠FAC', '#4a8f3c', 10.5, 700));
+      g.push(txt(16, 248, '等角弧在顶点 A', '#4a8f3c', 10, 500));
+      return svg(W, H, g.join(''));
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('高 AD', 'AD ⊥ BC，长 <b>' + n(c.AD, 2) + '</b>') +
+             U.kv('中线 AE', 'BE = EC，长 <b>' + n(c.AE, 2) + '</b>') +
+             U.kv('角平分线 AF', '∠BAF = ∠FAC = ' + n(c.A / 2, 1) + '°，长 <b>' + n(c.AF, 2) + '</b>') +
+             U.kv('三条线', c.B === c.C ? '<b>等腰：三线合一</b>' : '<b>不等边：三条线分离</b>');
+    },
+    note: function () { return '从顶点 A 向对边 BC 引三条线：<b>高 AD</b> 垂直 BC（D 处画直角记号）；<b>中线 AE</b> 平分 BC（E 为中点，BE=EC，等长刻痕）；<b>角平分线 AF</b> 平分顶角（∠BAF=∠FAC，等角弧）。一般三角形三条线各不相同；当 AB=AC（B=C，等腰）时三线重合，即"三线合一"。'; }
   });
 
   /* 初中数学核心第二批结束 */
@@ -61653,7 +62449,7 @@ window.SCI_ANIM = (function () {
   /* ---------- s124 带电粒子磁场圆周运动 r=mv/qB，T=2πm/qB ---------- */
   A.reg({
     id: 'phy-s124', title: '带电粒子圆周运动：r=mv/qB，T=2πm/qB', subjects: ['physics'],
-    match: ['带电粒子圆周运动', 'r=mvqB', 'T=2πmqB', '磁场中圆周运动'],
+    match: ['带电粒子圆周运动', 'r=mvqB', 'T=2πmqB', '磁场中圆周运动', '带电粒子在磁场中运动'],
     formula: 'r = mv/(qB)；T = 2πm/(qB)（与速度、半径无关）；ω = qB/m',
     hint: '拖质量 m、速度 v、电量 q、磁场 B，看轨道半径 r 和周期 T 怎么变。',
     params: [
