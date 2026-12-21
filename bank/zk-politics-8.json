@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-20T22:50:54.646024+00:00",
+  "generatedAt": "2026-12-21T00:22:16.309682+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 101,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 111,
+    "skipped": 0,
+    "thisRun": 10,
+    "added": 10
   },
   "items": [
     {
@@ -7774,6 +7774,776 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "公平是相对的",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10448220",
+      "source": "题庄真题 · 2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "现在人们吃得营养健康，穿的舒适漂亮，住的明亮宽敞••••••离开现代科技，这些生活上新变化难以想象。这说明 （ ）",
+      "passage": "【题干原文】\n现在人们吃得营养健康，穿的舒适漂亮，住的明亮宽敞••••••离开现代科技，这些生活上新变化难以想象。这说明 （ ）\n\n【考点】科技是第一生产力\n【出处】2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析） · 2012 · 题庄题号 10448220",
+      "options": [
+        {
+          "key": "A",
+          "text": "科学技术推动了经济和社会的发展",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "新科技产品改变着人们的生活观念",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "现代科技给我们的生活带来了新的变化",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "衣食住行是人类生存的基本要求",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1d3809651122f7c8550abc1d2f577b59",
+      "raw": {
+        "id": 10448220,
+        "title_html": "现在人们吃得营养健康，穿的舒适漂亮，住的明亮宽敞••••••离开现代科技，这些生活上新变化难以想象。这说明  （   ）",
+        "options_html": {
+          "A": "科学技术推动了经济和社会的发展",
+          "B": "新科技产品改变着人们的生活观念",
+          "C": "现代科技给我们的生活带来了新的变化",
+          "D": "衣食住行是人类生存的基本要求"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "1d3809651122f7c8550abc1d2f577b59",
+        "source": "2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "科技是第一生产力",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10448254",
+      "source": "题庄真题 · 2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "从世界上第一台电子计算机诞生至今，计算机硬件的运行速度和信息容量不断增加。体积和耗能不断减小；软件从机器语言和高级语言程序发展到高级的系统集成软件；功能方面除了最初具有的数值计算功能越来越强外，还逐渐发展了信息处理、网络通信、控制管理和多媒体等功能。这一事实说明 （ ）\n①创新推动了科技的发展； ②创新离不开科技发展； ③创新是力量之源、发展之基；\n④科技发展靠创新； ⑤计算机是瞬息万变的，人类永远跟不上它的变化；\n⑥科学的本质是创新，没有创新就没有计算机的进步。",
+      "passage": "【题干原文】\n从世界上第一台电子计算机诞生至今，计算机硬件的运行速度和信息容量不断增加。体积和耗能不断减小；软件从机器语言和高级语言程序发展到高级的系统集成软件；功能方面除了最初具有的数值计算功能越来越强外，还逐渐发展了信息处理、网络通信、控制管理和多媒体等功能。这一事实说明 （ ）\n①创新推动了科技的发展； ②创新离不开科技发展； ③创新是力量之源、发展之基；\n④科技发展靠创新； ⑤计算机是瞬息万变的，人类永远跟不上它的变化；\n⑥科学的本质是创新，没有创新就没有计算机的进步。\n\n【考点】科技是第一生产力、科教兴国是我国的重大战略、加强我国的科技创新能力\n【出处】2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析） · 2012 · 题庄题号 10448254",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④⑤",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④⑥",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "②③⑥",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "80365f5ebd927b6ddef29ff283a4c483",
+      "raw": {
+        "id": 10448254,
+        "title_html": "从世界上第一台电子计算机诞生至今，计算机硬件的运行速度和信息容量不断增加。体积和耗能不断减小；软件从机器语言和高级语言程序发展到高级的系统集成软件；功能方面除了最初具有的数值计算功能越来越强外，还逐渐发展了信息处理、网络通信、控制管理和多媒体等功能。这一事实说明  （    ）<br>①创新推动了科技的发展； ②创新离不开科技发展；   ③创新是力量之源、发展之基；<br>④科技发展靠创新；    ⑤计算机是瞬息万变的，人类永远跟不上它的变化；<br>⑥科学的本质是创新，没有创新就没有计算机的进步。",
+        "options_html": {
+          "A": "①②③④⑤",
+          "B": "②③④",
+          "C": "①③④⑥",
+          "D": "②③⑥"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "80365f5ebd927b6ddef29ff283a4c483",
+        "source": "2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "科技是第一生产力；科教兴国是我国的重大战略；加强我国的科技创新能力",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10448316",
+      "source": "题庄真题 · 2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "为了使民意的表达更加顺畅，使民众与政府的沟通更加便捷，人民网强国论坛推出了“两会”民意征集大型互动栏目《我有问题问总理》，网友共提出了147702条问题，反腐倡廉、物价房价、教育公平、医疗改革等话题是网民关注的重点。这一做法 （ ）\n①有利于国家机关加强廉政建设\n②有利于促进国家机关提高决策水平和办事效率\n③有利于切实保障公民的监督权\n④能保障人民享有平等权",
+      "passage": "【题干原文】\n为了使民意的表达更加顺畅，使民众与政府的沟通更加便捷，人民网强国论坛推出了“两会”民意征集大型互动栏目《我有问题问总理》，网友共提出了147702条问题，反腐倡廉、物价房价、教育公平、医疗改革等话题是网民关注的重点。这一做法 （ ）\n①有利于国家机关加强廉政建设\n②有利于促进国家机关提高决策水平和办事效率\n③有利于切实保障公民的监督权\n④能保障人民享有平等权\n\n【考点】依法治国和以德治国、依法行使政治权利\n【出处】2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析） · 2012 · 题庄题号 10448316",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "369228dba2946186cd0a13d15785e8c9",
+      "raw": {
+        "id": 10448316,
+        "title_html": "为了使民意的表达更加顺畅，使民众与政府的沟通更加便捷，人民网强国论坛推出了“两会”民意征集大型互动栏目《我有问题问总理》，网友共提出了147702条问题，反腐倡廉、物价房价、教育公平、医疗改革等话题是网民关注的重点。这一做法 （   ）<br>①有利于国家机关加强廉政建设<br>②有利于促进国家机关提高决策水平和办事效率<br>③有利于切实保障公民的监督权<br>④能保障人民享有平等权",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "369228dba2946186cd0a13d15785e8c9",
+        "source": "2011-2012学年山东菏泽定陶八年级下学期期末学业水平测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "依法治国和以德治国；依法行使政治权利",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10448762",
+      "source": "题庄真题 · 2011-2012学年辽宁省丹东七中八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "我国社会主义道德和法律是",
+      "passage": "【题干原文】\n我国社会主义道德和法律是\n\n【考点】规则：道德、纪律、法律\n【出处】2011-2012学年辽宁省丹东七中八年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10448762",
+      "options": [
+        {
+          "key": "A",
+          "text": "互相配合、互相促进、互相补充的",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "互相对立、互相排斥、互相替代的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "是友好的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "调整的目标不同、范围不同，二者没有什么联系",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "043dafce4c5e9fc9d13c8a0691f3dcee",
+      "raw": {
+        "id": 10448762,
+        "title_html": "我国社会主义道德和法律是",
+        "options_html": {
+          "A": "互相配合、互相促进、互相补充的",
+          "B": "互相对立、互相排斥、互相替代的",
+          "C": "是友好的",
+          "D": "调整的目标不同、范围不同，二者没有什么联系"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "043dafce4c5e9fc9d13c8a0691f3dcee",
+        "source": "2011-2012学年辽宁省丹东七中八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "规则：道德、纪律、法律",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10448774",
+      "source": "题庄真题 · 2011-2012学年辽宁省丹东七中八年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "当我们自身的生命建康受到他人的非法侵害时，我们有权\n①报复 ②依法自卫 ③请求法律保护 ④对他人实施侵害",
+      "passage": "【题干原文】\n当我们自身的生命建康受到他人的非法侵害时，我们有权\n①报复 ②依法自卫 ③请求法律保护 ④对他人实施侵害\n\n【考点】维护权利\n【出处】2011-2012学年辽宁省丹东七中八年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10448774",
+      "options": [
+        {
+          "key": "A",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "b6c0307381da3c3bb278d429285bb803",
+      "raw": {
+        "id": 10448774,
+        "title_html": "当我们自身的生命建康受到他人的非法侵害时，我们有权<br>①报复   ②依法自卫  ③请求法律保护  ④对他人实施侵害",
+        "options_html": {
+          "A": "①④",
+          "B": "②③",
+          "C": "②③④",
+          "D": "①②③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "b6c0307381da3c3bb278d429285bb803",
+        "source": "2011-2012学年辽宁省丹东七中八年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "维护权利",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10449822",
+      "source": "题庄真题 · 2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "我国宪法规定国家鼓励植树造林，保护林木，公民应积极地参加植树劳动等，国家把每年的3月12月定为我国的植树节。因此，我们：（ ）\n①应该积极去做法律鼓励和提倡的有益于社会文明进步的行为\n②应忠实地履行义务\n③既然不是法律要求必须做的，就可以不去做\n④应依法维护自己的合法权益",
+      "passage": "【题干原文】\n我国宪法规定国家鼓励植树造林，保护林木，公民应积极地参加植树劳动等，国家把每年的3月12月定为我国的植树节。因此，我们：（ ）\n①应该积极去做法律鼓励和提倡的有益于社会文明进步的行为\n②应忠实地履行义务\n③既然不是法律要求必须做的，就可以不去做\n④应依法维护自己的合法权益\n\n【考点】履行道德义务和法定义务\n【出处】2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10449822",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a7720f99533647087e79cf4c289b8901",
+      "raw": {
+        "id": 10449822,
+        "title_html": "我国宪法规定国家鼓励植树造林，保护林木，公民应积极地参加植树劳动等，国家把每年的3月12月定为我国的植树节。因此，我们：（   ）<br>①应该积极去做法律鼓励和提倡的有益于社会文明进步的行为<br>②应忠实地履行义务<br>③既然不是法律要求必须做的，就可以不去做<br>④应依法维护自己的合法权益",
+        "options_html": {
+          "A": "①③",
+          "B": "②④",
+          "C": "③④",
+          "D": "①②"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "a7720f99533647087e79cf4c289b8901",
+        "source": "2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "履行道德义务和法定义务",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10449864",
+      "source": "题庄真题 · 2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "张三购买福利彩票获得特等奖500万元。为回报社会，张三捐款50万元给希望工程，他的行为是（ ）\n①行使了对自己财产的收益权\n②履行了凡法律鼓励做的，公民应积极去做的要求\n③行使了自己对财产的处分权\n④履行了凡法律要求做的，公民必须去做的要求",
+      "passage": "【题干原文】\n张三购买福利彩票获得特等奖500万元。为回报社会，张三捐款50万元给希望工程，他的行为是（ ）\n①行使了对自己财产的收益权\n②履行了凡法律鼓励做的，公民应积极去做的要求\n③行使了自己对财产的处分权\n④履行了凡法律要求做的，公民必须去做的要求\n\n【考点】正确对待权利和行使权利、财产所有权\n【出处】2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10449864",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "35d5469d1f33a0213c6f82cad31c373c",
+      "raw": {
+        "id": 10449864,
+        "title_html": "张三购买福利彩票获得特等奖500万元。为回报社会，张三捐款50万元给希望工程，他的行为是（    ）<br>①行使了对自己财产的收益权<br>②履行了凡法律鼓励做的，公民应积极去做的要求<br>③行使了自己对财产的处分权<br>④履行了凡法律要求做的，公民必须去做的要求",
+        "options_html": {
+          "A": "①②",
+          "B": "②③",
+          "C": "①④",
+          "D": "③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "35d5469d1f33a0213c6f82cad31c373c",
+        "source": "2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待权利和行使权利；财产所有权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10449908",
+      "source": "题庄真题 · 2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在波士顿犹太人屠杀纪念碑上，镌刻着德国新教牧师马丁留下发人深省的短诗：“在德国，起初他们追杀共产主义者，我保持沉默——因为我不是共产主义者；接着他们追杀犹太人，我保持沉默——因为我不是犹太人……最后他们奔我而来，却再也没有人站出来为我说话了。” 马丁的短诗警示我们（ ）",
+      "passage": "【题干原文】\n在波士顿犹太人屠杀纪念碑上，镌刻着德国新教牧师马丁留下发人深省的短诗：“在德国，起初他们追杀共产主义者，我保持沉默——因为我不是共产主义者；接着他们追杀犹太人，我保持沉默——因为我不是犹太人……最后他们奔我而来，却再也没有人站出来为我说话了。” 马丁的短诗警示我们（ ）\n\n【考点】自觉维护社会正义\n【出处】2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10449908",
+      "options": [
+        {
+          "key": "A",
+          "text": "坚持正义会彻底消除违法犯罪现象",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "消极忍让会助长非正义行为的扩散",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "应当学会宽容生活中的非正义现象",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "德国是一个正义感普遍缺失的国家",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a009be7ad57967585e56fb4eae6810ad",
+      "raw": {
+        "id": 10449908,
+        "title_html": "在波士顿犹太人屠杀纪念碑上，镌刻着德国新教牧师马丁留下发人深省的短诗：“在德国，起初他们追杀共产主义者，我保持沉默——因为我不是共产主义者；接着他们追杀犹太人，我保持沉默——因为我不是犹太人……最后他们奔我而来，却再也没有人站出来为我说话了。” 马丁的短诗警示我们（    ）",
+        "options_html": {
+          "A": "坚持正义会彻底消除违法犯罪现象",
+          "B": "消极忍让会助长非正义行为的扩散",
+          "C": "应当学会宽容生活中的非正义现象",
+          "D": "德国是一个正义感普遍缺失的国家"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "a009be7ad57967585e56fb4eae6810ad",
+        "source": "2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "自觉维护社会正义",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10449939",
+      "source": "题庄真题 · 2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一个好吃懒做的农民刘某，经常偷他人的苹果去卖。村长为了给刘某一个教训，按村规将刘某绑起来，关了两天才放出来。对此下列认识正确的是（ ）",
+      "passage": "【题干原文】\n一个好吃懒做的农民刘某，经常偷他人的苹果去卖。村长为了给刘某一个教训，按村规将刘某绑起来，关了两天才放出来。对此下列认识正确的是（ ）\n\n【考点】人身自由权\n【出处】2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10449939",
+      "options": [
+        {
+          "key": "A",
+          "text": "村长的做法是对的，可以教育刘某改邪归正；",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "对已经违法的刘某谁都有权惩罚；",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "村长侵犯了刘某的人身自由；",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "村规也是法，村长的行为是合法的；",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "2d6fbaca73180f85591dcc545615a416",
+      "raw": {
+        "id": 10449939,
+        "title_html": "一个好吃懒做的农民刘某，经常偷他人的苹果去卖。村长为了给刘某一个教训，按村规将刘某绑起来，关了两天才放出来。对此下列认识正确的是（    ）",
+        "options_html": {
+          "A": "村长的做法是对的，可以教育刘某改邪归正；",
+          "B": "对已经违法的刘某谁都有权惩罚；",
+          "C": "村长侵犯了刘某的人身自由；",
+          "D": "村规也是法，村长的行为是合法的；"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "2d6fbaca73180f85591dcc545615a416",
+        "source": "2011-2012学年福建省福安市溪潭中学八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人身自由权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10451423",
+      "source": "题庄真题 · 2011-2012学年山东省聊城市阳谷县八年级上学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "美国心理学家卡耐基认为：一个人的成功30%靠才能，70%靠人际关系。在竞争日益激烈的今天，走出孤单，学会交往，对我们尤为重要。这是因为\n①交往可以使我们摆脱孤寂，保持愉快的心情\n②我们可以在交往中完善自己\n③交往中朋友会帮助我们战胜困难和挫折\n④只要会交往，就一定能取得事业的成功",
+      "passage": "【题干原文】\n美国心理学家卡耐基认为：一个人的成功30%靠才能，70%靠人际关系。在竞争日益激烈的今天，走出孤单，学会交往，对我们尤为重要。这是因为\n①交往可以使我们摆脱孤寂，保持愉快的心情\n②我们可以在交往中完善自己\n③交往中朋友会帮助我们战胜困难和挫折\n④只要会交往，就一定能取得事业的成功\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东省聊城市阳谷县八年级上学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10451423",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "544a693b2596380ca7459cbfc95f311a",
+      "raw": {
+        "id": 10451423,
+        "title_html": "美国心理学家卡耐基认为：一个人的成功30%靠才能，70%靠人际关系。在竞争日益激烈的今天，走出孤单，学会交往，对我们尤为重要。这是因为<br>①交往可以使我们摆脱孤寂，保持愉快的心情<br>②我们可以在交往中完善自己<br>③交往中朋友会帮助我们战胜困难和挫折<br>④只要会交往，就一定能取得事业的成功",
+        "options_html": {
+          "A": "①③④",
+          "B": "①②③④",
+          "C": "①②③",
+          "D": "②③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "544a693b2596380ca7459cbfc95f311a",
+        "source": "2011-2012学年山东省聊城市阳谷县八年级上学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
         "year": 2012
       }
     }

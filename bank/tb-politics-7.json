@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-20T22:50:49.018545+00:00",
+  "generatedAt": "2026-12-21T00:22:10.640004+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 102,
+    "usable": 110,
     "skipped": 2,
     "thisRun": 8,
     "added": 8
@@ -7861,6 +7861,622 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10419584",
+      "source": "题庄真题 · 2011-2012学年内蒙古乌海二中初一下学期第一次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "成功离不开勇敢，勇敢需要自信。自信来源于( )\n①发现自己的长处\n②看到自己的进步\n③看到别人的成功\n④培养不怕死的精神",
+      "passage": "【题干原文】\n成功离不开勇敢，勇敢需要自信。自信来源于( )\n①发现自己的长处\n②看到自己的进步\n③看到别人的成功\n④培养不怕死的精神\n\n【考点】唱响自信之歌\n【出处】2011-2012学年内蒙古乌海二中初一下学期第一次月考思想品德试卷（带解析） · 2012 · 题庄题号 10419584",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a3f6b2983118c2ffdd499267fccbe068",
+      "raw": {
+        "id": 10419584,
+        "title_html": "成功离不开勇敢，勇敢需要自信。自信来源于(    )<br>①发现自己的长处<br>②看到自己的进步<br>③看到别人的成功<br>④培养不怕死的精神",
+        "options_html": {
+          "A": "①③",
+          "B": "③④",
+          "C": "②③",
+          "D": "①②"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "a3f6b2983118c2ffdd499267fccbe068",
+        "source": "2011-2012学年内蒙古乌海二中初一下学期第一次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10419636",
+      "source": "题庄真题 · 2011-2012学年内蒙古乌海二中初一下学期第一次月考思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列关于自信的说法不正确的是（ ）",
+      "passage": "【题干原文】\n下列关于自信的说法不正确的是（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年内蒙古乌海二中初一下学期第一次月考思想品德试卷（带解析） · 2012 · 题庄题号 10419636",
+      "options": [
+        {
+          "key": "A",
+          "text": "自信是一种信念，也是一种力量",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "自信是走向成功的唯一条件",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "在思想上相信我能行，行为上表现我能行，情感上体验我能行，这种态度就是自信",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自信是成功的基石",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "7bfa2265d26ecc8e52d4397c05320ce2",
+      "raw": {
+        "id": 10419636,
+        "title_html": "下列关于自信的说法不正确的是（   ）",
+        "options_html": {
+          "A": "自信是一种信念，也是一种力量",
+          "B": "自信是走向成功的唯一条件",
+          "C": "在思想上相信我能行，行为上表现我能行，情感上体验我能行，这种态度就是自信",
+          "D": "自信是成功的基石"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "7bfa2265d26ecc8e52d4397c05320ce2",
+        "source": "2011-2012学年内蒙古乌海二中初一下学期第一次月考思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10421978",
+      "source": "题庄真题 · 2011-2012学年山东省胜利七中七年级上学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "从古至今，人们对于人类的未来产生了太多的梦想，这些想象引导人类发明了飞机、火箭、人造卫星、宇宙飞船等，人们的梦想越来越多地得以实现，社会不断地进步和发展。这表明",
+      "passage": "【题干原文】\n从古至今，人们对于人类的未来产生了太多的梦想，这些想象引导人类发明了飞机、火箭、人造卫星、宇宙飞船等，人们的梦想越来越多地得以实现，社会不断地进步和发展。这表明\n\n【考点】生命的独特性\n【出处】2011-2012学年山东省胜利七中七年级上学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10421978",
+      "options": [
+        {
+          "key": "A",
+          "text": "想象是推动人类社会向前发展的惟一动力",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "想象促使人们不断创新，推动着人类文明的发展",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "科学进步和社会发展的关键在于人们敢不敢去想象",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "把想象变为现实需要我们认真观察生活，不断总结",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "d5cc22ab8d9ac31ae54a3c3ab44f15d4",
+      "raw": {
+        "id": 10421978,
+        "title_html": "从古至今，人们对于人类的未来产生了太多的梦想，这些想象引导人类发明了飞机、火箭、人造卫星、宇宙飞船等，人们的梦想越来越多地得以实现，社会不断地进步和发展。这表明",
+        "options_html": {
+          "A": "想象是推动人类社会向前发展的惟一动力",
+          "B": "想象促使人们不断创新，推动着人类文明的发展",
+          "C": "科学进步和社会发展的关键在于人们敢不敢去想象",
+          "D": "把想象变为现实需要我们认真观察生活，不断总结"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d5cc22ab8d9ac31ae54a3c3ab44f15d4",
+        "source": "2011-2012学年山东省胜利七中七年级上学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "生命的独特性",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10425992",
+      "source": "题庄真题 · 2011-2012学年四川省绵阳地区七年级下学期定时作业（二）政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小伟在他的父母离婚后，跟爷爷吃住在一起。他的爸爸妈妈不再给他提供抚养费，严重地影响到了他的正常学习和生活，经居委会调解，丝毫不起作用，他决定拿起法律武器维权。如果他要提起诉讼，从程序上看，该案件属于",
+      "passage": "【题干原文】\n小伟在他的父母离婚后，跟爷爷吃住在一起。他的爸爸妈妈不再给他提供抚养费，严重地影响到了他的正常学习和生活，经居委会调解，丝毫不起作用，他决定拿起法律武器维权。如果他要提起诉讼，从程序上看，该案件属于\n\n【考点】非诉讼手段和诉讼手段\n【出处】2011-2012学年四川省绵阳地区七年级下学期定时作业（二）政治试卷（带解析） · 2012 · 题庄题号 10425992",
+      "options": [
+        {
+          "key": "A",
+          "text": "刑事诉讼",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "民事诉讼",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "行政诉讼",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "司法诉讼",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "8696e016539c73dbe938bd145e80de8d",
+      "raw": {
+        "id": 10425992,
+        "title_html": "小伟在他的父母离婚后，跟爷爷吃住在一起。他的爸爸妈妈不再给他提供抚养费，严重地影响到了他的正常学习和生活，经居委会调解，丝毫不起作用，他决定拿起法律武器维权。如果他要提起诉讼，从程序上看，该案件属于",
+        "options_html": {
+          "A": "刑事诉讼",
+          "B": "民事诉讼",
+          "C": "行政诉讼",
+          "D": "司法诉讼"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "8696e016539c73dbe938bd145e80de8d",
+        "source": "2011-2012学年四川省绵阳地区七年级下学期定时作业（二）政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "非诉讼手段和诉讼手段",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10426004",
+      "source": "题庄真题 · 2011-2012学年四川省绵阳地区七年级下学期定时作业（二）政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列选项中，属于正确运用非诉讼手段维护合法权益的有\n①王强向班主任老师反映李明借他的钱不还\n②李老汉向人民法院起诉他儿子拒不赡养他\n③胡某通过劳动争议仲裁委员会和单位解决纠纷\n④张三因李飞借钱不还，找人将其痛打一顿",
+      "passage": "【题干原文】\n下列选项中，属于正确运用非诉讼手段维护合法权益的有\n①王强向班主任老师反映李明借他的钱不还\n②李老汉向人民法院起诉他儿子拒不赡养他\n③胡某通过劳动争议仲裁委员会和单位解决纠纷\n④张三因李飞借钱不还，找人将其痛打一顿\n\n【考点】非诉讼手段和诉讼手段\n【出处】2011-2012学年四川省绵阳地区七年级下学期定时作业（二）政治试卷（带解析） · 2012 · 题庄题号 10426004",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f4c3000e03f2f99eccbbe1f038e1d76d",
+      "raw": {
+        "id": 10426004,
+        "title_html": "下列选项中，属于正确运用非诉讼手段维护合法权益的有<br>①王强向班主任老师反映李明借他的钱不还<br>②李老汉向人民法院起诉他儿子拒不赡养他<br>③胡某通过劳动争议仲裁委员会和单位解决纠纷<br>④张三因李飞借钱不还，找人将其痛打一顿",
+        "options_html": {
+          "A": "①③",
+          "B": "②③",
+          "C": "②④",
+          "D": "①②③④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "f4c3000e03f2f99eccbbe1f038e1d76d",
+        "source": "2011-2012学年四川省绵阳地区七年级下学期定时作业（二）政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "非诉讼手段和诉讼手段",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10427792",
+      "source": "题庄真题 · 2011-2012学年福建省泉州市德化县七年级下学期质量监控政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "两个儿子和妻子都得了绝症瘫痪在床，支撑全家的是一条腿被截肢的残疾人。这个家的顶梁柱就是福建南平市邵武煤矿退休工人朱邦月，他40年如一日地照顾着妻子及妻子与前夫所生的两个儿子。在朱邦月身上体现了（ ）\n①孝亲敬老的传统美德 ②自强不息的优秀品德\n③勇于担当的责任意识 ④不畏挫折的心理品质",
+      "passage": "【题干原文】\n两个儿子和妻子都得了绝症瘫痪在床，支撑全家的是一条腿被截肢的残疾人。这个家的顶梁柱就是福建南平市邵武煤矿退休工人朱邦月，他40年如一日地照顾着妻子及妻子与前夫所生的两个儿子。在朱邦月身上体现了（ ）\n①孝亲敬老的传统美德 ②自强不息的优秀品德\n③勇于担当的责任意识 ④不畏挫折的心理品质\n\n【考点】学会面对挫折，战胜挫折、唱响自信之歌、孝敬父母\n【出处】2011-2012学年福建省泉州市德化县七年级下学期质量监控政治试卷（带解析） · 2012 · 题庄题号 10427792",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "76bbb6ab6aa70628fda5c01ce8cd21f5",
+      "raw": {
+        "id": 10427792,
+        "title_html": "两个儿子和妻子都得了绝症瘫痪在床，支撑全家的是一条腿被截肢的残疾人。这个家的顶梁柱就是福建南平市邵武煤矿退休工人朱邦月，他40年如一日地照顾着妻子及妻子与前夫所生的两个儿子。在朱邦月身上体现了（   ）<br>①孝亲敬老的传统美德          ②自强不息的优秀品德<br>③勇于担当的责任意识          ④不畏挫折的心理品质",
+        "options_html": {
+          "A": "①②③④",
+          "B": "②③④",
+          "C": "①②③",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "76bbb6ab6aa70628fda5c01ce8cd21f5",
+        "source": "2011-2012学年福建省泉州市德化县七年级下学期质量监控政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "学会面对挫折，战胜挫折；唱响自信之歌；孝敬父母",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10427918",
+      "source": "题庄真题 · 2011-2012学年福建省泉州市德化县七年级下学期质量监控政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在现实生活中，根据合法权益受到不同侵害的情况，未成年人获得法律帮助的方式和途径主要包括 （ ）\n①诉讼途径 ②非诉讼途径 ③法律服务 ④法律援助",
+      "passage": "【题干原文】\n在现实生活中，根据合法权益受到不同侵害的情况，未成年人获得法律帮助的方式和途径主要包括 （ ）\n①诉讼途径 ②非诉讼途径 ③法律服务 ④法律援助\n\n【考点】法律服务和帮助的机构、非诉讼手段和诉讼手段\n【出处】2011-2012学年福建省泉州市德化县七年级下学期质量监控政治试卷（带解析） · 2012 · 题庄题号 10427918",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9c173f18017a73f86b38df416042fdc7",
+      "raw": {
+        "id": 10427918,
+        "title_html": "在现实生活中，根据合法权益受到不同侵害的情况，未成年人获得法律帮助的方式和途径主要包括 （   ）<br>①诉讼途径    ②非诉讼途径    ③法律服务    ④法律援助",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "②③④",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "9c173f18017a73f86b38df416042fdc7",
+        "source": "2011-2012学年福建省泉州市德化县七年级下学期质量监控政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "法律服务和帮助的机构；非诉讼手段和诉讼手段",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10433587",
+      "source": "题庄真题 · 2011-2012学年山东冠县东古城镇中学初一下学期第二次阶段性政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "有的同学渴望与异性同学交往，但又心存顾虑，害怕别人说他们谈情说爱。这些同学应（ ）",
+      "passage": "【题干原文】\n有的同学渴望与异性同学交往，但又心存顾虑，害怕别人说他们谈情说爱。这些同学应（ ）\n\n【考点】男女同学交往\n【出处】2011-2012学年山东冠县东古城镇中学初一下学期第二次阶段性政治卷（带解析） · 2012 · 题庄题号 10433587",
+      "options": [
+        {
+          "key": "A",
+          "text": "拒绝与异性同学交往，免得别人说闲话",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "走自己的路，想和谁交往就和谁交往",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "注意交往的方式，把握好交往的分寸，积极参与集体活动",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "只同自己要好的一名异性同学交往",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "30c6594057dd0289a7924054e3018e1f",
+      "raw": {
+        "id": 10433587,
+        "title_html": "有的同学渴望与异性同学交往，但又心存顾虑，害怕别人说他们谈情说爱。这些同学应（ ）",
+        "options_html": {
+          "A": "拒绝与异性同学交往，免得别人说闲话",
+          "B": "走自己的路，想和谁交往就和谁交往",
+          "C": "注意交往的方式，把握好交往的分寸，积极参与集体活动",
+          "D": "只同自己要好的一名异性同学交往"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "30c6594057dd0289a7924054e3018e1f",
+        "source": "2011-2012学年山东冠县东古城镇中学初一下学期第二次阶段性政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
         "year": 2012
       }
     }
