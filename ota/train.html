@@ -24177,7 +24177,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.51';
+  var BANK_VERSION = 'v2.52';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -37016,8 +37016,8 @@ window.SCI_ANIM = (function () {
   A.reg({
     id: 'phy-buoyancy', title: '浮力（阿基米德原理）', subjects: ['physics'],
     match: ['浮力', '阿基米德', '浮力与阿基米德原理'],
-    formula: 'F浮 = ρ液 g V排，g 取 10 N/kg',
-    hint: '拖「液体密度」和「浸入体积」，看测力计读数和浮力箭头怎么变。同一个物体，换更密的液体就浮得更多。',
+    formula: 'F浮 = ρ液 g V排（g 取 10 N/kg）；液面上升 Δh = V排/S容，浸没深度 d = V排/S物',
+    hint: '拖「液体密度」和「浸入体积」，看测力计读数、浮力箭头、以及液面怎么变：液体总量不变，V排 越大液面升得越高。同一个物体，换更密的液体就浮得更多。',
     params: [
       { key: 'rho', label: '液体密度 ρ液 (g/cm³)', min: 0.8, max: 1.8, step: 0.05, def: 1.0, display: function (v) { return n(v, 2) + ' g/cm³'; } },
       { key: 'v', label: '浸入体积 V排 (cm³)', min: 0, max: 200, step: 10, def: 100, unit: ' cm³' },
@@ -37035,18 +37035,32 @@ window.SCI_ANIM = (function () {
       else if (F > G) state = 'F浮 > G：撤去测力计会上浮';
       else if (F === G) state = 'F浮 = G：恰好悬浮';
       else state = 'F浮 < G：撤去测力计会下沉';
-      return { F: F, G: G, state: state, net: G - F, inLiquid: v.v > 0 };
+      /* 阿基米德原理的液面关系（液体总量不变）：
+         物体排开 V排 的液体 → 液面上升 Δh = V排/S容；物体浸没深度 d = V排/S物。
+         容器横截面积 S容=200cm²、物体底面积 S物=100cm²、物体体积 200cm³(全浸)。 */
+      var S_cap = 200, S_obj = 100, V_obj = 200;
+      var rise_cm = v.v / S_cap;        /* 液面上升高度 cm */
+      var submerge_cm = v.v / S_obj;    /* 物体浸没深度 cm */
+      return { F: F, G: G, state: state, net: G - F, inLiquid: v.v > 0,
+               rise_cm: rise_cm, submerge_cm: submerge_cm,
+               S_cap: S_cap, S_obj: S_obj, V_obj: V_obj, full: v.v >= V_obj };
     },
     draw: function (v) {
       var c = this.calc(v);
       var W = 520, H = 300, x0 = 90, y0 = 60, w = 300, h = 170;
-      /* 2.44：物体的「浸没深度」必须由滑块 V排 决定，不能用 F/G——
-         否则拖密度改变了 F 却没动 V排，物体位置会乱跳，还出现「沉底物体浮在液面上」。
-         液面固定在容器 40% 高度；物体高度固定，V排 越大浸得越深。 */
+      /* 2.52：液面必须随排开体积 V排 上升（液体总量不变），不能画死。
+         物理：液面上升 Δh = V排/S容，物体浸没深度 d = V排/S物；浸没部分随 V排 增大，
+         液面随之抬高。基准液面（V排=0）在容器 45% 高度，最高不超过容器口。 */
+      /* 比例自洽：物体高 2cm（V物=200/S物=100）画成 boxH=70px，故 k=35 px/cm。
+         浸没深度 d=V排/S物 与液面上升 Δh=V排/S容 用同一 k，二者几何才一致：
+         V排=200 → d=2cm=70px=物高（顶面恰在液面）；V排=0 → d=0（底面恰贴液面）。 */
       var boxH = 70, boxW = 90;
-      var lvl = y0 + h * 0.40;                       /* 液面固定 */
-      var maxSubmerge = clamp(v.v / 200, 0, 1);       /* 浸入体积占满量程的比例 */
-      var boxTop = lvl - boxH + maxSubmerge * boxH * 0.92;  /* 浸得越深，顶面越靠近/低于液面 */
+      var k = boxH / 2;                              /* 35 px/cm：物高 2cm ↔ 70px */
+      var lvlBase = y0 + h * 0.45;                    /* 未浸入（V排=0）时的液面 */
+      var lvl = lvlBase - c.rise_cm * k;              /* 液面随 V排 上升（y 减小） */
+      lvl = clamp(lvl, y0 + 14, y0 + h - 30);         /* 不越出容器口/底 */
+      var boxBottom = lvl + c.submerge_cm * k;        /* 物体底面在液面下 d=V排/S物 处 */
+      var boxTop = boxBottom - boxH;                  /* 顶面 = 底面 − 物高；全浸时顶面恰在液面 */
       return svg(W, H,
         '<defs><marker id="ah-e8592a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">' +
         '<path d="M0,0 L6,3 L0,6 z" fill="#e8592a"/></marker>' +
@@ -37079,14 +37093,17 @@ window.SCI_ANIM = (function () {
       return '<div class="sa-kv"><b>F浮 = ρ液 g V排</b><br>= ' + n(v.rho * 1000) + ' × 10 × ' + n(v.v * 1e-6, 5) +
         ' = <b>' + n(c.F, 2) + ' N</b></div>' +
         '<div class="sa-kv">G = <b>' + n(c.G, 1) + ' N</b>，拉力 = <b>' + n(Math.max(0, c.net), 1) + ' N</b></div>' +
+        '<div class="sa-kv">液面上升 <b>Δh = V排/S容</b> = ' + n(v.v) + '/' + c.S_cap + ' = <b>' + n(c.rise_cm, 2) + ' cm</b>' +
+        '，浸没深度 <b>d = V排/S物</b> = <b>' + n(c.submerge_cm, 2) + ' cm</b>（物高 ' + n(c.V_obj / c.S_obj, 0) + ' cm，' + (c.full ? '已全浸' : '部分浸入') + '）</div>' +
         '<div class="sa-kv">' + esc(c.state) + '（' + n(Math.min(1, c.F / Math.max(c.G, 0.01)) * 100, 0) + '% 的「浮力/重力」）</div>';
     },
     note: function (v) {
       var c = this.calc(v);
-      return c.F > c.G
+      var s = c.F > c.G
         ? '浮力 > 重力：<b>撤去测力计</b>后物体会上浮，露到液面后 V排 自动变小，直到 F浮 = G 停在液面上——这就是<b>漂浮</b>。'
         : c.F === c.G ? '浮力 = 重力，撤去测力计后物体<b>悬浮</b>在液体中（不浮不沉）。'
         : '浮力 < 重力：<b>撤去测力计</b>后物体会下沉（沉底后 V排 不再变，浮力也不变）。拖 ρ液，看浮力怎么「线性」跟着变大。';
+      return s + '<br><b>液面为什么升高：</b>液体总量不变，物体浸入 V排 就把等体积的液体「挤」上去，液面上升 Δh = V排/S容（S容=' + c.S_cap + 'cm²），物体浸没深度 d = V排/S物（S物=' + c.S_obj + 'cm²）——拖 V排 看液面与物体浸没同步变化。';
     }
   });
 
@@ -38295,7 +38312,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 1) 溶质质量分数 ---------- */
   A.reg({
     id: 'che-sol', title: '溶质质量分数', subjects: ['chemistry'],
-    match: ['溶质质量分数', '溶液与溶质质量分数', '溶液的稀释', '饱和溶液', '溶解度'],
+    match: ['溶质质量分数', '溶液与溶质质量分数', '溶液的稀释'],
     formula: 'w = 溶质质量 ÷ 溶液质量 × 100% = m质/(m质+m水)×100%',
     hint: '拖溶质和水，看烧杯里溶质颗粒与密度的变化、质量分数读数。注意分母是「溶液」的质量（溶质+水），不是水的质量。',
     params: [
@@ -38579,7 +38596,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 1) 滑轮组：省力与距离 ---------- */
   A.reg({
     id: 'phy-pulley', title: '滑轮组：F=G/n、s=nh', subjects: ['physics'],
-    match: ['滑轮', '滑轮与滑轮组', '机械效率'],
+    match: ['滑轮', '滑轮与滑轮组'],
     formula: 'F = (G物 + G动)/n，s = nh（n 为承担物重的绳子段数）',
     hint: '拖「绳子段数 n」和「物重 G」，看要拉多大的力和拉多长的绳。n 越大越省力，但绳子要多拉几倍——省力不省功。',
     params: [
@@ -38742,7 +38759,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 3) 酸碱中和：pH 变化 ---------- */
   A.reg({
     id: 'che-ph', title: '实验：酸碱性与 pH', subjects: ['chemistry'],
-    match: ['酸碱性', '酸碱性与 pH', '常见的酸和碱', '中和反应'],
+    match: ['酸碱性与 pH'],
     formula: 'pH<7 酸、=7 中性、>7 碱；碱加酸会中和',
     hint: '拖「加的酸量」看 pH 怎么变：碱里滴酸，pH 从 13 慢慢降到 7（恰好中和，中性）再降到 1（酸过量）。中和点附近 pH 变化最快——这就是滴定曲线。',
     params: [
@@ -39009,7 +39026,7 @@ window.SCI_ANIM = (function () {
      把 b 拖到与 a 相等，就能看见 a²−b² → 0；把 b 拖小，长方形变得更长更扁。 */
   A.reg({
     id: 'math-algebra', title: '平方差与完全平方：面积拼图', subjects: ['math'],
-    match: ['整式乘法公式', '因式分解', '平方差', '完全平方公式'],
+    match: ['整式乘法公式', '平方差', '完全平方公式'],
     hint: '左边：边长 a 的正方形（面积 a²）切掉右上角 b×b，剩下蓝色 L 形 = 左边竖条 a×(a−b) + 右下横条 b×(a−b)。把这两条并排摆，就拼成右边长 (a+b)、宽 (a−b) 的长方形——面积没变，所以 a²−b²=(a+b)(a−b)。',
     formula: 'a²−b² = (a+b)(a−b)；a²±2ab+b² = (a±b)²',
     params: [
@@ -39083,7 +39100,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 2) 一元二次方程求根公式与判别式 ---------- */
   A.reg({
     id: 'math-quadratic', title: '一元二次方程：判别式与求根公式', subjects: ['math'],
-    match: ['一元二次方程求根公式', '根的判别式', '根与系数关系', '韦达定理'],
+    match: ['一元二次方程求根公式', '根的判别式'],
     formula: 'ax²+bx+c=0 → x=(−b±√(b²−4ac))/(2a)，Δ=b²−4ac',
     hint: '拖 a、b、c，看抛物线与 x 轴的交点——交点的横坐标就是方程的根。Δ>0 两交点、Δ=0 一交点、Δ<0 没交点。',
     params: [
@@ -39145,7 +39162,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 3) 特殊角三角函数 ---------- */
   A.reg({
     id: 'math-trig', title: '特殊角三角函数值：30°、45°、60°', subjects: ['math'],
-    match: ['特殊角三角函数值', '锐角三角函数', '解直角三角形应用', '解直角三角形'],
+    match: ['特殊角三角函数值'],
     formula: 'sin30°=1/2，cos30°=√3/2，tan30°=√3/3；sin45°=cos45°=√2/2；sin60°=√3/2，cos60°=1/2，tan60°=√3',
     hint: '拖角度在 30° / 45° / 60° 之间切换，看直角三角形三边比例怎么变。sin=对边/斜边、cos=邻边/斜边、tan=对边/邻边。',
     params: [
@@ -39815,7 +39832,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 5) 动量守恒与碰撞 ---------- */
   A.reg({
     id: 'phy-momentum', title: '动量守恒：两球碰撞', subjects: ['physics'],
-    match: ['动量守恒', '动量', '碰撞', '冲量', '动量定理'],
+    match: ['动量守恒', '动量', '碰撞'],
     formula: 'm₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′（系统合外力为 0 时守恒）',
     hint: '拖两球质量和碰前速度，选碰撞类型，看碰后速度怎么算出来。' +
       '<b>弹性碰撞</b>动能也守恒；<b>完全非弹性</b>两球粘在一起、动能损失最大。',
@@ -41331,7 +41348,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 2) 等差数列与等比数列 ---------- */
   A.reg({
     id: 'math-sequence', title: '等差数列与等比数列', subjects: ['math'],
-    match: ['等差数列', '等比数列', '数列', '数列求和', '等差数列前n项和'],
+    match: ['等差数列', '等比数列', '数列', '数列求和'],
     formula: '等差：aₙ = a₁+(n−1)d，Sₙ = n(a₁+aₙ)/2 = na₁+n(n−1)d/2；等比：aₙ = a₁qⁿ⁻¹，Sₙ = a₁(1−qⁿ)/(1−q)',
     hint: '选「等差」或「等比」，拖首项和公差/公比，看每一项怎么变化。' +
       '<b>等差是「加固定数」</b>（线性增长）、<b>等比是「乘固定数」</b>（指数增长）——' +
@@ -41417,7 +41434,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 3) 排列组合与二项式定理 ---------- */
   A.reg({
     id: 'math-combinatorics', title: '排列组合与二项式定理', subjects: ['math'],
-    match: ['排列', '组合', '排列组合', '二项式定理', '排列数', '组合数', '二项式展开'],
+    match: ['排列', '组合'],
     formula: 'Aₙᵐ = n!/(n−m)!（排列，有序）；Cₙᵐ = n!/[m!(n−m)!]（组合，无序）；(a+b)ⁿ = ΣCₙᵏaⁿ⁻ᵏbᵏ',
     hint: '拖 n 和 m，看排列数、组合数的差别。' +
       '<b>排列看「顺序」</b>（排队、密码）、<b>组合看「集合」</b>（选代表、握手）——' +
@@ -41498,7 +41515,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 4) 古典概型与二项分布 ---------- */
   A.reg({
     id: 'math-probability', title: '古典概型与二项分布', subjects: ['math'],
-    match: ['古典概型', '概率', '二项分布', '随机变量', '期望', '方差', '独立重复试验'],
+    match: ['随机变量', '期望', '独立重复试验'],
     formula: '古典概型 P(A) = 事件A的基本事件数/基本事件总数；独立重复 n 次：P(X=k) = Cₙᵏpᵏ(1−p)ⁿ⁻ᵏ；E(X)=np，D(X)=np(1−p)',
     hint: '拖「单次成功概率 p」和「试验次数 n」，看二项分布的形状。' +
       '<b>独立重复试验 n 次、恰好成功 k 次的概率</b>就是二项分布——' +
@@ -41563,7 +41580,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 5) 立体几何：体积与表面积 ---------- */
   A.reg({
     id: 'math-solid', title: '立体几何：柱锥台球的体积与表面积', subjects: ['math'],
-    match: ['立体几何', '体积', '表面积', '圆柱', '圆锥', '球', '空间几何体', '三视图'],
+    match: ['立体几何', '体积', '表面积', '圆柱', '圆锥', '球', '空间几何体', '柱锥台球体积', '旋转体'],
     formula: '柱：V = Sh；锥：V = Sh/3；台：V = h(S₁+√(S₁S₂)+S₂)/3；球：V = 4πr³/3，S = 4πr²；圆锥侧面积 S = πrl',
     hint: '选几何体、拖底面半径和高，看体积和表面积怎么算。' +
       '<b>等底等高的圆锥体积是圆柱的 1/3</b>——这是最常考的结论；' +
@@ -41908,7 +41925,7 @@ window.SCI_ANIM = (function () {
   /* ---------- 8) 函数单调性与极值 ---------- */
   A.reg({
     id: 'math-extrema', title: '导数与单调性、极值、最值', subjects: ['math'],
-    match: ['单调性', '极值', '最值', '函数单调性', '利用导数研究函数', '最大值最小值'],
+    match: ['极值', '最值', '利用导数研究函数', '最大值最小值'],
     formula: "f′(x)>0 → 递增；f′(x)<0 → 递减；极值点 f′(x₀)=0 且两侧变号；闭区间最值在极值点或端点取",
     hint: '拖函数的参数，看 f′(x) 的符号怎么决定单调区间和极值点。' +
       '<b>求最值先求极值</b>：闭区间 [a,b] 上的最值 = <b>极值与端点值中的最大/最小者</b>——这是必考步骤。',
@@ -48426,7 +48443,7 @@ window.SCI_ANIM = (function () {
      弦长 |AB| = √(1+k²)·√Δ/(9k²+4)。 */
   A.reg({
     id: 'm99-misc-analytic', title: '解析几何综合：直线与椭圆的位置关系、弦长', subjects: ['math'],
-    match: ['解析几何综合', '直线与椭圆', '直线与椭圆弦长', '椭圆弦长', '直线椭圆位置关系'],
+    match: ['解析几何综合', '圆锥曲线', '直线与椭圆', '直线与椭圆弦长', '椭圆弦长', '直线椭圆位置关系'],
     formula: '椭圆 x²/9+y²/4=1 与 y=kx+m 联立得 (9k²+4)x²+18kmx+9m²−36=0，Δ=144(9k²+4−m²)',
     hint: '拖动 <b>k、m</b> 移动直线 y=kx+m：Δ>0 时直线与椭圆交于 A、B 两点，橙色线段就是弦 AB；' +
       'Δ=0 时相切（一个交点）；Δ<0 时相离（无交点）。读数给出判别式、交点个数与弦长公式。',
@@ -53738,6 +53755,1399 @@ window.SCI_ANIM = (function () {
   console.log && console.log('[SCI_ANIM] 初中机械功与能模型:', window.SCI_ANIM.all().length);
 })();
 
+/* 初中数学核心模型（七上~八下）：数轴/绝对值、一元一次方程、二元一次方程组、
+   一元一次不等式、平面直角坐标系、相交线与平行线、三角形内角和与三边关系、
+   全等三角形、等腰三角形、因式分解、分式、二次根式。
+   统一用 A.U 绘图：所有箭头 arrow(x1,y1,x2,y2) 的 tip 恒为 (x2,y2)，可审计。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var U = A.U; if (!U) return;
+  var n = U.n, clamp = U.clamp, svg = U.svg, txt = U.txt, arrow = U.arrow, seg = U.seg;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- 七上 1) 数轴与绝对值 |x−a| ---------- */
+  A.reg({
+    id: 'jm-numberline', title: '数轴与绝对值 |x−a|', subjects: ['math'],
+    match: ['数轴', '绝对值', '绝对值几何意义', '数轴与绝对值', '相反数'],
+    formula: '|x−a| 表示数轴上 x 与 a 两点间的距离；|x| = x 到原点的距离',
+    hint: '拖 a（定点）和 x（动点），看 |x−a| 怎么等于两点间的距离。绝对值就是距离，永远非负。',
+    params: [
+      { key: 'a', label: '定点 a', min: -6, max: 6, step: 1, def: 2, unit: '' },
+      { key: 'x', label: '动点 x', min: -6, max: 6, step: 0.5, def: -2, display: function (v) { return n(v, 1); } }
+    ],
+    calc: function (v) {
+      var d = Math.abs(v.x - v.a);
+      return { dist: d, absx: Math.abs(v.x), opp: -v.x, xgt: v.x > v.a };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 220, ox = 270, oy = 120, step = 36;
+      var X = function (t) { return ox + t * step; };
+      var s = '<line x1="24" y1="' + oy + '" x2="' + (W - 20) + '" y2="' + oy + '" stroke="#8a94a6" stroke-width="1.8" marker-end="url(#nlArr)"/>';
+      s += '<defs><marker id="nlArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8a94a6"/></marker></defs>';
+      for (var t = -6; t <= 6; t++) {
+        if (t === 0) continue;
+        var gx = X(t);
+        s += '<line x1="' + gx + '" y1="' + (oy - 5) + '" x2="' + gx + '" y2="' + (oy + 5) + '" stroke="#8a94a6"/>';
+        s += txt(gx, oy + 20, String(t), '#9aa6bb', 11, 500, 'middle');
+      }
+      s += txt(ox, oy + 20, '0', '#9aa6bb', 11, 600, 'middle');
+      s += txt(W - 40, oy - 10, 'x', '#5a6478', 12, 700);
+      /* 距离线段：从 a 到 x 的双箭头（用两条单向 arrow 表两端） */
+      var xa = X(v.a), xx = X(v.x);
+      s += '<line x1="' + xa + '" y1="' + (oy - 34) + '" x2="' + xx + '" y2="' + (oy - 34) + '" stroke="#e8592a" stroke-width="2.5"/>';
+      s += arrow(xa, oy - 34, xa + (xx > xa ? 10 : -10), oy - 34, '#e8592a', 2.4);
+      s += arrow(xx, oy - 34, xx + (xx > xa ? -10 : 10), oy - 34, '#e8592a', 2.4);
+      s += txt((xa + xx) / 2, oy - 42, '|x−a| = ' + n(c.dist, 1), '#e8592a', 13, 800, 'middle');
+      /* 定点 a 与动点 x */
+      s += '<circle cx="' + xa + '" cy="' + oy + '" r="6" fill="#2f6fed"/>';
+      s += txt(xa, oy - 8, 'a=' + n(v.a, 1), '#2f6fed', 12, 700, 'middle');
+      s += '<circle cx="' + xx + '" cy="' + oy + '" r="6" fill="#4a8f3c"/>';
+      s += txt(xx, oy + 38, 'x=' + n(v.x, 1), '#4a8f3c', 12, 700, 'middle');
+      /* 原点与 x 的距离 |x| */
+      if (Math.abs(v.x) >= 0.25) {
+        s += seg(ox, oy + 46, xx, oy + 46, '#8a94a6', 1.6);
+        s += txt((ox + xx) / 2, oy + 60, '|x|=' + n(c.absx, 1), '#8a94a6', 11, 600, 'middle');
+      }
+      s += txt(16, 24, '绝对值 = 数轴上的距离（永远 ≥ 0）', '#1f2a3d', 13, 800);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('|x−a| = |' + n(v.x, 1) + ' − ' + n(v.a, 1) + '|', '<b>' + n(c.dist, 1) + '</b>（x 到 a 的距离）') +
+        U.kv('|x|', '<b>' + n(c.absx, 1) + '</b>（x 到原点的距离）') +
+        U.kv('x 的相反数 −x', '<b>' + n(c.opp, 1) + '</b>');
+    },
+    note: function () { return '绝对值的几何意义就是<b>距离</b>：|x−a| 是数轴上 x 与 a 两点的距离，所以恒非负。|x|=3 表示 x 到原点距离为 3，即 x=3 或 x=−3。'; }
+  });
+
+  /* ---------- 七上 2) 一元一次方程（天平） ---------- */
+  A.reg({
+    id: 'jm-linear-eq', title: '一元一次方程 ax+b=c（天平模型）', subjects: ['math'],
+    match: ['一元一次方程', '解方程', '等式性质', '移项', '天平'],
+    formula: 'ax+b=c → ax=c−b → x=(c−b)/a（a≠0）',
+    hint: '拖 a、b、c，看天平两边。解方程就是「两边同时减 b、再同时除以 a」，天平保持平衡。',
+    params: [
+      { key: 'a', label: '系数 a（≠0）', min: -5, max: 5, step: 1, def: 2 },
+      { key: 'b', label: '常数 b', min: -8, max: 8, step: 1, def: 1 },
+      { key: 'c', label: '常数 c', min: -8, max: 8, step: 1, def: 7 }
+    ],
+    calc: function (v) {
+      if (Math.abs(v.a) < 1e-9) return { degenerate: true, x: null };
+      var x = (v.c - v.b) / v.a;
+      return { degenerate: false, x: x, rhs: v.c - v.b, check: v.a * x + v.b };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300, cx = 270, beamY = 96;
+      var s = '<rect x="' + (cx - 6) + '" y="' + (beamY - 6) + '" width="12" height="120" fill="#8a94a6"/>';
+      s += '<polygon points="' + (cx - 46) + ',210 ' + (cx + 46) + ',210 ' + cx + ',150" fill="#c3cad6"/>';
+      s += '<rect x="70" y="' + (beamY - 8) + '" width="400" height="12" rx="6" fill="#4a8f3c"/>';
+      /* 左盘：ax+b 个方块（用数值示意），右盘：c 个方块 */
+      var L = v.a * 1 + v.b, R = v.c; /* 仅示意两盘砝码标签，非真实个数 */
+      s += '<path d="M110 ' + (beamY + 8) + ' v18 h90 v-18" fill="none" stroke="#8a94a6" stroke-width="2"/>';
+      s += '<path d="M340 ' + (beamY + 8) + ' v18 h90 v-18" fill="none" stroke="#8a94a6" stroke-width="2"/>';
+      s += txt(155, beamY + 52, 'a·x + b', '#2f6fed', 15, 800, 'middle');
+      s += txt(385, beamY + 52, 'c', '#e8592a', 15, 800, 'middle');
+      s += txt(270, 44, '方程 ' + n(v.a) + 'x ' + (v.b >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.b)) + ' = ' + n(v.c), '#1f2a3d', 15, 800, 'middle');
+      if (c.degenerate) {
+        s += txt(270, 268, 'a = 0：不是一元一次方程', '#e8592a', 14, 800, 'middle');
+      } else {
+        s += txt(270, 248, '两边同时减 b：a·x = c − b = ' + n(c.rhs), '#5a6478', 12.5, 600, 'middle');
+        s += txt(270, 270, '两边同时除以 a：x = ' + n(c.x, 2), '#4a8f3c', 14, 800, 'middle');
+      }
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (c.degenerate) return U.kv('a = 0', '<b>不是一元一次方程</b>（未知数系数不能为 0）');
+      return U.kv('解', 'x = (c−b)/a = (' + n(v.c) + '−' + n(v.b) + ')/' + n(v.a) + ' = <b>' + n(c.x, 3) + '</b>') +
+        U.kv('检验 a·x+b', '= ' + n(c.check, 3) + ' = c ✓');
+    },
+    note: function () { return '解一元一次方程的依据是<b>等式的基本性质</b>：等式两边同时加（减）同一个数，或同时乘（除以）同一个非零数，等式仍成立。移项其实就是两边同时加减。'; }
+  });
+
+  /* ---------- 七下 3) 二元一次方程组（图象法） ---------- */
+  A.reg({
+    id: 'jm-linear-system', title: '二元一次方程组（图象法求交点）', subjects: ['math'],
+    match: ['二元一次方程组', '方程组', '代入消元', '加减消元', '解方程组'],
+    formula: '两直线交点的坐标 (x,y) 就是方程组的解',
+    hint: '拖两条直线的参数，看交点。交点坐标同时满足两个方程——这就是方程组的解。',
+    params: [
+      { key: 'k1', label: '直线①斜率 k₁', min: -3, max: 3, step: 0.5, def: 1 },
+      { key: 'k2', label: '直线②斜率 k₂', min: -3, max: 3, step: 0.5, def: -1 },
+      { key: 'b2', label: '直线②截距 b₂', min: -6, max: 6, step: 1, def: 4 }
+    ],
+    calc: function (v) {
+      /* 直线① y=k1·x+2；直线② y=k2·x+b2 */
+      if (Math.abs(v.k1 - v.k2) < 1e-9) return { parallel: true, x: null, y: null };
+      var x = (v.b2 - 2) / (v.k1 - v.k2);
+      var y = v.k1 * x + 2;
+      return { parallel: false, x: x, y: y, b1: 2, b2: v.b2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 360, ox = 270, oy = 180, step = 30;
+      var X = function (t) { return ox + t * step; }, Y = function (t) { return oy - t * step; };
+      var s = U.axes(W, H, ox, oy, step, 9, 3);
+      function line(k, b, col) {
+        var pts = [];
+        for (var x = -8; x <= 8; x += 0.1) {
+          var y = k * x + b;
+          if (y >= -5.8 && y <= 5.8) pts.push(n(X(x), 1) + ',' + n(Y(y), 1));
+        }
+        return U.curve(pts, col, 2.6);
+      }
+      s += line(v.k1, 2, '#2f6fed');
+      s += line(v.k2, v.b2, '#e8592a');
+      if (!c.parallel && Math.abs(c.x) <= 8 && Math.abs(c.y) <= 5.8) {
+        var px = X(c.x), py = Y(c.y);
+        s += U.dot(px, py, '#4a8f3c', 6);
+        s += txt(px + 10, py - 10, '(' + n(c.x, 2) + ', ' + n(c.y, 2) + ') 解', '#4a8f3c', 12, 800);
+      }
+      s += txt(16, 24, '① y = ' + n(v.k1, 1) + 'x + 2　② y = ' + n(v.k2, 1) + 'x ' + (v.b2 >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.b2)), '#1f2a3d', 12.5, 800);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (c.parallel) return U.kv('k₁ = k₂', '<b>两直线平行，方程组无解</b>');
+      return U.kv('交点即解', 'x = <b>' + n(c.x, 3) + '</b>，y = <b>' + n(c.y, 3) + '</b>') +
+        U.kv('验证', '代入①：' + n(v.k1, 1) + '×' + n(c.x, 2) + '+2 = ' + n(c.y, 2) + ' ✓');
+    },
+    note: function () { return '方程组的解是<b>同时满足两个方程</b>的未知数值。图象法里，每个二元一次方程是一条直线，两直线的<b>交点坐标</b>就是方程组的解。'; }
+  });
+
+  /* ---------- 七下 4) 一元一次不等式（数轴表示） ---------- */
+  A.reg({
+    id: 'jm-inequality', title: '一元一次不等式 ax+b>c（数轴表示）', subjects: ['math'],
+    match: ['一元一次不等式', '不等式', '解不等式', '不等式组', '数轴表示解集'],
+    formula: 'ax+b>c → ax>c−b；a>0 不变号，a<0 要变号',
+    hint: '拖 a 的正负和 b、c，看解集在数轴上怎么画。特别注意 a<0 时不等号要「变向」。',
+    params: [
+      { key: 'a', label: '系数 a', min: -3, max: 3, step: 1, def: 2 },
+      { key: 'b', label: '常数 b', min: -6, max: 6, step: 1, def: 1 },
+      { key: 'c', label: '常数 c', min: -6, max: 6, step: 1, def: 5 }
+    ],
+    calc: function (v) {
+      if (Math.abs(v.a) < 1e-9) return { degenerate: true, boundary: null };
+      var boundary = (v.c - v.b) / v.a;
+      return { degenerate: false, boundary: boundary, flip: v.a < 0, greater: v.a > 0 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 220, ox = 270, oy = 120, step = 34;
+      var X = function (t) { return ox + t * step; };
+      var s = '<line x1="24" y1="' + oy + '" x2="' + (W - 20) + '" y2="' + oy + '" stroke="#8a94a6" stroke-width="1.8" marker-end="url(#ineqArr)"/>';
+      s += '<defs><marker id="ineqArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8a94a6"/></marker></defs>';
+      for (var t = -6; t <= 6; t++) {
+        if (!t) continue;
+        s += '<line x1="' + X(t) + '" y1="' + (oy - 5) + '" x2="' + X(t) + '" y2="' + (oy + 5) + '" stroke="#8a94a6"/>';
+        s += txt(X(t), oy + 20, String(t), '#9aa6bb', 11, 500, 'middle');
+      }
+      s += txt(16, 24, '解 ' + n(v.a) + 'x ' + (v.b >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.b)) + ' ' + (v.c >= 0 ? '>' : '>') + ' ' + n(v.c), '#1f2a3d', 13, 800);
+      if (!c.degenerate) {
+        var bx = clamp(X(c.boundary), 30, W - 30);
+        s += '<circle cx="' + bx + '" cy="' + oy + '" r="7" fill="#fff" stroke="#e8592a" stroke-width="2.5"/>';
+        var dir = c.greater ? 1 : -1;
+        var ex = clamp(bx + dir * 200, 30, W - 30);
+        s += '<line x1="' + bx + '" y1="' + (oy - 22) + '" x2="' + ex + '" y2="' + (oy - 22) + '" stroke="#e8592a" stroke-width="3"/>';
+        s += arrow(bx, oy - 22, bx + dir * 14, oy - 22, '#e8592a', 2.4);
+        s += txt(clamp((bx + ex) / 2, 60, W - 60), oy - 32, (c.greater ? 'x > ' : 'x < ') + n(c.boundary, 2), '#e8592a', 12.5, 800, 'middle');
+      }
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (c.degenerate) return U.kv('a = 0', '<b>不是一元一次不等式</b>');
+      return U.kv('临界值', 'x = (c−b)/a = <b>' + n(c.boundary, 3) + '</b>') +
+        U.kv('解集', c.flip
+          ? 'a<0 两边除以 a，<b>不等号变向</b>：x <b>' + (c.greater ? '<' : '>') + '</b> ' + n(c.boundary, 2)
+          : 'a>0 不变号：x <b>' + (c.greater ? '>' : '<') + '</b> ' + n(c.boundary, 2));
+    },
+    note: function () { return '解不等式与解方程几乎一样，<b>唯一区别</b>：两边同乘或同除以<b>负数</b>时，不等号方向必须改变（>、< 互换）。数轴上解集用实心/空心圈与方向线表示（本题为严格不等号，用空心圈）。'; }
+  });
+
+  /* ---------- 七下 5) 平面直角坐标系（点所在象限） ---------- */
+  A.reg({
+    id: 'jm-coordinates', title: '平面直角坐标系：点的坐标与象限', subjects: ['math'],
+    match: ['平面直角坐标系', '坐标系', '象限', '点的坐标', '直角坐标系'],
+    formula: '点 P(x,y)：x>0,y>0 在第一象限；x<0,y>0 第二；x<0,y<0 第三；x>0,y<0 第四',
+    hint: '拖 P 点的横纵坐标，看它落在哪个象限。横坐标为 0 在 y 轴上，纵坐标为 0 在 x 轴上。',
+    params: [
+      { key: 'x', label: '横坐标 x', min: -6, max: 6, step: 1, def: 3 },
+      { key: 'y', label: '纵坐标 y', min: -6, max: 6, step: 1, def: 2 }
+    ],
+    calc: function (v) {
+      var q;
+      if (v.x === 0 || v.y === 0) q = '坐标轴上';
+      else if (v.x > 0 && v.y > 0) q = '第一象限';
+      else if (v.x < 0 && v.y > 0) q = '第二象限';
+      else if (v.x < 0 && v.y < 0) q = '第三象限';
+      else q = '第四象限';
+      return { quadrant: q, r: Math.sqrt(v.x * v.x + v.y * v.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 420, ox = 270, oy = 210, step = 30;
+      var X = function (t) { return ox + t * step; }, Y = function (t) { return oy - t * step; };
+      var s = U.axes(W, H, ox, oy, step, 6, 1);
+      /* 象限标注 */
+      s += txt(W - 90, 60, '第一象限 (+,+)', '#9aa6bb', 11, 600);
+      s += txt(30, 60, '第二 (−,+)', '#9aa6bb', 11, 600);
+      s += txt(30, H - 24, '第三 (−,−)', '#9aa6bb', 11, 600);
+      s += txt(W - 100, H - 24, '第四 (+,−)', '#9aa6bb', 11, 600);
+      var px = X(v.x), py = Y(v.y);
+      /* 到两轴的投影虚线 */
+      s += seg(px, py, px, oy, '#c3cad6', 1.4, true);
+      s += seg(px, py, ox, py, '#c3cad6', 1.4, true);
+      s += U.dot(px, py, '#e8592a', 6);
+      s += txt(clamp(px + 10, 20, W - 130), py - 10, 'P(' + v.x + ', ' + v.y + ')', '#e8592a', 13, 800);
+      s += txt(16, 24, 'P 落在：' + c.quadrant, '#1f2a3d', 13, 800);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('点 P', '(' + v.x + ', ' + v.y + ')') +
+        U.kv('所在位置', '<b>' + c.quadrant + '</b>') +
+        U.kv('到原点距离', '√(x²+y²) = <b>' + n(c.r, 2) + '</b>');
+    },
+    note: function () { return '平面直角坐标系把「数」与「形」联系起来：横坐标先写、纵坐标后写，(3,2) 与 (2,3) 是<b>不同的点</b>。点落在坐标轴上时不属于任何象限。'; }
+  });
+
+  /* ---------- 八上 6) 相交线与平行线（三线八角） ---------- */
+  A.reg({
+    id: 'jm-parallel-lines', title: '相交线与平行线：同位角·内错角·同旁内角', subjects: ['math'],
+    match: ['相交线', '平行线', '同位角', '内错角', '同旁内角', '平行线的判定', '三线八角'],
+    formula: '两直线平行 ⇔ 同位角相等 ⇔ 内错角相等 ⇔ 同旁内角互补（和 180°）',
+    hint: '拖截线角度 α，看同位角、内错角、同旁内角。当两条被截线平行时，同位角相等、内错角相等、同旁内角互补。',
+    params: [
+      { key: 'alpha', label: '截线夹角 α (°)', min: 20, max: 80, step: 5, def: 50 },
+      { key: 'shift', label: '下直线倾斜 (°)', min: 0, max: 20, step: 1, def: 0 }
+    ],
+    calc: function (v) {
+      var a = v.alpha;
+      return { same: a, alt: a, inner: 180 - a, parallel: v.shift === 0, shift: v.shift };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320;
+      /* 两条被截线：上 y=110，下随 shift 倾斜；截线斜穿过 */
+      var s = txt(16, 24, '截线切两条直线形成的角', '#1f2a3d', 13, 800);
+      s += seg(60, 110, 480, 110, '#2f6fed', 2.6);
+      var dy = Math.tan(v.shift * Math.PI / 180) * 210;
+      s += seg(60, 230 - dy / 2, 480, 230 + dy / 2, '#2f6fed', 2.6);
+      /* 截线：从上方 A 到下方 B，与水平夹角 alpha */
+      var rad = v.alpha * Math.PI / 180;
+      var topX = 250, topY = 50;
+      var botX = topX + Math.cos(rad) * 200, botY = topY + Math.sin(rad) * 200;
+      s += seg(topX, topY, botX, botY, '#e8592a', 2.6);
+      /* 交点 */
+      var ix1 = topX + (110 - topY) / Math.tan(rad);
+      s += U.dot(ix1, 110, '#5a6478', 4);
+      s += txt(ix1 - 60, 100, '同位角 α=' + n(v.alpha, 0) + '°', '#8a94a6', 11, 600);
+      s += txt(ix1 + 20, 128, '内错角 α=' + n(v.alpha, 0) + '°', '#8a94a6', 11, 600);
+      s += txt(60, 285, c.parallel
+        ? '两直线平行：同位角=内错角=α，同旁内角=180−α=' + n(c.inner, 0) + '°'
+        : '不平行（下直线倾斜 ' + n(v.shift) + '°）：平行线判定不成立',
+        c.parallel ? '#4a8f3c' : '#e8592a', 12, 700);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('同位角', '<b>' + n(c.same, 0) + '°</b>') +
+        U.kv('内错角', '<b>' + n(c.alt, 0) + '°</b>') +
+        U.kv('同旁内角', '<b>' + n(c.inner, 0) + '°</b>（与 α 互补）') +
+        U.kv('两直线', c.parallel ? '<b>平行</b>，三角关系成立' : '<b>不平行</b>，三角关系不成立');
+    },
+    note: function () { return '平行线的<b>判定</b>与<b>性质</b>互为逆命题：同位角相等（或内错角相等、同旁内角互补）⇒ 两直线平行；反过来两直线平行 ⇒ 这些角关系成立。'; }
+  });
+
+  /* ---------- 八上 7) 三角形内角和与三边关系 ---------- */
+  A.reg({
+    id: 'jm-triangle', title: '三角形内角和与三边关系', subjects: ['math'],
+    match: ['三角形内角和', '三边关系', '三角形', '三角形任意两边之和大于第三边'],
+    formula: '∠A+∠B+∠C=180°；任意两边之和>第三边，之差<第三边',
+    hint: '拖两条边 a、b 和夹角 C，看第三边 c 与三个角。三个角加起来恒为 180°，两边和恒大于第三边。',
+    params: [
+      { key: 'a', label: '边 a（CA）', min: 2, max: 8, step: 0.5, def: 5 },
+      { key: 'b', label: '边 b（CB）', min: 2, max: 8, step: 0.5, def: 6 },
+      { key: 'C', label: '夹角 C (°)', min: 20, max: 150, step: 5, def: 60 }
+    ],
+    calc: function (v) {
+      var Cr = v.C * Math.PI / 180;
+      var c = Math.sqrt(v.a * v.a + v.b * v.b - 2 * v.a * v.b * Math.cos(Cr));
+      /* 正弦定理求 A、B */
+      var sinA = v.a * Math.sin(Cr) / c;
+      var A = Math.asin(clamp(sinA, -1, 1)) * 180 / Math.PI;
+      var B = 180 - v.C - A;
+      return { c: c, A: A, B: B, C: v.C, sum: A + B + v.C, ok: v.a + v.b > c };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320;
+      /* 自适应缩放：最坏情况 b=8、C=150°（cos=-0.866），B 点会向左伸 8*0.866*s。
+         取 s 使 Cx + 8*s 和 Cx - 8*0.866*s 都落在画布内；C 点放中间偏右。 */
+      var s = 20;
+      var Cx = 220, Cy = 250, Cr = v.C * Math.PI / 180;
+      var Ax = Cx + v.a * s, Ay = Cy;
+      var Bx = Cx + v.b * s * Math.cos(Cr), By = Cy - v.b * s * Math.sin(Cr);
+      var g = '<polygon points="' + Cx + ',' + Cy + ' ' + Ax + ',' + Ay + ' ' + Bx + ',' + By + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.5"/>';
+      g += U.dot(Cx, Cy, '#2f6fed', 4) + U.dot(Ax, Ay, '#2f6fed', 4) + U.dot(Bx, By, '#2f6fed', 4);
+      g += txt(Cx - 14, Cy + 18, 'C ' + n(c.C, 0) + '°', '#5a6478', 12, 700);
+      g += txt(Ax + 4, Ay + 18, 'A ' + n(c.A, 0) + '°', '#5a6478', 12, 700);
+      g += txt(Bx - 10, By - 12, 'B ' + n(c.B, 0) + '°', '#5a6478', 12, 700);
+      g += txt((Cx + Ax) / 2, Cy + 16, 'a=' + n(v.a, 1), '#8a94a6', 11, 600, 'middle');
+      g += txt((Ax + Bx) / 2 + 6, (Ay + By) / 2, 'c=' + n(c.c, 2), '#8a94a6', 11, 600);
+      g += txt(16, 24, '∠A+∠B+∠C = ' + n(c.A, 0) + '+' + n(c.B, 0) + '+' + n(c.C, 0) + ' = ' + n(c.sum, 0) + '°', '#1f2a3d', 13, 800);
+      g += txt(16, 48, 'a + b = ' + n(v.a + v.b, 1) + ' > c = ' + n(c.c, 2) + ' ✓', '#4a8f3c', 12, 700);
+      return svg(W, H, g);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('第三边 c', '<b>' + n(c.c, 3) + '</b>') +
+        U.kv('三个角', 'A=' + n(c.A, 1) + '°，B=' + n(c.B, 1) + '°，C=' + n(c.C, 0) + '°，和=<b>' + n(c.sum, 1) + '°</b>') +
+        U.kv('三边关系', n(v.a, 1) + ' + ' + n(v.b, 1) + ' = ' + n(v.a + v.b, 1) + ' > ' + n(c.c, 2) + ' ✓');
+    },
+    note: function () { return '三角形任意两边之和大于第三边（可简化为「较短两边之和 > 最长边」），任意两边之差小于第三边。三个内角和恒为 <b>180°</b>。'; }
+  });
+
+  /* 以下模型在第二批文件 junior_math_core2.js 续写 */
+})();
+
+/* 初中数学核心模型（续）：全等三角形、等腰三角形、因式分解、分式、二次根式、
+   平行四边形、矩形菱形正方形、三角形中位线。统一 A.U 绘图，箭头 tip 恒为终点。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var U = A.U; if (!U) return;
+  var n = U.n, clamp = U.clamp, svg = U.svg, txt = U.txt, arrow = U.arrow, seg = U.seg;
+
+  /* ---------- 八上 8) 全等三角形判定 ---------- */
+  A.reg({
+    id: 'jm-congruent', title: '全等三角形的判定（SSS·SAS·ASA·AAS·HL）', subjects: ['math'],
+    match: ['全等三角形', '全等', '三角形全等', 'SSS', 'SAS', 'HL'],
+    formula: 'SSS / SAS / ASA / AAS 判定一般三角形全等；HL 判定直角三角形全等',
+    hint: '切换判定方法，看需要哪些条件。注意 SSA 和 AAA 不能判定全等。',
+    params: [
+      { key: 'method', label: '判定方法', min: 0, max: 4, step: 1, def: 1, display: function (v) { return ['SSS', 'SAS', 'ASA', 'AAS', 'HL'][v]; } },
+      { key: 'scale', label: '示意边长', min: 4, max: 7, step: 0.5, def: 5 }
+    ],
+    calc: function (v) {
+      var names = ['SSS', 'SAS', 'ASA', 'AAS', 'HL'];
+      var cond = {
+        SSS: '三边对应相等', SAS: '两边及其夹角对应相等', ASA: '两角及其夹边对应相等',
+        AAS: '两角及其中一角的对边相等', HL: '斜边和一条直角边相等（仅直角三角形）'
+      };
+      return { name: names[v.method], cond: cond[names[v.method]] };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320, s = 22, len = v.scale * s;
+      var s1 = txt(16, 24, '判定：' + c.name + ' — ' + c.cond, '#1f2a3d', 13, 800);
+      /* 两个全等三角形，左边一个，右边镜像一个 */
+      function tri(ox, oy, mirror) {
+        var ax = ox, ay = oy, bx = ox + len, by = oy;
+        var cx = ox + len * 0.4, cy = oy - len * 0.8;
+        if (mirror) { cx = ox + len * 0.6; }
+        var g = '<polygon points="' + ax + ',' + ay + ' ' + bx + ',' + by + ' ' + cx + ',' + cy + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+        g += U.dot(ax, ay, '#2f6fed', 3.5) + U.dot(bx, by, '#2f6fed', 3.5) + U.dot(cx, cy, '#2f6fed', 3.5);
+        return g;
+      }
+      s1 += tri(50, 260, false);
+      s1 += tri(290, 260, true);
+      s1 += arrow(235, 150, 285, 150, '#e8592a', 2.4);
+      s1 += txt(260, 140, '≌', '#e8592a', 18, 800, 'middle');
+      s1 += txt(270, 300, '两个三角形能够完全重合 = 全等', '#4a8f3c', 12, 700, 'middle');
+      return svg(W, H, s1);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('判定方法', '<b>' + c.name + '</b>') +
+        U.kv('所需条件', c.cond) +
+        U.kv('不能判定', '<b>SSA</b>（边边角）、<b>AAA</b>（角角角）不能保证全等');
+    },
+    note: function () { return '全等三角形的对应边相等、对应角相等。判定方法：<b>SSS、SAS、ASA、AAS</b>，直角三角形还有 <b>HL</b>。注意「边边角 SSA」和「角角角 AAA」都不能判定全等。'; }
+  });
+
+  /* ---------- 八上 9) 等腰三角形（三线合一） ---------- */
+  A.reg({
+    id: 'jm-isosceles', title: '等腰三角形：等边对等角与三线合一', subjects: ['math'],
+    match: ['等腰三角形', '等边对等角', '三线合一', '等腰', '等边三角形'],
+    formula: 'AB=AC ⇒ ∠B=∠C；顶角平分线、底边中线、底边高线三线合一',
+    hint: '拖顶角 A，看两个底角始终相等，以及顶点到底边的中线、高线、角平分线重合为一条。',
+    params: [
+      { key: 'A', label: '顶角 A (°)', min: 20, max: 120, step: 5, def: 40 },
+      { key: 'side', label: '腰长', min: 4, max: 7, step: 0.5, def: 6 }
+    ],
+    calc: function (v) {
+      var base = (180 - v.A) / 2;
+      return { baseAngle: base, half: v.A / 2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320, s = 22;
+      /* 顶点 A 在上，底边 BC 水平 */
+      var Ax = 270, Ay = 60, L = v.side * s;
+      var halfRad = c.half * Math.PI / 180;
+      var Bx = Ax - L * Math.sin(halfRad), By = Ay + L * Math.cos(halfRad);
+      var Cx = Ax + L * Math.sin(halfRad), Cy = By;
+      var g = '<polygon points="' + Ax + ',' + Ay + ' ' + Bx + ',' + By + ' ' + Cx + ',' + Cy + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      g += U.dot(Ax, Ay, '#2f6fed', 4) + U.dot(Bx, By, '#2f6fed', 4) + U.dot(Cx, Cy, '#2f6fed', 4);
+      /* 三线合一：顶点到底边中点（中线=高=角平分线） */
+      var Mx = (Bx + Cx) / 2, My = By;
+      g += seg(Ax, Ay, Mx, My, '#e8592a', 2.6, true);
+      g += '<rect x="' + (Mx - 6) + '" y="' + (My - 6) + '" width="12" height="12" fill="none" stroke="#e8592a" stroke-width="1.5"/>';
+      g += txt(Bx - 6, By + 20, 'B ' + n(c.baseAngle, 0) + '°', '#5a6478', 12, 700);
+      g += txt(Cx - 6, Cy + 20, 'C ' + n(c.baseAngle, 0) + '°', '#5a6478', 12, 700);
+      g += txt(Ax - 10, Ay - 12, 'A ' + n(v.A, 0) + '°', '#5a6478', 12, 700);
+      g += txt(Mx + 10, (Ay + My) / 2, '三线合一', '#e8592a', 11, 700);
+      g += txt(16, 24, '∠B = ∠C = (180°−' + n(v.A, 0) + '°)/2 = ' + n(c.baseAngle, 0) + '°（等边对等角）', '#1f2a3d', 12.5, 800);
+      return svg(W, H, g);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('两个底角', '∠B = ∠C = <b>' + n(c.baseAngle, 1) + '°</b>') +
+        U.kv('半顶角', n(c.half, 1) + '°（角平分线）') +
+        U.kv('三线合一', '顶角平分线 = 底边中线 = 底边高线');
+    },
+    note: function () { return '等腰三角形<b>等边对等角</b>：两腰相等则两底角相等。顶角的平分线、底边上的中线、底边上的高<b>互相重合</b>（三线合一），这是解题常用性质。等边三角形是特殊的等腰三角形，三角都是 60°。'; }
+  });
+
+  /* ---------- 八上 10) 因式分解（十字相乘 / 面积法） ---------- */
+  A.reg({
+    id: 'jm-factorize', title: '因式分解：x²+(p+q)x+pq=(x+p)(x+q)', subjects: ['math'],
+    match: ['因式分解', '分解因式', '十字相乘', '提公因式', '平方差公式'],
+    formula: 'x²+(p+q)x+pq = (x+p)(x+q)；x²−y²=(x+y)(x−y)',
+    hint: '拖 p、q，看二次三项式怎样拆成两个因式相乘，以及长方形的面积拼图。',
+    params: [
+      { key: 'p', label: 'p', min: -5, max: 5, step: 1, def: 2 },
+      { key: 'q', label: 'q', min: -5, max: 5, step: 1, def: 3 }
+    ],
+    calc: function (v) {
+      return { b: v.p + v.q, c: v.p * v.q, p: v.p, q: v.q };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, 'x² + (' + n(c.b) + ')x + (' + n(c.c) + ') = (x ' + (v.p >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.p)) + ')(x ' + (v.q >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.q)) + ')', '#1f2a3d', 13, 800);
+      /* 面积拼图：x² + px + qx + pq 四块 */
+      var ux = 44, uy = 56, unit = 21;
+      var X2 = 4 * unit; /* x 用 4 格示意 */
+      function block(x, y, w, h, col, label) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + col + '" opacity="0.5" stroke="#fff" stroke-width="2"/>' +
+          txt(x + w / 2, y + h / 2 + 4, label, '#3a4560', 12, 700, 'middle');
+      }
+      var px = Math.abs(v.p) * unit, qx = Math.abs(v.q) * unit;
+      s += block(ux, uy, X2, X2, '#7fb8e8', 'x²');
+      s += block(ux + X2, uy, px, X2, '#f2c98a', (v.p >= 0 ? '+' : '−') + n(Math.abs(v.p)) + 'x');
+      s += block(ux, uy + X2, X2, qx, '#a8d5a2', (v.q >= 0 ? '+' : '−') + n(Math.abs(v.q)) + 'x');
+      s += block(ux + X2, uy + X2, px, qx, '#d7b8e8', 'pq');
+      s += txt(16, H - 20, '四块面积之和 = 大长方形面积 = (x+p)(x+q)', '#5a6478', 12, 700);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('展开', 'x² + (' + n(c.b) + ')x + ' + n(c.c)) +
+        U.kv('分解', '(x ' + (v.p >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.p)) + ')(x ' + (v.q >= 0 ? '+' : '−') + ' ' + n(Math.abs(v.q)) + ')') +
+        U.kv('关键', '找 p、q 使 <b>p+q=' + n(c.b) + '</b> 且 <b>pq=' + n(c.c) + '</b>');
+    },
+    note: function () { return '因式分解与整式乘法是<b>互逆</b>过程。十字相乘法：把二次项系数和常数项拆开交叉相乘再相加，凑出一次项系数。常用公式还有平方差 x²−y²=(x+y)(x−y) 和完全平方。'; }
+  });
+
+  /* ---------- 八上 11) 分式的基本性质 ---------- */
+  A.reg({
+    id: 'jm-fraction', title: '分式的基本性质与约分', subjects: ['math'],
+    match: ['分式', '约分', '分式的基本性质', '通分', '最简分式'],
+    formula: 'A/B = (A·C)/(B·C)（C≠0，B≠0）；分母不能为 0',
+    hint: '拖乘数 k，看分子分母同时乘 k 分式值不变。分母为 0 时分式无意义。',
+    params: [
+      { key: 'A', label: '分子 A', min: -6, max: 6, step: 1, def: 2 },
+      { key: 'B', label: '分母 B（≠0）', min: -6, max: 6, step: 1, def: 3 },
+      { key: 'k', label: '同乘数 k', min: 1, max: 5, step: 1, def: 2 }
+    ],
+    calc: function (v) {
+      var zero = v.B === 0;
+      return { zero: zero, val: zero ? null : v.A / v.B, A2: v.A * v.k, B2: v.B * v.k, val2: zero ? null : (v.A * v.k) / (v.B * v.k) };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '分式的基本性质：分子分母同乘一个非零数，分式的值不变', '#1f2a3d', 13, 800);
+      /* 用分数线画两个分式 */
+      function frac(x, y, a, b, col) {
+        return txt(x, y - 12, String(a), col, 20, 800, 'middle') +
+          '<line x1="' + (x - 30) + '" y1="' + y + '" x2="' + (x + 30) + '" y2="' + y + '" stroke="' + col + '" stroke-width="2.4"/>' +
+          txt(x, y + 28, String(b), col, 20, 800, 'middle');
+      }
+      s += frac(150, 130, v.A, v.B, '#2f6fed');
+      s += arrow(230, 140, 310, 140, '#e8592a', 2.6);
+      s += txt(270, 130, '×' + v.k, '#e8592a', 13, 800, 'middle');
+      s += frac(390, 130, c.A2, c.B2, '#4a8f3c');
+      s += txt(270, 240, c.zero ? '分母 B=0：分式无意义！' : '值 = ' + n(c.val, 3) + ' = ' + n(c.val2, 3) + ' ✓',
+        c.zero ? '#e8592a' : '#4a8f3c', 14, 800, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (c.zero) return U.kv('分母为 0', '<b>分式无意义</b>——分母永远不能为 0');
+      return U.kv('原式', v.A + '/' + v.B + ' = <b>' + n(c.val, 3) + '</b>') +
+        U.kv('同乘 ' + v.k, c.A2 + '/' + c.B2 + ' = <b>' + n(c.val2, 3) + '</b>') +
+        U.kv('结论', '两值相等 ✓');
+    },
+    note: function () { return '分式的分母<b>不能为 0</b>，否则无意义。基本性质：分子和分母同时乘（或除以）同一个不为 0 的整式，分式的值不变——这是约分和通分的依据。'; }
+  });
+
+  /* ---------- 八下 12) 二次根式化简 ---------- */
+  A.reg({
+    id: 'jm-radical', title: '二次根式化简 √(a²)=|a|', subjects: ['math'],
+    match: ['二次根式', '根式', '最简二次根式', '算术平方根', '√'],
+    formula: '√(a²) = |a|；(√a)² = a（a≥0）；√a·√b = √(ab)',
+    hint: '拖 a，看 √(a²) 与 a 的关系。a≥0 时 √(a²)=a；a<0 时 √(a²)=−a。',
+    params: [
+      { key: 'a', label: 'a', min: -6, max: 6, step: 0.5, def: 3 }
+    ],
+    calc: function (v) {
+      var root = Math.sqrt(v.a * v.a);
+      return { root: root, abs: Math.abs(v.a), neg: v.a < 0 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 240;
+      var s = txt(16, 26, '√(a²) = |a| —— 结果永远非负', '#1f2a3d', 13, 800);
+      /* 数轴 */
+      var ox = 270, oy = 130, step = 32;
+      s += '<line x1="30" y1="' + oy + '" x2="' + (W - 24) + '" y2="' + oy + '" stroke="#8a94a6" stroke-width="1.8" marker-end="url(#rArr)"/>';
+      s += '<defs><marker id="rArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8a94a6"/></marker></defs>';
+      for (var t = -6; t <= 6; t++) {
+        if (!t) continue;
+        s += '<line x1="' + (ox + t * step) + '" y1="' + (oy - 5) + '" x2="' + (ox + t * step) + '" y2="' + (oy + 5) + '" stroke="#8a94a6"/>';
+      }
+      var xa = ox + v.a * step, xr = ox + c.root * step;
+      s += U.dot(xa, oy, '#2f6fed', 6) + txt(xa, oy - 12, 'a=' + n(v.a, 1), '#2f6fed', 12, 700, 'middle');
+      s += U.dot(xr, oy, '#e8592a', 6) + txt(xr, oy + 24, '√(a²)=' + n(c.root, 1), '#e8592a', 12, 700, 'middle');
+      s += txt(270, 210, c.neg ? 'a<0：√(a²) = −a = ' + n(c.root, 1) + '（翻到正半轴）' : 'a≥0：√(a²) = a = ' + n(c.root, 1), '#4a8f3c', 13, 800, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('√(a²)', '= |' + n(v.a, 1) + '| = <b>' + n(c.root, 2) + '</b>') +
+        U.kv('(√a)²', v.a >= 0 ? '= <b>' + n(v.a, 1) + '</b>（a≥0）' : '无意义（a<0）') +
+        U.kv('要点', '√(a²) 结果<b>非负</b>，等于 a 的绝对值');
+    },
+    note: function () { return '√(a²) 与 (√a)² 不同：√(a²)=|a| 对任意实数 a 成立（结果非负）；(√a)²=a 要求 a≥0（否则根式无意义）。化简二次根式时先保证被开方数非负。'; }
+  });
+
+  /* ---------- 八下 13) 平行四边形性质 ---------- */
+  A.reg({
+    id: 'jm-parallelogram', title: '平行四边形：对边平行且相等、对角相等', subjects: ['math'],
+    match: ['平行四边形', '平行四边形性质', '平行四边形判定', '对边相等'],
+    formula: '对边平行且相等（AB∥CD, AB=CD）；对角相等（∠A=∠C）；对角线互相平分',
+    hint: '拖顶点，看两组对边始终平行且相等、对角相等，两条对角线互相平分。',
+    params: [
+      { key: 'a', label: '底边 AB', min: 3, max: 7, step: 0.5, def: 6 },
+      { key: 'b', label: '邻边 AD', min: 2, max: 5, step: 0.5, def: 3 },
+      { key: 'ang', label: '∠A (°)', min: 30, max: 150, step: 5, def: 60 }
+    ],
+    calc: function (v) {
+      var r = v.ang * Math.PI / 180;
+      var diag1 = Math.sqrt(v.a * v.a + v.b * v.b + 2 * v.a * v.b * Math.cos(r));
+      var diag2 = Math.sqrt(v.a * v.a + v.b * v.b - 2 * v.a * v.b * Math.cos(r));
+      return { opp: v.a, oppB: v.b, angC: v.ang, angB: 180 - v.ang, d1: diag1, d2: diag2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 340, s = 24;
+      var Ax = 110, Ay = 280, r = v.ang * Math.PI / 180;
+      var Bx = Ax + v.a * s, By = Ay;
+      var Dx = Ax + v.b * s * Math.cos(r), Dy = Ay - v.b * s * Math.sin(r);
+      var Cx = Bx + v.b * s * Math.cos(r), Cy = By - v.b * s * Math.sin(r);
+      var g = '<polygon points="' + Ax + ',' + Ay + ' ' + Bx + ',' + By + ' ' + Cx + ',' + Cy + ' ' + Dx + ',' + Dy + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      /* 对角线 */
+      g += seg(Ax, Ay, Cx, Cy, '#e8592a', 2, true);
+      g += seg(Bx, By, Dx, Dy, '#e8592a', 2, true);
+      var Mx = (Ax + Cx) / 2, My = (Ay + Cy) / 2;
+      g += U.dot(Mx, My, '#e8592a', 4);
+      g += txt(16, 24, 'AB = CD = ' + n(v.a, 1) + '，AD = BC = ' + n(v.b, 1) + '；∠A = ∠C = ' + n(v.ang, 0) + '°', '#1f2a3d', 12.5, 800);
+      g += txt(Mx + 8, My - 8, '对角线互相平分', '#e8592a', 11, 700);
+      return svg(W, H, g);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('对边', 'AB=CD=' + n(c.opp, 1) + '，AD=BC=' + n(c.oppB, 1)) +
+        U.kv('对角', '∠A=∠C=' + n(c.angC, 0) + '°，∠B=∠D=' + n(c.angB, 0) + '°') +
+        U.kv('对角线', 'AC=' + n(c.d1, 2) + '，BD=' + n(c.d2, 2) + '，交点互相平分');
+    },
+    note: function () { return '平行四边形的性质：对边平行且相等、对角相等、邻角互补、对角线互相平分。判定：两组对边分别平行（或分别相等）、一组对边平行且相等、对角线互相平分——都能判定平行四边形。'; }
+  });
+
+  /* ---------- 九上 14) 矩形·菱形·正方形 ---------- */
+  A.reg({
+    id: 'jm-special-quad', title: '矩形·菱形·正方形：对角线与边的关系', subjects: ['math'],
+    match: ['矩形', '菱形', '正方形', '特殊平行四边形'],
+    formula: '矩形：四角 90°、对角线相等；菱形：四边相等、对角线垂直平分；正方形：兼具两者',
+    hint: '切换图形类型，看对角线与边的变化。正方形既是矩形又是菱形。',
+    params: [
+      { key: 'type', label: '图形类型', min: 0, max: 2, step: 1, def: 0, display: function (v) { return ['矩形', '菱形', '正方形'][v]; } },
+      { key: 'a', label: '边/对角线尺寸', min: 3, max: 6, step: 0.5, def: 4 }
+    ],
+    calc: function (v) {
+      var t = ['矩形', '菱形', '正方形'][v.type], a = v.a;
+      if (v.type === 0) return { t: t, side: a, diag: Math.sqrt(2) * a, perp: false, eqDiag: true };
+      if (v.type === 1) return { t: t, side: a, diag1: a, perp: true, eqDiag: false };
+      return { t: t, side: a, diag: Math.sqrt(2) * a, perp: true, eqDiag: true };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 340, s = 28, cx = 270, cy = 170;
+      var g = txt(16, 24, c.t + (v.type === 0 ? '：四角90°，对角线相等' : v.type === 1 ? '：四边相等，对角线垂直平分' : '：四边相等+四角90°'), '#1f2a3d', 13, 800);
+      var pts = '';
+      if (v.type === 0) {
+        var w = v.a * s * 1.2, h = v.a * s * 0.75;
+        pts = (cx - w / 2) + ',' + (cy - h / 2) + ' ' + (cx + w / 2) + ',' + (cy - h / 2) + ' ' + (cx + w / 2) + ',' + (cy + h / 2) + ' ' + (cx - w / 2) + ',' + (cy + h / 2);
+        g += seg(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, '#e8592a', 2, true);
+        g += seg(cx + w / 2, cy - h / 2, cx - w / 2, cy + h / 2, '#e8592a', 2, true);
+      } else if (v.type === 1) {
+        var d1 = v.a * s * 1.3, d2 = v.a * s * 0.8;
+        pts = cx + ',' + (cy - d1 / 2) + ' ' + (cx + d2 / 2) + ',' + cy + ' ' + cx + ',' + (cy + d1 / 2) + ' ' + (cx - d2 / 2) + ',' + cy;
+        g += seg(cx, cy - d1 / 2, cx, cy + d1 / 2, '#e8592a', 2, true);
+        g += seg(cx - d2 / 2, cy, cx + d2 / 2, cy, '#e8592a', 2, true);
+      } else {
+        var q = v.a * s * 0.85;
+        pts = (cx - q / 2) + ',' + (cy - q / 2) + ' ' + (cx + q / 2) + ',' + (cy - q / 2) + ' ' + (cx + q / 2) + ',' + (cy + q / 2) + ' ' + (cx - q / 2) + ',' + (cy + q / 2);
+        g += seg(cx - q / 2, cy - q / 2, cx + q / 2, cy + q / 2, '#e8592a', 2, true);
+        g += seg(cx + q / 2, cy - q / 2, cx - q / 2, cy + q / 2, '#e8592a', 2, true);
+      }
+      g = '<polygon points="' + pts + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>' + g;
+      g += txt(cx, H - 24, v.type === 0 ? '对角线相等（红色虚线等长）' : v.type === 1 ? '对角线互相垂直（红色虚线成直角）' : '对角线既相等又垂直',
+        '#4a8f3c', 12, 800, 'middle');
+      return svg(W, H, g);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (v.type === 0) return U.kv('矩形性质', '四角都是 <b>90°</b>，对角线<b>相等</b> = ' + n(c.diag, 2));
+      if (v.type === 1) return U.kv('菱形性质', '四边都相等 = <b>' + n(c.side, 1) + '</b>，对角线<b>垂直平分</b>');
+      return U.kv('正方形', '四边相等 + 四角 90°，对角线 = <b>' + n(c.diag, 2) + '</b>，既相等又垂直');
+    },
+    note: function () { return '<b>矩形</b>=有一个角是直角的平行四边形（对角线相等）；<b>菱形</b>=有一组邻边相等的平行四边形（对角线垂直）；<b>正方形</b>=既是矩形又是菱形，兼具全部性质。'; }
+  });
+
+  /* ---------- 八下 14b) 三角形中位线 ---------- */
+  A.reg({
+    id: 'jm-midline', title: '三角形中位线：平行于第三边且等于其一半', subjects: ['math'],
+    match: ['中位线', '三角形中位线', '中点', '中位线定理'],
+    formula: 'DE ∥ BC 且 DE = ½BC（D、E 分别为 AB、AC 中点）',
+    hint: '拖三角形顶点，看连接两边中点的线段 DE 始终平行于底边 BC，且长度恰好是 BC 的一半。',
+    params: [
+      { key: 'a', label: '底边 BC', min: 4, max: 8, step: 0.5, def: 6 },
+      { key: 'h', label: '高', min: 3, max: 7, step: 0.5, def: 5 }
+    ],
+    calc: function (v) { return { BC: v.a, DE: v.a / 2 }; },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320, s = 30;
+      var Bx = 100, By = 270, Cx = Bx + v.a * s, Cy = By;
+      var Ax = Bx + v.a * s * 0.45, Ay = By - v.h * s;
+      var Dx = (Ax + Bx) / 2, Dy = (Ay + By) / 2;
+      var Ex = (Ax + Cx) / 2, Ey = (Ay + Cy) / 2;
+      var g = '<polygon points="' + Ax + ',' + Ay + ' ' + Bx + ',' + By + ' ' + Cx + ',' + Cy + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      g += seg(Dx, Dy, Ex, Ey, '#e8592a', 3);
+      g += U.dot(Dx, Dy, '#e8592a', 5) + U.dot(Ex, Ey, '#e8592a', 5);
+      g += txt(Dx - 14, Dy - 8, 'D', '#e8592a', 12, 700) + txt(Ex + 6, Ey - 8, 'E', '#e8592a', 12, 700);
+      g += txt((Dx + Ex) / 2, (Dy + Ey) / 2 - 10, 'DE = ' + n(c.DE, 2), '#e8592a', 12, 800, 'middle');
+      g += txt((Bx + Cx) / 2, Cy + 20, 'BC = ' + n(c.BC, 2), '#2f6fed', 12, 800, 'middle');
+      g += txt(16, 26, '中位线 DE ∥ BC，DE = ½ BC', '#1f2a3d', 13, 800);
+      return svg(W, H, g);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('底边 BC', '<b>' + n(c.BC, 2) + '</b>') +
+        U.kv('中位线 DE', '= ½ BC = <b>' + n(c.DE, 2) + '</b>') +
+        U.kv('位置关系', 'DE <b>平行于</b> BC');
+    },
+    note: function () { return '连接三角形两边中点的线段叫<b>中位线</b>。中位线定理：三角形的中位线<b>平行于第三边</b>，并且等于第三边的<b>一半</b>。常用来证明平行与线段倍数关系。'; }
+  });
+
+  /* 初中数学核心第二批结束 */
+})();
+
+/* 初中数学核心模型（九上~九下）：概率初步、圆（圆周角/点圆/线圆位置关系）、
+   锐角三角函数定义、解直角三角形应用、一元二次方程根与系数（韦达定理）。
+   统一 A.U 绘图，箭头 tip 恒为终点，可审计。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var U = A.U; if (!U) return;
+  var n = U.n, clamp = U.clamp, svg = U.svg, txt = U.txt, arrow = U.arrow, seg = U.seg;
+
+  /* ---------- 九上 15) 概率初步（树状图 / 列表法） ---------- */
+  A.reg({
+    id: 'jm-probability', title: '概率初步：树状图与列表法', subjects: ['math'],
+    match: ['概率', '概率初步', '树状图', '列表法', '等可能事件', '古典概型'],
+    formula: 'P(A) = 事件 A 包含的可能结果数 m / 所有等可能结果数 n',
+    hint: '拖红球个数，看摸到红球的概率。所有结果等可能时，概率=符合条件的结果数÷总结果数。',
+    params: [
+      { key: 'red', label: '红球个数', min: 1, max: 9, step: 1, def: 3 },
+      { key: 'white', label: '白球个数', min: 1, max: 9, step: 1, def: 5 }
+    ],
+    calc: function (v) {
+      var total = v.red + v.white;
+      return { total: total, pRed: v.red / total, pWhite: v.white / total };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '袋中 ' + v.red + ' 红 + ' + v.white + ' 白 = ' + c.total + ' 个球（等可能摸取）', '#1f2a3d', 13, 800);
+      /* 球堆示意 */
+      var ux = 40, uy = 70, r = 15, per = 10;
+      for (var i = 0; i < v.red; i++) {
+        var x = ux + (i % per) * 38, y = uy + Math.floor(i / per) * 40;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#e8592a" opacity="0.85"/>';
+      }
+      for (var j = 0; j < v.white; j++) {
+        var x2 = ux + ((j + v.red) % per) * 38, y2 = uy + Math.floor((j + v.red) / per) * 40;
+        s += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + r + '" fill="#f5f6f8" stroke="#8a94a6" stroke-width="1.5"/>';
+      }
+      /* 概率条 */
+      var bx = 40, by = 210, bw = 460;
+      var rw = bw * c.pRed;
+      s += '<rect x="' + bx + '" y="' + by + '" width="' + rw + '" height="26" fill="#e8592a" opacity="0.85"/>';
+      s += '<rect x="' + (bx + rw) + '" y="' + by + '" width="' + (bw - rw) + '" height="26" fill="#c3cad6"/>';
+      s += txt(bx + 6, by + 18, '红 P=' + n(c.pRed * 100, 1) + '%', '#fff', 12, 800);
+      s += txt(bx + bw - 6, by + 18, '白 P=' + n(c.pWhite * 100, 1) + '%', '#3a4560', 12, 800, 'end');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('总结果数 n', '<b>' + c.total + '</b>') +
+        U.kv('P(摸到红球)', 'm/n = ' + v.red + '/' + c.total + ' = <b>' + n(c.pRed, 3) + '</b>') +
+        U.kv('P(摸到白球)', '<b>' + n(c.pWhite, 3) + '</b>（两概率和为 1）');
+    },
+    note: function () { return '当所有结果<b>等可能</b>时，P(A)=符合条件的结果数÷总结果数。树状图与列表法用来不重不漏地列举所有结果。所有可能结果的概率之和为 <b>1</b>。'; }
+  });
+
+  /* ---------- 九上 16) 圆周角定理 ---------- */
+  A.reg({
+    id: 'jm-inscribed-angle', title: '圆周角定理：同弧所对圆周角等于圆心角的一半', subjects: ['math'],
+    match: ['圆周角', '圆周角定理', '圆心角', '同弧所对', '直径所对圆周角'],
+    formula: '同弧所对圆周角 ∠BAC = ½ 圆心角 ∠BOC；直径所对圆周角 = 90°',
+    hint: '拖圆周角顶点 A 或圆心角，看圆周角始终是同弧圆心角的一半。当 BC 是直径时，圆周角恰为 90°。',
+    params: [
+      { key: 'theta', label: '圆心角 ∠BOC (°)', min: 40, max: 300, step: 10, def: 120 }
+    ],
+    calc: function (v) {
+      var theta = v.theta;
+      var inscribed = theta > 180 ? (360 - theta) / 2 : theta / 2;
+      return { center: theta, inscribed: inscribed, diameter: Math.abs(theta - 180) < 1e-9 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 340, cx = 270, cy = 175, R = 120;
+      var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      /* B、C 弧端点：B 在角度 0，C 在角度 theta（数学角，屏幕 y 反向） */
+      var t0 = 0, t1 = v.theta * Math.PI / 180;
+      var Bx = cx + R, By = cy;
+      var Cx = cx + R * Math.cos(t1), Cy = cy - R * Math.sin(t1);
+      s += seg(Bx, By, Cx, Cy, '#8a94a6', 2);
+      s += seg(cx, cy, Bx, By, '#2f6fed', 2);
+      s += seg(cx, cy, Cx, Cy, '#2f6fed', 2);
+      /* 圆周角顶点 A 放在大弧上（与圆心角异侧） */
+      var midAng = t1 / 2 + Math.PI;
+      var Ax = cx + R * Math.cos(midAng), Ay = cy - R * Math.sin(midAng);
+      s += seg(Ax, Ay, Bx, By, '#e8592a', 2.4);
+      s += seg(Ax, Ay, Cx, Cy, '#e8592a', 2.4);
+      s += U.dot(cx, cy, '#2f6fed', 5) + U.dot(Ax, Ay, '#e8592a', 5);
+      s += U.dot(Bx, By, '#5a6478', 4) + U.dot(Cx, Cy, '#5a6478', 4);
+      s += txt(cx + 6, cy + 18, 'O', '#2f6fed', 12, 700);
+      s += txt(Ax - 6, Ay - 10, 'A', '#e8592a', 12, 700);
+      s += txt(Bx + 6, By + 4, 'B', '#5a6478', 12, 700);
+      s += txt(Cx - 4, Cy - 8, 'C', '#5a6478', 12, 700);
+      s += txt(16, 26, '圆心角 ∠BOC = ' + n(c.center, 0) + '°，圆周角 ∠A = ' + n(c.inscribed, 0) + '° = ½ × 圆心角', '#1f2a3d', 12.5, 800);
+      if (c.diameter) s += txt(270, H - 20, 'BC 是直径 → 圆周角 = 90°（半圆所对圆周角是直角）', '#4a8f3c', 12, 800, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('圆心角 ∠BOC', '<b>' + n(c.center, 0) + '°</b>') +
+        U.kv('圆周角 ∠A', '= ½ × 圆心角 = <b>' + n(c.inscribed, 0) + '°</b>') +
+        U.kv('特殊情况', c.diameter ? 'BC 为直径，圆周角 = <b>90°</b>' : '同弧所对圆周角都相等');
+    },
+    note: function () { return '圆周角定理：<b>同弧</b>所对的圆周角等于它所对<b>圆心角的一半</b>。推论：同弧所对圆周角相等；<b>直径所对的圆周角是直角</b>（90°）——这是证明垂直的常用方法。'; }
+  });
+
+  /* ---------- 九上 17) 点与圆、直线与圆的位置关系 ---------- */
+  A.reg({
+    id: 'jm-circle-position', title: '点与圆 / 直线与圆的位置关系', subjects: ['math'],
+    match: ['点与圆的位置关系', '直线与圆的位置关系', '点和圆', '直线和圆', '相切', 'd与r'],
+    formula: '点：d<r 内、d=r 上、d>r 外；直线：d<r 相交、d=r 相切、d>r 相离（d 为到圆心距离）',
+    hint: '拖距离 d，看点/直线与圆的位置。d 与半径 r 的大小关系决定「内/上/外」或「相交/相切/相离」。',
+    params: [
+      { key: 'd', label: '距离 d（到圆心）', min: 0, max: 10, step: 0.5, def: 5 },
+      { key: 'r', label: '半径 r', min: 2, max: 7, step: 0.5, def: 4 }
+    ],
+    calc: function (v) {
+      var pointPos = v.d < v.r ? '点在圆内' : Math.abs(v.d - v.r) < 1e-9 ? '点在圆上' : '点在圆外';
+      var linePos = v.d < v.r ? '直线与圆相交' : Math.abs(v.d - v.r) < 1e-9 ? '直线与圆相切' : '直线与圆相离';
+      return { pointPos: pointPos, linePos: linePos, d: v.d, r: v.r };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 340;
+      var col = v.d < v.r ? '#e8592a' : Math.abs(v.d - v.r) < 1e-9 ? '#f2a032' : '#4a8f3c';
+      /* 左：点与圆 */
+      var s = txt(16, 26, '① 点与圆：' + c.pointPos, '#1f2a3d', 13, 800);
+      var cx1 = 140, cy1 = 170, sc = 14;
+      s += '<circle cx="' + cx1 + '" cy="' + cy1 + '" r="' + (v.r * sc) + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      var px = cx1 + v.d * sc;
+      s += U.dot(px, cy1, col, 6);
+      s += seg(cx1, cy1, px, cy1, col, 1.8, true);
+      s += txt(cx1, cy1 + 6, 'O', '#2f6fed', 11, 700, 'middle');
+      s += txt(px, cy1 - 12, 'P', col, 12, 700, 'middle');
+      /* 右：直线与圆 */
+      s += txt(285, 26, '② 直线与圆：' + c.linePos, '#1f2a3d', 13, 800);
+      var cx2 = 400, cy2 = 170;
+      s += '<circle cx="' + cx2 + '" cy="' + cy2 + '" r="' + (v.r * sc) + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      var lineY = cy2 - v.d * sc;
+      s += seg(280, lineY, 520, lineY, col, 2.6);
+      s += seg(cx2, cy2, cx2, lineY, col, 1.6, true);
+      s += txt(cx2 + 6, (cy2 + lineY) / 2, 'd=' + n(v.d, 1), col, 11, 700);
+      s += txt(270, 320, 'r = ' + n(v.r, 1) + '，d = ' + n(v.d, 1) + '　→　比较 d 与 r 判断位置', '#5a6478', 12, 700, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('点与圆', 'd ' + (v.d < v.r ? '<' : v.d === v.r ? '=' : '>') + ' r → <b>' + c.pointPos + '</b>') +
+        U.kv('直线与圆', 'd ' + (v.d < v.r ? '<' : v.d === v.r ? '=' : '>') + ' r → <b>' + c.linePos + '</b>') +
+        U.kv('相切判定', 'd = r 时直线与圆<b>相切</b>');
+    },
+    note: function () { return '设圆心到点的距离为 d、半径为 r：点在圆内/上/外分别对应 d<r、d=r、d>r。设圆心到直线的距离为 d：直线与圆相交/相切/相离分别对应 d<r、d=r、d>r。'; }
+  });
+
+  /* ---------- 九下 18) 锐角三角函数定义 ---------- */
+  A.reg({
+    id: 'jm-trig-def', title: '锐角三角函数：sin·cos·tan 的定义', subjects: ['math'],
+    match: ['锐角三角函数', '正弦', '余弦', '正切', 'sin', 'cos', 'tan', '三角函数定义'],
+    formula: 'sinA = 对边/斜边，cosA = 邻边/斜边，tanA = 对边/邻边',
+    hint: '拖锐角 A 和斜边，看 sin、cos、tan 三个比值怎么随角变化。角越大，sin、tan 越大，cos 越小。',
+    params: [
+      { key: 'A', label: '锐角 A (°)', min: 10, max: 80, step: 5, def: 30 },
+      { key: 'c', label: '斜边', min: 3, max: 8, step: 0.5, def: 5 }
+    ],
+    calc: function (v) {
+      var r = v.A * Math.PI / 180;
+      var opp = v.c * Math.sin(r), adj = v.c * Math.cos(r);
+      return { opp: opp, adj: adj, hyp: v.c, sin: Math.sin(r), cos: Math.cos(r), tan: Math.tan(r) };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320, sc = 30;
+      var Bx = 90, By = 270, Cx = Bx + c.adj * sc, Cy = By;
+      var Ax = Bx, Ay = By - c.opp * sc;
+      var g = '<polygon points="' + Ax + ',' + Ay + ' ' + Bx + ',' + By + ' ' + Cx + ',' + Cy + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      g += '<rect x="' + Bx + '" y="' + (By - 12) + '" width="12" height="12" fill="none" stroke="#4a8f3c" stroke-width="1.6"/>';
+      g += txt(Ax - 8, Ay + 4, 'A', '#e8592a', 12, 700);
+      g += txt(Bx + 16, By + 18, 'B ' + n(v.A, 0) + '°', '#5a6478', 12, 700);
+      g += txt(Cx + 4, Cy + 16, 'C', '#5a6478', 12, 700);
+      g += txt(Bx - 34, (Ay + By) / 2, '对边 ' + n(c.opp, 2), '#e8592a', 11, 700);
+      g += txt((Bx + Cx) / 2, By + 32, '邻边 ' + n(c.adj, 2), '#2f6fed', 11, 700, 'middle');
+      g += txt((Bx + Cx) / 2 + 10, (Ay + Cy) / 2, '斜边 ' + n(c.hyp, 1), '#8a94a6', 11, 700);
+      g += txt(300, 70, 'sin A = 对/斜 = ' + n(c.sin, 3), '#e8592a', 14, 800);
+      g += txt(300, 105, 'cos A = 邻/斜 = ' + n(c.cos, 3), '#2f6fed', 14, 800);
+      g += txt(300, 140, 'tan A = 对/邻 = ' + n(c.tan, 3), '#4a8f3c', 14, 800);
+      g += txt(300, 185, 'sin²A + cos²A = 1', '#8a94a6', 12, 700);
+      return svg(W, H, g);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('∠A', '<b>' + n(v.A, 0) + '°</b>，斜边 = ' + n(c.hyp, 1)) +
+        U.kv('sin A', '对/斜 = ' + n(c.opp, 2) + '/' + n(c.hyp, 1) + ' = <b>' + n(c.sin, 3) + '</b>') +
+        U.kv('cos A', '邻/斜 = <b>' + n(c.cos, 3) + '</b>；tan A = 对/邻 = <b>' + n(c.tan, 3) + '</b>');
+    },
+    note: function () { return '在直角三角形中，锐角 A 的正弦 sinA=对边/斜边、余弦 cosA=邻边/斜边、正切 tanA=对边/邻边。三个比值只与<b>角的大小</b>有关，与三角形大小无关。且 sin²A+cos²A=1、tanA=sinA/cosA。'; }
+  });
+
+  /* ---------- 九下 19) 解直角三角形应用（测高） ---------- */
+  A.reg({
+    id: 'jm-height-measure', title: '解直角三角形应用：测高（仰角）', subjects: ['math'],
+    match: ['解直角三角形', '测高', '仰角俯角', '应用题', '测量高度'],
+    formula: '物高 h = 观测点高 + d·tanα（d 为水平距离，α 为仰角）',
+    hint: '拖水平距离 d 和仰角 α，看怎样用 tanα 算出建筑物高度。tanα = 对边（高差）/ 邻边（水平距离）。',
+    params: [
+      { key: 'd', label: '水平距离 d (m)', min: 5, max: 40, step: 1, def: 20 },
+      { key: 'alpha', label: '仰角 α (°)', min: 10, max: 70, step: 5, def: 30 },
+      { key: 'eye', label: '观测点高 (m)', min: 1, max: 2, step: 0.1, def: 1.5 }
+    ],
+    calc: function (v) {
+      var rise = v.d * Math.tan(v.alpha * Math.PI / 180);
+      return { rise: rise, h: rise + v.eye, d: v.d, alpha: v.alpha, eye: v.eye };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 320, ground = 270, xObs = 70, xB = 430, sc = 7;
+      var s = '<line x1="30" y1="' + ground + '" x2="' + (W - 24) + '" y2="' + ground + '" stroke="#8a94a6" stroke-width="2"/>';
+      /* 建筑物 */
+      var topY = ground - c.h * sc;
+      topY = clamp(topY, 40, ground);
+      s += '<rect x="' + (xB - 34) + '" y="' + topY + '" width="68" height="' + (ground - topY) + '" fill="#eef4fc" stroke="#2f6fed" stroke-width="2.4"/>';
+      /* 观测者（简笔）与视线 */
+      var eyeY = ground - v.eye * sc;
+      s += U.dot(xObs, eyeY, '#e8592a', 6);
+      s += '<line x1="70" y1="' + ground + '" x2="70" y2="' + eyeY + '" stroke="#5a6478" stroke-width="3"/>';
+      s += arrow(xObs, eyeY, xB - 34, topY, '#e8592a', 2.4);
+      s += seg(xObs, eyeY, xB - 34, eyeY, '#c3cad6', 1.6, true);
+      s += txt(150, eyeY - 8, '仰角 α=' + n(v.alpha, 0) + '°', '#e8592a', 12, 700);
+      s += txt(220, eyeY + 18, '水平距离 d=' + n(v.d, 0) + ' m', '#5a6478', 12, 700, 'middle');
+      s += txt(xB + 40, (topY + ground) / 2, '楼高 h=' + n(c.h, 2) + ' m', '#2f6fed', 12, 800);
+      s += txt(16, 26, 'h = 观测点高 + d·tanα = ' + n(v.eye, 1) + ' + ' + n(v.d, 0) + '×tan' + n(v.alpha, 0) + '° = ' + n(c.h, 2) + ' m', '#1f2a3d', 12.5, 800);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return U.kv('高差', 'd·tanα = ' + n(v.d, 0) + '×tan' + n(v.alpha, 0) + '° = <b>' + n(c.rise, 2) + ' m</b>') +
+        U.kv('总高 h', '= 高差 + 观测点高 = <b>' + n(c.h, 2) + ' m</b>') +
+        U.kv('所用关系', 'tanα = 对边/邻边 = 高差/d');
+    },
+    note: function () { return '解直角三角形的实际应用：把「仰角/俯角」问题转成直角三角形，用 <b>tanα = 对边/邻边</b> 等三角函数关系求边长。测高时别忘了加上<b>观测点（眼睛）的高度</b>。'; }
+  });
+
+  /* ---------- 九上 20) 韦达定理（根与系数关系） ---------- */
+  A.reg({
+    id: 'jm-vieta', title: '一元二次方程根与系数关系（韦达定理）', subjects: ['math'],
+    match: ['韦达定理', '根与系数的关系', '根与系数', '一元二次方程根', 'x1+x2'],
+    formula: 'ax²+bx+c=0 两根满足 x₁+x₂=−b/a，x₁x₂=c/a',
+    hint: '拖 b、c，看两根的和与积如何等于 −b/a 与 c/a。判别式 Δ≥0 时才有实根。',
+    params: [
+      { key: 'b', label: '一次项系数 b', min: -8, max: 8, step: 1, def: -5 },
+      { key: 'c', label: '常数项 c', min: -8, max: 8, step: 1, def: 6 }
+    ],
+    calc: function (v) {
+      var a = 1, D = v.b * v.b - 4 * a * v.c;
+      if (D < 0) return { D: D, real: false, sum: -v.b, prod: v.c };
+      var s = Math.sqrt(D);
+      return { D: D, real: true, x1: (-v.b + s) / 2, x2: (-v.b - s) / 2, sum: -v.b, prod: v.c };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 340, ox = 270, oy = 170, step = 26;
+      var X = function (t) { return ox + t * step; }, Y = function (t) { return oy - t * step; };
+      var s = U.axes(W, H, ox, oy, step, 9, 2);
+      /* 抛物线 y=x²+bx+c */
+      var pts = [];
+      for (var x = -7; x <= 7; x += 0.05) {
+        var y = x * x + v.b * x + v.c;
+        if (y >= -6 && y <= 6) pts.push(n(X(x), 1) + ',' + n(Y(y), 1));
+      }
+      s += U.curve(pts, '#2f6fed', 2.8);
+      if (c.real) {
+        [c.x1, c.x2].forEach(function (r) {
+          var rx = X(r);
+          if (rx > 26 && rx < W - 26) s += U.dot(rx, oy, '#e8592a', 6);
+        });
+      }
+      s += txt(16, 24, 'x² + (' + n(v.b) + ')x + (' + n(v.c) + ') = 0　Δ = ' + n(c.D, 0), '#1f2a3d', 12.5, 800);
+      s += txt(16, 46, c.real
+        ? '两根和 x₁+x₂ = ' + n(c.sum, 1) + ' = −b；两根积 x₁x₂ = ' + n(c.prod, 1) + ' = c'
+        : 'Δ < 0：方程无实数根（图像与 x 轴无交点）',
+        c.real ? '#4a8f3c' : '#e8592a', 12, 700);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (!c.real) return U.kv('判别式 Δ', '<b>' + n(c.D, 0) + ' < 0</b>，无实数根');
+      return U.kv('两根', 'x₁=' + n(c.x1, 3) + '，x₂=' + n(c.x2, 3)) +
+        U.kv('两根之和', 'x₁+x₂ = <b>' + n(c.x1 + c.x2, 3) + '</b> = −b = ' + n(c.sum, 1)) +
+        U.kv('两根之积', 'x₁x₂ = <b>' + n(c.x1 * c.x2, 3) + '</b> = c = ' + n(c.prod, 1));
+    },
+    note: function () { return '韦达定理：若 x₁、x₂ 是 ax²+bx+c=0 的两根，则 <b>x₁+x₂=−b/a</b>、<b>x₁x₂=c/a</b>。前提是 Δ=b²−4ac≥0（有实根）。它把根与系数联系起来，常用于求对称式的值。'; }
+  });
+
+  /* 初中数学核心第三批结束 */
+})();
+
+/* 初中化学基础模型：空气成分/氧气性质、二氧化碳制取、分子原子离子、化学式与化合价、
+   化学方程式配平、常见酸碱、金属与酸置换、酸碱中和。
+   原生 svg 绘制，公式/图示/动画/文字一致。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  function n(v, d) { return A.num(v, d); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function svg(w, h, inner) { return '<svg class="sa-svg" viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img">' + inner + '</svg>'; }
+  function txt(x, y, s, col, size, weight, anchor) {
+    return '<text x="' + n(x, 1) + '" y="' + n(y, 1) + '" font-size="' + (size || 12) + '" fill="' + (col || '#5a6478') + '" font-weight="' + (weight || 600) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + s + '</text>';
+  }
+
+  /* ---------- 1) 空气成分与氧气性质 ---------- */
+  A.reg({
+    id: 'jc-air', title: '空气的成分（体积分数）与氧气性质', subjects: ['chemistry'],
+    match: ['空气成分', '空气的成分', '氧气', '氮气', '稀有气体'],
+    formula: '空气按体积分数：氮气≈78%、氧气≈21%、稀有气体≈0.94%、CO₂≈0.03%、其他≈0.03%',
+    hint: '拖取样体积，看空气各成分按体积分数拆分。氧气约 1/5，氮气约 4/5。',
+    params: [
+      { key: 'V', label: '空气体积 (L)', min: 10, max: 100, step: 10, def: 100 }
+    ],
+    calc: function (v) {
+      return {
+        N2: v.V * 0.78, O2: v.V * 0.21, rare: v.V * 0.0094,
+        CO2: v.V * 0.0003, other: v.V * 0.0003
+      };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300, bx = 50, by = 90, bw = 440, bh = 60;
+      var s = txt(16, 26, '空气的成分（按体积分数）', '#1f2a3d', 14, 800);
+      var segs = [
+        { f: 0.78, col: '#2f6fed', label: '氮气 N₂ 78%' },
+        { f: 0.21, col: '#e8592a', label: '氧气 O₂ 21%' },
+        { f: 0.0094, col: '#f2a032', label: '' },
+        { f: 0.0006, col: '#8a94a6', label: '' }
+      ];
+      var x = bx;
+      segs.forEach(function (g) {
+        var w = Math.max(2, bw * g.f);
+        s += '<rect x="' + n(x, 1) + '" y="' + by + '" width="' + n(w, 1) + '" height="' + bh + '" fill="' + g.col + '"/>';
+        if (g.label) s += txt(x + w / 2, by + bh / 2 + 5, g.label, '#fff', 12, 800, 'middle');
+        x += w;
+      });
+      s += txt(bx, by + bh + 30, '氮气 ' + n(c.N2, 1) + ' L', '#2f6fed', 12, 700);
+      s += txt(bx + 150, by + bh + 30, '氧气 ' + n(c.O2, 1) + ' L（约 1/5）', '#e8592a', 12, 700);
+      s += txt(bx + 340, by + bh + 30, '稀有气体+CO₂ 少量', '#8a94a6', 11, 600);
+      s += txt(bx, 250, '氧气能供给呼吸、支持燃烧；氮气化学性质不活泼，常用作保护气。', '#5a6478', 12, 600);
+      s += txt(bx, 275, '测定空气中氧气含量：红磷燃烧消耗 O₂，水进入集气瓶约 1/5。', '#5a6478', 12, 600);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv">取样 <b>' + n(v.V, 0) + ' L</b> 空气</div>' +
+        '<div class="sa-kv">氮气 N₂ ≈ 78% = <b>' + n(c.N2, 1) + ' L</b></div>' +
+        '<div class="sa-kv">氧气 O₂ ≈ 21% = <b>' + n(c.O2, 1) + ' L</b></div>' +
+        '<div class="sa-kv">稀有气体 ≈ 0.94%、CO₂ ≈ 0.03%</div>';
+    },
+    note: function () { return '空气是混合物，按<b>体积分数</b>：氮气约 78%、氧气约 21%，即「氮四氧一」。氧气支持燃烧、供给呼吸；氮气、稀有气体一般不活泼，可作保护气。'; }
+  });
+
+  /* ---------- 2) 二氧化碳的制取与性质 ---------- */
+  A.reg({
+    id: 'jc-co2', title: '二氧化碳的制取与性质', subjects: ['chemistry'],
+    match: ['二氧化碳', 'CO2', '制取二氧化碳', '碳酸', '大理石稀盐酸'],
+    formula: 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑；CO₂ + H₂O ⇌ H₂CO₃',
+    hint: '拖大理石质量，看生成 CO₂ 的质量。实验室用大理石（或石灰石）与稀盐酸制取，不用纯碱（太快）也不用硫酸（生成微溶 CaSO₄ 覆盖阻止反应）。',
+    params: [
+      { key: 'm', label: 'CaCO₃ 质量 (g)', min: 5, max: 50, step: 5, def: 20 }
+    ],
+    calc: function (v) {
+      /* CaCO3 100 → CO2 44 */
+      var co2 = v.m * 44 / 100;
+      return { co2: co2, caco3: v.m };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '实验室制取 CO₂：CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑', '#1f2a3d', 12.5, 800);
+      /* 试管/锥形瓶示意 */
+      var bx = 90, by = 80, bw = 150, bh = 170;
+      s += '<path d="M' + (bx + 30) + ' ' + by + ' L' + (bx + bw - 30) + ' ' + by + ' L' + (bx + bw - 10) + ' ' + (by + bh) + ' L' + (bx + 10) + ' ' + (by + bh) + ' Z" fill="#eef4fc" stroke="#8a94a6" stroke-width="2"/>';
+      s += '<line x1="' + (bx + 20) + '" y1="' + (by + 100) + '" x2="' + (bx + bw - 20) + '" y2="' + (by + 100) + '" stroke="#3d8fd4" stroke-width="1.6"/>';
+      /* 大理石颗粒 */
+      for (var i = 0; i < 6; i++) {
+        s += '<circle cx="' + (bx + 40 + (i % 3) * 35) + '" cy="' + (by + 140 + Math.floor(i / 3) * 18) + '" r="8" fill="#c3cad6" stroke="#8a94a6"/>';
+      }
+      /* 气泡 */
+      for (var k = 0; k < 5; k++) {
+        s += '<circle cx="' + (bx + 55 + k * 18) + '" cy="' + (by + 110 - k * 12) + '" r="' + (3 + k) + '" fill="none" stroke="#e8592a" stroke-width="1.5"/>';
+      }
+      /* 导气管 */
+      s += '<path d="M' + (bx + bw / 2) + ' ' + by + ' v-30 h120" fill="none" stroke="#8a94a6" stroke-width="2.4"/>';
+      s += txt(bx + bw / 2 + 130, by - 40, 'CO₂ →', '#e8592a', 13, 800);
+      /* 计算 */
+      s += txt(300, 140, 'CaCO₃  ' + n(c.caco3, 0) + ' g', '#2f6fed', 14, 700);
+      s += txt(300, 172, '↓  ×44/100', '#8a94a6', 12, 600);
+      s += txt(300, 205, 'CO₂  ' + n(c.co2, 1) + ' g', '#e8592a', 15, 800);
+      s += txt(300, 245, 'CO₂ 能溶于水生成碳酸；', '#5a6478', 12, 600);
+      s += txt(300, 268, '能使澄清石灰水变浑浊。', '#5a6478', 12, 600);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      return '<div class="sa-kv"><b>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑</b></div>' +
+        '<div class="sa-kv">质量比 CaCO₃ : CO₂ = 100 : 44</div>' +
+        '<div class="sa-kv">CO₂ 能使澄清石灰水变浑浊：CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O</div>';
+    },
+    note: function () { return '实验室制 CO₂ 用<b>大理石（石灰石）+稀盐酸</b>：CaCO₃+2HCl→CaCl₂+H₂O+CO₂↑。收集用向上排空气法（CO₂ 密度比空气大、能溶于水）。检验 CO₂ 用澄清石灰水。'; }
+  });
+
+  /* ---------- 3) 分子·原子·离子 ---------- */
+  A.reg({
+    id: 'jc-particles', title: '分子、原子与离子的构成', subjects: ['chemistry'],
+    match: ['分子', '原子', '离子', '分子原子离子', '物质构成的奥秘'],
+    formula: '分子是保持物质化学性质的最小粒子；原子是化学变化中的最小粒子；离子是带电的原子或原子团',
+    hint: '切换粒子类型，看分子（电中性集团）、原子（电中性）、离子（带电 Na⁺/Cl⁻）的区别。',
+    params: [
+      { key: 'type', label: '粒子类型', min: 0, max: 2, step: 1, def: 0, display: function (v) { return ['分子 H₂O', '原子 Fe', '离子 Na⁺Cl⁻'][v]; } }
+    ],
+    calc: function (v) {
+      var names = ['分子 H₂O', '原子 Fe', '离子 Na⁺Cl⁻'];
+      var desc = ['由原子构成，整体不显电性，是保持化学性质的最小粒子', '化学变化中不可再分，是化学变化中的最小粒子', '原子得失电子形成，阳离子带正电、阴离子带负电'];
+      return { name: names[v.type], desc: desc[v.type] };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '构成物质的微粒：' + c.name, '#1f2a3d', 14, 800);
+      if (v.type === 0) {
+        /* 水分子 H2O：一个 O 大球连两个 H 小球 */
+        var ox = 270, oy = 160;
+        s += '<circle cx="' + ox + '" cy="' + oy + '" r="42" fill="#e8592a" opacity="0.85"/>';
+        s += txt(ox, oy + 6, 'O', '#fff', 20, 800, 'middle');
+        s += '<circle cx="' + (ox - 60) + '" cy="' + (oy - 45) + '" r="26" fill="#7fb8e8"/>';
+        s += txt(ox - 60, oy - 39, 'H', '#fff', 15, 800, 'middle');
+        s += '<circle cx="' + (ox + 60) + '" cy="' + (oy - 45) + '" r="26" fill="#7fb8e8"/>';
+        s += txt(ox + 60, oy - 39, 'H', '#fff', 15, 800, 'middle');
+        s += '<line x1="' + (ox - 40) + '" y1="' + (oy - 30) + '" x2="' + ox + '" y2="' + (oy - 10) + '" stroke="#8a94a6" stroke-width="4"/>';
+        s += '<line x1="' + (ox + 40) + '" y1="' + (oy - 30) + '" x2="' + ox + '" y2="' + (oy - 10) + '" stroke="#8a94a6" stroke-width="4"/>';
+      } else if (v.type === 1) {
+        /* 铁原子：原子核+电子层 */
+        var fx = 270, fy = 155;
+        s += '<circle cx="' + fx + '" cy="' + fy + '" r="18" fill="#e8592a"/>';
+        s += txt(fx, fy + 5, '+', '#fff', 18, 800, 'middle');
+        [45, 72, 98].forEach(function (r) {
+          s += '<circle cx="' + fx + '" cy="' + fy + '" r="' + r + '" fill="none" stroke="#c3cad6" stroke-width="1.6"/>';
+        });
+        s += txt(fx, fy + 130, 'Fe：原子核 + 核外电子', '#5a6478', 12, 700, 'middle');
+      } else {
+        /* Na+ 与 Cl- */
+        s += '<circle cx="180" cy="155" r="52" fill="#7fb8e8"/>';
+        s += txt(180, 162, 'Na⁺', '#fff', 20, 800, 'middle');
+        s += txt(180, 235, '阳离子（失电子，带正电）', '#2f6fed', 11.5, 700, 'middle');
+        s += '<circle cx="360" cy="155" r="62" fill="#a8d5a2"/>';
+        s += txt(360, 162, 'Cl⁻', '#fff', 20, 800, 'middle');
+        s += txt(360, 235, '阴离子（得电子，带负电）', '#4a8f3c', 11.5, 700, 'middle');
+        s += txt(270, 95, 'Na⁺ Cl⁻ → 氯化钠（NaCl）', '#5a6478', 12, 700, 'middle');
+      }
+      s += txt(270, 285, c.desc, '#5a6478', 12, 600, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv"><b>' + c.name + '</b></div>' +
+        '<div class="sa-kv">' + c.desc + '</div>' +
+        '<div class="sa-kv">分子在不断运动、分子间有间隔；化学变化中分子可分、原子不可再分。</div>';
+    },
+    note: function () { return '分子是保持物质<b>化学性质</b>的最小粒子；原子是<b>化学变化</b>中的最小粒子；离子是原子（或原子团）得失电子后形成的<b>带电</b>粒子。分子、原子、离子都是构成物质的基本微粒。'; }
+  });
+
+  /* ---------- 4) 化学式与化合价 ---------- */
+  A.reg({
+    id: 'jc-valence', title: '化学式与化合价：化合物中正负化合价代数和为零', subjects: ['chemistry'],
+    match: ['化学式', '化合价', '根据化合价写化学式', '元素化合价'],
+    formula: '化合物中：正化合价总数 + 负化合价总数 = 0',
+    hint: '拖两种元素的化合价，看它们组成的化学式。让正负化合价代数和为零，确定原子个数比。',
+    params: [
+      { key: 'pos', label: '正价元素化合价', min: 1, max: 4, step: 1, def: 1 },
+      { key: 'neg', label: '负价元素化合价（绝对值）', min: 1, max: 4, step: 1, def: 2 }
+    ],
+    calc: function (v) {
+      /* 最小公倍数求原子个数比：正价原子数 = neg/gcd, 负价原子数 = pos/gcd */
+      function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+      var g = gcd(v.pos, v.neg);
+      var nPos = v.neg / g, nNeg = v.pos / g;
+      var sum = v.pos * nPos - v.neg * nNeg;
+      return { nPos: nPos, nNeg: nNeg, sum: sum, g: g };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '根据化合价推化学式：正负化合价代数和为零', '#1f2a3d', 13.5, 800);
+      s += txt(270, 90, '正价元素  A⁽⁺' + v.pos + '⁾　　负价元素  B⁽−' + v.neg + '⁾', '#5a6478', 14, 700, 'middle');
+      /* 交叉法示意 */
+      s += txt(270, 140, '交叉约简：A 的个数 = ' + v.neg + '/' + c.g + ' = ' + c.nPos + '，B 的个数 = ' + v.pos + '/' + c.g + ' = ' + c.nNeg, '#8a94a6', 12.5, 600, 'middle');
+      var sub = { '2': '₂', '3': '₃', '4': '₄', '5': '₅' };
+      s += txt(270, 190, '化学式：A' + (c.nPos > 1 ? (sub[c.nPos] || c.nPos) : '') + 'B' + (c.nNeg > 1 ? (sub[c.nNeg] || c.nNeg) : ''), '#2f6fed', 26, 800, 'middle');
+      s += txt(270, 240, '验算：(+' + v.pos + ')×' + c.nPos + ' + (−' + v.neg + ')×' + c.nNeg + ' = ' + c.sum + ' ✓', '#4a8f3c', 13, 800, 'middle');
+      s += txt(270, 275, '例：Al³⁺ 与 O²⁻ → Al₂O₃（+3×2 + −2×3 = 0）', '#5a6478', 12, 600, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv">正价 +' + v.pos + '，负价 −' + v.neg + '</div>' +
+        '<div class="sa-kv">原子个数比 A : B = <b>' + c.nPos + ' : ' + c.nNeg + '</b></div>' +
+        '<div class="sa-kv">化学式 <b>A' + (c.nPos > 1 ? c.nPos : '') + 'B' + (c.nNeg > 1 ? c.nNeg : '') + '</b>，代数和 = ' + c.sum + '</div>';
+    },
+    note: function () { return '在化合物中，各元素正负化合价的<b>代数和为零</b>。已知化合价写化学式可用「交叉法」：把正价数写在负价元素右下角、负价数（绝对值）写在正价元素右下角，再约简。'; }
+  });
+
+  /* ---------- 5) 化学方程式配平 ---------- */
+  A.reg({
+    id: 'jc-balance-eq', title: '化学方程式的配平（最小公倍数法）', subjects: ['chemistry'],
+    match: ['化学方程式', '配平', '化学方程式配平', '质量守恒', '方程式'],
+    formula: '配平后各元素原子个数在反应前后相等（质量守恒定律）',
+    hint: '切换反应，看配平系数。配平的本质是让反应前后每种元素的原子个数相等。',
+    params: [
+      { key: 'rxn', label: '反应', min: 0, max: 2, step: 1, def: 0, display: function (v) { return ['H₂+O₂→H₂O', 'Fe+O₂→Fe₃O₄', 'P+O₂→P₂O₅'][v]; } }
+    ],
+    calc: function (v) {
+      var eqs = [
+        { raw: 'H₂ + O₂ → H₂O', balanced: '2H₂ + O₂ → 2H₂O', coef: [2, 1, 2], note: '氧原子：左边 2，右边 1 → 先配 O₂ 与 H₂O' },
+        { raw: 'Fe + O₂ → Fe₃O₄', balanced: '3Fe + 2O₂ → Fe₃O₄', coef: [3, 2, 1], note: '铁原子 3、氧原子 4 → 最小公倍数配平' },
+        { raw: 'P + O₂ → P₂O₅', balanced: '4P + 5O₂ → 2P₂O₅', coef: [4, 5, 2], note: '氧原子最小公倍数 10 → 5O₂ 与 2P₂O₅' }
+      ];
+      return eqs[v.rxn];
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '化学方程式的配平', '#1f2a3d', 14, 800);
+      s += txt(270, 90, '未配平：' + c.raw, '#e8592a', 18, 700, 'middle');
+      s += txt(270, 130, '↓ 配平', '#8a94a6', 13, 600, 'middle');
+      s += txt(270, 180, c.balanced, '#2f6fed', 22, 800, 'middle');
+      s += txt(270, 240, c.note, '#5a6478', 12.5, 600, 'middle');
+      s += txt(270, 275, '依据：质量守恒定律——反应前后原子种类、数目都不变。', '#4a8f3c', 12, 700, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv">未配平：<b>' + c.raw + '</b></div>' +
+        '<div class="sa-kv">配平后：<b>' + c.balanced + '</b></div>' +
+        '<div class="sa-kv">系数比 ' + c.coef.join(' : ') + '，原子守恒 ✓</div>';
+    },
+    note: function () { return '配平化学方程式的依据是<b>质量守恒定律</b>：化学反应前后原子的种类、数目、质量都不变。常用最小公倍数法、奇数配偶法。配平后要检查各元素原子个数是否相等。'; }
+  });
+
+  /* ---------- 6) 常见的酸和碱（pH） ---------- */
+  A.reg({
+    id: 'jc-acid-base', title: '常见的酸和碱：pH 与酸碱性', subjects: ['chemistry'],
+    match: ['常见的酸和碱', '酸', '碱', 'pH', '酸碱性', '指示剂'],
+    formula: 'pH<7 酸性，pH=7 中性，pH>7 碱性；pH 每差 1，酸碱性相差 10 倍',
+    hint: '拖 pH，看溶液酸碱性和指示剂颜色。石蕊遇酸变红、遇碱变蓝；酚酞遇碱变红。',
+    params: [
+      { key: 'ph', label: 'pH 值', min: 0, max: 14, step: 0.5, def: 7 }
+    ],
+    calc: function (v) {
+      var nature = v.ph < 7 ? '酸性' : Math.abs(v.ph - 7) < 1e-9 ? '中性' : '碱性';
+      return { ph: v.ph, nature: nature, litmus: v.ph < 7 ? '红' : v.ph > 7 ? '蓝' : '紫', phenolphthalein: v.ph > 8.2 ? '红' : '无色' };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '溶液的酸碱度：pH 试纸 / 指示剂', '#1f2a3d', 14, 800);
+      /* pH 色带 0~14 */
+      var bx = 50, by = 90, bw = 440, bh = 44;
+      var colors = ['#d7191c', '#f03b20', '#fd8d3c', '#fecc5c', '#ffffb2', '#a6d96a', '#66bd63', '#1a9850'];
+      var x = bx;
+      for (var i = 0; i < 14; i++) {
+        var col = colors[Math.min(7, Math.floor(i / 2))];
+        s += '<rect x="' + (x) + '" y="' + by + '" width="' + (bw / 14) + '" height="' + bh + '" fill="' + col + '"/>';
+        x += bw / 14;
+      }
+      for (var t = 0; t <= 14; t += 2) s += txt(bx + t * bw / 14, by + bh + 18, String(t), '#5a6478', 10, 600, 'middle');
+      var markX = bx + v.ph * bw / 14;
+      s += '<polygon points="' + markX + ',' + (by - 10) + ' ' + (markX - 7) + ',' + (by - 20) + ' ' + (markX + 7) + ',' + (by - 20) + '" fill="#1f2a3d"/>';
+      s += txt(markX, by - 26, 'pH=' + n(v.ph, 1), '#1f2a3d', 12, 800, 'middle');
+      s += txt(270, 185, '溶液呈 <tspan fill="' + (v.ph < 7 ? '#e8592a' : v.ph > 7 ? '#2f6fed' : '#4a8f3c') + '" font-weight="800">' + c.nature + '</tspan>', '#1f2a3d', 16, 700, 'middle');
+      s += txt(270, 220, '紫色石蕊：遇酸变红、遇碱变蓝；无色酚酞：遇碱变红。', '#5a6478', 12.5, 600, 'middle');
+      s += txt(270, 250, 'pH<7 酸性（越强 pH 越小）；pH=7 中性；pH>7 碱性。', '#5a6478', 12.5, 600, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv">pH = <b>' + n(c.ph, 1) + '</b> → <b>' + c.nature + '</b></div>' +
+        '<div class="sa-kv">紫色石蕊试液变 <b>' + c.litmus + '</b> 色</div>' +
+        '<div class="sa-kv">无色酚酞试液呈 <b>' + c.phenolphthalein + '</b></div>';
+    },
+    note: function () { return 'pH 表示溶液的酸碱度：pH<7 呈酸性、=7 中性、>7 碱性。测定用 pH 试纸（不能先润湿）。紫色石蕊遇酸变红遇碱变蓝，无色酚酞遇碱变红。pH 每相差 1，酸碱性强弱相差 <b>10 倍</b>。'; }
+  });
+
+  /* ---------- 7) 金属与酸反应制氢 ---------- */
+  A.reg({
+    id: 'jc-metal-acid', title: '金属与酸反应制氢气', subjects: ['chemistry'],
+    match: ['金属与酸', '置换反应', '制氢气', '金属活动性', '金属与酸反应'],
+    formula: '活泼金属 + 酸 → 盐 + H₂↑（金属活动性顺序中 H 之前的金属能置换酸中的氢）',
+    hint: '选金属、拖质量，看生成氢气的质量。只有排在氢前面的金属（如 Mg、Al、Zn、Fe）才能与酸反应放出 H₂。',
+    params: [
+      { key: 'metal', label: '金属', min: 0, max: 3, step: 1, def: 2, display: function (v) { return ['镁 Mg', '铝 Al', '锌 Zn', '铁 Fe'][v]; } },
+      { key: 'm', label: '金属质量 (g)', min: 5, max: 50, step: 5, def: 20 }
+    ],
+    calc: function (v) {
+      var metals = [
+        { name: 'Mg', ar: 24, val: 2 }, { name: 'Al', ar: 27, val: 3 },
+        { name: 'Zn', ar: 65, val: 2 }, { name: 'Fe', ar: 56, val: 2 }
+      ];
+      var M = metals[v.metal];
+      /* n(H2) = m/Ar × val/2；m(H2) = n × 2 */
+      var h2 = v.m / M.ar * (M.val / 2) * 2;
+      return { name: M.name, h2: h2, ar: M.ar, val: M.val };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '活泼金属 + 稀盐酸 → 盐 + H₂↑', '#1f2a3d', 14, 800);
+      /* 试管 */
+      var bx = 100, by = 80, bw = 120, bh = 150;
+      s += '<path d="M' + bx + ' ' + by + ' h' + bw + ' v' + bh + ' a18,18 0 0 1 -' + bw + ' 0 Z" fill="#eef4fc" stroke="#8a94a6" stroke-width="2"/>';
+      s += '<line x1="' + bx + '" y1="' + (by + 90) + '" x2="' + (bx + bw) + '" y2="' + (by + 90) + '" stroke="#3d8fd4" stroke-width="1.6"/>';
+      for (var k = 0; k < 6; k++) s += '<circle cx="' + (bx + 25 + (k % 3) * 35) + '" cy="' + (by + 175 - Math.floor(k / 3) * 14 - (k % 5) * 8) + '" r="' + (3 + k % 3) + '" fill="none" stroke="#e8592a" stroke-width="1.4"/>';
+      s += txt(bx + bw / 2, by - 16, c.name + ' + HCl', '#2f6fed', 13, 800, 'middle');
+      /* 计算面板 */
+      s += txt(310, 130, c.name + ' 质量：' + n(v.m, 0) + ' g（相对原子质量 ' + c.ar + '）', '#5a6478', 12.5, 600);
+      s += txt(310, 165, '金属的化合价：+' + c.val, '#5a6478', 12.5, 600);
+      s += txt(310, 205, '生成 H₂ = ' + n(c.h2, 3) + ' g', '#e8592a', 17, 800);
+      s += txt(310, 245, '等质量金属，Al 产生的 H₂ 最多', '#5a6478', 12, 600);
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv">金属 <b>' + c.name + '</b> ' + n(v.m, 0) + ' g，化合价 +' + c.val + '</div>' +
+        '<div class="sa-kv">n(金属) = m/Ar = ' + n(v.m / c.ar, 3) + ' mol</div>' +
+        '<div class="sa-kv">生成 H₂ = <b>' + n(c.h2, 3) + ' g</b></div>';
+    },
+    note: function () { return '金属活动性顺序中排在<b>氢前</b>的金属（K Ca Na Mg Al Zn Fe Sn Pb）能与稀盐酸、稀硫酸反应放出 H₂，排在氢后的（Cu Hg Ag Pt Au）不能。等质量的镁、铝、锌、铁与足量酸反应，<b>铝</b>产生的氢气最多。'; }
+  });
+
+  /* ---------- 8) 酸碱中和反应 ---------- */
+  A.reg({
+    id: 'jc-neutralization', title: '酸碱中和反应：H⁺ + OH⁻ → H₂O', subjects: ['chemistry'],
+    match: ['中和反应', '酸碱中和', '中和', '酸碱反应'],
+    formula: '酸 + 碱 → 盐 + 水；实质 H⁺ + OH⁻ → H₂O（放热）',
+    hint: '拖盐酸和氢氧化钠的量，看恰好完全中和时的 pH=7，以及放出的热量。',
+    params: [
+      { key: 'acid', label: 'HCl 的物质的量 (mol)', min: 0.1, max: 1, step: 0.1, def: 0.5 },
+      { key: 'base', label: 'NaOH 的物质的量 (mol)', min: 0.1, max: 1, step: 0.1, def: 0.5 }
+    ],
+    calc: function (v) {
+      var reacted = Math.min(v.acid, v.base);
+      var excess = v.acid - v.base;
+      var ph = excess > 0.001 ? '酸性（酸过量）' : excess < -0.001 ? '碱性（碱过量）' : '中性（恰好中和）';
+      return { reacted: reacted, excess: Math.abs(excess), ph: ph, exact: Math.abs(excess) <= 0.001 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var W = 540, H = 300;
+      var s = txt(16, 26, '中和反应：HCl + NaOH → NaCl + H₂O（放热）', '#1f2a3d', 13.5, 800);
+      /* 两个容器：酸 蓝、碱 红，汇入中和 */
+      s += '<rect x="70" y="90" width="120" height="70" rx="8" fill="#dbeafe" stroke="#2f6fed" stroke-width="2"/>';
+      s += txt(130, 135, 'HCl  ' + n(v.acid, 1) + ' mol', '#2f6fed', 14, 800, 'middle');
+      s += '<rect x="350" y="90" width="120" height="70" rx="8" fill="#fee2e2" stroke="#e8592a" stroke-width="2"/>';
+      s += txt(410, 135, 'NaOH  ' + n(v.base, 1) + ' mol', '#e8592a', 13, 800, 'middle');
+      s += '<line x1="190" y1="125" x2="345" y2="125" stroke="#8a94a6" stroke-width="2.4" marker-end="url(#nArr)"/>';
+      s += '<defs><marker id="nArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#8a94a6"/></marker></defs>';
+      /* 结果 */
+      var col = c.exact ? '#4a8f3c' : v.acid > v.base ? '#e8592a' : '#2f6fed';
+      s += '<rect x="170" y="200" width="200" height="60" rx="8" fill="#f7f9fc" stroke="' + col + '" stroke-width="2"/>';
+      s += txt(270, 238, c.ph, col, 15, 800, 'middle');
+      s += txt(270, 285, '反应 H⁺ + OH⁻ → H₂O，生成 ' + n(c.reacted, 2) + ' mol 水' + (c.exact ? '，恰好完全中和' : '，剩余 ' + n(c.excess, 2) + ' mol ' + (v.acid > v.base ? '酸' : '碱')), '#5a6478', 12, 600, 'middle');
+      return svg(W, H, s);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return '<div class="sa-kv"><b>HCl + NaOH → NaCl + H₂O</b></div>' +
+        '<div class="sa-kv">反应掉 ' + n(c.reacted, 2) + ' mol，生成水 ' + n(c.reacted, 2) + ' mol</div>' +
+        '<div class="sa-kv">结果：<b>' + c.ph + '</b></div>';
+    },
+    note: function () { return '酸与碱作用生成盐和水的反应叫<b>中和反应</b>，其实质是 <b>H⁺ + OH⁻ → H₂O</b>，反应<b>放热</b>。当酸提供的 H⁺ 与碱提供的 OH⁻ 恰好相等时完全中和，溶液呈中性（pH=7）。中和反应广泛用于改良酸性土壤、处理废水等。'; }
+  });
+
+  /* 初中化学基础模型结束 */
+})();
+
 /* 高中物理力学互动模型（第一批 24 个）：
    s03 x-t 图像 / s04 追及相遇 / s05 刹车 / s06 竖直上抛 / s07 自由落体 /
    s08 双向可逆 / s09 纸带求加速度 / s10 频闪照片 / s11 临界问题 / s12 多过程 /
@@ -55546,7 +56956,7 @@ window.SCI_ANIM = (function () {
   /* ---------- s32 牛顿第二定律 F合=ma ---------- */
   A.reg({
     id: 'phy-s32', title: '牛顿第二定律（F合 = ma）', subjects: ['physics'],
-    match: ['牛顿第二定律', 'F合=ma', '加速度与力质量关系', '合外力', '瞬时性'],
+    match: ['牛顿第二定律', 'F合=ma', '加速度与力质量关系', '合外力'],
     formula: 'F合 = ma；a = (F − f)/m，加速度方向与合外力方向相同',
     hint: '拖拉力、摩擦力和质量，看合力怎么决定加速度，以及 a-F 图为什么是过（f,0）的直线。',
     params: [
