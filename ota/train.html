@@ -24177,7 +24177,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.50';
+  var BANK_VERSION = 'v2.51';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -52826,6 +52826,918 @@ window.SCI_ANIM = (function () {
   console.log && console.log('[SCI_ANIM] 初中光学/热学/电磁学模型:', window.SCI_ANIM.all().length);
 })();
 
+/* 初中物理声现象与光现象互动模型（7 个）：phy-j10 / j13 / j14 / j15 / j16 / j22 / j25
+   严格按 PHYS_MODEL_GUIDE.md 契约编写：所有箭头走 A.P.arrow（tip 在终点），
+   所有坐标 clamp 在 540×330 画布内，calc 分母保护，图示与读数取同一组物理量。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var P = A.P;
+  function n(v, d) { return P.n(v, d); }
+  function clamp(v, a, b) { return P.clamp(v, a, b); }
+  var BLUE = '#2f6fed', ORANGE = '#e8592a', GREEN = '#4a8f3c',
+      PURPLE = '#7b61ff', RED = '#c0392b', GRAY = '#5a6478';
+
+  /* 共用小图形：(x,y)=脚底位置 */
+  function person(x, y, col) {
+    var c = col || GRAY;
+    return P.dot(x, y - 32, c, 7) +
+      P.seg(x, y - 25, x, y + 4, c, 2.4) +
+      P.seg(x, y + 4, x - 11, y + 22, c, 2.2) + P.seg(x, y + 4, x + 11, y + 22, c, 2.2) +
+      P.seg(x, y - 17, x - 13, y - 4, c, 2.2) + P.seg(x, y - 17, x + 13, y - 4, c, 2.2);
+  }
+  /* 禁止符号：圆圈 + 斜杠 */
+  function ban(x, y, r, col) {
+    return P.ring(x, y, col || RED, r) +
+      P.seg(x - r * 0.72, y + r * 0.72, x + r * 0.72, y - r * 0.72, col || RED, 2.4);
+  }
+  /* 一段正弦波（传播中的声波示意） */
+  function wave(x0, x1, y, amp, col) {
+    var pts = [], N = 40;
+    for (var i = 0; i <= N; i++) {
+      var t = i / N;
+      pts.push([x0 + (x1 - x0) * t, y + amp * Math.sin(t * 4 * Math.PI)]);
+    }
+    return P.polyline(pts, col, 1.6);
+  }
+
+  /* ============================================================ j10 测量平均速度实验 */
+  A.reg({
+    id: 'phy-j10', title: '测量平均速度实验', subjects: ['physics'],
+    match: ['测量平均速度', '平均速度实验', '斜面测速度', 'v=s/t'],
+    formula: 'v = s / t；斜面坡度要小便于计时；实际路程 = 刻度尺读数 − 车长',
+    hint: '拖斜面倾角、路程和时间，看小车沿斜面下滑，速度箭头沿斜面向下；上半程、下半程、全程三段读数同步变化。',
+    params: [
+      { key: 'ang', label: '斜面倾角 α (°)', min: 5, max: 30, step: 1, def: 10, unit: '°' },
+      { key: 's', label: '刻度尺读数 s (m)', min: 0.5, max: 2, step: 0.1, def: 1, unit: ' m' },
+      { key: 't', label: '全程时间 t (s)', min: 1, max: 6, step: 0.5, def: 3, unit: ' s' }
+    ],
+    calc: function (v) {
+      var ang = clamp(v.ang, 5, 30), sRead = clamp(v.s, 0.5, 2);
+      var t = Math.max(1e-6, v.t), L = 0.10;                 /* 小车长 L = 0.10 m */
+      var s = Math.max(1e-6, sRead - L);                     /* 实际路程 = 读数 − 车长 */
+      /* 小车从静止匀加速下滑：s ∝ t²，故上半程用时 t₁ = t/√2 */
+      var t1 = t / Math.SQRT2, t2 = Math.max(1e-6, t - t1);
+      return {
+        ang: ang, L: L, sRead: sRead, s: s, t: t, t1: t1, t2: t2,
+        v: s / t, v1: (s / 2) / t1, v2: (s / 2) / t2, steep: ang > 15
+      };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('测量平均速度实验：v = s / t');
+      var rad = c.ang * Math.PI / 180;
+      var xTop = 60, xBot = 440, yBot = 248;
+      var rise = clamp((xBot - xTop) * Math.tan(rad), 26, 150);
+      var yTop = yBot - rise;
+      var len = Math.sqrt((xBot - xTop) * (xBot - xTop) + (yBot - yTop) * (yBot - yTop)) || 1;
+      var ux = (xBot - xTop) / len, uy = (yBot - yTop) / len;  /* 沿斜面向下 */
+      var nx = uy, ny = -ux;                                   /* 斜面外法线（朝上） */
+      S += P.ground(30, 510, yBot);
+      S += P.seg(xTop, yTop, xBot, yBot, GRAY, 3.2);           /* 斜面 */
+      S += P.seg(xTop, yTop, xTop, yTop + 12, GRAY, 1.6);
+      /* 刻度尺（与斜面平行，在其上方） */
+      var off = 17;
+      var rx1 = xTop + nx * off, ry1 = yTop + ny * off;
+      var rx2 = xBot + nx * off, ry2 = yBot + ny * off;
+      S += P.seg(rx1, ry1, rx2, ry2, PURPLE, 1.8);
+      for (var i = 0; i <= 10; i++) {
+        var q = i / 10, px = rx1 + (rx2 - rx1) * q, py = ry1 + (ry2 - ry1) * q;
+        var tk = (i % 5 === 0) ? 9 : 4;
+        S += P.seg(px, py, px + nx * tk, py + ny * tk, PURPLE, 1.3);
+      }
+      S += P.txt(clamp(rx1 - 12, 20, 510), clamp(ry1 - 8, 20, 310), '刻度尺', PURPLE, 10.5, 700);
+      S += P.txt(xTop, clamp(yTop - 8, 20, 300), '起点', GRAY, 10.5, 700, 'middle');
+      S += P.txt(xBot, clamp(yBot + 20, 20, 315), '终点', GRAY, 10.5, 700, 'middle');
+      /* 小车（沿斜面放置的矩形） */
+      var ccx = xTop + ux * 46, ccy = yTop + uy * 46, carLen = 34, carH = 15;
+      var A0 = [ccx - ux * carLen / 2 + nx * carH, ccy - uy * carLen / 2 + ny * carH];
+      var B0 = [ccx + ux * carLen / 2 + nx * carH, ccy + uy * carLen / 2 + ny * carH];
+      var C0 = [ccx + ux * carLen / 2, ccy + uy * carLen / 2];
+      var D0 = [ccx - ux * carLen / 2, ccy - uy * carLen / 2];
+      S += P.fillPolygon([A0, B0, C0, D0], '#dbe7fb', BLUE);
+      S += P.dot(D0[0], D0[1], '#3a4353', 3.5) + P.dot(C0[0], C0[1], '#3a4353', 3.5);
+      S += P.txt(clamp(ccx + nx * 26, 20, 510), clamp(ccy + ny * 26, 20, 300), '小车', BLUE, 10.5, 700, 'middle');
+      /* 速度箭头：沿斜面向下，tip 在终点 */
+      var ax = ccx + ux * (carLen / 2 + 7) + nx * carH * 0.6;
+      var ay = ccy + uy * (carLen / 2 + 7) + ny * carH * 0.6;
+      var alen = clamp(c.v * 22, 26, 86);
+      var ex = clamp(ax + ux * alen, 20, 520), ey = clamp(ay + uy * alen, 20, 310);
+      S += P.arrow(ax, ay, ex, ey, ORANGE, 3);
+      S += P.txt(clamp((ax + ex) / 2 + nx * 13, 30, 510), clamp((ay + ey) / 2 + ny * 13, 30, 300),
+        'v = ' + n(c.v, 2) + ' m/s', ORANGE, 11.5, 700, 'middle');
+      /* 计时器 */
+      S += P.rect(360, 58, 150, 46, '#eef2f8', GRAY, 1.6);
+      S += P.txt(435, 76, '计时器', GRAY, 10.5, 700, 'middle');
+      S += P.txt(435, 94, 't = ' + n(c.t, 1) + ' s', BLUE, 12, 800, 'middle');
+      /* 说明 */
+      S += P.txt(40, 60, '斜面倾角 α = ' + n(c.ang) + '°（' + (c.steep ? '坡度偏大，计时困难，应调小' : '坡度较小，便于计时') + '）',
+        c.steep ? RED : GREEN, 12, 700);
+      S += P.txt(40, 86, '刻度尺读数 ' + n(c.sRead, 1) + ' m − 车长 ' + n(c.L, 2) + ' m = 实际路程 s = ' + n(c.s, 2) + ' m', PURPLE, 11.5, 700);
+      S += P.txt(40, 296, '上半程 v₁ = ' + n(c.v1, 2) + ' m/s　下半程 v₂ = ' + n(c.v2, 2) + ' m/s　全程 v = ' + n(c.v, 2) + ' m/s（v₂＞v₁，加速下滑）', GRAY, 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('全程平均速度 v = s/t', n(c.v, 2) + ' m/s（s = ' + n(c.s, 2) + ' m，t = ' + n(c.t, 1) + ' s）') +
+        P.kv('上半程 v₁ = (s/2)/t₁', n(c.v1, 2) + ' m/s（t₁ = ' + n(c.t1, 2) + ' s）') +
+        P.kv('下半程 v₂ = (s/2)/t₂', n(c.v2, 2) + ' m/s（t₂ = ' + n(c.t2, 2) + ' s）') +
+        P.kv('测量要点', '坡度要小便于计时；实际路程 = 刻度尺读数 − 车长 L（L = ' + n(c.L, 2) + ' m）');
+    },
+    note: function () {
+      return '<b>关键</b>：平均速度一律用 <b>v = s/t</b>。斜面坡度要<b>小</b>，让小车下滑慢些、便于计时；测全程路程时要用刻度尺读数<b>减去车长</b>。小车由静止匀加速下滑，故下半程速度大于上半程，三段各自用 v=s/t 计算，不能简单取平均。';
+    }
+  });
+
+  /* ============================================================ j13 回声与原声区分 */
+  A.reg({
+    id: 'phy-j13', title: '回声与原声区分', subjects: ['physics'],
+    match: ['回声', '原声与回声', '区分回声', '回声条件', 's=vt/2'],
+    formula: 'Δt = 2d/v ＞ 0.1 s 才能区分原声与回声；s = vt/2（15℃空气 v = 340 m/s）',
+    hint: '拖障碍物距离和声速，看去程箭头指向墙、回程箭头指向人；Δt 大于 0.1 s 时才能把回声和原声区分开。',
+    params: [
+      { key: 'd', label: '障碍物距离 d (m)', min: 5, max: 100, step: 5, def: 20, unit: ' m' },
+      { key: 'v', label: '声速 v (m/s)', min: 300, max: 350, step: 5, def: 340, unit: ' m/s' }
+    ],
+    calc: function (v) {
+      var d = clamp(v.d, 5, 100), vv = clamp(v.v, 300, 350);
+      var dt = 2 * d / vv, dmin = 0.1 * vv / 2;
+      return { d: d, v: vv, dt: dt, dmin: dmin, can: dt > 0.1, s: vv * dt / 2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('回声与原声区分：Δt ＞ 0.1 s');
+      var px = 70, wallX = clamp(90 + c.d * 3.6, 190, 470);
+      S += P.ground(30, 510, 260);
+      S += person(px, 260, BLUE);
+      S += P.txt(px, 288, '人', BLUE, 11, 700, 'middle');
+      S += P.seg(wallX, 108, wallX, 260, '#7d5a2e', 7);
+      for (var k = 0; k < 5; k++) S += P.seg(wallX - 7, 122 + k * 28, wallX + 7, 130 + k * 28, '#a9763f', 1.6);
+      S += P.txt(wallX, 96, '障碍物（墙）', '#7d5a2e', 11, 700, 'middle');
+      /* 去程：人 → 墙（tip 在墙）；回程：墙 → 人（tip 在人） */
+      S += P.arrow(104, 202, wallX - 10, 202, BLUE, 2.8);
+      S += P.txt(clamp((104 + wallX) / 2, 120, 450), 190, '去程（射向墙）', BLUE, 11, 700, 'middle');
+      S += P.arrow(wallX - 10, 172, 104, 172, ORANGE, 2.8);
+      S += P.txt(clamp((104 + wallX) / 2, 120, 450), 160, '回程（返回人）', ORANGE, 11, 700, 'middle');
+      S += P.seg(px, 236, wallX, 236, GRAY, 1.2, true);
+      S += P.txt(clamp((px + wallX) / 2, 120, 450), 250, 'd = ' + n(c.d) + ' m', GRAY, 11, 700, 'middle');
+      S += P.txt(40, 62, 'Δt = 2d/v = 2 × ' + n(c.d) + ' / ' + n(c.v) + ' = ' + n(c.dt, 3) + ' s', GREEN, 12.5, 700);
+      S += P.txt(40, 88, c.can ? 'Δt ＞ 0.1 s：能区分原声与回声' : 'Δt ≤ 0.1 s：回声与原声混在一起，不能区分',
+        c.can ? GREEN : RED, 12.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('时间差 Δt = 2d/v', n(c.dt, 3) + ' s') +
+        P.kv('能否区分', c.can ? '能区分（Δt ＞ 0.1 s）' : '不能区分（Δt ≤ 0.1 s）') +
+        P.kv('最小距离 d最小 = 0.1v/2', n(c.dmin, 1) + ' m（15℃空气约 17 m）') +
+        P.kv('回声测距 s = vt/2', n(c.s, 1) + ' m = ' + n(c.d) + ' m');
+    },
+    note: function () {
+      return '<b>关键</b>：人耳要分辨回声与原声，两者间隔必须<b>大于 0.1 s</b>，即 Δt = 2d/v ＞ 0.1 s。15℃空气中 v = 340 m/s，故障碍物至少约 <b>17 m</b> 远。回声测距用 <b>s = vt/2</b>，因为声音走了一个来回，t 是往返总时间。';
+    }
+  });
+
+  /* ============================================================ j14 噪声控制 */
+  A.reg({
+    id: 'phy-j14', title: '噪声控制：三个途径', subjects: ['physics'],
+    match: ['噪声控制', '控制噪声', '减弱噪声', '噪声的三个途径'],
+    formula: '防止噪声产生（声源处）· 阻断噪声传播（传播过程中）· 防止噪声进入耳朵（人耳处）',
+    hint: '拖动「控制环节」滑块，看声源→传播→人耳链条中当前环节被高亮并打上禁止符号。',
+    params: [
+      { key: 'stage', label: '控制环节', min: 0, max: 2, step: 1, def: 1,
+        display: function (v) { return ['声源处', '传播过程中', '人耳处'][Math.round(v)]; } }
+    ],
+    calc: function (v) {
+      var stage = Math.round(clamp(v.stage, 0, 2));
+      var names = ['声源处', '传播过程中', '人耳处'];
+      var acts = ['消声器、禁鸣喇叭（防止噪声产生）',
+                  '隔音墙、植树（阻断噪声传播）',
+                  '戴耳塞、耳罩（防止噪声进入耳朵）'];
+      return { stage: stage, name: names[stage], act: acts[stage], names: names, acts: acts };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('噪声控制：声源 → 传播 → 人耳');
+      var xs = [40, 200, 360], ws = 140;
+      /* 三个环节框 */
+      for (var i = 0; i < 3; i++) {
+        var x = xs[i], hi = i === c.stage;
+        S += P.rect(x, 110, ws, 120, hi ? 'rgba(47,111,237,.08)' : '#f7fbff', hi ? BLUE : GRAY, hi ? 2.2 : 1.6);
+        if (i === 0) {
+          S += P.rect(x + 42, 152, 46, 34, '#eef2f8', GRAY, 1.6);
+          S += P.fillPolygon([[x + 88, 150], [x + 112, 138], [x + 112, 200], [x + 88, 188]], '#dbe7fb', BLUE);
+          for (var k = 0; k < 3; k++) S += P.seg(x + 118 + k * 7, 156 - k * 4, x + 118 + k * 7, 182 + k * 4, BLUE, 1.5);
+          S += P.txt(x + 70, 214, '声源（喇叭）', hi ? BLUE : GRAY, 10.5, 700, 'middle');
+        } else if (i === 1) {
+          S += wave(x + 20, x + 120, 158, 7, BLUE);
+          S += wave(x + 20, x + 120, 176, 7, GREEN);
+          S += wave(x + 20, x + 120, 194, 7, ORANGE);
+          S += P.txt(x + 70, 214, '声波在介质中传播', hi ? BLUE : GRAY, 10.5, 700, 'middle');
+        } else {
+          S += '<circle cx="' + (x + 78) + '" cy="168" r="23" fill="#eef2f8" stroke="' + GRAY + '" stroke-width="2"/>';
+          S += P.ring(x + 56, 170, ORANGE, 7);
+          S += P.seg(x + 62, 190, x + 94, 190, GRAY, 2);
+          S += P.txt(x + 70, 214, '人耳接收', hi ? BLUE : GRAY, 10.5, 700, 'middle');
+        }
+        if (hi) S += ban(x + 70, 126, 13, RED);
+        S += P.txt(x + 70, 250, (i + 1) + ' ' + c.names[i], hi ? BLUE : GRAY, 11.5, hi ? 800 : 700, 'middle');
+      }
+      /* 传播方向箭头：声源 → 人耳 */
+      S += P.arrow(180, 170, 200, 170, BLUE, 2.2);
+      S += P.arrow(340, 170, 360, 170, BLUE, 2.2);
+      S += P.txt(40, 62, '当前控制环节：' + c.name + '（红圈斜杠为禁止符号）', RED, 12.5, 800);
+      S += P.txt(40, 288, '声源处：消声器 / 禁鸣喇叭　传播中：隔音墙 / 植树　人耳处：耳塞 / 耳罩', GRAY, 11.5, 700);
+      S += P.txt(40, 310, '当前措施：' + c.act, GREEN, 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前控制环节', c.name) +
+        P.kv('对应措施', c.act) +
+        P.kv('三个途径', '① 声源处　② 传播过程中　③ 人耳处');
+    },
+    note: function () {
+      return '<b>关键</b>：控制噪声有三条途径——<b>在声源处</b>防止噪声产生（如禁鸣喇叭、装消声器），<b>在传播过程中</b>阻断噪声传播（如隔音墙、植树），<b>在人耳处</b>防止噪声进入耳朵（如戴耳塞）。解题要看清措施作用在哪个环节。';
+    }
+  });
+
+  /* ============================================================ j15 声的利用 */
+  A.reg({
+    id: 'phy-j15', title: '声的利用：声呐 · B超 · 超声波清洗', subjects: ['physics'],
+    match: ['声的利用', '声呐', 'B超', '超声波清洗', '回声测距', 's=vt/2'],
+    formula: '回声测距 s = vt/2（海水中 v = 1500 m/s）；声可传递信息，也可传递能量',
+    hint: '切换应用类型并拖时间，看船与海底、探头与人体、清洗槽三种情景；读数按 s = vt/2 同步变化。',
+    params: [
+      { key: 'type', label: '应用类型', min: 0, max: 2, step: 1, def: 0,
+        display: function (v) { return ['声呐测距', 'B超检查', '超声波清洗'][Math.round(v)]; } },
+      { key: 't', label: '往返时间 t (s)', min: 0.01, max: 0.5, step: 0.01, def: 0.2, unit: ' s',
+        display: function (v) { return n(v, 2) + ' s'; } }
+    ],
+    calc: function (v) {
+      var type = Math.round(clamp(v.type, 0, 2)), t = Math.max(1e-6, v.t), vv = 1500;
+      var names = ['声呐测距（船 → 海底）', 'B超检查（探头 → 人体）', '超声波清洗（清洗槽）'];
+      return { type: type, t: t, v: vv, s: vv * t / 2, name: names[type] };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('声的利用：' + c.name);
+      if (c.type === 0) {
+        S += P.seg(40, 120, 500, 120, '#7fb8e8', 2);
+        S += P.rect(180, 82, 160, 34, '#eef2f8', BLUE, 2);
+        S += P.rect(220, 60, 80, 22, '#ffffff', BLUE, 1.6);
+        S += P.txt(260, 76, '科考船', BLUE, 11, 700, 'middle');
+        S += P.dot(260, 116, ORANGE, 4);
+        S += P.txt(300, 110, '声呐', ORANGE, 10.5, 700);
+        S += P.rect(40, 268, 460, 24, '#c8a878', '#a9763f', 1.5);
+        S += P.txt(500, 262, '海底', '#7d5a2e', 10.5, 700, 'end');
+        S += P.arrow(248, 122, 248, 262, BLUE, 2.6);
+        S += P.txt(240, 190, '去程', BLUE, 10.5, 700, 'end');
+        S += P.arrow(272, 262, 272, 122, ORANGE, 2.6);
+        S += P.txt(280, 190, '回程', ORANGE, 10.5, 700);
+        S += P.seg(150, 122, 150, 262, GRAY, 1.2);
+        S += P.seg(144, 122, 156, 122, GRAY, 1.2) + P.seg(144, 262, 156, 262, GRAY, 1.2);
+        S += P.txt(142, 196, 's = ' + n(c.s, 1) + ' m', GRAY, 11, 700, 'end');
+      } else if (c.type === 1) {
+        S += P.rect(210, 64, 100, 26, '#eef2f8', BLUE, 2);
+        S += P.seg(260, 64, 260, 46, BLUE, 3);
+        S += P.txt(260, 40, '超声探头', BLUE, 10.5, 700, 'middle');
+        S += '<ellipse cx="270" cy="190" rx="92" ry="70" fill="#f6d6d2" stroke="' + RED + '" stroke-width="2"/>';
+        S += P.dot(270, 190, '#d98a86', 16);
+        S += P.txt(270, 286, '人体（超声波遇组织界面反射成像）', RED, 10.5, 700, 'middle');
+        S += P.arrow(250, 92, 250, 168, BLUE, 2.6);
+        S += P.txt(242, 130, '去程', BLUE, 10.5, 700, 'end');
+        S += P.arrow(290, 168, 290, 92, ORANGE, 2.6);
+        S += P.txt(298, 130, '回程', ORANGE, 10.5, 700);
+      } else {
+        S += P.rect(140, 104, 260, 160, '#f7fbff', GRAY, 2);
+        S += P.rect(144, 148, 252, 112, '#bfe0f6', '#3d8fd4', 1);
+        S += P.rect(230, 252, 80, 12, '#eef2f8', BLUE, 1.6);
+        S += P.txt(270, 282, '超声换能器', BLUE, 10.5, 700, 'middle');
+        for (var i = 0; i < 3; i++) S += P.arrow(250 + i * 20, 248, 250 + i * 20, 176, BLUE, 2.2);
+        S += P.txt(270, 168, '超声波（传递能量）', BLUE, 10.5, 700, 'middle');
+        for (var j = 0; j < 8; j++) {
+          var dx = 160 + (j * 37) % 220, dy = 206 + (j * 19) % 46;
+          S += P.ring(dx, dy, RED, 3.5);
+        }
+        S += P.txt(270, 92, '污垢在超声波作用下振动脱落（清洗不用于测距）', GREEN, 11, 700, 'middle');
+      }
+      S += P.txt(40, 62, '回声模型：s = v·t/2 = ' + n(c.v) + ' × ' + n(c.t, 2) + ' / 2 = ' + n(c.s, 1) + ' m', GREEN, 12.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('应用', c.name) +
+        P.kv('声速 v', n(c.v) + ' m/s（海水）') +
+        P.kv('往返时间 t', n(c.t, 2) + ' s') +
+        P.kv('s = vt/2', n(c.s, 1) + ' m');
+    },
+    note: function () {
+      return '<b>关键</b>：声可以传递<b>信息</b>（声呐测距、B超成像）和<b>能量</b>（超声波清洗）。声呐与B超利用回声测距，仍用 <b>s = vt/2</b>，海水中声速取 1500 m/s；超声波清洗利用的是<b>能量</b>，不用于测距（此处沿用同一往返模型演示公式）。';
+    }
+  });
+
+  /* ============================================================ j16 温度计与读数 */
+  A.reg({
+    id: 'phy-j16', title: '温度计与读数', subjects: ['physics'],
+    match: ['温度计', '温度计读数', '分度值', '液体热胀冷缩'],
+    formula: '原理：液体热胀冷缩；读数 = 液柱顶端所对刻度；玻璃泡全部浸入，不碰容器底和壁',
+    hint: '拖温度和分度值，看液柱高度随温度升降，并在放大刻度里对着液柱顶端读数。',
+    params: [
+      { key: 'T', label: '温度 T (℃)', min: -10, max: 100, step: 1, def: 25, unit: ' ℃' },
+      { key: 'div', label: '分度值 (℃)', min: 1, max: 2, step: 1, def: 1,
+        display: function (v) { return (Math.round(v) === 1 ? '1 ℃' : '2 ℃'); } }
+    ],
+    calc: function (v) {
+      var T = clamp(v.T, -10, 100), div = Math.round(clamp(v.div, 1, 2));
+      return { T: T, div: div, read: T };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('温度计与读数：液柱顶端对刻度');
+      function yFor(t) { return 230 - (t + 10) / 110 * 170; }   /* -10℃→y230，100℃→y60 */
+      var yTop = clamp(yFor(c.T), 60, 230);
+      /* 烧杯与液体：玻璃泡全部浸入，不碰底和壁 */
+      S += P.rect(60, 196, 120, 96, '#f7fbff', GRAY, 2);
+      S += P.rect(63, 214, 114, 74, '#bfe0f6', '#3d8fd4', 1);
+      S += P.txt(120, 304, '玻璃泡全部浸入，不碰底和壁', GRAY, 10.5, 700, 'middle');
+      /* 温度计玻璃管与液柱 */
+      S += P.rect(104, 52, 14, 178, '#ffffff', GRAY, 1.6);
+      S += '<circle cx="111" cy="244" r="12" fill="' + RED + '" stroke="' + GRAY + '" stroke-width="1.5"/>';
+      S += P.rect(107, yTop, 8, 244 - yTop, RED, RED, 0.5);
+      /* 主刻度（每 10℃ 一大格） */
+      for (var t = -10; t <= 100; t += 10) {
+        var yy = yFor(t);
+        S += P.seg(118, yy, 130, yy, GRAY, 1.4);
+        if ((t + 10) % 20 === 0 || t === 100) S += P.txt(134, yy + 4, String(t), GRAY, 10, 600);
+      }
+      S += P.txt(104, 44, '℃', GRAY, 11, 700, 'middle');
+      /* 放大刻度：体现分度值 */
+      S += P.rect(300, 70, 210, 180, '#ffffff', GRAY, 1.6);
+      S += P.txt(405, 92, '放大刻度（分度值 ' + c.div + ' ℃）', PURPLE, 11, 700, 'middle');
+      S += P.seg(340, 100, 340, 236, GRAY, 1.8);
+      for (var k = -6; k <= 6; k += c.div) {
+        var val = c.T + k;
+        if (val < -10 || val > 100) continue;
+        var ky = 160 - k * 13;
+        var kl = (k % 5 === 0) ? 15 : 8;
+        S += P.seg(340, ky, 340 + kl, ky, GRAY, 1.3);
+        if (k % 5 === 0) S += P.txt(332, ky + 4, String(val), GRAY, 10, 600, 'end');
+      }
+      S += P.seg(340, 160, 367, 160, RED, 2.6);
+      S += P.txt(373, 156, '液柱顶端', RED, 10.5, 700);
+      S += P.txt(373, 172, '读数 = ' + n(c.read) + ' ℃', RED, 11.5, 800);
+      S += P.txt(40, 62, '原理：液体热胀冷缩；分度值 = ' + c.div + ' ℃；温度 T = ' + n(c.T) + ' ℃', BLUE, 12.5, 700);
+      S += P.txt(40, 88, '读数时视线要与液柱顶端相平，液柱顶端所对刻度即为温度', GRAY, 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('温度 T', n(c.T) + ' ℃') +
+        P.kv('分度值', c.div + ' ℃') +
+        P.kv('读数（液柱顶端）', n(c.read) + ' ℃') +
+        P.kv('使用要点', '玻璃泡全部浸入液体，不碰容器底和壁；视线与液柱顶端相平');
+    },
+    note: function () {
+      return '<b>关键</b>：常用温度计利用液体<b>热胀冷缩</b>的性质制成。读数前先看清<b>分度值</b>和零刻度；<b>玻璃泡要全部浸入</b>被测液体，<b>不能碰到容器底和容器壁</b>；读数时玻璃泡继续留在液体中，视线与<b>液柱顶端相平</b>，顶端所对刻度即为温度。';
+    }
+  });
+
+  /* ============================================================ j22 光的直线传播：小孔成像 */
+  A.reg({
+    id: 'phy-j22', title: '光的直线传播：小孔成像', subjects: ['physics'],
+    match: ['小孔成像', '光的直线传播', '小孔成像放大率', '倒立实像'],
+    formula: '小孔成倒立实像；放大率 m = 像距 v / 物距 u；像高 h′ = h·v/u',
+    hint: '拖物距、像距和物高，看三条光线从物体穿过小孔直奔光屏（箭头向右），光屏上是倒立的实像。',
+    params: [
+      { key: 'u', label: '物距 u (cm)', min: 20, max: 60, step: 1, def: 30, unit: ' cm' },
+      { key: 'v', label: '像距 v (cm)', min: 10, max: 40, step: 1, def: 20, unit: ' cm' },
+      { key: 'h', label: '物高 h (cm)', min: 2, max: 10, step: 0.5, def: 6, unit: ' cm' }
+    ],
+    calc: function (v) {
+      var u = Math.max(1e-6, v.u), vv = Math.max(1e-6, v.v), h = Math.max(1e-6, v.h);
+      var m = vv / u;
+      return { u: u, v: vv, h: h, m: m, hp: h * m };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('小孔成像：光的直线传播，倒立实像');
+      var scale = clamp(400 / (c.u + c.v), 1.8, 4);
+      var xObj = 60, xHole = clamp(xObj + c.u * scale, 100, 300);
+      var xScreen = clamp(xHole + c.v * scale, xHole + 30, 470);
+      var axisY = 170, objH = clamp(c.h * scale, 2, 46), imgH = clamp(c.hp * scale, 1, 90);
+      S += P.seg(xObj - 12, axisY, xScreen + 12, axisY, '#c3cad6', 1.2, true);
+      /* 蜡烛（物） */
+      S += P.rect(xObj - 8, axisY - objH * 0.72, 16, objH * 0.72, '#d9b26f', '#8a6a2f', 1.5);
+      S += P.fillPolygon([[xObj - 8, axisY - objH * 0.72 + 2], [xObj + 8, axisY - objH * 0.72 + 2], [xObj, axisY - objH]], ORANGE, ORANGE);
+      S += P.txt(xObj, 200, '烛焰（物）', GRAY, 10.5, 700, 'middle');
+      /* 小孔挡板 */
+      S += P.seg(xHole, 80, xHole, axisY - 4, GRAY, 3);
+      S += P.seg(xHole, axisY + 4, xHole, 260, GRAY, 3);
+      S += P.dot(xHole, axisY, BLUE, 3);
+      S += P.txt(xHole, 272, '小孔挡板', GRAY, 10.5, 700, 'middle');
+      /* 光屏 */
+      S += P.seg(xScreen, 82, xScreen, 258, GREEN, 3);
+      S += P.txt(xScreen, 272, '光屏', GREEN, 10.5, 700, 'middle');
+      /* 三条光线：物 → 小孔 → 光屏，箭头始终向右（tip 在终点） */
+      var yT = axisY - objH, yM = axisY - objH / 2;
+      S += P.arrow(xObj, yT, xHole, axisY, ORANGE, 2.2);
+      S += P.arrow(xHole, axisY, xScreen, axisY + imgH, ORANGE, 2.2);
+      S += P.arrow(xObj, yM, xHole, axisY, GREEN, 2);
+      S += P.arrow(xHole, axisY, xScreen, axisY + imgH / 2, GREEN, 2);
+      S += P.arrow(xObj, axisY, xHole, axisY, BLUE, 2);
+      S += P.arrow(xHole, axisY, xScreen, axisY, BLUE, 2);
+      /* 倒立实像（光屏上，实像用实线） */
+      S += P.rect(xScreen - 6, axisY, 12, imgH * 0.72, 'rgba(232,89,42,.28)', ORANGE, 1.6);
+      S += P.fillPolygon([[xScreen - 8, axisY + imgH * 0.72], [xScreen + 8, axisY + imgH * 0.72], [xScreen, axisY + imgH]], ORANGE, ORANGE);
+      S += P.txt(clamp(xScreen + 10, 60, 520), clamp(axisY + imgH / 2, 60, 300), '倒立实像', ORANGE, 10.5, 700);
+      /* 距离标注 */
+      S += P.seg(xObj, 120, xHole, 120, GRAY, 1.2);
+      S += P.txt((xObj + xHole) / 2, 112, '物距 u = ' + n(c.u) + ' cm', GRAY, 10.5, 700, 'middle');
+      S += P.seg(xHole, 100, xScreen, 100, GRAY, 1.2);
+      S += P.txt((xHole + xScreen) / 2, 92, '像距 v = ' + n(c.v) + ' cm', GRAY, 10.5, 700, 'middle');
+      S += P.txt(40, 62, 'm = v/u = ' + n(c.v) + ' / ' + n(c.u) + ' = ' + n(c.m, 2) + '；像高 h′ = h·v/u = ' + n(c.hp, 2) + ' cm', PURPLE, 12.5, 700);
+      S += P.txt(40, 300, '光沿直线传播：烛焰上部的光经小孔到达光屏下部，故成倒立实像', GRAY, 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('物距 u / 像距 v', n(c.u) + ' cm / ' + n(c.v) + ' cm') +
+        P.kv('放大率 m = v/u', n(c.m, 2)) +
+        P.kv('像高 h′ = h·v/u', n(c.hp, 2) + ' cm（物高 ' + n(c.h, 1) + ' cm）') +
+        P.kv('像的性质', '倒立实像（可由光屏承接）');
+    },
+    note: function () {
+      return '<b>关键</b>：小孔成像是由于<b>光沿直线传播</b>，成的是<b>倒立的实像</b>，像的大小由物距与像距决定：<b>放大率 m = 像距 v / 物距 u</b>，像高 <b>h′ = h·v/u</b>。像距大于物距时成放大的像，反之缩小。光线从物体穿过小孔射向光屏，箭头方向不能画反。';
+    }
+  });
+
+  /* ============================================================ j25 平面镜成像 */
+  A.reg({
+    id: 'phy-j25', title: '平面镜成像', subjects: ['physics'],
+    match: ['平面镜成像', '平面镜成像特点', '像距等于物距', '虚像'],
+    formula: '正立等大虚像；像与物关于镜面对称；像距 = 物距；像高 = 物高',
+    hint: '拖物距和物高，看镜后虚像（虚线）与物关于镜面对称，像距始终等于物距。',
+    params: [
+      { key: 'd', label: '物距 d (m)', min: 0.5, max: 4, step: 0.1, def: 2, unit: ' m' },
+      { key: 'h', label: '物高 h (m)', min: 0.2, max: 2, step: 0.1, def: 1, unit: ' m' }
+    ],
+    calc: function (v) {
+      var d = Math.max(1e-6, v.d), h = Math.max(1e-6, v.h);
+      return { d: d, h: h, imgD: d, imgH: h };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('平面镜成像：正立等大虚像，像物对称');
+      var mirrorX = 290, scale = 55, baseY = 250;
+      var xObj = clamp(mirrorX - c.d * scale, 40, 280);
+      var xImg = clamp(mirrorX + c.d * scale, 300, 520);
+      var hpx = clamp(c.h * scale, 6, 112);
+      var topY = baseY - hpx;
+      /* 镜面（竖线 + 斜线阴影在背面） */
+      S += P.seg(mirrorX, 70, mirrorX, 272, GRAY, 3.2);
+      for (var y = 82; y <= 262; y += 12) S += P.seg(mirrorX, y, mirrorX + 10, y - 8, GRAY, 1.2);
+      S += P.txt(mirrorX + 26, 80, '平面镜', GRAY, 10.5, 700);
+      /* 物（蓝色实线箭头）与虚像（橙色虚线箭头） */
+      S += P.arrow(xObj, baseY, xObj, topY, BLUE, 3);
+      S += P.txt(xObj, 268, '物', BLUE, 11, 700, 'middle');
+      S += P.arrow(xImg, baseY, xImg, topY, ORANGE, 2.6, true);
+      S += P.txt(xImg, 268, '虚像（正立等大）', ORANGE, 10.5, 700, 'middle');
+      /* 对称辅助线 */
+      S += P.seg(xObj, topY, xImg, topY, '#c3cad6', 1.2, true);
+      S += P.seg(xObj, baseY, xImg, baseY, '#c3cad6', 1.2, true);
+      S += P.txt(mirrorX, topY - 10, '关于镜面对称', GREEN, 10.5, 700, 'middle');
+      /* 距离标注：物 → 镜（tip 在镜），镜 → 像（tip 在像） */
+      S += P.arrow(xObj, 290, mirrorX, 290, BLUE, 2.2);
+      S += P.txt((xObj + mirrorX) / 2, 284, '物距 d = ' + n(c.d) + ' m', BLUE, 10.5, 700, 'middle');
+      S += P.arrow(mirrorX, 308, xImg, 308, ORANGE, 2.2);
+      S += P.txt((mirrorX + xImg) / 2, 302, '像距 = ' + n(c.imgD) + ' m', ORANGE, 10.5, 700, 'middle');
+      S += P.txt(40, 62, '像距 = 物距 = ' + n(c.d) + ' m；像高 = 物高 = ' + n(c.h, 1) + ' m', PURPLE, 12.5, 700);
+      S += P.txt(40, 90, '像是反射光线反向延长线相交形成的虚像（虚线表示），不能用光屏承接', GRAY, 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('物距 d / 像距 d′', n(c.d) + ' m / ' + n(c.imgD) + ' m（相等）') +
+        P.kv('物高 h / 像高 h′', n(c.h, 1) + ' m / ' + n(c.imgH, 1) + ' m（等大）') +
+        P.kv('像的性质', '正立、等大的虚像，像与物关于镜面对称');
+    },
+    note: function () {
+      return '<b>关键</b>：平面镜成像特点是<b>正立、等大的虚像</b>，像与物<b>关于镜面对称</b>：<b>像距 = 物距</b>、像高 = 物高、像与物左右相反。虚像是反射光线<b>反向延长线</b>相交形成的，<b>不能用光屏承接</b>，图中用虚线表示。';
+    }
+  });
+
+  console.log && console.log('[SCI_ANIM] 初中声与光模型(j10/j13/j14/j15/j16/j22/j25):', 7);
+})();
+
+/* 初中物理：弹力·机械效率·滑轮组·功·功率·动能势能（6 个模型）
+   独立 IIFE；一切作图走共享工具 A.P，不重复定义 arrow/svg。
+   坐标统一 viewBox 540×330，箭头 tip 永远在终点，物理量滑块-图形-读数三者同步。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var P = A.P;
+  function n(v, d) { return P.n(v, d); }
+  function clamp(v, a, b) { return P.clamp(v, a, b); }
+
+  /* 带标签的力箭头：标签放在末端外侧并 clamp 在画布内 */
+  function fa(x1, y1, x2, y2, label, col, size) {
+    var c = col || '#e8592a';
+    var s = P.arrow(x1, y1, x2, y2, c, 2.6);
+    var right = x2 >= x1, down = y2 >= y1;
+    var lx = clamp(x2 + (right ? 6 : -6), 8, 532);
+    var ly = clamp(y2 + (down ? 15 : -7), 14, 322);
+    return s + (label ? P.txt(lx, ly, label, c, size || 12, 700, right ? 'start' : 'end') : '');
+  }
+  /* 竖直锯齿弹簧（局部实现，稳妥） */
+  function springV(x, y1, y2, coils, col) {
+    var pts = [], N = (coils || 6) * 2, amp = 6;
+    for (var i = 0; i <= N; i++) {
+      var yy = y1 + (y2 - y1) * i / N;
+      var off = (i === 0 || i === N) ? 0 : (i % 2 ? amp : -amp);
+      pts.push(n(x + off, 1) + ',' + n(yy, 1));
+    }
+    return '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + (col || '#7b61ff') + '" stroke-width="2"/>';
+  }
+
+  /* ==================================================================
+     phy-j44 弹力与弹簧测力计：F=kx
+     ================================================================== */
+  A.reg({
+    id: 'phy-j44', title: '弹力与弹簧测力计', subjects: ['physics'],
+    match: ['弹力', '弹簧测力计', '胡克定律', 'F=kx'],
+    formula: '在弹性限度内 F=kx；弹簧测力计示数=挂钩处拉力',
+    hint: '拖劲度系数 k 与拉力 F：弹簧伸长 x=F/k，测力计指针在刻度上的读数始终等于挂钩拉力 F=kx。',
+    params: [
+      { key: 'k', label: '劲度系数 k (N/m)', min: 10, max: 100, step: 5, def: 50, unit: ' N/m' },
+      { key: 'F', label: '拉力 F (N)', min: 0, max: 20, step: 1, def: 10, unit: ' N' }
+    ],
+    calc: function (v) {
+      var k = Math.max(1e-6, v.k);
+      var F = Math.max(0, v.F);
+      var x = F / k;
+      return { k: k, F: F, x: x };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('弹力与弹簧测力计：F=kx');
+      var scalePx = 36, y0 = 82;                    /* 伸长 x(米) → 像素；x=0 时弹簧底端 y=82 */
+      var xb = clamp(y0 + c.x * scalePx, y0, y0 + 72);  /* 弹簧底端（指针）位置 */
+      /* 支架与提环 */
+      S += P.seg(160, 42, 260, 42, '#5a6478', 3);
+      S += P.ring(210, 50, '#5a6478', 8);
+      /* 外壳 */
+      S += P.rect(180, 52, 56, 124, '#eef2f8', '#5a6478', 2);
+      /* 弹簧：伸长量 ∝ x */
+      S += springV(208, 62, xb, 7, '#7b61ff');
+      /* 指针：从弹簧底端指向右侧刻度 */
+      S += P.dot(208, xb, '#e8592a', 3.5);
+      S += P.seg(208, xb, 240, xb, '#e8592a', 2);
+      /* 拉杆与挂钩 */
+      S += P.seg(208, xb, 208, 188, '#5a6478', 2);
+      S += P.ring(208, 192, '#5a6478', 6);
+      /* 挂钩处拉力：竖直向下 */
+      var fLen = clamp(14 + c.F * 2.2, 14, 60);
+      S += fa(208, 198, 208, 198 + fLen, 'F=' + n(c.F, 1) + ' N', '#c0392b', 11);
+      /* 刻度：按当前 k 标定，刻度值 = k·x（与指针读数一致） */
+      var ticks = [0, 0.5, 1, 1.5, 2];
+      for (var i = 0; i < ticks.length; i++) {
+        var ty = y0 + ticks[i] * scalePx;
+        S += P.seg(236, ty, 245, ty, '#5a6478', 1.4);
+        S += P.txt(249, ty + 4, n(c.k * ticks[i], 1), '#5a6478', 10, 700);
+      }
+      S += P.txt(249, y0 - 14, 'N', '#5a6478', 10, 700);
+      /* 读数 */
+      S += P.txt(280, 78, '测力计示数 = 挂钩拉力', '#1f2a3d', 12.5, 800);
+      S += P.txt(280, 104, 'F = kx = ' + n(c.k, 0) + ' N/m × ' + n(c.x, 3) + ' m', '#2f6fed', 12, 700);
+      S += P.txt(280, 128, '= ' + n(c.F, 1) + ' N', '#c0392b', 14, 800);
+      S += P.txt(280, 154, 'x = F/k = ' + n(c.F, 1) + '/' + n(c.k, 0) + ' = ' + n(c.x, 3) + ' m', '#7b61ff', 12, 700);
+      S += P.txt(20, 300, '在弹性限度内，弹簧伸长与拉力成正比；测力计示数等于挂钩处所受拉力。', '#4a8f3c', 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('劲度系数', 'k = ' + n(c.k, 0) + ' N/m') +
+        P.kv('伸长量', 'x = F/k = ' + n(c.x, 3) + ' m') +
+        P.kv('拉力与示数', 'F = kx = ' + n(c.F, 1) + ' N（测力计示数=挂钩拉力）');
+    },
+    note: function () {
+      return '<b>关键</b>：在弹性限度内，弹簧的伸长 x 与所受拉力 F 成正比（胡克定律 F=kx）。' +
+        '弹簧测力计的示数等于挂钩处所受拉力，刻度按 k 标定：同一伸长对应的拉力 F=kx。';
+    }
+  });
+
+  /* ==================================================================
+     phy-j74 机械效率：η=W有/W总×100%
+     ================================================================== */
+  A.reg({
+    id: 'phy-j74', title: '机械效率', subjects: ['physics'],
+    match: ['机械效率', '有用功', '额外功', 'η'],
+    formula: 'η=W有/W总×100%，W总=W有+W额，η<1',
+    hint: '拖有用功和额外功：堆叠条形图中绿色是有用功、橙色是额外功，额外功越大效率 η 越低。',
+    params: [
+      { key: 'Wu', label: '有用功 W有 (J)', min: 1, max: 20, step: 1, def: 10, unit: ' J' },
+      { key: 'We', label: '额外功 W额 (J)', min: 0, max: 10, step: 1, def: 2, unit: ' J' }
+    ],
+    calc: function (v) {
+      var Wu = Math.max(0, v.Wu), We = Math.max(0, v.We);
+      var Wz = Wu + We;
+      var eta = Wu / Math.max(1e-6, Wz);
+      return { Wu: Wu, We: We, Wz: Wz, eta: eta, pct: eta * 100 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('机械效率：η=W有/W总×100%');
+      S += P.txt(20, 52, 'W总 = W有 + W额', '#1f2a3d', 13, 800);
+      /* 堆叠能量条：W总 = W有(绿) + W额(橙) */
+      var bx = 60, by = 84, bh = 44, fullW = 420;
+      var totalPx = clamp(c.Wz / 30 * fullW, 6, fullW);
+      var usePx = totalPx * (c.Wu / Math.max(1e-6, c.Wz));
+      var extPx = totalPx - usePx;
+      S += P.rect(bx, by, usePx, bh, '#4a8f3c');
+      if (extPx > 0.5) S += P.rect(bx + usePx, by, extPx, bh, '#e8592a');
+      S += P.rect(bx, by, totalPx, bh, 'none', '#5a6478', 1.5);
+      if (usePx > 46) S += P.txt(bx + usePx / 2, by + bh / 2 + 5, 'W有=' + n(c.Wu, 1) + ' J', '#fff', 12, 800, 'middle');
+      if (extPx > 46) S += P.txt(bx + usePx + extPx / 2, by + bh / 2 + 5, 'W额=' + n(c.We, 1) + ' J', '#fff', 12, 800, 'middle');
+      S += P.txt(bx + totalPx / 2, by - 8, 'W总=' + n(c.Wz, 1) + ' J', '#5a6478', 11, 700, 'middle');
+      /* 图例 */
+      S += P.rect(60, 142, 12, 12, '#4a8f3c');
+      S += P.txt(78, 152, '有用功 W有（我们需要的）', '#4a8f3c', 11.5, 700);
+      S += P.rect(280, 142, 12, 12, '#e8592a');
+      S += P.txt(298, 152, '额外功 W额（不得不做的）', '#e8592a', 11.5, 700);
+      /* 效率 */
+      S += P.txt(20, 212, 'η = W有/W总 ×100% = ' + n(c.Wu, 1) + ' / ' + n(c.Wz, 1) + ' ×100%', '#1f2a3d', 12.5, 800);
+      S += P.txt(20, 236, '= ' + n(c.pct, 1) + ' %', '#c0392b', 14, 800);
+      S += P.rect(20, 252, 300, 16, '#eef1f6', '#c3cad6', 1);
+      S += P.rect(20, 252, 300 * clamp(c.eta, 0, 1), 16, '#4a8f3c');
+      S += P.txt(330, 265, 'η=' + n(c.pct, 1) + '% < 1', '#4a8f3c', 12, 800);
+      S += P.txt(20, 300, '额外功越小效率越高；任何机械 η<1（不省功）。W额=0 时 η=1（理想）。', '#5a6478', 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('有用功', 'W有 = ' + n(c.Wu, 1) + ' J') +
+        P.kv('总功', 'W总 = W有+W额 = ' + n(c.Wu, 1) + '+' + n(c.We, 1) + ' = ' + n(c.Wz, 1) + ' J') +
+        P.kv('机械效率', 'η = W有/W总×100% = ' + n(c.pct, 1) + '%');
+    },
+    note: function () {
+      return '<b>关键</b>：η=W有/W总×100%，而 W总=W有+W额。因为额外功 W额>0（要克服摩擦、机械自重等），' +
+        '所以 W总>W有，η 总小于 1。减小额外功可以提高机械效率。';
+    }
+  });
+
+  /* ==================================================================
+     phy-j75 滑轮组机械效率：η=Gh/(Fs)=G/(nF)=G/(G+G动)
+     ================================================================== */
+  A.reg({
+    id: 'phy-j75', title: '滑轮组机械效率', subjects: ['physics'],
+    match: ['滑轮组', '机械效率', '承重绳段', 'η=G/(G+G动)'],
+    formula: 'η=Gh/(Fs)=G/(nF)；s=n·h；不计绳重摩擦时 η=G/(G+G动)',
+    hint: '拨承重绳段数 n（2 或 3）看绳子段数与拉力：n 越大越省力，但动滑轮越重额外功越多、效率越低。',
+    params: [
+      { key: 'G', label: '物重 G (N)', min: 10, max: 60, step: 5, def: 20, unit: ' N' },
+      { key: 'Gd', label: '动滑轮重 G动 (N)', min: 1, max: 12, step: 1, def: 4, unit: ' N' },
+      { key: 'n', label: '承重绳段数 n', min: 2, max: 3, step: 1, def: 2,
+        display: function (v) { return Math.round(v) + ' 段'; } }
+    ],
+    calc: function (v) {
+      var nn = Math.max(1, Math.round(clamp(v.n, 2, 3)));   /* n 至少为 1 */
+      var G = Math.max(0, v.G), Gd = Math.max(0, v.Gd);
+      var F = (G + Gd) / nn;                                /* 理想拉力 */
+      var eta = G / Math.max(1e-6, G + Gd);                 /* = G/(nF) = G/(G+G动) */
+      return { n: nn, G: G, Gd: Gd, F: F, eta: eta, pct: eta * 100 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('滑轮组机械效率：η=G/(G+G动)');
+      /* 天花板与定滑轮 */
+      S += P.seg(120, 56, 430, 56, '#5a6478', 3);
+      S += P.pulley(410, 88, 18);
+      /* 动滑轮与重物 */
+      S += P.ring(250, 178, '#5a6478', 20) + P.dot(250, 178, '#5a6478', 3);
+      S += P.seg(250, 198, 250, 214, '#5a6478', 2);
+      S += P.rect(215, 214, 70, 42, '#d9b26f', '#a8813d', 2);
+      S += P.txt(250, 240, 'G=' + n(c.G, 1) + ' N', '#a8813d', 11, 700, 'middle');
+      /* n 段承重绳：均匀分布 */
+      var xs = [];
+      for (var i = 0; i < c.n; i++) xs.push(250 - (c.n - 1) * 18 + i * 36);
+      for (var j = 0; j < xs.length; j++) {
+        S += P.seg(xs[j], 58, xs[j], 158, '#e8592a', 2.4);
+        S += P.txt(xs[j], 72, '①②③'.charAt(j), '#e8592a', 10, 700, 'middle');
+      }
+      /* 绕过动滑轮底部的绳弧 */
+      S += '<path d="M' + xs[0] + ' 158 Q 250 210 ' + xs[xs.length - 1] + ' 158" fill="none" stroke="#e8592a" stroke-width="2.4"/>';
+      /* 绳端经定滑轮后竖直向下拉 */
+      S += P.seg(xs[xs.length - 1], 58, 410, 58, '#e8592a', 2.4);
+      S += P.seg(428, 88, 428, 160, '#e8592a', 2.4);
+      var fLen = clamp(16 + c.F * 1.6, 16, 55);
+      S += fa(428, 160, 428, 160 + fLen, 'F=' + n(c.F, 2) + ' N', '#c0392b', 11);
+      /* 读数 */
+      S += P.txt(20, 100, 'n = ' + c.n + ' 段绳承担动滑轮（忽略绳重、摩擦）', '#e8592a', 12.5, 800);
+      S += P.txt(20, 124, 'F = (G+G动)/n = (' + n(c.G, 1) + '+' + n(c.Gd, 1) + ')/' + c.n + ' = ' + n(c.F, 2) + ' N', '#1f2a3d', 12, 800);
+      S += P.txt(20, 148, 'η = Gh/(Fs) = G/(nF) = G/(G+G动)', '#7b61ff', 12, 700);
+      S += P.txt(20, 172, '= ' + n(c.G, 1) + '/(' + n(c.G, 1) + '+' + n(c.Gd, 1) + ') = ' + n(c.pct, 1) + ' %', '#c0392b', 13, 800);
+      S += P.txt(20, 300, 's = n·h（绳自由端移动距离是物体上升高度的 n 倍）；动滑轮越重，额外功越多，效率越低。', '#4a8f3c', 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('绳子段数', 'n = ' + c.n + ' 段（承担动滑轮的绳段）') +
+        P.kv('拉力', 'F = (G+G动)/n = ' + n(c.F, 2) + ' N（理想）') +
+        P.kv('机械效率', 'η = G/(nF) = G/(G+G动) = ' + n(c.pct, 1) + '%');
+    },
+    note: function () {
+      return '<b>关键</b>：η = Gh/(Fs) = G/(nF)，其中 n 是承担动滑轮的绳子段数，s = n·h。' +
+        '不计绳重和摩擦时 F=(G+G动)/n，代入得 η = G/(G+G动)。物重越大、动滑轮越轻，效率越高。';
+    }
+  });
+
+  /* ==================================================================
+     phy-j76 功：W=Fs·cosθ
+     ================================================================== */
+  A.reg({
+    id: 'phy-j76', title: '功 W=Fs·cosθ', subjects: ['physics'],
+    match: ['功', 'W=Fs', '力与位移夹角', 'cosθ'],
+    formula: 'W=F·s·cosθ（同向时 W=Fs）',
+    hint: '拖夹角 θ 和力 F：看斜向拉力如何分解为沿位移的分力 Fx=Fcosθ，只有 Fx 做功。',
+    params: [
+      { key: 'F', label: '拉力 F (N)', min: 1, max: 20, step: 1, def: 10, unit: ' N' },
+      { key: 's', label: '位移 s (m)', min: 0.5, max: 5, step: 0.5, def: 2, unit: ' m' },
+      { key: 'theta', label: '夹角 θ (°)', min: 0, max: 90, step: 5, def: 0, unit: ' °' }
+    ],
+    calc: function (v) {
+      var F = Math.max(0, v.F), s = Math.max(0, v.s), th = clamp(v.theta, 0, 90);
+      var rad = th * Math.PI / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+      return { F: F, s: s, th: th, cos: cos, sin: sin,
+        W: F * s * cos, Fx: F * cos, Fy: F * sin };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('功：W=Fs·cosθ');
+      S += P.txt(20, 52, 'W = F·s·cosθ（θ 为 F 与位移方向的夹角）', '#1f2a3d', 12.5, 800);
+      S += P.txt(20, 76, '= ' + n(c.F, 1) + '×' + n(c.s, 1) + '×cos(' + n(c.th, 0) + '°) = ' + n(c.W, 2) + ' J', '#c0392b', 13, 800);
+      S += P.txt(20, 100, '只有沿位移方向的分力 Fx=F·cosθ 做功；垂直分力不做功', '#7b61ff', 11.5, 700);
+      /* 水平面与物块 */
+      S += P.ground(40, 470, 250);
+      var sPx = clamp(c.s * 25, 8, 150);
+      var bx = 110, by = 204, bw = 80, bh = 46;
+      S += P.rect(bx, by, bw, bh, '#dbe7fb', '#2f6fed', 2);
+      S += P.txt(bx + bw / 2, by + bh / 2 + 5, '物体', '#2f6fed', 11, 700, 'middle');
+      S += P.rect(bx + sPx, by, bw, bh, 'none', '#b6bfd0', 1.6);   /* 末位置 */
+      /* 位移箭头向右 */
+      S += P.arrow(bx, 180, bx + sPx, 180, '#4a8f3c', 2.6);
+      S += P.txt(bx + sPx / 2, 172, 's=' + n(c.s, 1) + ' m', '#4a8f3c', 11, 700, 'middle');
+      S += P.seg(bx, 180, bx, 198, '#b6bfd0', 1, true);
+      S += P.seg(bx + sPx, 180, bx + sPx, 198, '#b6bfd0', 1, true);
+      /* 力的分解（三角形） */
+      var ox = bx + bw / 2, oy = by + bh / 2;
+      var L = clamp(45 + c.F * 2.2, 45, 95);
+      var ex = ox + L * c.cos, ey = oy - L * c.sin;
+      S += P.seg(ox, oy, ex, oy, '#4a8f3c', 2, true);
+      S += P.txt(ox + L * c.cos / 2, oy + 14, 'Fx=' + n(c.Fx, 1) + ' N', '#4a8f3c', 10.5, 700, 'middle');
+      S += P.seg(ox, oy, ox, oy - L * c.sin, '#7b61ff', 2, true);
+      S += fa(ox, oy, ex, ey, 'F=' + n(c.F, 1) + ' N', '#e8592a', 11);
+      S += P.seg(ex, oy, ex, ey, '#b6bfd0', 1, true);
+      S += P.seg(ox, oy - L * c.sin, ex, ey, '#b6bfd0', 1, true);
+      S += P.txt(20, 300, 'θ=0° 时 cosθ=1，W=Fs；θ=90° 时 cosθ=0，力不做功（如提着物体水平走）。', '#4a8f3c', 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('功', 'W = F·s·cosθ = ' + n(c.F, 1) + '×' + n(c.s, 1) + '×cos(' + n(c.th, 0) + '°) = ' + n(c.W, 2) + ' J') +
+        P.kv('分力', '沿位移 Fx=F·cosθ=' + n(c.Fx, 2) + ' N；垂直 Fy=F·sinθ=' + n(c.Fy, 2) + ' N（不做功）') +
+        P.kv('同向特例', 'θ=0°（同向）时 W=Fs=' + n(c.F * c.s, 2) + ' J');
+    },
+    note: function () {
+      return '<b>关键</b>：W=F·s·cosθ，θ 是力与位移方向的夹角。只有沿位移方向的分力 Fx=F·cosθ 做功，' +
+        '与位移垂直的分力不做功。力与位移同向（θ=0°）时 cosθ=1，W=Fs。';
+    }
+  });
+
+  /* ==================================================================
+     phy-j77 功率：P=W/t=Fv
+     ================================================================== */
+  A.reg({
+    id: 'phy-j77', title: '功率 P=W/t=Fv', subjects: ['physics'],
+    match: ['功率', 'P=W/t', 'P=Fv', '做功快慢'],
+    formula: 'P=W/t；匀速时 P=Fv（两式一致）',
+    hint: '拖 F、v、t：物体匀速前进，功率表读数由 W/t 与 Fv 两种方式算出且一致；功 W=F·v·t 随之确定。',
+    params: [
+      { key: 'F', label: '拉力 F (N)', min: 1, max: 20, step: 1, def: 10, unit: ' N' },
+      { key: 'v', label: '速度 v (m/s)', min: 0, max: 10, step: 1, def: 2, unit: ' m/s' },
+      { key: 't', label: '时间 t (s)', min: 1, max: 10, step: 1, def: 3, unit: ' s' },
+      { key: 'W', label: '功 W (J)（=F·v·t 自动）', min: 0, max: 300, step: 10, def: 60, unit: ' J' }
+    ],
+    calc: function (v) {
+      var F = Math.max(0, v.F), vv = Math.max(0, v.v), t = Math.max(1e-6, v.t);
+      var s = vv * t;                 /* 匀速位移 */
+      var W = F * s;                  /* 做功 = F·s = F·v·t */
+      var P1 = W / t, P2 = F * vv;    /* 两式必然相等 */
+      return { F: F, v: vv, t: t, s: s, W: W, P1: P1, P2: P2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('功率：P=W/t=Fv');
+      S += P.txt(20, 52, '匀速做功：s = v·t = ' + n(c.v, 1) + '×' + n(c.t, 1) + ' = ' + n(c.s, 1) + ' m', '#1f2a3d', 12.5, 800);
+      S += P.txt(20, 76, 'W = F·s = F·v·t = ' + n(c.W, 1) + ' J', '#7b61ff', 12, 700);
+      S += P.txt(20, 100, 'P = W/t = ' + n(c.W, 1) + '/' + n(c.t, 1) + ' = ' + n(c.P1, 2) + ' W', '#2f6fed', 12.5, 800);
+      S += P.txt(20, 124, 'P = F·v = ' + n(c.F, 1) + '×' + n(c.v, 1) + ' = ' + n(c.P2, 2) + ' W（两算法一致）', '#c0392b', 12.5, 800);
+      /* 水平面与物块 */
+      S += P.ground(40, 500, 240);
+      var bx = 90, by = 198, bw = 70, bh = 42;
+      S += P.rect(bx, by, bw, bh, '#dbe7fb', '#2f6fed', 2);
+      S += P.txt(bx + bw / 2, by + bh / 2 + 5, '物体', '#2f6fed', 11, 700, 'middle');
+      var sPx = clamp(c.s * 8, 0, 160);
+      S += P.rect(bx + sPx, by, bw, bh, 'none', '#b6bfd0', 1.6);   /* 末位置 */
+      /* 拉力向右 */
+      var fLen = clamp(40 + c.F * 3, 40, 140);
+      S += fa(bx + bw, by + bh / 2 - 4, bx + bw + fLen, by + bh / 2 - 4, 'F=' + n(c.F, 1) + ' N', '#e8592a', 11);
+      /* 速度箭头 */
+      if (c.v > 0) {
+        var vLen = clamp(20 + c.v * 7, 20, 90);
+        S += fa(bx + bw / 2, by - 10, bx + bw / 2 + vLen, by - 10, 'v=' + n(c.v, 1) + ' m/s', '#7b61ff', 11);
+      }
+      /* 运动尾迹 */
+      for (var i = 1; i <= 3; i++) {
+        var tx = bx + sPx / 4 * i;
+        if (tx <= bx + sPx) S += P.dot(tx, by + bh + 8, '#c3cad6', 2);
+      }
+      /* 功率表 */
+      var mx = 410, my = 150, mr = 42;
+      S += P.ring(mx, my, '#5a6478', mr);
+      S += P.txt(mx, my - 6, 'P', '#5a6478', 14, 800, 'middle');
+      S += P.txt(mx, my + 16, n(c.P1, 1) + ' W', '#c0392b', 13, 800, 'middle');
+      S += P.txt(mx, my + mr + 16, '功率表', '#5a6478', 11, 700, 'middle');
+      S += P.txt(20, 300, '功率表示做功快慢：P=W/t；匀速时 W=F·s、s=vt，所以 P=Fv。W=F·v·t 由其他量自动确定。', '#4a8f3c', 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('位移与功', 's=v·t=' + n(c.s, 1) + ' m；W=F·s=' + n(c.W, 1) + ' J') +
+        P.kv('功率（定义式）', 'P=W/t=' + n(c.P1, 2) + ' W') +
+        P.kv('功率（匀速）', 'P=F·v=' + n(c.P2, 2) + ' W（与上式一致）');
+    },
+    note: function () {
+      return '<b>关键</b>：功率 P=W/t 表示做功的快慢。物体匀速运动时 s=v·t、W=F·s=F·v·t，代入得 P=W/t=F·v。' +
+        '两式结果一致；本模型取 F、v、t 为输入，功 W=F·v·t 随之确定。';
+    }
+  });
+
+  /* ==================================================================
+     phy-j78 动能与势能：Ek=½mv²，Ep=mgh
+     ================================================================== */
+  A.reg({
+    id: 'phy-j78', title: '动能与势能', subjects: ['physics'],
+    match: ['动能', '重力势能', 'Ek', 'Ep', '机械能'],
+    formula: 'Ek=½mv²（速度大动能大）；Ep=mgh（高度大势能大）',
+    hint: '拖质量、速度、高度：看小球被举高的高度柱与动能/势能条形——速度越大动能越大，高度越大势能越大。',
+    params: [
+      { key: 'm', label: '质量 m (kg)', min: 0.5, max: 10, step: 0.5, def: 2, unit: ' kg' },
+      { key: 'v', label: '速度 v (m/s)', min: 0, max: 10, step: 1, def: 4, unit: ' m/s' },
+      { key: 'h', label: '高度 h (m)', min: 0, max: 3, step: 0.1, def: 1, unit: ' m' }
+    ],
+    calc: function (v) {
+      var m = Math.max(0, v.m), vv = Math.max(0, v.v), h = Math.max(0, v.h);
+      var Ek = 0.5 * m * vv * vv, Ep = m * 10 * h;   /* g=10 N/kg */
+      return { m: m, v: vv, h: h, Ek: Ek, Ep: Ep, Et: Ek + Ep };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('动能与势能：Ek=½mv²，Ep=mgh');
+      S += P.txt(20, 52, 'Ek = ½mv²（速度越大动能越大）', '#e8592a', 12.5, 800);
+      S += P.txt(20, 76, 'Ep = mgh（g=10 N/kg，高度越大势能越大）', '#4a8f3c', 12, 700);
+      /* 地面与高度柱 */
+      S += P.ground(40, 500, 250);
+      var hPx = clamp(c.h * 55, 4, 165);
+      var ballX = 150, ballY = 250 - hPx;
+      S += P.seg(110, 250, 110, ballY, '#7b61ff', 1.6, true);
+      S += P.seg(110, ballY, ballX - 14, ballY, '#7b61ff', 1.6, true);
+      S += P.seg(104, 250, 116, 250, '#7b61ff', 1.6);
+      S += P.seg(104, ballY, 116, ballY, '#7b61ff', 1.6);
+      S += P.txt(96, (250 + ballY) / 2, 'h=' + n(c.h, 1) + 'm', '#7b61ff', 11, 700, 'end');
+      /* 小球 */
+      S += P.dot(ballX, ballY, '#2f6fed', 13);
+      S += P.txt(ballX, ballY + 4, 'm', '#fff', 10, 800, 'middle');
+      /* 速度箭头向右 */
+      if (c.v > 0) {
+        var vLen = clamp(24 + c.v * 7, 24, 90);
+        S += fa(ballX + 14, ballY - 2, ballX + 14 + vLen, ballY - 2, 'v=' + n(c.v, 1) + ' m/s', '#e8592a', 11);
+      }
+      /* 动能 / 势能条形（500 J → 160 px） */
+      var baseY = 250, barScale = 160 / 500;
+      var barH1 = clamp(c.Ek * barScale, 2, 160);
+      var barH2 = clamp(c.Ep * barScale, 2, 160);
+      S += P.rect(300, baseY - barH1, 36, barH1, '#e8592a');
+      S += P.txt(318, baseY - barH1 - 8, 'Ek=' + n(c.Ek, 1) + ' J', '#e8592a', 11, 700, 'middle');
+      S += P.rect(390, baseY - barH2, 36, barH2, '#4a8f3c');
+      S += P.txt(408, baseY - barH2 - 8, 'Ep=' + n(c.Ep, 1) + ' J', '#4a8f3c', 11, 700, 'middle');
+      S += P.txt(318, 272, '动能', '#e8592a', 11, 700, 'middle');
+      S += P.txt(408, 272, '势能', '#4a8f3c', 11, 700, 'middle');
+      S += P.txt(20, 300, 'Ek=½mv²：质量、速度越大动能越大；Ep=mgh：质量、高度越大势能越大。', '#5a6478', 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('动能', 'Ek = ½mv² = ½×' + n(c.m, 1) + '×' + n(c.v, 1) + '² = ' + n(c.Ek, 2) + ' J') +
+        P.kv('重力势能', 'Ep = mgh = ' + n(c.m, 1) + '×10×' + n(c.h, 1) + ' = ' + n(c.Ep, 2) + ' J') +
+        P.kv('机械能', 'E = Ek+Ep = ' + n(c.Et, 2) + ' J（速度大动能大，高度大势能大）');
+    },
+    note: function () {
+      return '<b>关键</b>：动能 Ek=½mv²，与质量和速度的平方有关，速度越大动能越大；重力势能 Ep=mgh，' +
+        '与质量和高度有关，高度越大势能越大。机械能 E=Ek+Ep。';
+    }
+  });
+
+  console.log && console.log('[SCI_ANIM] 初中机械功与能模型:', window.SCI_ANIM.all().length);
+})();
+
 /* 高中物理力学互动模型（第一批 24 个）：
    s03 x-t 图像 / s04 追及相遇 / s05 刹车 / s06 竖直上抛 / s07 自由落体 /
    s08 双向可逆 / s09 纸带求加速度 / s10 频闪照片 / s11 临界问题 / s12 多过程 /
@@ -62705,6 +63617,927 @@ window.SCI_ANIM = (function () {
     }
   });
 
+})();
+
+/* 高中物理补充模型：流体冲击 / 追及临界 / 动量能量综合 / 电表改装 / 伏安法 / 测电源电动势内阻
+   独立 IIFE；所有箭头一律走 A.P.arrow（tip 在终点）；calc 不产生 NaN/Infinity；
+   所有坐标落在 [0,540]×[0,330]；SVG 的 <text> 内不出现任何 HTML 标签。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var P = A.P;
+  if (!P) return;
+  function n(v, d) { return P.n(v, d); }
+  function clamp(v, a, b) { return P.clamp(v, a, b); }
+  var svg = P.svg, title = P.title, txt = P.txt, arrow = P.arrow, seg = P.seg,
+      dot = P.dot, rect = P.rect, ground = P.ground, kv = P.kv,
+      wire = P.wire, resistor = P.resistor, battery = P.battery, meter = P.meter,
+      polyline = P.polyline, graph = P.graph;
+  /* 本地弹簧锯齿：不依赖共享库 spring 的形参差异 */
+  function spring(x1, y1, x2, y2, coils, col) {
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / L, uy = dy / L, px = -uy, py = ux;
+    var pts = [], N = (coils || 5) * 2, amp = 6;
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, off = (i === 0 || i === N) ? 0 : (i % 2 ? amp : -amp);
+      pts.push([x1 + dx * t + px * off, y1 + dy * t + py * off]);
+    }
+    return polyline(pts, col || '#7b61ff', 2);
+  }
+
+  /* ---------- s93 流体动量：水流冲击力 F=ρSv² ---------- */
+  A.reg({
+    id: 'phy-s93', title: '流体动量：水流冲击力 F=ρSv²', subjects: ['physics'],
+    match: ['流体冲击力', '水流冲击力', 'F=ρSv²', '流体动量', '动量定理应用'],
+    formula: 'F = ρSv² = ρQv（Q=Sv 为流量，ρQ=Δm/Δt 为质量流量；水对挡板向前，挡板对水向后）',
+    hint: '拖密度 ρ、流速 v、截面积 S，看水流对挡板的冲击力。流速加倍，冲击力变为 4 倍。',
+    params: [
+      { key: 'rho', label: '密度 ρ (kg/m³)', min: 200, max: 2000, step: 100, def: 1000, unit: ' kg/m³' },
+      { key: 'v', label: '流速 v (m/s)', min: 1, max: 30, step: 1, def: 10, unit: ' m/s' },
+      { key: 'S', label: '截面积 S (m²)', min: 0.001, max: 0.05, step: 0.001, def: 0.01, display: function (x) { return n(x, 3) + ' m²'; } }
+    ],
+    calc: function (v) {
+      var rho = Math.max(1e-6, v.rho), S = Math.max(1e-6, v.S);
+      var Q = S * v.v;              /* 体积流量 m³/s */
+      var mdot = rho * Q;           /* 质量流量 Δm/Δt */
+      var F = rho * Q * v.v;        /* = ρSv² */
+      return { Q: Q, mdot: mdot, F: F };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = title('流体动量：水流冲击力 F=ρSv²');
+      S += txt(30, 52, 'F = ρQv = ρSv²　（Q=Sv 体积流量，ρQ=Δm/Δt 质量流量）', '#1f2a3d', 12, 700);
+      /* 喷口与水流：箭头向右，指向挡板 */
+      S += rect(44, 140, 40, 56, '#dbe7fb', '#2f6fed', 2.2);
+      S += txt(64, 172, '喷口', '#2f6fed', 10.5, 700, 'middle');
+      var ys = [146, 163, 180, 197], i;
+      for (i = 0; i < ys.length; i++) {
+        var ex = clamp(92 + v.v * 8 + i * 3, 110, 366);
+        S += arrow(90, ys[i], ex, ys[i], '#4aa3df', 2.2);
+      }
+      S += txt(205, 130, '水流 v=' + n(v.v) + ' m/s（射向挡板）', '#2f6fed', 11.5, 700, 'middle');
+      /* 挡板 */
+      S += rect(372, 104, 16, 118, '#c3cad6', '#5a6478', 2.4);
+      S += txt(380, 98, '挡板', '#5a6478', 10.5, 700, 'middle');
+      /* 挡板对水的力：向左（与水速反向） */
+      S += arrow(368, 120, 300, 120, '#c0392b', 2.6);
+      S += txt(298, 112, '挡板对水的力（←），使水减速', '#c0392b', 10.5, 700, 'end');
+      /* 水对挡板的冲击力：向右（作用力与反作用力） */
+      var fl = clamp(c.F * 0.05, 16, 80);
+      S += arrow(392, 172, 392 + fl, 172, '#e8592a', 3);
+      S += txt(clamp(392 + fl + 6, 430, 505), 177, 'F', '#e8592a', 12, 800);
+      /* 数据面板 */
+      S += rect(30, 248, 480, 62, '#f7f9fc', '#c3cad6', 1.5);
+      S += txt(44, 272, '流量 Q=S·v=' + n(v.S, 3) + '×' + n(v.v) + '=' + n(c.Q, 4) + ' m³/s；质量流量 Δm/Δt=ρQ=' + n(c.mdot, 3) + ' kg/s', '#5a6478', 11.5, 700);
+      S += txt(44, 298, '冲击力 F=ρSv²=' + n(v.rho) + '×' + n(v.S, 3) + '×' + n(v.v) + '²=' + n(c.F, 1) + ' N', '#e8592a', 12, 800);
+      return svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('体积流量 Q', 'Q = S·v = ' + n(c.Q, 4) + ' m³/s') +
+        kv('质量流量', 'Δm/Δt = ρQ = ' + n(c.mdot, 3) + ' kg/s') +
+        kv('冲击力 F', 'F = ρSv² = <b>' + n(c.F, 2) + ' N</b>') +
+        kv('等价写法', 'F = (Δm/Δt)·v = <b>' + n(c.F, 2) + ' N</b>（流速 v 加倍 → F 变为 4 倍）') +
+        '<div class="sa-kv">水对挡板的力向前，挡板对水的力向后，二者是一对作用力与反作用力，大小都等于 ρSv²</div>';
+    },
+    note: function () {
+      return '<b>流体冲击力</b>：单位时间打到挡板上的水的质量为 <b>Δm/Δt = ρSv</b>（=ρQ）。' +
+        '水速由 v 减到 0，由动量定理 <b>F = (Δm/Δt)·v = ρSv² = ρQv</b>。' +
+        '方向：水对挡板向前，挡板对水向后（牛顿第三定律）。' +
+        '易错：F 与 v 的<b>平方</b>成正比——流速变为 2 倍，冲击力变为 4 倍；ρ 要用 kg/m³。';
+    }
+  });
+
+  /* ---------- s94 碰撞临界：追及不相撞条件 ---------- */
+  A.reg({
+    id: 'phy-s94', title: '碰撞临界：追及不相撞条件', subjects: ['physics'],
+    match: ['追及不相撞', '碰撞临界', '刹车临界', '同向追及', '追及相遇条件'],
+    formula: '后车以 a 制动：把速度由 v₁ 降到 v₂ 所需距离 s=(v₁²−v₂²)/(2a)；恰不相撞条件 v₁²−v₂² ≤ 2ad（临界取等号）',
+    hint: '拖后车速度 v₁、前车速度 v₂、间距 d 和制动加速度 a，看会不会追尾；临界时恰好不相撞。',
+    params: [
+      { key: 'v1', label: '后车速度 v₁ (m/s)', min: 5, max: 40, step: 1, def: 25, unit: ' m/s' },
+      { key: 'v2', label: '前车速度 v₂ (m/s)', min: 0, max: 30, step: 1, def: 12, unit: ' m/s' },
+      { key: 'd', label: '初始间距 d (m)', min: 5, max: 100, step: 5, def: 40, unit: ' m' },
+      { key: 'a', label: '制动加速度 a (m/s²)', min: 0.5, max: 10, step: 0.5, def: 4, display: function (x) { return n(x, 1) + ' m/s²'; } }
+    ],
+    calc: function (v) {
+      var lhs = v.v1 * v.v1 - v.v2 * v.v2;    /* v₁²−v₂² */
+      var rhs = 2 * v.a * v.d;                 /* 2ad */
+      var sClose = lhs / (2 * Math.max(1e-6, v.a));
+      var dv = v.v1 - v.v2;
+      return { lhs: lhs, rhs: rhs, sClose: sClose, dv: dv, noCrash: lhs <= rhs + 1e-9, catch: dv > 1e-9 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = title('碰撞临界：追及不相撞条件');
+      S += txt(30, 52, '同向运动：后车 v₁=' + n(v.v1) + ' m/s，前车 v₂=' + n(v.v2) + ' m/s，间距 d=' + n(v.d) + ' m', '#1f2a3d', 12, 700);
+      var gy = 200;
+      S += ground(30, 510, gy);
+      /* 两车 */
+      S += rect(70, gy - 38, 72, 38, '#f6d6d2', '#c0392b', 2.2);
+      S += txt(106, gy - 15, '后车', '#c0392b', 12, 800, 'middle');
+      S += rect(360, gy - 38, 72, 38, '#dbe7fb', '#2f6fed', 2.2);
+      S += txt(396, gy - 15, '前车', '#2f6fed', 12, 800, 'middle');
+      /* 间距 d：双端箭头，tip 分别在两端 */
+      S += seg(168, gy + 22, 334, gy + 22, '#7b61ff', 1.8);
+      S += arrow(168, gy + 22, 150, gy + 22, '#7b61ff', 2.2);
+      S += arrow(334, gy + 22, 352, gy + 22, '#7b61ff', 2.2);
+      S += txt(251, gy + 38, 'd = ' + n(v.d) + ' m', '#7b61ff', 11.5, 800, 'middle');
+      /* 速度箭头均向右 */
+      var l1 = clamp(v.v1 * 2.4, 10, 110), l2 = clamp(v.v2 * 2.4, 10, 110);
+      S += arrow(106, gy - 48, 106 + l1, gy - 48, '#e8592a', 2.8);
+      S += txt(106 + l1 / 2, gy - 60, 'v₁=' + n(v.v1), '#e8592a', 11, 700, 'middle');
+      S += arrow(396, gy - 48, 396 + l2, gy - 48, '#2f6fed', 2.8);
+      S += txt(396 + l2 / 2, gy - 60, 'v₂=' + n(v.v2), '#2f6fed', 11, 700, 'middle');
+      /* 后车制动：加速度方向向左（与运动方向相反） */
+      S += arrow(106, gy - 72, 106 - 44, gy - 72, '#c0392b', 2.6);
+      S += txt(58, gy - 78, '制动 a', '#c0392b', 10.5, 700, 'end');
+      /* 判据面板 */
+      S += rect(30, 244, 480, 72, '#f7f9fc', '#c3cad6', 1.5);
+      S += txt(44, 268, '减速到与 v₂ 相等所需距离 s=(v₁²−v₂²)/(2a) = ' + n(c.sClose, 2) + ' m', '#5a6478', 11.5, 700);
+      S += txt(44, 296, '判据 v₁²−v₂² ≤ 2ad：' + n(c.lhs, 1) + ' ≤ ' + n(c.rhs, 1) + ' → ' + (c.noCrash ? '不会相撞 ✓' : '会追尾相撞 ✗'), c.noCrash ? '#4a8f3c' : '#c0392b', 12, 800);
+      return svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('速度关系', 'v₁−v₂ = <b>' + n(c.dv, 1) + ' m/s</b>（v₁＞v₂ 才会追上）') +
+        kv('制动判据', 'v₁²−v₂² ≤ 2ad：' + n(c.lhs, 1) + ' ≤ ' + n(c.rhs, 1)) +
+        kv('结论', c.noCrash ? '<b>不会相撞 ✓</b>' : '<b>会追尾相撞 ✗</b>') +
+        kv('临界制动距离', 's=(v₁²−v₂²)/(2a) = <b>' + n(c.sClose, 2) + ' m</b>，需 s ≤ d=' + n(v.d) + ' m') +
+        '<div class="sa-kv">临界（恰不相撞）对应取等号：v₁²−v₂² = 2ad</div>';
+    },
+    note: function () {
+      return '<b>追及不相撞</b>：后车速度大于前车（v₁＞v₂）时若不制动必然追上。' +
+        '后车以加速度 a 制动，把速度由 v₁ 降到 v₂ 需要的制动距离 <b>s=(v₁²−v₂²)/(2a)</b>；' +
+        '若 <b>s ≤ d</b> 即 <b>v₁²−v₂² ≤ 2ad</b>，则恰好不相撞，临界取等号。' +
+        '易错：制动加速度与运动方向相反，判断的是「降速到 v₂」而不是「刹到停止」；d 是初始间距。';
+    }
+  });
+
+  /* ---------- s95 动量与能量综合：共速与能量损失 ---------- */
+  A.reg({
+    id: 'phy-s95', title: '动量与能量综合：共速与能量损失', subjects: ['physics'],
+    match: ['动量与能量综合', '共速与能量损失', '动量能量综合', '碰撞能量损失', '弹簧储能'],
+    formula: 'v共 = (m₁v₁+m₂v₂)/(m₁+m₂)；ΔE = ½m₁v₁²+½m₂v₂² − ½(m₁+m₂)v共²',
+    hint: '拖两球质量与碰前速度：先用动量守恒求共速，再用能量守恒算损失的机械能（弹簧形变储能）。',
+    params: [
+      { key: 'm1', label: 'm₁ (kg)', min: 1, max: 6, step: 1, def: 2, unit: ' kg' },
+      { key: 'v1', label: 'm₁ 碰前速度 (m/s)', min: 0, max: 10, step: 1, def: 5, unit: ' m/s' },
+      { key: 'm2', label: 'm₂ (kg)', min: 1, max: 6, step: 1, def: 3, unit: ' kg' },
+      { key: 'v2', label: 'm₂ 碰前速度 (m/s)', min: -5, max: 5, step: 1, def: 0, unit: ' m/s' }
+    ],
+    calc: function (v) {
+      var m1 = Math.max(1e-6, v.m1), m2 = Math.max(1e-6, v.m2);
+      var p0 = m1 * v.v1 + m2 * v.v2;
+      var vcom = p0 / (m1 + m2);
+      var E0 = 0.5 * m1 * v.v1 * v.v1 + 0.5 * m2 * v.v2 * v.v2;
+      var E1 = 0.5 * (m1 + m2) * vcom * vcom;
+      return { p0: p0, vcom: vcom, E0: E0, E1: E1, loss: E0 - E1 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = title('动量与能量综合：共速与能量损失');
+      S += txt(30, 52, '第一步 动量守恒求共速；第二步 能量守恒求损失 ΔE', '#1f2a3d', 12, 700);
+      var gy = 138, r1 = 12 + v.m1 * 2.2, r2 = 12 + v.m2 * 2.2;
+      S += ground(30, 510, gy);
+      /* 碰前两球 */
+      S += '<circle cx="105" cy="' + n(gy - r1, 1) + '" r="' + n(r1, 1) + '" fill="#2f6fed" stroke="#fff" stroke-width="2"/>';
+      S += txt(105, gy - r1 + 4, 'm₁', '#fff', 11, 800, 'middle');
+      S += '<circle cx="215" cy="' + n(gy - r2, 1) + '" r="' + n(r2, 1) + '" fill="#e8592a" stroke="#fff" stroke-width="2"/>';
+      S += txt(215, gy - r2 + 4, 'm₂', '#fff', 11, 800, 'middle');
+      S += txt(160, gy + 20, '碰前', '#5a6478', 11, 700, 'middle');
+      var a1 = clamp(v.v1 * 8, 4, 90), a2 = clamp(v.v2 * 8, -90, 90);
+      if (Math.abs(v.v1) > 0.01) S += arrow(105, gy - r1 * 2 - 8, 105 + a1, gy - r1 * 2 - 8, '#2f6fed', 2.6);
+      if (Math.abs(v.v2) > 0.01) S += arrow(215, gy - r2 * 2 - 8, 215 + a2, gy - r2 * 2 - 8, '#e8592a', 2.6);
+      S += txt(105, gy - r1 * 2 - 18, 'v₁=' + n(v.v1), '#2f6fed', 10.5, 700, 'middle');
+      S += txt(215, gy - r2 * 2 - 18, 'v₂=' + n(v.v2), '#e8592a', 10.5, 700, 'middle');
+      /* 碰后：粘在一起，中间弹簧表示形变储能 */
+      var bx1 = 350, bx2 = 410;
+      S += '<circle cx="' + bx1 + '" cy="' + n(gy - r1, 1) + '" r="' + n(r1, 1) + '" fill="#2f6fed" opacity="0.85" stroke="#fff" stroke-width="2"/>';
+      S += txt(bx1, gy - r1 + 4, 'm₁', '#fff', 11, 800, 'middle');
+      S += '<circle cx="' + bx2 + '" cy="' + n(gy - r2, 1) + '" r="' + n(r2, 1) + '" fill="#e8592a" opacity="0.85" stroke="#fff" stroke-width="2"/>';
+      S += txt(bx2, gy - r2 + 4, 'm₂', '#fff', 11, 800, 'middle');
+      S += spring(bx1 + r1 * 0.6, gy - 16, bx2 - r2 * 0.6, gy - 16, 5, '#7b61ff');
+      S += txt(380, gy + 20, '碰后共速 + 弹簧形变', '#5a6478', 10.5, 700, 'middle');
+      var vl = clamp(c.vcom * 8, -90, 90), top = gy - Math.max(r1, r2) * 2 - 8;
+      S += arrow(380, top, 380 + vl, top, '#4a8f3c', 2.8);
+      S += txt(380, top - 10, 'v共=' + n(c.vcom, 2), '#4a8f3c', 10.5, 700, 'middle');
+      /* 能量条 */
+      S += rect(30, 176, 480, 132, '#f7f9fc', '#c3cad6', 1.5);
+      S += txt(44, 196, '能量条：碰撞前后的动能对比', '#1f2a3d', 12, 800);
+      var maxE = Math.max(c.E0, c.E1, c.loss, 1) * 1.08, bx = 150, bw = 270;
+      var len0 = clamp(c.E0 / maxE * bw, 0, bw), len1 = clamp(c.E1 / maxE * bw, 0, bw), lenL = clamp(c.loss / maxE * bw, 0, bw);
+      S += txt(44, 222, '碰前 E₀', '#2f6fed', 11, 700);
+      S += rect(bx, 210, len0, 16, '#2f6fed', '#2f6fed', 1);
+      S += txt(505, 223, n(c.E0, 1) + ' J', '#2f6fed', 11, 800, 'end');
+      S += txt(44, 258, '碰后 E₁', '#4a8f3c', 11, 700);
+      S += rect(bx, 246, len1, 16, '#4a8f3c', '#4a8f3c', 1);
+      S += rect(bx + len1, 246, lenL, 16, '#c0392b', '#c0392b', 1);
+      S += txt(505, 259, n(c.E1, 1) + ' J', '#4a8f3c', 11, 800, 'end');
+      S += txt(44, 294, '损失 ΔE = E₀−E₁ = ' + n(c.loss, 2) + ' J（转化为内能 / 弹簧形变储能）', '#c0392b', 11.5, 800);
+      return svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('第一步 共速', 'v共 = (m₁v₁+m₂v₂)/(m₁+m₂) = <b>' + n(c.vcom, 3) + ' m/s</b>') +
+        kv('碰前总动能', 'E₀ = ½m₁v₁²+½m₂v₂² = <b>' + n(c.E0, 2) + ' J</b>') +
+        kv('碰后总动能', 'E₁ = ½(m₁+m₂)v共² = <b>' + n(c.E1, 2) + ' J</b>') +
+        kv('第二步 能量损失', 'ΔE = E₀−E₁ = <b>' + n(c.loss, 2) + ' J</b>（转化为内能 / 弹簧储能）') +
+        '<div class="sa-kv">动量守恒求速度，能量守恒算损失：<b>先动后能</b>，两步不能颠倒</div>';
+    },
+    note: function () {
+      return '<b>动量与能量综合</b>分两步：① 碰撞过程<b>动量守恒</b>，<b>v共=(m₁v₁+m₂v₂)/(m₁+m₂)</b>；' +
+        '② 再由能量关系求损失的机械能 <b>ΔE = ½m₁v₁²+½m₂v₂² − ½(m₁+m₂)v共²</b>。' +
+        '损失的动能转化为内能或弹簧的弹性势能，<b>总能量仍守恒</b>。' +
+        '易错：碰撞时动量守恒，但机械能一般不守恒；只有弹性碰撞才 ΔE=0。';
+    }
+  });
+
+  /* ---------- s130 电表改装：并联分流 / 串联分压 ---------- */
+  A.reg({
+    id: 'phy-s130', title: '电表改装：电流表并联分流、电压表串联分压', subjects: ['physics'],
+    match: ['电表改装', '电流表改装', '电压表改装', '分流电阻', '分压电阻'],
+    formula: '电流表：R并 = Ig·Rg/(I−Ig)（并联分流）；电压表：R串 = U/Ig − Rg（串联分压，Ig 用 A：R串=1000U/Ig−Rg）',
+    hint: '切换电流表 / 电压表改装，拖表头满偏电流、内阻和目标量程，看需要串联或并联多大的电阻。',
+    params: [
+      { key: 'Ig', label: '表头满偏 Ig (mA)', min: 0.5, max: 10, step: 0.1, def: 1, display: function (x) { return n(x, 1) + ' mA'; } },
+      { key: 'Rg', label: '表头内阻 Rg (Ω)', min: 10, max: 1000, step: 10, def: 100, unit: ' Ω' },
+      { key: 'mode', label: '改装类型', min: 0, max: 1, step: 1, def: 0, display: function (x) { return Math.round(x) === 0 ? '电流表' : '电压表'; } },
+      { key: 'range', label: '目标量程 (mA / V)', min: 1, max: 1000, step: 1, def: 100, display: function (x) { return n(x) + '（mA或V）'; } }
+    ],
+    calc: function (v) {
+      var Ig = Math.max(1e-6, v.Ig), Rg = Math.max(1e-6, v.Rg), rng = Math.max(1e-6, v.range);
+      var ammeter = Math.round(v.mode) === 0, R, valid;
+      if (ammeter) {
+        var den = Math.max(1e-6, rng - Ig);     /* 分母保护：I−Ig 至少 1e-6 */
+        R = Ig * Rg / den;
+        valid = rng > Ig + 1e-9;
+      } else {
+        R = 1000 * rng / Ig - Rg;               /* Ig(mA)→A：U/Ig_A = 1000U/Ig_mA */
+        valid = R > 0;
+      }
+      return { ammeter: ammeter, R: R, valid: valid, Ig: Ig, Rg: Rg, range: rng };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = title('电表改装：' + (c.ammeter ? '电流表并联分流' : '电压表串联分压'));
+      S += txt(30, 52, c.ammeter ? '电流表改装：给表头并联一个小电阻 R并 分流' : '电压表改装：给表头串联一个大电阻 R串 分压', '#1f2a3d', 12, 700);
+      if (c.ammeter) {
+        /* 表头与分流电阻并联 */
+        S += wire(120, 150, 120, 108) + wire(120, 108, 252, 108);
+        S += meter(270, 108, 'G', 'Ig=' + n(v.Ig) + 'mA', '#2f6fed');
+        S += wire(288, 108, 420, 108) + wire(420, 108, 420, 150);
+        S += wire(120, 150, 120, 196) + wire(120, 196, 228, 196);
+        S += resistor(228, 196, 84, 20, 'R并=' + n(c.R, 2) + 'Ω', '#7b61ff');
+        S += wire(312, 196, 420, 196) + wire(420, 196, 420, 150);
+        S += dot(120, 150, '#5a6478', 4) + dot(420, 150, '#5a6478', 4);
+        S += arrow(46, 150, 108, 150, '#e8592a', 2.8);
+        S += txt(46, 138, '量程 I=' + n(v.range) + 'mA', '#e8592a', 11, 700);
+        S += arrow(148, 108, 216, 108, '#2f6fed', 2.4);
+        S += txt(182, 98, '表头 Ig=' + n(v.Ig), '#2f6fed', 10.5, 700, 'middle');
+        S += arrow(148, 196, 216, 196, '#7b61ff', 2.4);
+        S += txt(182, 224, '分流 I−Ig=' + n(Math.max(0, v.range - v.Ig), 2), '#7b61ff', 10.5, 700, 'middle');
+        S += txt(285, 224, 'Rg=' + n(v.Rg) + 'Ω', '#2f6fed', 10.5, 700, 'middle');
+      } else {
+        /* 表头与分压电阻串联 */
+        S += battery(86, 160, 'U=' + n(v.range) + 'V', '#5a6478');
+        S += wire(86, 150, 86, 108) + wire(86, 108, 180, 108);
+        S += resistor(180, 108, 92, 20, 'R串=' + n(c.R, 0) + 'Ω', '#7b61ff');
+        S += wire(272, 108, 318, 108);
+        S += meter(340, 108, 'G', 'Ig=' + n(v.Ig) + 'mA', '#2f6fed');
+        S += wire(366, 108, 446, 108) + wire(446, 108, 446, 210);
+        S += wire(446, 210, 86, 210) + wire(86, 210, 86, 174);
+        S += arrow(120, 84, 230, 84, '#e8592a', 2.6);
+        S += txt(175, 74, '满偏电流 Ig=' + n(v.Ig) + 'mA', '#e8592a', 10.5, 700, 'middle');
+        S += txt(340, 156, 'Rg=' + n(v.Rg) + 'Ω', '#2f6fed', 10.5, 700, 'middle');
+      }
+      S += rect(30, 244, 480, 62, '#f7f9fc', '#c3cad6', 1.5);
+      if (c.ammeter) {
+        S += txt(44, 268, 'R并 = Ig·Rg/(I−Ig) = ' + n(v.Ig) + '×' + n(v.Rg) + '/(' + n(v.range) + '−' + n(v.Ig) + ') = ' + n(c.R, 2) + ' Ω', '#2f6fed', 11.5, 800);
+        S += txt(44, 294, c.valid ? '✓ 量程 I=' + n(v.range) + 'mA ＞ Ig，改装可行' : '⚠ 目标量程必须大于 Ig=' + n(v.Ig) + 'mA', c.valid ? '#4a8f3c' : '#c0392b', 11.5, 800);
+      } else {
+        S += txt(44, 268, 'R串 = U/Ig − Rg = 1000×' + n(v.range) + '/' + n(v.Ig) + ' − ' + n(v.Rg) + ' = ' + n(c.R, 1) + ' Ω', '#2f6fed', 11.5, 800);
+        S += txt(44, 294, c.valid ? '✓ 改装可行（R串＞0）' : '⚠ 量程偏小导致 R串≤0，请增大 U 或减小 Ig', c.valid ? '#4a8f3c' : '#c0392b', 11.5, 800);
+      }
+      return svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (c.ammeter) {
+        return kv('并联分流电阻', 'R并 = Ig·Rg/(I−Ig) = <b>' + n(c.R, 2) + ' Ω</b>') +
+          kv('分流电流', '表头 Ig=' + n(v.Ig) + ' mA，R并 分流 I−Ig=' + n(Math.max(0, v.range - v.Ig), 2) + ' mA') +
+          kv('量程条件', 'I 必须大于 Ig=' + n(v.Ig) + ' mA（分母 I−Ig 取 ' + n(Math.max(1e-6, v.range - v.Ig), 6) + '，' + (c.valid ? '满足' : '不满足') + '）') +
+          '<div class="sa-kv">表头与 R并 <b>并联</b>：并联电路电压相等，由 Ig·Rg=(I−Ig)·R并 解出 R并</div>';
+      }
+      return kv('串联分压电阻', 'R串 = U/Ig − Rg = <b>' + n(c.R, 2) + ' Ω</b>（Ig 由 mA 换为 A：R串=1000U/Ig−Rg）') +
+        kv('满偏电压', 'U = Ig·(Rg+R串) = <b>' + n(v.range) + ' V</b>') +
+        kv('改装结果', c.valid ? '<b>可行</b>（R串＞0）' : '<b>量程过小，R串≤0 不可行</b>') +
+        '<div class="sa-kv">表头与 R串 <b>串联</b>：串联电流相等，总电压 U=Ig·(Rg+R串) 达到目标量程</div>';
+    },
+    note: function () {
+      return '<b>电流表改装</b>：给表头（满偏 Ig、内阻 Rg）<b>并联</b>分流电阻，并联电压相等 Ig·Rg=(I−Ig)·R并，故 <b>R并 = Ig·Rg/(I−Ig)</b>（I 为目标量程，须 I＞Ig，分母用 max(1e-6, I−Ig) 保护）。' +
+        '<b>电压表改装</b>：给表头<b>串联</b>分压电阻，满偏时 U=Ig·(Rg+R串)，故 <b>R串 = U/Ig − Rg</b>，注意 Ig 要用 A（题给 mA 需除以 1000）。' +
+        '易错：电流表并联的是<b>小电阻</b>，电压表串联的是<b>大电阻</b>；方向别弄反。';
+    }
+  });
+
+  /* ---------- s131 伏安法测电阻：内接法与外接法 ---------- */
+  A.reg({
+    id: 'phy-s131', title: '伏安法测电阻：电流表内接法与外接法', subjects: ['physics'],
+    match: ['伏安法测电阻', '电流表内接法', '电流表外接法', '伏安法', '测电阻内接外接'],
+    formula: 'Rx = U/I；内接法 R测 = Rx+RA（偏大，适合大电阻）；外接法 R测 = Rx·RV/(Rx+RV)（偏小，适合小电阻）',
+    hint: '切换内接 / 外接，拖待测电阻、电流表内阻与电压表内阻，看测量值偏大还是偏小、相对误差多大。',
+    params: [
+      { key: 'Rx', label: '待测电阻 Rx (Ω)', min: 1, max: 1000, step: 1, def: 200, unit: ' Ω' },
+      { key: 'mode', label: '接法', min: 0, max: 1, step: 1, def: 0, display: function (x) { return Math.round(x) === 0 ? '内接法' : '外接法'; } },
+      { key: 'RA', label: '电流表内阻 RA (Ω)', min: 0.1, max: 20, step: 0.1, def: 1, display: function (x) { return n(x, 1) + ' Ω'; } },
+      { key: 'RV', label: '电压表内阻 RV (Ω)', min: 100, max: 10000, step: 100, def: 1000, unit: ' Ω' }
+    ],
+    calc: function (v) {
+      var Rx = Math.max(1e-6, v.Rx), RA = Math.max(1e-6, v.RA), RV = Math.max(1e-6, v.RV);
+      var inner = Math.round(v.mode) === 0;
+      var Rmeas = inner ? Rx + RA : Rx * RV / (Rx + RV);
+      var err = Rmeas - Rx;
+      return { inner: inner, Rmeas: Rmeas, err: err, relErr: err / Rx * 100, Rx: Rx, RA: RA, RV: RV };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = title('伏安法测电阻：' + (c.inner ? '内接法' : '外接法'));
+      S += txt(30, 52, c.inner ? '内接法：电流表与 Rx 串联，电压表跨接 A+Rx' : '外接法：电压表只跨 Rx，电流表在干路测总电流', '#1f2a3d', 11.5, 700);
+      /* 主回路：电源在左，电流表与 Rx 串接在上方 */
+      S += battery(90, 170, 'E', '#5a6478');
+      S += wire(90, 160, 90, 130) + wire(90, 130, 120, 130);
+      S += meter(145, 130, 'A', null, '#e8592a');
+      S += wire(170, 130, 205, 130);
+      S += resistor(205, 130, 84, 20, 'Rx=' + n(v.Rx) + 'Ω', '#2f6fed');
+      S += wire(289, 130, 440, 130) + wire(440, 130, 440, 215);
+      S += wire(440, 215, 90, 215) + wire(90, 215, 90, 184);
+      if (c.inner) {
+        /* 电压表跨接在 A+Rx 两端 */
+        S += wire(90, 130, 90, 85) + wire(90, 85, 248, 85);
+        S += meter(272, 85, 'V', null, '#7b61ff');
+        S += wire(296, 85, 440, 85) + wire(440, 85, 440, 130);
+        S += dot(90, 130, '#5a6478', 3.5) + dot(440, 130, '#5a6478', 3.5);
+      } else {
+        /* 电压表只跨接 Rx 两端 */
+        S += wire(205, 130, 205, 85) + wire(205, 85, 232, 85);
+        S += meter(256, 85, 'V', null, '#7b61ff');
+        S += wire(280, 85, 289, 85) + wire(289, 85, 289, 130);
+        S += dot(205, 130, '#5a6478', 3.5) + dot(289, 130, '#5a6478', 3.5);
+      }
+      /* 电流方向与仪表内阻 */
+      S += arrow(330, 180, 390, 180, '#e8592a', 2.4);
+      S += txt(360, 170, 'I', '#e8592a', 10.5, 700, 'middle');
+      S += txt(145, 188, 'A：RA=' + n(v.RA, 1) + 'Ω', '#e8592a', 10, 700, 'middle');
+      S += txt(310, 188, 'V：RV=' + n(v.RV) + 'Ω', '#7b61ff', 10, 700, 'middle');
+      /* 面板 */
+      S += rect(30, 244, 480, 62, '#f7f9fc', '#c3cad6', 1.5);
+      if (c.inner) {
+        S += txt(44, 268, '内接法：R测 = Rx+RA = ' + n(v.Rx) + '+' + n(v.RA, 1) + ' = ' + n(c.Rmeas, 2) + ' Ω', '#2f6fed', 11.5, 800);
+        S += txt(44, 294, '偏大 ' + n(c.err, 2) + ' Ω（' + n(c.relErr, 1) + '%）；适合大电阻，要求 RA≪Rx', '#c0392b', 11.5, 800);
+      } else {
+        S += txt(44, 268, '外接法：R测 = Rx·RV/(Rx+RV) = ' + n(c.Rmeas, 2) + ' Ω', '#2f6fed', 11.5, 800);
+        S += txt(44, 294, '偏小 ' + n(-c.err, 2) + ' Ω（' + n(Math.abs(c.relErr), 1) + '%）；适合小电阻，要求 RV≫Rx', '#c0392b', 11.5, 800);
+      }
+      return svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('测量值 R测', 'R测 = U/I = <b>' + n(c.Rmeas, 2) + ' Ω</b>（真值 Rx=' + n(v.Rx) + ' Ω）') +
+        kv('接法', c.inner ? '内接法：R测 = <b>Rx+RA</b>' : '外接法：R测 = <b>Rx·RV/(Rx+RV)</b>') +
+        kv('误差', (c.inner ? '偏大 +' : '偏小 −') + n(Math.abs(c.err), 2) + ' Ω，相对误差 <b>' + n(Math.abs(c.relErr), 1) + '%</b>') +
+        kv('适用', c.inner ? '适合<b>大电阻</b>（RA≪Rx 时 RA 分压可忽略）' : '适合<b>小电阻</b>（RV≫Rx 时 RV 分流可忽略）') +
+        '<div class="sa-kv">口诀：<b>大内偏大，小外偏小</b>——大电阻用内接法（测值偏大），小电阻用外接法（测值偏小）</div>';
+    },
+    note: function () {
+      return '<b>伏安法测电阻</b>由 R=U/I 求 Rx，但电表内阻带来系统误差。' +
+        '<b>内接法</b>：电流表与 Rx 串联，电压表测的是 Rx 与电流表的总电压，<b>R测=Rx+RA＞Rx（偏大）</b>，当 RA≪Rx（大电阻）时误差小。' +
+        '<b>外接法</b>：电压表只跨 Rx，电流表测的是 Rx 与电压表的总电流，<b>R测=Rx·RV/(Rx+RV)＜Rx（偏小）</b>，当 RV≫Rx（小电阻）时误差小。' +
+        '记忆：<b>大内偏大，小外偏小</b>。';
+    }
+  });
+
+  /* ---------- s132 测电源电动势和内阻：U−I 图像 ---------- */
+  A.reg({
+    id: 'phy-s132', title: '测电源电动势和内阻：U−I 图像', subjects: ['physics'],
+    match: ['测电源电动势和内阻', 'U-I图像', '电动势与内阻', '路端电压', 'U=E-Ir'],
+    formula: 'U = E − Ir；U−I 图纵截距 = E，斜率绝对值 = r；I = E/(R+r)，U = IR = E−Ir',
+    hint: '拖电动势 E、内阻 r 和外电阻 R，看工作点在 U−I 图上怎么移动、截距与斜率怎么给出 E 和 r。',
+    params: [
+      { key: 'E', label: '电动势 E (V)', min: 1, max: 12, step: 0.5, def: 3, display: function (x) { return n(x, 1) + ' V'; } },
+      { key: 'r', label: '内阻 r (Ω)', min: 0.1, max: 5, step: 0.1, def: 0.5, display: function (x) { return n(x, 1) + ' Ω'; } },
+      { key: 'R', label: '外电阻 R (Ω)', min: 1, max: 50, step: 1, def: 10, unit: ' Ω' }
+    ],
+    calc: function (v) {
+      var E = Math.max(1e-6, v.E), r = Math.max(1e-6, v.r), R = Math.max(1e-6, v.R);
+      var I = E / (R + r);
+      var U = E - I * r;
+      return { E: E, r: r, R: R, I: I, U: U, Imax: E / r };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = title('测电源电动势和内阻：U−I 图像');
+      var xMax = Math.max(c.Imax, c.I) * 1.08, yMax = c.E * 1.18;
+      var G = graph(60, 70, [70, 82, 228, 128], 'I (A)', 'U (V)', xMax, 0, yMax, 0);
+      S += G.s;
+      /* 图线 U=E−Ir：从纵截距 (0,E) 到横截距 (Imax,0) */
+      var im = Math.min(c.Imax, xMax);
+      S += polyline([[G.X(0), G.Y(c.E)], [G.X(im), G.Y(Math.max(0, c.E - c.r * im))]], '#2f6fed', 2.8);
+      /* 纵截距 E */
+      S += dot(G.X(0), G.Y(c.E), '#e8592a', 5);
+      S += txt(G.X(0) + 8, G.Y(c.E) - 6, 'E=' + n(c.E, 1) + 'V', '#e8592a', 11, 700);
+      /* 工作点 (I,U) 与投影线 */
+      S += seg(G.X(c.I), G.Y(c.U), G.X(c.I), G.Y(0), '#4a8f3c', 1.3, true);
+      S += seg(G.X(0), G.Y(c.U), G.X(c.I), G.Y(c.U), '#4a8f3c', 1.3, true);
+      S += dot(G.X(c.I), G.Y(c.U), '#4a8f3c', 5);
+      S += txt(clamp(G.X(c.I) + 8, 120, 230), G.Y(c.U) - 8, 'I=' + n(c.I, 2) + 'A, U=' + n(c.U, 2) + 'V', '#4a8f3c', 10, 700, 'middle');
+      /* 斜率标注（直角三角形） */
+      var i1 = c.Imax * 0.25, i2 = c.Imax * 0.6, u1 = c.E - c.r * i1, u2 = c.E - c.r * i2;
+      S += polyline([[G.X(i1), G.Y(u1)], [G.X(i2), G.Y(u1)], [G.X(i2), G.Y(u2)]], '#7b61ff', 1.8, true);
+      S += txt((G.X(i1) + G.X(i2)) / 2, G.Y(u1) + 14, 'ΔI=' + n(i2 - i1, 2) + 'A', '#7b61ff', 10, 700, 'middle');
+      S += txt(G.X(i2) + 5, (G.Y(u1) + G.Y(u2)) / 2, 'ΔU=' + n(u1 - u2, 2) + 'V', '#7b61ff', 10, 700);
+      S += txt(310, 52, '图线 U=E−Ir；斜率 = −r', '#2f6fed', 11, 700);
+      /* 测量电路：电源含内阻 r，外接 R，电流表串联，电压表跨 R（路端电压） */
+      S += battery(370, 160, 'E,r', '#5a6478');
+      S += wire(370, 150, 370, 110) + wire(370, 110, 396, 110);
+      S += meter(418, 110, 'A', null, '#e8592a');
+      S += wire(442, 110, 460, 110);
+      S += resistor(460, 110, 44, 18, 'R', '#2f6fed');
+      S += wire(504, 110, 504, 210) + wire(504, 210, 370, 210) + wire(370, 210, 370, 174);
+      S += wire(460, 110, 460, 78) + wire(460, 78, 464, 78);
+      S += meter(482, 78, 'V', null, '#7b61ff');
+      S += wire(500, 78, 504, 78) + wire(504, 78, 504, 110);
+      S += txt(437, 230, '电路：改变 R，读 I、U', '#5a6478', 10.5, 700, 'middle');
+      /* 面板 */
+      S += rect(30, 244, 480, 62, '#f7f9fc', '#c3cad6', 1.5);
+      S += txt(44, 268, 'I = E/(R+r) = ' + n(c.I, 3) + ' A；U = E−Ir = ' + n(c.U, 2) + ' V', '#2f6fed', 11.5, 800);
+      S += txt(44, 294, '纵截距 = E = ' + n(c.E, 1) + ' V；|斜率| = r = ' + n(c.r, 2) + ' Ω', '#c0392b', 11.5, 800);
+      return svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return kv('电流 I', 'I = E/(R+r) = <b>' + n(c.I, 3) + ' A</b>') +
+        kv('路端电压 U', 'U = E−Ir = <b>' + n(c.U, 2) + ' V</b>（=IR=' + n(c.I * c.R, 2) + ' V）') +
+        kv('电动势 E', 'U−I 图纵截距 = <b>' + n(c.E, 2) + ' V</b>') +
+        kv('内阻 r', '|斜率| = |ΔU/ΔI| = <b>' + n(c.r, 3) + ' Ω</b>') +
+        '<div class="sa-kv">多组 R 测出多组 (I,U) 作图：图线是倾斜直线，<b>截距为 E，斜率绝对值为 r</b></div>';
+    },
+    note: function () {
+      return '<b>测电源电动势和内阻</b>：改变外电阻 R，读出电流 I 与路端电压 U，由闭合电路欧姆定律 <b>U = E − Ir</b>。' +
+        '作 U−I 图得一条倾斜直线：<b>纵轴截距就是电动势 E</b>，<b>斜率的绝对值就是内阻 r</b>（r = |ΔU/ΔI|）。' +
+        '另可由两组数据联立 E=U₁+I₁r、E=U₂+I₂r 求解。' +
+        '易错：U 是<b>路端电压</b>（外电路电压），不是电动势；I 增大时 U 减小，图线向右下方倾斜。';
+    }
+  });
+})();
+
+/* 高中物理电磁学专题模型（独立 IIFE）
+   phy-s143 磁聚焦与磁发散 / phy-s157 电磁感应中的电路 / phy-s159 磁流体发电机
+   phy-s167 传感器（光敏/热敏/霍尔）/ phy-s133 含容电路
+   全部挂到 window.SCI_ANIM，绘图统一用共享库 A.P（不重复定义 arrow/svg）。
+   准确性约定：所有箭头走 P.arrow，tip 永远在终点；磁场 × 向里；
+   洛伦兹力用左手定则（v=+x、B 向里 → 正电荷受力向上）；感应电流用楞次定律。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var P = A.P;
+  function n(v, d) { return P.n(v, d); }
+  function sci(v, d) { return (v == null || !isFinite(v)) ? '—' : Number(v).toExponential(d == null ? 2 : d); }
+  function clamp(v, a, b) { return P.clamp(v, a, b); }
+  var BLUE = '#2f6fed', ORANGE = '#e8592a', GREEN = '#4a8f3c',
+      PURPLE = '#7b61ff', RED = '#c0392b', GRAY = '#5a6478', LGRAY = '#8a94a6';
+
+  /* 磁场符号网格：kind 'cross'=向里 × / 'dot'=向外 · */
+  function fieldGrid(x1, y1, x2, y2, step, kind, col, skip) {
+    var s = '';
+    for (var x = x1; x <= x2; x += step) {
+      for (var y = y1; y <= y2; y += step) {
+        if (skip && skip(x, y)) continue;
+        s += (kind === 'dot' ? P.fieldDot(x, y, col) : P.fieldCross(x, y, col));
+      }
+    }
+    return s;
+  }
+  /* 带电小球：q>0 红(+)、q<0 蓝(−) */
+  function charge(x, y, q, r, lab) {
+    r = r || 11;
+    var col = q > 0 ? RED : (q < 0 ? BLUE : GRAY);
+    var sign = q > 0 ? '+' : (q < 0 ? '−' : '');
+    return P.dot(x, y, col, r) + P.txt(x, y + 4, sign + (lab != null ? lab : ''), '#fff', 11, 800, 'middle');
+  }
+  /* 轨迹追踪：从入射点 A 以速度 +x 进入圆形磁场（圆心 O, 半径 R），
+     sign=+1 为正电荷、B 向里 → 洛伦兹力向上(屏幕 −y)，圆心在 A 上方，φ 递减。
+     边走边判出界，返回轨迹点与轨道圆心。 */
+  function traceOrbit(Ax, Ay, rp, OCx, OCy, R, sign) {
+    var Cx = Ax, Cy = Ay - sign * rp;
+    var phiA = Math.atan2(Ay - Cy, Ax - Cx);
+    var dir = sign > 0 ? -1 : 1;
+    var pts = [], step = 0.05, phi = phiA;
+    for (var i = 0; i < 260; i++) {
+      var px = Cx + rp * Math.cos(phi), py = Cy + rp * Math.sin(phi);
+      pts.push([px, py]);
+      var dx = px - OCx, dy = py - OCy;
+      if (i > 3 && Math.sqrt(dx * dx + dy * dy) > R) break;
+      phi += dir * step;
+    }
+    return { pts: pts, Cx: Cx, Cy: Cy };
+  }
+
+  /* ==================== phy-s143 磁聚焦与磁发散 ==================== */
+  A.reg({
+    id: 'phy-s143', title: '磁聚焦与磁发散：r = mv/(qB)', subjects: ['physics'],
+    match: ['磁聚焦', '磁发散', '圆形磁场聚焦', '磁场聚焦'],
+    formula: 'r = mv/(qB)，T = 2πm/(qB)（与 v 无关）；当轨道半径 r 等于圆形磁场区域半径 R 时，平行入射粒子汇聚于焦点',
+    hint: '调 v、B、粒子数：当 r=R 时平行束汇聚于焦点；切到"发散"看逆过程（焦点出射变平行束）。',
+    params: [
+      { key: 'v', label: '速度 v (×10⁶m/s)', min: 1, max: 10, step: 0.5, def: 5, display: function (v) { return n(v, 1) + '×10⁶ m/s'; } },
+      { key: 'B', label: '磁场 B (T)', min: 0.2, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' T'; } },
+      { key: 'n', label: '入射粒子数 n', min: 3, max: 9, step: 1, def: 5 },
+      { key: 'mode', label: '模式（0 聚焦 / 1 发散）', min: 0, max: 1, step: 1, def: 0,
+        display: function (v) { return Math.round(v) ? '磁发散' : '磁聚焦'; } }
+    ],
+    calc: function (v) {
+      var m = 1.6e-26, q = 1.6e-19, R = 0.5;   /* 固定：m=1.6×10⁻²⁶kg，q=+e，磁场半径 R=0.5m */
+      var vv = Math.max(0.1, v.v) * 1e6, B = Math.max(0.01, v.B);
+      var r = m * vv / (q * B);
+      var T = 2 * Math.PI * m / (q * B);
+      return { r: r, T: T, R: R, v: vv, B: B, m: m, q: q, ratio: r / R,
+               focus: Math.abs(r / R - 1) < 0.04, mode: Math.round(v.mode) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('磁聚焦与磁发散：r = mv/(qB)');
+      var OCx = 170, OCy = 170, Rp = 88;
+      /* 圆形匀强磁场区域（× 向里） */
+      S += '<circle cx="' + OCx + '" cy="' + OCy + '" r="' + Rp + '" fill="#f4f0ff" stroke="' + PURPLE + '" stroke-width="2"/>';
+      S += fieldGrid(OCx - Rp + 8, OCy - Rp + 8, OCx + Rp - 8, OCy + Rp - 8, 26, 'cross', PURPLE);
+      S += P.txt(OCx, 60, '匀强磁场 B=' + n(c.B, 1) + 'T（×向里），R=' + n(c.R, 2) + 'm', PURPLE, 11.5, 700, 'middle');
+      var Fx = OCx, Fy = OCy - Rp;                 /* 正电荷力向上 → 焦点在圆形磁场上缘 */
+      var rp = clamp(Rp * (c.r / c.R), 1, 600);    /* 像素轨道半径，与 r 同源 */
+      var count = Math.round(v.n), diverge = c.mode === 1;
+      for (var i = 0; i < count; i++) {
+        var dy = -0.7 * Rp + 1.4 * Rp * i / (count - 1);
+        var Ax = OCx - Math.sqrt(Math.max(0, Rp * Rp - dy * dy)), Ay = OCy + dy;
+        var tr = traceOrbit(Ax, Ay, rp, OCx, OCy, Rp, 1);
+        var pts = tr.pts;
+        if (c.focus) pts[pts.length - 1] = [Fx, Fy];   /* r=R 时严格过焦点 */
+        var clip = pts.map(function (p) { return [clamp(p[0], 0, 540), clamp(p[1], 0, 330)]; });
+        S += P.polyline(clip, diverge ? GREEN : BLUE, 2.2);
+        /* 平行束速度箭头：聚焦时入射 +x，发散时出射 −x */
+        if (diverge) S += P.arrow(Ax - 6, Ay, 42, Ay, ORANGE, 2.2);
+        else S += P.arrow(42, Ay, Ax - 6, Ay, ORANGE, 2.2);
+        /* 沿轨迹指向焦点（聚焦）/ 离开焦点（发散）的方向箭头 */
+        var L = pts.length;
+        if (L > 2) {
+          var p1 = pts[Math.max(0, L - 7)], p2 = pts[L - 1];
+          if (diverge) S += P.arrow(p2[0], p2[1], p1[0], p1[1], GREEN, 2);
+          else S += P.arrow(p1[0], p1[1], p2[0], p2[1], GREEN, 2);
+        }
+      }
+      /* 焦点标记 */
+      S += P.dot(Fx, Fy, RED, 6) + P.txt(Fx, Fy - 12, 'F 焦点（r=R 时到达）', RED, 11.5, 700, 'middle');
+      /* 读数框 */
+      S += P.rect(275, 70, 250, 158, '#f7f9fc', '#c3cad6', 1.4);
+      S += P.txt(289, 96, '轨道半径 r = mv/(qB)', BLUE, 12, 700);
+      S += P.txt(289, 118, '= ' + n(c.r, 3) + ' m　（R = ' + n(c.R, 2) + ' m）', GRAY, 11.5, 600);
+      S += P.txt(289, 146, '周期 T = 2πm/(qB)', ORANGE, 12, 700);
+      S += P.txt(289, 168, '= ' + n(c.T * 1e7, 2) + '×10⁻⁷ s（与 v 无关）', GRAY, 11.5, 600);
+      S += P.txt(289, 198, c.focus ? (diverge ? 'r=R → 磁发散：平行出射' : 'r=R → 磁聚焦：汇聚于 F')
+                                   : 'r≠R → 不聚焦（调节 v、B 使 r=R）', c.focus ? GREEN : RED, 11.5, 800);
+      S += P.txt(289, 218, '粒子数 n = ' + count, GRAY, 11, 600);
+      S += P.txt(16, 312, '正电荷垂直入场：洛伦兹力提供向心力，v 向右、B 向里 → 力向上；r=R 是平行束聚焦的几何条件', GRAY, 11, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('轨道半径', 'r = mv/(qB) = <b>' + n(c.r, 4) + ' m</b>（R = ' + n(c.R, 2) + ' m，r/R = ' + n(c.ratio, 2) + '）') +
+        P.kv('周期', 'T = 2πm/(qB) = <b>' + sci(c.T, 2) + ' s</b>（与速度 v、半径 r <b>无关</b>）') +
+        P.kv('聚焦条件', c.focus ? '<b>r = R</b>：平行入射 → 汇聚于焦点（逆向则平行出射）' : '<b>r ≠ R</b>：不能汇聚到一点');
+    },
+    note: function () {
+      return '<b>磁聚焦</b>：平行入射的带电粒子在圆形匀强磁场中做半径 r = mv/(qB) 的圆周运动。' +
+        '当 <b>r 等于磁场区域半径 R</b> 时，所有粒子轨迹都经过同一点（焦点）；逆向发射即磁发散。' +
+        '周期 <b>T = 2πm/(qB) 与速度无关</b>，这是磁聚焦与回旋加速器的共同基础。' +
+        '方向判定：v 向右、B 向里（×）、正电荷 → 洛伦兹力向上（左手定则）。';
+    }
+  });
+
+  /* ==================== phy-s157 电磁感应中的电路 ==================== */
+  A.reg({
+    id: 'phy-s157', title: '电磁感应中的电路：E = BLv', subjects: ['physics'],
+    match: ['电磁感应电路', '导体棒切割磁感线', 'E=BLv', '感应电流方向'],
+    formula: 'E = BLv；I = E/(R+r)；U = IR；P = I²R（感应电流方向用楞次定律判断）',
+    hint: '拖 B、L、v、R、r，看电动势、电流、电功率怎么变；电流沿回路逆时针。',
+    params: [
+      { key: 'B', label: '磁场 B (T)', min: 0.1, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' T'; } },
+      { key: 'L', label: '导轨间距 L (m)', min: 0.1, max: 1, step: 0.1, def: 0.5, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'v', label: '棒速 v (m/s)', min: 1, max: 20, step: 1, def: 8, display: function (v) { return n(v) + ' m/s'; } },
+      { key: 'R', label: '外电阻 R (Ω)', min: 1, max: 20, step: 1, def: 5 },
+      { key: 'r', label: '内阻 r (Ω)', min: 0.5, max: 5, step: 0.5, def: 1, display: function (v) { return n(v, 1) + ' Ω'; } }
+    ],
+    calc: function (v) {
+      var B = Math.max(0.01, v.B), L = Math.max(0.01, v.L), vv = Math.max(0, v.v);
+      var R = Math.max(1e-6, v.R), r = Math.max(1e-6, v.r);
+      var E = B * L * vv, I = E / (R + r), U = I * R, Pr = I * I * R;
+      return { E: E, I: I, U: U, P: Pr, B: B, L: L, v: vv, R: R, r: r };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('电磁感应中的电路：E = BLv');
+      var yT = 120, yB = 230, xL = 100, xR = 340, xrod = 300;
+      /* 导轨 */
+      S += P.wire(xL, yT, xR, yT) + P.wire(xL, yB, xR, yB);
+      /* 左端外电阻 R（竖直矩形，跨满导轨间距） */
+      S += P.resistor(xL - 14, (yT + yB) / 2, 28, yB - yT, 'R=' + n(c.R) + 'Ω', BLUE);
+      /* 磁场 × 向里（回路面积内） */
+      S += fieldGrid(xL + 26, yT + 16, xrod - 20, yB - 16, 32, 'cross', PURPLE);
+      S += P.txt(xL + 26, 88, 'B=' + n(c.B, 1) + 'T（×向里）', PURPLE, 11.5, 700);
+      /* 导体棒（竖直） */
+      S += P.seg(xrod, yT, xrod, yB, GREEN, 4.5);
+      S += P.txt(xrod - 6, yB + 18, '导体棒 L=' + n(c.L, 1) + 'm', GREEN, 11, 700, 'middle');
+      /* 棒的运动速度 +x */
+      S += P.arrow(xrod + 8, 175, xrod + 72, 175, ORANGE, 2.8);
+      S += P.txt(xrod + 40, 161, 'v=' + n(c.v) + 'm/s', ORANGE, 11.5, 700, 'middle');
+      /* 棒两端极性：正电荷受力向上 → 上端 +、下端 − */
+      S += P.txt(xrod + 12, yT + 6, '+', RED, 15, 800);
+      S += P.txt(xrod + 12, yB - 4, '−', BLUE, 15, 800);
+      /* 感应电流（楞次定律：向里磁通增大 → 逆时针） */
+      S += P.arrow(xrod - 8, yB - 8, xrod - 8, yT + 8, GREEN, 2.6);           /* 棒中向上 */
+      S += P.arrow(xrod - 12, yT, 132, yT, GREEN, 2.6);                        /* 上导轨向左 */
+      S += P.arrow(xL, yT + 14, xL, yB - 14, GREEN, 2.6);                      /* 电阻中向下 */
+      S += P.arrow(132, yB, xrod - 12, yB, GREEN, 2.6);                        /* 下导轨向右 */
+      S += P.txt(215, 96, 'I=' + n(c.I, 2) + 'A（逆时针）', GREEN, 11.5, 700, 'middle');
+      /* 读数框 */
+      S += P.rect(365, 86, 160, 172, '#f7f9fc', '#c3cad6', 1.4);
+      S += P.txt(377, 112, 'E = BLv', BLUE, 12, 700);
+      S += P.txt(377, 134, '= ' + n(c.E, 2) + ' V', GRAY, 11.5, 600);
+      S += P.txt(377, 160, 'I = E/(R+r)', ORANGE, 12, 700);
+      S += P.txt(377, 182, '= ' + n(c.I, 3) + ' A', GRAY, 11.5, 600);
+      S += P.txt(377, 208, 'U = IR = ' + n(c.U, 2) + ' V', GREEN, 11.5, 700);
+      S += P.txt(377, 230, 'P = I²R = ' + n(c.P, 2) + ' W', PURPLE, 11.5, 700);
+      S += P.txt(16, 312, '楞次定律：棒右移使向里的磁通增大 → 感应电流逆时针（棒中向上、上导轨向左、电阻向下、下导轨向右）', GRAY, 11, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('感应电动势', 'E = BLv = ' + n(c.B, 1) + '×' + n(c.L, 1) + '×' + n(c.v) + ' = <b>' + n(c.E, 2) + ' V</b>') +
+        P.kv('感应电流', 'I = E/(R+r) = <b>' + n(c.I, 3) + ' A</b>（逆时针：棒中由下向上）') +
+        P.kv('路端电压', 'U = IR = <b>' + n(c.U, 2) + ' V</b>') +
+        P.kv('电功率', 'P = I²R = <b>' + n(c.P, 2) + ' W</b>（外电阻消耗的功率）');
+    },
+    note: function () {
+      return '<b>电磁感应中的电路</b>：导体棒切割磁感线相当于电源，<b>E = BLv</b>，内阻为棒的电阻 r。' +
+        '闭合电路欧姆定律 <b>I = E/(R+r)</b>，路端电压 <b>U = IR</b>，外电路功率 <b>P = I²R</b>。' +
+        '<b>电流方向用楞次定律</b>：棒右移使穿过回路的向里磁通增大，感应电流产生向外磁场 → <b>逆时针</b>（右手螺旋）。' +
+        '棒上端为正极（正电荷受洛伦兹力向上）。';
+    }
+  });
+
+  /* ==================== phy-s159 磁流体发电机 ==================== */
+  A.reg({
+    id: 'phy-s159', title: '磁流体发电机：ε = Bdv', subjects: ['physics'],
+    match: ['磁流体发电机', '等离子体发电', 'ε=Bdv', '正负离子偏转'],
+    formula: 'qvB = qE = q·ε/d → ε = Bdv（d 为极板间距）；正离子向上偏、负离子向下偏（左手定则）',
+    hint: '拖 B、v、板间距 d，看正负离子偏转方向与电动势 ε=Bdv；上极板为正极。',
+    params: [
+      { key: 'B', label: '磁场 B (T)', min: 0.1, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' T'; } },
+      { key: 'v', label: '流速 v (m/s)', min: 1, max: 30, step: 1, def: 10, display: function (v) { return n(v) + ' m/s'; } },
+      { key: 'd', label: '极板间距 d (m)', min: 0.1, max: 1, step: 0.1, def: 0.5, display: function (v) { return n(v, 1) + ' m'; } }
+    ],
+    calc: function (v) {
+      var B = Math.max(0.01, v.B), vv = Math.max(0, v.v), d = Math.max(0.01, v.d);
+      return { eps: B * vv * d, E: vv * B, B: B, v: vv, d: d };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('磁流体发电机：ε = Bdv');
+      var cy = 168, gap = clamp(c.d * 170, 60, 150), yT = cy - gap / 2, yB = cy + gap / 2;
+      var x1 = 70, x2 = 350;
+      /* 两极板 */
+      S += P.rect(x1, yT - 8, x2 - x1, 8, '#f6d6d2', RED, 2);
+      S += P.rect(x1, yB, x2 - x1, 8, '#d6e4f7', BLUE, 2);
+      S += P.txt(x1, yT - 16, '上极板 +（正极）', RED, 11.5, 700);
+      S += P.txt(x1, yB + 24, '下极板 −（负极）', BLUE, 11.5, 700);
+      /* 磁场 × 向里 */
+      S += fieldGrid(x1 + 20, yT + 12, x2 - 20, yB - 12, 30, 'cross', PURPLE);
+      S += P.txt((x1 + x2) / 2, 80, '匀强磁场 B=' + n(c.B, 1) + 'T（×向里）', PURPLE, 11.5, 700, 'middle');
+      /* 等离子体流速 +x */
+      S += P.arrow(x1 + 20, cy, x1 + 92, cy, ORANGE, 2.8);
+      S += P.txt(x1 + 56, cy - 12, 'v=' + n(c.v) + 'm/s', ORANGE, 11.5, 700, 'middle');
+      /* 正负离子反向偏转：正离子向上(屏幕−y)，负离子向下(屏幕+y) */
+      var alen = clamp(gap * 0.2, 12, 26), ixs = [140, 190, 240, 290];
+      for (var i = 0; i < ixs.length; i++) {
+        var xx = ixs[i];
+        S += charge(xx, cy - 12, 1, 8, '+');
+        S += P.arrow(xx, cy - 20, xx, cy - 20 - alen, RED, 2.2);       /* 正离子受力向上 */
+        S += charge(xx + 18, cy + 12, -1, 8, '−');
+        S += P.arrow(xx + 18, cy + 20, xx + 18, cy + 20 + alen, BLUE, 2.2);  /* 负离子受力向下 */
+      }
+      S += P.txt(x1, 262, '左手定则：正离子向上→上极板+；负离子向下→下极板−', GRAY, 11, 700);
+      /* 外电路（负载与电流方向：上极板+ → 负载 → 下极板−） */
+      var lx = 400;
+      S += P.wire(x2, yT - 4, lx, yT - 4) + P.wire(x2, yB + 4, lx, yB + 4);
+      S += P.resistor(lx - 14, cy, 28, 44, '负载', GREEN);
+      S += P.arrow(lx, yT + 12, lx, yB - 12, GREEN, 2.2);
+      S += P.txt(lx - 8, yB + 26, 'I', GREEN, 12, 800);
+      /* 读数框 */
+      S += P.rect(40, 286, 460, 38, '#f7f9fc', '#c3cad6', 1.4);
+      S += P.txt(54, 309, 'qvB=qE → E=vB=' + n(c.E, 1) + ' V/m；ε = Bdv = ' + n(c.B, 1) + '×' + n(c.v) + '×' + n(c.d, 1) + ' = ' + n(c.eps, 2) + ' V', ORANGE, 12, 800);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('电动势', 'ε = Bdv = ' + n(c.B, 1) + '×' + n(c.v) + '×' + n(c.d, 1) + ' = <b>' + n(c.eps, 2) + ' V</b>') +
+        P.kv('极板极性', '<b>上极板为正极(+)</b>：正离子受洛伦兹力向上偏转聚集；下极板为负极(−)') +
+        P.kv('平衡条件', 'qvB = qE = q·ε/d，故 E = vB、ε = Bdv（与离子电量、质量无关）');
+    },
+    note: function () {
+      return '<b>磁流体发电机</b>：等离子体（含正、负离子）以速度 v 流过磁场 B。' +
+        '用<b>左手定则</b>（v 向右、B 向里 ×）：<b>正离子受力向上</b>偏向上极板，<b>负离子受力向下</b>偏向下极板，上极板成为正极。' +
+        '两板间电场增强到 qE = qvB 时平衡，E = vB，故 <b>ε = E·d = Bdv</b>。' +
+        '电动势与离子的电量、质量都无关。';
+    }
+  });
+
+  /* ==================== phy-s167 传感器（光敏/热敏/霍尔） ==================== */
+  A.reg({
+    id: 'phy-s167', title: '传感器：光敏 / 热敏 / 霍尔', subjects: ['physics'],
+    match: ['传感器', '光敏电阻', '热敏电阻', '霍尔元件', '霍尔电压'],
+    formula: '光敏电阻：光越强 R 越小；NTC 热敏电阻：温度越高 R 越小；霍尔元件：U_H = k·I·B/d',
+    hint: '切换传感器类型，拖输入量与 B，看电阻/霍尔电压随输入变化的方向与特性曲线。',
+    params: [
+      { key: 'type', label: '类型（0光敏/1热敏/2霍尔）', min: 0, max: 2, step: 1, def: 0,
+        display: function (v) { return ['光敏电阻', 'NTC热敏电阻', '霍尔元件'][Math.round(v.type)]; } },
+      { key: 'x', label: '输入量 X', min: 0, max: 10, step: 0.1, def: 4,
+        display: function (v) {
+          var t = Math.round(v.type);
+          return t === 0 ? '光强 ' + n(v.x, 1) + ' (相对)' : (t === 1 ? '温度 ' + n(v.x * 10, 0) + ' ℃' : '电流 ' + n(v.x, 1) + ' A');
+        } },
+      { key: 'B', label: '磁感应强度 B (T)', min: 0, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' T'; } }
+    ],
+    calc: function (v) {
+      var t = Math.round(v.type), x = Math.max(0, v.x), B = Math.max(0, v.B);
+      var R = 0, UH = 0, input = '', unit = '', val = 0;
+      if (t === 0) {
+        R = 100 / (1 + 0.1 * x);            /* kΩ：光强越大，电阻越小 */
+        input = '光强'; unit = '相对单位'; val = x;
+      } else if (t === 1) {
+        var Tc = x * 10, TK = Math.max(1, Tc + 273);
+        R = 10 * Math.exp(3950 * (1 / TK - 1 / 298));  /* kΩ，NTC：温度越高，电阻越小 */
+        input = '温度'; unit = '℃'; val = Tc;
+      } else {
+        UH = 1e-3 * x * B / 1e-3;           /* k=1e-3 m³/C, d=1mm → U_H = I·B (V) */
+        input = '电流'; unit = 'A'; val = x;
+      }
+      return { type: t, x: x, B: B, R: R, UH: UH, input: input, unit: unit, val: val };
+    },
+    draw: function (v) {
+      var c = this.calc(v), names = ['光敏电阻', 'NTC热敏电阻', '霍尔元件'];
+      var S = P.title('传感器：' + names[c.type]);
+      var gx = 305, gy = 84, gw = 208, gh = 176;
+
+      if (c.type === 2) {
+        /* 霍尔元件：矩形半导体 + 电流 + B，霍尔电压上+下− */
+        S += P.rect(70, 110, 160, 90, '#eef2ff', BLUE, 2);
+        S += fieldGrid(86, 126, 214, 184, 26, 'cross', PURPLE);
+        S += P.txt(150, 100, 'B=' + n(c.B, 1) + 'T（×向里）', PURPLE, 11.5, 700, 'middle');
+        S += P.arrow(42, 155, 68, 155, ORANGE, 2.8);
+        S += P.arrow(232, 155, 258, 155, ORANGE, 2.8);
+        S += P.txt(42, 143, 'I=' + n(c.x, 1) + 'A', ORANGE, 11.5, 700);
+        S += P.txt(70, 214, '上 +（正载流子受力向上聚集）', RED, 11, 700);
+        S += P.arrow(150, 198, 150, 112, RED, 2.4);
+        S += P.txt(158, 158, 'U_H', RED, 12, 800);
+      } else {
+        /* 电阻式传感器串联电路：电源 + 传感器 + 定值电阻 + 电流表 */
+        var yT = 96, yB = 226;
+        S += P.wire(60, yT, 250, yT) + P.wire(250, yT, 250, yB) + P.wire(250, yB, 60, yB);
+        S += P.resistor(105, yT, 70, 22, (c.type === 0 ? 'R光=' : 'R热=') + n(c.R, 1) + 'kΩ', BLUE);
+        S += P.resistor(200, yT, 40, 22, 'R₀', GRAY);
+        S += P.wire(60, yT, 60, 150) + P.battery(60, 162, 'E=6V') + P.wire(60, 174, 60, yB);
+        S += P.wire(250, yT, 250, 143) + P.meter(250, 162, 'A', n(6 / (c.R + 10), 3) + 'mA', GREEN) + P.wire(250, 181, 250, yB);
+        S += P.arrow(200, yB, 160, yB, GREEN, 2.4);
+        S += P.txt(60, 250, c.type === 0 ? '光照越强 → 光敏电阻越小 → 电流越大' : '温度越高 → NTC 电阻越小 → 电流越大', GRAY, 11, 700);
+      }
+
+      /* 右侧特性曲线 */
+      S += P.seg(gx, gy, gx, gy + gh, LGRAY, 1.5) + P.seg(gx, gy + gh, gx + gw, gy + gh, LGRAY, 1.5);
+      var pts = [], i, xv, yv, Xf, Yf, xMax, yMax, cxp, cyp;
+      if (c.type === 0) {
+        xMax = 10; yMax = 110;
+        Xf = function (q) { return gx + q / xMax * gw; };
+        Yf = function (q) { return gy + gh - q / yMax * gh; };
+        for (i = 0; i <= 40; i++) { xv = xMax * i / 40; pts.push([Xf(xv), Yf(100 / (1 + 0.1 * xv))]); }
+        cxp = Xf(clamp(c.x, 0, xMax)); cyp = Yf(clamp(c.R, 0, yMax));
+        S += P.txt(gx + gw + 4, gy + gh + 14, '光强', GRAY, 11, 700);
+        S += P.txt(gx - 2, gy - 6, 'R/kΩ', GRAY, 11, 700);
+      } else if (c.type === 1) {
+        xMax = 100; yMax = 40;
+        Xf = function (q) { return gx + q / xMax * gw; };
+        Yf = function (q) { return gy + gh - q / yMax * gh; };
+        for (i = 0; i <= 40; i++) {
+          xv = xMax * i / 40; var TK = Math.max(1, xv + 273);
+          pts.push([Xf(xv), Yf(10 * Math.exp(3950 * (1 / TK - 1 / 298)))]);
+        }
+        cxp = Xf(clamp(c.val, 0, xMax)); cyp = Yf(clamp(c.R, 0, yMax));
+        S += P.txt(gx + gw + 4, gy + gh + 14, 'T/℃', GRAY, 11, 700);
+        S += P.txt(gx - 2, gy - 6, 'R/kΩ', GRAY, 11, 700);
+      } else {
+        xMax = 10; yMax = Math.max(2, 10 * c.B * 1.05);
+        Xf = function (q) { return gx + q / xMax * gw; };
+        Yf = function (q) { return gy + gh - q / yMax * gh; };
+        for (i = 0; i <= 20; i++) { xv = xMax * i / 20; pts.push([Xf(xv), Yf(xv * c.B)]); }
+        cxp = Xf(clamp(c.x, 0, xMax)); cyp = Yf(clamp(c.UH, 0, yMax));
+        S += P.txt(gx + gw + 4, gy + gh + 14, 'I/A', GRAY, 11, 700);
+        S += P.txt(gx - 2, gy - 6, 'U_H/V', GRAY, 11, 700);
+      }
+      var cl = pts.map(function (p) { return [clamp(p[0], gx, gx + gw), clamp(p[1], gy, gy + gh)]; });
+      S += P.polyline(cl, BLUE, 2.6);
+      S += P.seg(cxp, gy + gh, cxp, cyp, '#c3cad6', 1.2, true) + P.seg(gx, cyp, cxp, cyp, '#c3cad6', 1.2, true);
+      S += P.dot(cxp, cyp, ORANGE, 6);
+      S += P.txt(305, 70, c.type === 2 ? 'U_H = kIB/d ∝ I、∝ B' : '特性曲线：输入越大，电阻越小', BLUE, 11.5, 700);
+      S += P.txt(16, 312, c.type === 2
+        ? '霍尔电压 U_H=kIB/d：与电流 I、磁场 B 成正比（k 为霍尔系数，d 为元件厚度）'
+        : '光敏：光照越强 R 越小；NTC 热敏：温度越高 R 越小（负温度系数）', GRAY, 11, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      if (c.type === 0) {
+        return P.kv('传感器', '光敏电阻（光照越强，电阻越小）') +
+          P.kv('当前电阻', 'R = 100/(1+0.1×光强) = <b>' + n(c.R, 2) + ' kΩ</b>（光强 ' + n(c.x, 1) + '）') +
+          P.kv('变化规律', '光照增强 → R <b>减小</b> → 串联电流增大');
+      }
+      if (c.type === 1) {
+        return P.kv('传感器', 'NTC 热敏电阻（温度越高，电阻越小）') +
+          P.kv('当前电阻', 'R = R₀e^(β(1/T−1/T₀)) = <b>' + n(c.R, 2) + ' kΩ</b>（温度 ' + n(c.val, 0) + ' ℃）') +
+          P.kv('变化规律', '温度升高 → R <b>减小</b>（负温度系数）');
+      }
+      return P.kv('传感器', '霍尔元件（霍尔效应）') +
+        P.kv('霍尔电压', 'U_H = k·I·B/d = <b>' + n(c.UH, 3) + ' V</b>（I=' + n(c.x, 1) + 'A，B=' + n(c.B, 1) + 'T，k=10⁻³，d=1mm）') +
+        P.kv('变化规律', 'U_H ∝ I、<b>∝ B</b>；可用于测电流、磁场（方向由载流子正负决定）');
+    },
+    note: function () {
+      return '<b>三类传感器</b>：① <b>光敏电阻</b>——光照越强，载流子越多，电阻越小；' +
+        '② <b>NTC 热敏电阻</b>——温度升高，电阻减小（负温度系数）；' +
+        '③ <b>霍尔元件</b>——电流 I 通过置于磁场 B 中的半导体，载流子受洛伦兹力偏转，' +
+        '在两侧积累电荷形成霍尔电压 <b>U_H = k·I·B/d</b>，与 I、B 均成正比，可测电流与磁场。';
+    }
+  });
+
+  /* ==================== phy-s133 含容电路 ==================== */
+  A.reg({
+    id: 'phy-s133', title: '含容电路：稳态断路与 Q = CU', subjects: ['physics'],
+    match: ['含容电路', '电容器稳态', 'Q=CU', '电容器断路'],
+    formula: '电容器稳态相当于断路，充电电流 I_C = 0；U_C 等于并联支路电压；Q = C·U',
+    hint: '拖 C、U、R，看电容器电压、电荷量；稳态时电容支路无电流，充电电流趋于 0。',
+    params: [
+      { key: 'C', label: '电容 C (μF)', min: 1, max: 100, step: 1, def: 10 },
+      { key: 'U', label: '电压 U (V)', min: 1, max: 24, step: 1, def: 12 },
+      { key: 'R', label: '电阻 R (Ω)', min: 10, max: 1000, step: 10, def: 100 }
+    ],
+    calc: function (v) {
+      var C = Math.max(1e-9, v.C) * 1e-6, U = Math.max(0, v.U), R = Math.max(1e-6, v.R);
+      var Q = C * U, IR = U / R, tau = R * C;
+      return { Q: Q, Quc: Math.max(0, v.C) * U, U: U, IR: IR, tau: tau, C: v.C, R: v.R };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('含容电路：稳态断路与 Q = CU');
+      var yT = 100, yB = 230, xL = 60, xR = 290;
+      /* 电源与两条导轨 */
+      S += P.wire(xL, yT, xR, yT) + P.wire(xL, yB, xR, yB);
+      S += P.wire(xL, yT, xL, 152) + P.battery(xL, 165, 'U=' + n(c.U) + 'V') + P.wire(xL, 178, xL, yB);
+      /* 电阻支路（与电容并联） */
+      S += P.wire(150, yT, 150, 128) + P.resistor(150, 165, 24, 74, 'R=' + n(c.R) + 'Ω', BLUE) + P.wire(150, 202, 150, yB);
+      S += P.arrow(150, 136, 150, 194, GREEN, 2.4);
+      S += P.txt(166, 168, 'I_R=' + n(c.IR, 3) + 'A', GREEN, 11, 700);
+      /* 电容支路（稳态断路，电压=并联支路电压） */
+      S += P.wire(250, yT, 250, 152) + P.seg(236, 152, 264, 152, GRAY, 3) + P.seg(236, 174, 264, 174, GRAY, 3) + P.wire(250, 174, 250, yB);
+      S += P.txt(268, 158, '+Q', RED, 11.5, 800) + P.txt(268, 180, '−Q', BLUE, 11.5, 800);
+      S += P.txt(150, 256, '稳态：电容支路 I_C = 0（相当于断路），U_C = U', GRAY, 11, 700, 'middle');
+      /* 充电电流衰减曲线（右下） */
+      S += P.rect(320, 100, 200, 156, '#f7f9fc', '#c3cad6', 1.4);
+      var gx = 340, gy = 130, gw = 158, gh = 100, I0 = c.IR;
+      S += P.seg(gx, gy, gx, gy + gh, LGRAY, 1.4) + P.seg(gx, gy + gh, gx + gw, gy + gh, LGRAY, 1.4);
+      S += P.txt(gx - 2, gy - 6, 'I_C', GRAY, 11, 700) + P.txt(gx + gw + 4, gy + gh + 14, 't', GRAY, 11, 700);
+      var cp = [], k, tt;
+      for (k = 0; k <= 40; k++) {
+        tt = 5 * k / 40;
+        cp.push([gx + tt / 5 * gw, gy + gh - Math.exp(-tt) * gh]);
+      }
+      S += P.polyline(cp, ORANGE, 2.4);
+      S += P.txt(gx + 4, gy + 12, 'I_C = (U/R)e^(−t/RC) → 0', ORANGE, 10.8, 700);
+      S += P.txt(gx + 4, gy + gh - 8, 'τ = RC = ' + n(c.tau * 1e3, 2) + ' ms', GRAY, 10.8, 600);
+      /* 读数框 */
+      S += P.rect(30, 272, 490, 46, '#f7f9fc', '#c3cad6', 1.4);
+      S += P.txt(44, 294, 'Q = CU = ' + n(c.C) + 'μF × ' + n(c.U) + 'V = ' + n(c.Quc, 0) + ' μC（= ' + n(c.Q, 3) + ' C）', ORANGE, 12, 800);
+      S += P.txt(44, 312, 'U_C = 并联支路电压 = ' + n(c.U) + ' V；稳态充电电流 I_C=0；I_R = U/R = ' + n(c.IR, 3) + ' A', GRAY, 11, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('电荷量', 'Q = CU = ' + n(c.C) + ' μF × ' + n(c.U) + ' V = <b>' + n(c.Quc, 0) + ' μC</b>（' + n(c.Q, 4) + ' C）') +
+        P.kv('电容电压', 'U_C = 并联支路电压 = <b>' + n(c.U, 2) + ' V</b>（与所并联部分电压相等）') +
+        P.kv('稳态电流', '电容器相当于断路，<b>I_C = 0</b>；并联电阻支路 I_R = U/R = ' + n(c.IR, 3) + ' A') +
+        P.kv('时间常数', 'τ = RC = ' + n(c.R) + 'Ω × ' + n(c.C) + 'μF = ' + n(c.tau * 1e3, 2) + ' ms');
+    },
+    note: function () {
+      return '<b>含容电路的稳态</b>：电容器充电结束后相当于<b>断路</b>，该支路电流 <b>I_C = 0</b>，' +
+        '与其并联的支路电压即为电容电压 <b>U_C</b>，带电量 <b>Q = C·U</b>。' +
+        '充电过程中电流按 <b>I = (U/R)e^(−t/RC)</b> 由大到小衰减到 0，时间常数 <b>τ = RC</b>；' +
+        '求稳定后的电荷量只需用 Q = CU，不必分析暂态过程。';
+    }
+  });
 })();
 
 </script>
