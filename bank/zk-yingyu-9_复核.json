@@ -2,39 +2,32 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2832426,
+      "id": 2833261,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "The boy is ______to take care of himself．（ ）",
-      "answer": "C",
-      "analysis": "【分析】这个男子足够大能照顾他自己．"
+      "title": "-______ do you like koala bears？\n-Because they are cute．（ ）",
+      "answer": "A",
+      "analysis": "【分析】-你为什么喜欢考拉熊？\n-因为它们可爱．"
     },
     {
-      "id": 2832630,
+      "id": 2833284,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-What should we do first if we want to develop our village？\n-A lot of new roads_____，I think．（ ）",
-      "answer": "C",
-      "analysis": "【分析】--如果我们想发展本村，首先我们应该做什么？\n--我认为必须修许多新路．"
-    },
-    {
-      "id": 2832649,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-He hardly hurt himself in the accident，did he﹖\n-_______ He is always careless．（ ）",
+      "title": "__________ house will be built for the people in my hometown．（ ）",
       "answer": "B",
-      "analysis": "【分析】--他在事故中几乎没有受伤，是吗？\n--是的，他没有．他总是粗心．"
+      "analysis": "【分析】在我的家乡将为人们建起成百上千所房子．"
     },
     {
-      "id": 2832764,
+      "id": 2833380,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "I’m different from my twin sister．I love dancing，___ she is interested in reading．（ ）",
+      "title": "I need your help．I won’t pass the driving test __________ your help．（ ）",
       "answer": "C",
-      "analysis": "【分析】我跟我的双胞胎姐姐不同，我喜欢跳舞，但是她对阅读感兴趣．"
+      "analysis": "【分析】我需要你的帮助．没有你的帮助，我就不能通过驾驶考试．"
     },
     {
-      "id": 2832772,
+      "id": 2833604,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "“I've made some coffee．Would you like_________？““That would be fine．“（ ）",
-      "answer": "C",
-      "analysis": "【分析】我煮了一些咖啡，你想喝点吗？那太好了．"
+      "title": "My grandfather lives ______，but he doesn’t feel ______，for we often go back to see him．（ ）",
+      "answer": "A",
+      "analysis": "【分析】我的爷爷一个人生活，但他不感到孤独，因为我们经常回去看望他．"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T23:51:20.125293+00:00",
+  "generatedAt": "2026-12-22T02:39:43.842048+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 53,
-    "skipped": 0,
-    "thisRun": 4,
-    "added": 0
+    "usable": 56,
+    "skipped": 1,
+    "thisRun": 3,
+    "added": 3
   },
   "items": [
     {
@@ -4044,6 +4044,237 @@
         "is_auto_gradable": true,
         "knowledges": "初中语文知识点》文言文阅读与理解》文言实词》一词多义###课文库》M》马说###",
         "year": 2017
+      }
+    },
+    {
+      "id": "TZ5212329",
+      "source": "题庄真题 · 2011-2012学年四川省仁寿县联谊学校八年级上学期期中考试语文试卷（带解析）",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列句子中没有语病的一项是（ ）",
+      "passage": "【题干原文】\n下列句子中没有语病的一项是（ ）\n\n【考点】语序不当、重复啰嗦、滥用关联词语\n【出处】2011-2012学年四川省仁寿县联谊学校八年级上学期期中考试语文试卷（带解析） · 2012 · 题庄题号 5212329",
+      "options": [
+        {
+          "key": "A",
+          "text": "保护并了解我们的传统文化，是每个中国人义不容辞的责任。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "在上海世博会中国馆的设计和建造上，充分体现了设计者和匠师们的非凡的智慧。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "唱红歌，读经典，讲故事，传箴言，四位一体的群众性文化活动新格局的局面正在我市形成。",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "百年风雨，世纪沧桑，清华大学形成了独具特色的办学理念，积淀了弥足珍贵的精神财富。",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "82ad61e2ba01d9dd972636d6a0a4fb6f",
+      "raw": {
+        "id": 5212329,
+        "title_html": "下列句子中没有语病的一项是（   ）",
+        "options_html": {
+          "A": "保护并了解我们的传统文化，是每个中国人义不容辞的责任。",
+          "B": "在上海世博会中国馆的设计和建造上，充分体现了设计者和匠师们的非凡的智慧。",
+          "C": "唱红歌，读经典，讲故事，传箴言，四位一体的群众性文化活动新格局的局面正在我市形成。",
+          "D": "百年风雨，世纪沧桑，清华大学形成了独具特色的办学理念，积淀了弥足珍贵的精神财富。"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "82ad61e2ba01d9dd972636d6a0a4fb6f",
+        "source": "2011-2012学年四川省仁寿县联谊学校八年级上学期期中考试语文试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "语序不当；重复啰嗦；滥用关联词语",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ5239472",
+      "source": "题庄真题 · 2011-2012学年浙江杭州萧山党湾初级中学初二质量检测语文试卷（带解析）",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "记叙文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列句子中，划线词语能被括号中词语替换且不改变句意的一项是（3分）",
+      "passage": "【题干原文】\n下列句子中，划线词语能被括号中词语替换且不改变句意的一项是（3分）\n\n【考点】词义理解、同义词、近义词、词语在语境下的含义\n【出处】2011-2012学年浙江杭州萧山党湾初级中学初二质量检测语文试卷（带解析） · 2012 · 题庄题号 5239472",
+      "options": [
+        {
+          "key": "A",
+          "text": "一年一度的杭州国际茶文化博览会让“茶为国饮、茶为杭都”的知名度不断提升。（提拔）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "当我国体操健儿在奥运会中取得男子团体冠军的那一刻，鸟巢内爆发出震耳欲聋的欢呼声。（振聋发聩）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "赵辛楣逼尖了喉咙，自信模仿得惟妙惟肖——“我才不上她当呢！只有你这傻瓜！”（栩栩如生）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "有些地方为了发展经济而盲目毁林圈地，结果事与愿违，不仅经济没有多大发展，还破坏了生态环境。（适得其反）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问方向 → 回原文定位依据 → 逐项核对选项（警惕绝对化、以偏概全、无中生有）",
+      "total_score": 3,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "b53392b2953da4c0f88a0aa6c0c27294",
+      "raw": {
+        "id": 5239472,
+        "title_html": "下列句子中，划线词语能被括号中词语替换且不改变句意的一项是（3分）",
+        "options_html": {
+          "A": "一年一度的杭州国际茶文化博览会让“茶为国饮、茶为杭都”的知名度不断<u>提升</u>。（提拔）",
+          "B": "当我国体操健儿在奥运会中取得男子团体冠军的那一刻，鸟巢内爆发出<u>震耳欲聋</u>的欢呼声。（振聋发聩）",
+          "C": "赵辛楣逼尖了喉咙，自信模仿得<u>惟妙惟肖</u>——“我才不上她当呢！只有你这傻瓜！”（栩栩如生）",
+          "D": "有些地方为了发展经济而盲目毁林圈地，结果<u>事与愿违</u>，不仅经济没有多大发展，还破坏了生态环境。（适得其反）"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "b53392b2953da4c0f88a0aa6c0c27294",
+        "source": "2011-2012学年浙江杭州萧山党湾初级中学初二质量检测语文试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "词义理解；同义词；近义词；词语在语境下的含义",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ5263263",
+      "source": "题庄真题 · 2012-2013学年贵州省贵阳市花溪二中八年级9月月考语文试卷（带解析）",
+      "subject": "chinese",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "文言文",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列各项的划线词语解释不正确的一项是（ ）（3分）",
+      "passage": "【题干原文】\n下列各项的划线词语解释不正确的一项是（ ）（3分）\n\n【考点】一词多义、词类活用、一般常用实词\n【出处】2012-2013学年贵州省贵阳市花溪二中八年级9月月考语文试卷（带解析） · 2013 · 题庄题号 5263263",
+      "options": [
+        {
+          "key": "A",
+          "text": "肆无忌惮（害怕）张皇失措（办法）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "变卖典质（当）触目伤怀（心）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "痴心妄想（笨）琐屑（细小）",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "情郁于中（积聚）举箸提笔（筷子）",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "留删换调补贯六字诀 + 语境推断/组词推断/课内迁移；先判实词四大类",
+      "total_score": 3,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "语文",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "6d0066b2a129fd15a3093aa45ee22488",
+      "raw": {
+        "id": 5263263,
+        "title_html": "下列各项的划线词语解释不正确的一项是（  ）（3分）",
+        "options_html": {
+          "A": "肆无忌<u>惮</u>（害怕）张皇失<u>措</u>（办法）",
+          "B": "变卖<u>典</u>质（当）触目伤<u>怀</u>（心）",
+          "C": "<u>痴</u>心妄想（笨）琐<u>屑</u>（细小）",
+          "D": "情<u>郁</u>于中（积聚）举<u>箸</u>提笔（筷子）"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "6d0066b2a129fd15a3093aa45ee22488",
+        "source": "2012-2013学年贵州省贵阳市花溪二中八年级9月月考语文试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "一词多义；词类活用；一般常用实词",
+        "year": 2013
       }
     }
   ]

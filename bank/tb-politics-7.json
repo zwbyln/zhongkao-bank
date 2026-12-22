@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-21T00:22:10.640004+00:00",
+  "generatedAt": "2026-12-22T02:39:16.896676+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 110,
-    "skipped": 2,
-    "thisRun": 8,
-    "added": 8
+    "usable": 120,
+    "skipped": 0,
+    "thisRun": 10,
+    "added": 10
   },
   "items": [
     {
@@ -8478,6 +8478,776 @@
         "is_auto_gradable": true,
         "knowledges": "男女同学交往",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ10446443",
+      "source": "题庄真题 · 2011-2012学年浙江乐清市盐盆一中七年级上学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“单则易折，众则难催”；“千人同心，则得千人力；万人异心，则无一人之用”这句话告诉我们 ( )",
+      "passage": "【题干原文】\n“单则易折，众则难催”；“千人同心，则得千人力；万人异心，则无一人之用”这句话告诉我们 ( )\n\n【考点】个人与集体的关系、善于团结\n【出处】2011-2012学年浙江乐清市盐盆一中七年级上学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10446443",
+      "options": [
+        {
+          "key": "A",
+          "text": "人多力量大",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "具凝聚力的集体才有向心力、归属感和力量感",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "集体是指许多人合起来的有组织的整体",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "要让个性在集体中张扬",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "4251f23624041af99a087a223efc0f64",
+      "raw": {
+        "id": 10446443,
+        "title_html": "“单则易折，众则难催”；“千人同心，则得千人力；万人异心，则无一人之用”这句话告诉我们 (       )",
+        "options_html": {
+          "A": "人多力量大",
+          "B": "具凝聚力的集体才有向心力、归属感和力量感",
+          "C": "集体是指许多人合起来的有组织的整体",
+          "D": "要让个性在集体中张扬"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4251f23624041af99a087a223efc0f64",
+        "source": "2011-2012学年浙江乐清市盐盆一中七年级上学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "个人与集体的关系；善于团结",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10447804",
+      "source": "题庄真题 · 2011-2012学年江苏启东东海中学七年级6月质量抽测政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "以下说法正确的有：\n①社会公共秩序是人类共同生活的需要\n②社会公共秩序包括社会生活秩序、公共场所秩序和交通秩序等\n③公共秩序是社会文明的标志，是社会稳定的基础\n④遵守公共秩序是每个公民应尽的义务",
+      "passage": "【题干原文】\n以下说法正确的有：\n①社会公共秩序是人类共同生活的需要\n②社会公共秩序包括社会生活秩序、公共场所秩序和交通秩序等\n③公共秩序是社会文明的标志，是社会稳定的基础\n④遵守公共秩序是每个公民应尽的义务\n\n【考点】规则：道德、纪律、法律\n【出处】2011-2012学年江苏启东东海中学七年级6月质量抽测政治试卷（带解析） · 2012 · 题庄题号 10447804",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9a01e14225bd3a6813d8f0e982484c78",
+      "raw": {
+        "id": 10447804,
+        "title_html": "以下说法正确的有：<br>①社会公共秩序是人类共同生活的需要<br>②社会公共秩序包括社会生活秩序、公共场所秩序和交通秩序等<br>③公共秩序是社会文明的标志，是社会稳定的基础<br>④遵守公共秩序是每个公民应尽的义务",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "9a01e14225bd3a6813d8f0e982484c78",
+        "source": "2011-2012学年江苏启东东海中学七年级6月质量抽测政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "规则：道德、纪律、法律",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10449254",
+      "source": "题庄真题 · 2011-2012学年云南省楚雄市七年级期末学业水平测试思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "成功离不开勇敢，勇敢需要自信。自信来源于\n① 发现自己的长处 ② 看到自己的进步\n③ 成功的体验 ④ 培养不怕死的精神",
+      "passage": "【题干原文】\n成功离不开勇敢，勇敢需要自信。自信来源于\n① 发现自己的长处 ② 看到自己的进步\n③ 成功的体验 ④ 培养不怕死的精神\n\n【考点】唱响自信之歌\n【出处】2011-2012学年云南省楚雄市七年级期末学业水平测试思想品德试卷（带解析） · 2012 · 题庄题号 10449254",
+      "options": [
+        {
+          "key": "A",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "fc0b05b8d73c640dae06169f3764e828",
+      "raw": {
+        "id": 10449254,
+        "title_html": "成功离不开勇敢，勇敢需要自信。自信来源于 <br>① 发现自己的长处                  ② 看到自己的进步<br>③ 成功的体验                      ④ 培养不怕死的精神",
+        "options_html": {
+          "A": "②③④",
+          "B": "①②④",
+          "C": "①③④",
+          "D": "①②③"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "fc0b05b8d73c640dae06169f3764e828",
+        "source": "2011-2012学年云南省楚雄市七年级期末学业水平测试思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10450079",
+      "source": "题庄真题 · 2011-2012学年福建省福安市溪潭中学七年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“播种一个行为，收获一种习惯；播种一种习惯，收获一种性格；播种一种性格，收获一种命运。”下列对于习惯的认识正确的是：\n①习惯是一种无形的巨大力量，一经形成，就会影响人们的思想和行为\n②良好的习惯是一个人终身受益的财富\n③好的习惯是自然形成的\n④形成良好的习惯，需要坚强的意志",
+      "passage": "【题干原文】\n“播种一个行为，收获一种习惯；播种一种习惯，收获一种性格；播种一种性格，收获一种命运。”下列对于习惯的认识正确的是：\n①习惯是一种无形的巨大力量，一经形成，就会影响人们的思想和行为\n②良好的习惯是一个人终身受益的财富\n③好的习惯是自然形成的\n④形成良好的习惯，需要坚强的意志\n\n【考点】习惯\n【出处】2011-2012学年福建省福安市溪潭中学七年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10450079",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "40ce0fd6e7b3f4889ed176312f61f0f7",
+      "raw": {
+        "id": 10450079,
+        "title_html": "“播种一个行为，收获一种习惯；播种一种习惯，收获一种性格；播种一种性格，收获一种命运。”下列对于习惯的认识正确的是：<br>①习惯是一种无形的巨大力量，一经形成，就会影响人们的思想和行为<br>②良好的习惯是一个人终身受益的财富<br>③好的习惯是自然形成的<br>④形成良好的习惯，需要坚强的意志",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "40ce0fd6e7b3f4889ed176312f61f0f7",
+        "source": "2011-2012学年福建省福安市溪潭中学七年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "习惯",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10450117",
+      "source": "题庄真题 · 2011-2012学年福建省福安市溪潭中学七年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "现在我市进城打工人员越来越多，少数农村家庭“留守孩子”因脱离父母的管教，逐渐成了“问题孩子”。对这种现象看法正确的是：\n①“留守孩子”应增强自我保护意识，避免沾染不良习气\n②家长应放弃打工，履行家庭保护的义务\n③学校应承担起全部的教育责任\n④社会应加强对“留守孩子”的保护与关爱",
+      "passage": "【题干原文】\n现在我市进城打工人员越来越多，少数农村家庭“留守孩子”因脱离父母的管教，逐渐成了“问题孩子”。对这种现象看法正确的是：\n①“留守孩子”应增强自我保护意识，避免沾染不良习气\n②家长应放弃打工，履行家庭保护的义务\n③学校应承担起全部的教育责任\n④社会应加强对“留守孩子”的保护与关爱\n\n【考点】防范侵害 保护自己、家庭、学校、社会、司法保护\n【出处】2011-2012学年福建省福安市溪潭中学七年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10450117",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "397296080468367a6c7ebcfffd4883ce",
+      "raw": {
+        "id": 10450117,
+        "title_html": "现在我市进城打工人员越来越多，少数农村家庭“留守孩子”因脱离父母的管教，逐渐成了“问题孩子”。对这种现象看法正确的是：<br>①“留守孩子”应增强自我保护意识，避免沾染不良习气 <br>②家长应放弃打工，履行家庭保护的义务<br>③学校应承担起全部的教育责任<br>④社会应加强对“留守孩子”的保护与关爱",
+        "options_html": {
+          "A": "①②",
+          "B": "②③",
+          "C": "①④",
+          "D": "①③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "397296080468367a6c7ebcfffd4883ce",
+        "source": "2011-2012学年福建省福安市溪潭中学七年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "防范侵害 保护自己；家庭、学校、社会、司法保护",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10450455",
+      "source": "题庄真题 · 2011-2012学年江苏省太仓市七年级上学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“人贵有自知之明”，下列观点与之表达的意思相同的是",
+      "passage": "【题干原文】\n“人贵有自知之明”，下列观点与之表达的意思相同的是\n\n【考点】正确认识自己\n【出处】2011-2012学年江苏省太仓市七年级上学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10450455",
+      "options": [
+        {
+          "key": "A",
+          "text": "滴水穿石，锲而不舍",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "尺有所长，寸有所短",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "威武不能屈，贫贱不能移",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "羞耻之心，义之端也",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1922cbfbdfd85ddb5c7bf07de40c106c",
+      "raw": {
+        "id": 10450455,
+        "title_html": "“人贵有自知之明”，下列观点与之表达的意思相同的是",
+        "options_html": {
+          "A": "滴水穿石，锲而不舍",
+          "B": "尺有所长，寸有所短",
+          "C": "威武不能屈，贫贱不能移",
+          "D": "羞耻之心，义之端也"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "1922cbfbdfd85ddb5c7bf07de40c106c",
+        "source": "2011-2012学年江苏省太仓市七年级上学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10450846",
+      "source": "题庄真题 · 2011-2012学年福建省石狮市凤里中学七年级上学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列行为中，属于有利于同学之间相互促进、共同进步的是",
+      "passage": "【题干原文】\n下列行为中，属于有利于同学之间相互促进、共同进步的是\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年福建省石狮市凤里中学七年级上学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10450846",
+      "options": [
+        {
+          "key": "A",
+          "text": "遇到挫折，有朋友劝慰；享受欢乐，有朋友祝愿",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "争论问题，一定要辩个你输我赢；受到批评，有朋友帮腔",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "同窗好友一起爬山登高，攀折花木，共同欣赏",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "同学之间交往只为了开开玩笑，热闹热闹",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5b9da43dc4bfafca0d674e8bca2e8254",
+      "raw": {
+        "id": 10450846,
+        "title_html": "下列行为中，属于有利于同学之间相互促进、共同进步的是",
+        "options_html": {
+          "A": "遇到挫折，有朋友劝慰；享受欢乐，有朋友祝愿",
+          "B": "争论问题，一定要辩个你输我赢；受到批评，有朋友帮腔",
+          "C": "同窗好友一起爬山登高，攀折花木，共同欣赏",
+          "D": "同学之间交往只为了开开玩笑，热闹热闹"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "5b9da43dc4bfafca0d674e8bca2e8254",
+        "source": "2011-2012学年福建省石狮市凤里中学七年级上学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10450894",
+      "source": "题庄真题 · 2011-2012学年福建省石狮市凤里中学七年级上学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“友谊是天地间最可贵的东西，真挚的友谊是人生最大的一种安慰。”这告诉我们",
+      "passage": "【题干原文】\n“友谊是天地间最可贵的东西，真挚的友谊是人生最大的一种安慰。”这告诉我们\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年福建省石狮市凤里中学七年级上学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10450894",
+      "options": [
+        {
+          "key": "A",
+          "text": "友谊是我们在初中学习的唯一目标",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "在新的学习环境里我们应该与同学和谐相处",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "我们要与任何人发展友谊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "友谊就是为了朋友什么事情都可以做",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "9e349e6c3d8edc24a9f2c9ab7c6d2805",
+      "raw": {
+        "id": 10450894,
+        "title_html": "“友谊是天地间最可贵的东西，真挚的友谊是人生最大的一种安慰。”这告诉我们",
+        "options_html": {
+          "A": "友谊是我们在初中学习的唯一目标",
+          "B": "在新的学习环境里我们应该与同学和谐相处",
+          "C": "我们要与任何人发展友谊",
+          "D": "友谊就是为了朋友什么事情都可以做"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "9e349e6c3d8edc24a9f2c9ab7c6d2805",
+        "source": "2011-2012学年福建省石狮市凤里中学七年级上学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10453554",
+      "source": "题庄真题 · 2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "同学们进入初中后，会发现本班内有许多同学和自己有许多共同的地方。比如，来自同一所小学，有着相似的兴趣和爱好等等。正是这些共同之处有助于我们",
+      "passage": "【题干原文】\n同学们进入初中后，会发现本班内有许多同学和自己有许多共同的地方。比如，来自同一所小学，有着相似的兴趣和爱好等等。正是这些共同之处有助于我们\n\n【考点】交友的益处 学会交往\n【出处】2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析） · 2011 · 题庄题号 10453554",
+      "options": [
+        {
+          "key": "A",
+          "text": "形成共同的兴趣和爱好",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "增进彼此的了解和认识，共同进步，和谐相处",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "成为生活的强者",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "实现人生的理想",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "dc94cd7cc5495e2eb64708e1f5a0875b",
+      "raw": {
+        "id": 10453554,
+        "title_html": "同学们进入初中后，会发现本班内有许多同学和自己有许多共同的地方。比如，来自同一所小学，有着相似的兴趣和爱好等等。正是这些共同之处有助于我们",
+        "options_html": {
+          "A": "形成共同的兴趣和爱好",
+          "B": "增进彼此的了解和认识，共同进步，和谐相处",
+          "C": "成为生活的强者",
+          "D": "实现人生的理想"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "dc94cd7cc5495e2eb64708e1f5a0875b",
+        "source": "2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10453627",
+      "source": "题庄真题 · 2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“人在履行职责中得到幸福，就像一个人驮着东西，虽累，可心头很舒畅。人要是没有它，不尽什么职责，就等于驾驶空车一样，也就是说，白白浪费。”这句话告诉我们",
+      "passage": "【题干原文】\n“人在履行职责中得到幸福，就像一个人驮着东西，虽累，可心头很舒畅。人要是没有它，不尽什么职责，就等于驾驶空车一样，也就是说，白白浪费。”这句话告诉我们\n\n【考点】责任的含义、来源、意义\n【出处】2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析） · 2011 · 题庄题号 10453627",
+      "options": [
+        {
+          "key": "A",
+          "text": "要自觉承担责任，享受承担责任的快乐",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "责任往往产生于人们交往过程中的相互帮助和彼此承诺",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "每个人都需要承担责任，但每个人的责任又不尽相同",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "一个人承担的责任越多，他就越幸福",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "0df624d6739c68f9a34da1bfe5006568",
+      "raw": {
+        "id": 10453627,
+        "title_html": "“人在履行职责中得到幸福，就像一个人驮着东西，虽累，可心头很舒畅。人要是没有它，不尽什么职责，就等于驾驶空车一样，也就是说，白白浪费。”这句话告诉我们",
+        "options_html": {
+          "A": "要自觉承担责任，享受承担责任的快乐",
+          "B": "责任往往产生于人们交往过程中的相互帮助和彼此承诺",
+          "C": "每个人都需要承担责任，但每个人的责任又不尽相同",
+          "D": "一个人承担的责任越多，他就越幸福"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "0df624d6739c68f9a34da1bfe5006568",
+        "source": "2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "责任的含义、来源、意义",
+        "year": 2011
       }
     }
   ]

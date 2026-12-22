@@ -1,10 +1,10 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T23:51:17.539755+00:00",
+  "generatedAt": "2026-12-22T02:39:39.650473+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 51,
+    "usable": 55,
     "skipped": 0,
     "thisRun": 4,
     "added": 4
@@ -3905,6 +3905,314 @@
         "is_auto_gradable": true,
         "knowledges": "蒙古的兴起与元朝的建立",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ6771832",
+      "source": "题庄真题 · 2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "fact",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "1206年，我国土地上并立的政权主要有",
+      "passage": "【题干原文】\n1206年，我国土地上并立的政权主要有\n\n【考点】蒙古的兴起与元朝的建立\n【出处】2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版） · 2012 · 题庄题号 6771832",
+      "options": [
+        {
+          "key": "A",
+          "text": "北宋、辽、夏、金",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "南宋、辽、夏金",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "南宋、西夏、金元",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "南宋、西夏、金、蒙古",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "本题既是考察学生的基础知识的识记，又是对知识的综合归纳。1206年成吉思汗建立蒙古政权，西夏1038年建立，金是12世纪初期建立。西夏、金是在1206年后被蒙古军队灭亡。南宋是1276年建立。故1206年并立的政权是南宋、西夏、金、蒙古。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "史实记忆 = 时间锚点 + 前后事件夹逼（上承什么、下启什么）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：本题既是考察学生的基础知识的识记，又是对知识的综合归纳。1206年成吉思汗建立蒙古政权，西夏1038年建立，金是12世纪初期建立。西夏、金是在1206年后被蒙古军队灭亡。南宋是1276年建立。故1206年并立的政权是南宋、西夏、金、蒙古。",
+      "time_anchor": "1206年",
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 5,
+      "question_fingerprint": "910e34bdbe250365ee05fc9e65c0e177",
+      "raw": {
+        "id": 6771832,
+        "title_html": "<p>1206年，我国土地上并立的政权主要有</p><p>",
+        "options_html": {
+          "A": "北宋、辽、夏、金",
+          "B": "南宋、辽、夏金",
+          "C": "南宋、西夏、金元",
+          "D": "南宋、西夏、金、蒙古"
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "<p>本题既是考察学生的基础知识的识记，又是对知识的综合归纳。1206年成吉思汗建立蒙古政权，西夏1038年建立，金是12世纪初期建立。西夏、金是在1206年后被蒙古军队灭亡。南宋是1276年建立。故1206年并立的政权是南宋、西夏、金、蒙古。</p>\r\r<p> </p>",
+        "content_hash": "910e34bdbe250365ee05fc9e65c0e177",
+        "source": "2012年人教初中历史七年级下蒙古的兴起和元朝的建立练习卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "蒙古的兴起与元朝的建立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ6774532",
+      "source": "题庄真题 · 2014-2015学年甘肃省会宁县七年级上学期期末考试历史试卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "生活地点在今北京周口店一带的远古人类有（ ）",
+      "passage": "【题干原文】\n生活地点在今北京周口店一带的远古人类有（ ）\n\n【考点】祖国境内的远古居民\n【出处】2014-2015学年甘肃省会宁县七年级上学期期末考试历史试卷（解析版） · 2015 · 题庄题号 6774532",
+      "options": [
+        {
+          "key": "A",
+          "text": "元谋人、蓝田人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "元谋人、北京人",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【解析】\n试题分析：我国境内的远古人类中，生活在周口店的是北京人和山顶洞人。\n考点：我国最早的原始人类"
+        },
+        {
+          "key": "C",
+          "text": "蓝田人、山顶洞人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "北京人、山顶洞人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【解析】\n试题分析：我国境内的远古人类中，生活在周口店的是北京人和山顶洞人。\n考点：我国最早的原始人类",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 1,
+      "question_fingerprint": "fb8ec9e92da6cc43a5ec9221c07172a3",
+      "raw": {
+        "id": 6774532,
+        "title_html": "<p>生活地点在今北京周口店一带的远古人类有（    ）</p><p>",
+        "options_html": {
+          "A": "元谋人、蓝田人",
+          "B": "元谋人、北京人",
+          "C": "蓝田人、山顶洞人",
+          "D": "北京人、山顶洞人"
+        },
+        "answer": "B",
+        "answer_html": "【答案】<p>B</p>",
+        "analysis_html": "<p>【解析】</p><p>试题分析：我国境内的远古人类中，生活在周口店的是北京人和山顶洞人。</p><p>考点：我国最早的原始人类</p><p>\r\t\t                </p>",
+        "content_hash": "fb8ec9e92da6cc43a5ec9221c07172a3",
+        "source": "2014-2015学年甘肃省会宁县七年级上学期期末考试历史试卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "祖国境内的远古居民",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ6787426",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校初一上学期期中考试历史卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "两汉的都城繁华，被人们称为“东西二京”，这里的“二京”是指（ ）",
+      "passage": "【题干原文】\n两汉的都城繁华，被人们称为“东西二京”，这里的“二京”是指（ ）\n\n【考点】两汉经济的发展\n【出处】2012-2013学年广东江门福泉奥林匹克学校初一上学期期中考试历史卷（解析版） · 2013 · 题庄题号 6787426",
+      "options": [
+        {
+          "key": "A",
+          "text": "咸阳和洛阳",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "长安和洛阳",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "两汉的都城繁华，被人们称为“东西二京”，这里的“二京”是指长安和洛阳，咸阳是秦朝的都城，镐京是西周的都城，开封是我国八大古都，北宋东京开封是当时世界最繁华、面积最大、人口最多的大都市，故选B。"
+        },
+        {
+          "key": "C",
+          "text": "长安和镐京",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "咸阳和开封",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：两汉的都城繁华，被人们称为“东西二京”，这里的“二京”是指长安和洛阳，咸阳是秦朝的都城，镐京是西周的都城，开封是我国八大古都，北宋东京开封是当时世界最繁华、面积最大、人口最多的大都市，故选B。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a9d8fae819cde068448b0ec3012040b1",
+      "raw": {
+        "id": 6787426,
+        "title_html": "<p>两汉的都城繁华，被人们称为“东西二京”，这里的“二京”是指（      ）</p><p>",
+        "options_html": {
+          "A": "咸阳和洛阳",
+          "B": "长安和洛阳",
+          "C": "长安和镐京",
+          "D": "咸阳和开封"
+        },
+        "answer": "B",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>B</p>\r\r<p></p>",
+        "analysis_html": "<p>两汉的都城繁华，被人们称为“东西二京”，这里的“二京”是指长安和洛阳，咸阳是秦朝的都城，镐京是西周的都城，开封是我国八大古都，北宋东京开封是当时世界最繁华、面积最大、人口最多的大都市，故选B。</p>\r\r<p> </p>",
+        "content_hash": "a9d8fae819cde068448b0ec3012040b1",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校初一上学期期中考试历史卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "两汉经济的发展",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ6787772",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校初一上学期期中考试历史卷（解析版）",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "迫使匈奴无力再与西汉抗衡的是（ ）",
+      "passage": "【题干原文】\n迫使匈奴无力再与西汉抗衡的是（ ）\n\n【考点】匈奴的兴起及与汉朝的和战\n【出处】2012-2013学年广东江门福泉奥林匹克学校初一上学期期中考试历史卷（解析版） · 2013 · 题庄题号 6787772",
+      "options": [
+        {
+          "key": "A",
+          "text": "河套战役",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "白登战役",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "漠南战役",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "漠北战役",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "汉武帝时期发起了三次漠北战役，击败了匈奴，迫使匈奴无力再与西汉抗衡，故选D。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：汉武帝时期发起了三次漠北战役，击败了匈奴，迫使匈奴无力再与西汉抗衡，故选D。",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7f6b91788247279f72126871603772e8",
+      "raw": {
+        "id": 6787772,
+        "title_html": "<p>迫使匈奴无力再与西汉抗衡的是（       ）</p><p>",
+        "options_html": {
+          "A": "河套战役",
+          "B": "白登战役",
+          "C": "漠南战役",
+          "D": "漠北战役"
+        },
+        "answer": "D",
+        "answer_html": "【答案】\r\r\r\r\r\r<p>D</p>\r\r<p></p>",
+        "analysis_html": "<p>汉武帝时期发起了三次漠北战役，击败了匈奴，迫使匈奴无力再与西汉抗衡，故选D。</p>\r\r<p> </p>",
+        "content_hash": "7f6b91788247279f72126871603772e8",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校初一上学期期中考试历史卷（解析版）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "匈奴的兴起及与汉朝的和战",
+        "year": 2013
       }
     }
   ]

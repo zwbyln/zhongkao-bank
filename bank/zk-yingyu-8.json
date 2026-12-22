@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-20T22:51:08.880124+00:00",
+  "generatedAt": "2026-12-22T02:40:07.558911+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 152,
-    "skipped": 35,
-    "thisRun": 0,
-    "added": 0
+    "usable": 170,
+    "skipped": 17,
+    "thisRun": 18,
+    "added": 18
   },
   "items": [
     {
@@ -11316,6 +11316,1302 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "程度副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11601975",
+      "source": "题庄真题 · 月考题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "词汇辨析",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词汇辨析",
+      "grammar_point": "短语动词",
+      "mode": "single",
+      "stem": "— John ____ as soon as Charlie ____ his blankets.\n— Right.The lovely dog smelt smoke first.",
+      "passage": "【题干原文】\n— John ____ as soon as Charlie ____ his blankets.\n— Right.The lovely dog smelt smoke first.\n\n【考点】实义动词的过去式,动词短语\n【出处】月考题        · 2010 · 题庄题号 11601975",
+      "options": [
+        {
+          "key": "A",
+          "text": "woke up, pulling at",
+          "is_correct": false,
+          "trap_type": "近义词混淆",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "wakes up, will pull at",
+          "is_correct": false,
+          "trap_type": "近义词混淆",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "will wake up, pulls at",
+          "is_correct": false,
+          "trap_type": "近义词混淆",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "woke up, pulled at",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "短语动词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a50f64322b0d497af2c636a982b7bcb5",
+      "raw": {
+        "id": 11601975,
+        "title_html": "— John ____ as soon as Charlie ____ his blankets. <br>— Right.The lovely dog smelt smoke first. <br><div align=\"right\">[     ]</div><br>A. woke up, pulling at <br>B. wakes up, will pull at<br>C. will wake up, pulls at <br>D. woke up, pulled at",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "a50f64322b0d497af2c636a982b7bcb5",
+        "source": "月考题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式,动词短语",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11602037",
+      "source": "题庄真题 · 月考题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "Again, the brave Russian soldiers ____ the Germany last week.",
+      "passage": "【题干原文】\nAgain, the brave Russian soldiers ____ the Germany last week.\n\n【考点】实义动词的过去式\n【出处】月考题        · 2010 · 题庄题号 11602037",
+      "options": [
+        {
+          "key": "A",
+          "text": "won",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "beat",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "defeated",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "fail",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "220feed4d6da2918e70e0d3f87d9027a",
+      "raw": {
+        "id": 11602037,
+        "title_html": "Again, the brave Russian soldiers ____ the Germany last week.<br><div align=\"right\">[     ]</div><br>A. won<br>B. beat <br>C. defeated <br>D. fail",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "220feed4d6da2918e70e0d3f87d9027a",
+        "source": "月考题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11602049",
+      "source": "题庄真题 · 0103    月考题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "Last week I ______ a report about agriculture.",
+      "passage": "【题干原文】\nLast week I ______ a report about agriculture.\n\n【考点】实义动词的过去式\n【出处】0103    月考题 · 2010 · 题庄题号 11602049",
+      "options": [
+        {
+          "key": "A",
+          "text": "write",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "written",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "wrote",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "was wrote",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e8996515ce9917e1d941e9f5d5516536",
+      "raw": {
+        "id": 11602049,
+        "title_html": "Last week I ______ a report about agriculture. <br><div align=\"right\">[     ]</div><br>A. write <br>B. written <br>C. wrote <br>D. was wrote",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "e8996515ce9917e1d941e9f5d5516536",
+        "source": "0103    月考题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11602488",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "The driver insisted(坚持) he ______ the way but he ______ lost.",
+      "passage": "【题干原文】\nThe driver insisted(坚持) he ______ the way but he ______ lost.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11602488",
+      "options": [
+        {
+          "key": "A",
+          "text": "knew; gets",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "knew, got",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "know, gets",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "knows, got",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2d339e4c658573df670a634b326c0195",
+      "raw": {
+        "id": 11602488,
+        "title_html": "The driver insisted(坚持) he ______ the way but he ______ lost.      <br><div align=\"right\">[     ]</div><br>A. knew; gets        <br>B. knew, got           <br>C. know, gets        <br>D. knows, got",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "2d339e4c658573df670a634b326c0195",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602536",
+      "source": "题庄真题 · 贵州省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "The pen _________ him ten yuan.",
+      "passage": "【题干原文】\nThe pen _________ him ten yuan.\n\n【考点】实义动词的过去式\n【出处】贵州省期末题 · 2012 · 题庄题号 11602536",
+      "options": [
+        {
+          "key": "A",
+          "text": "paid",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "cost",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "took",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "spent",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "23942e31635401eaa234e19b90139342",
+      "raw": {
+        "id": 11602536,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tThe pen _________ him ten yuan. \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. paid    <br>B. cost    <br>C. took     <br>D. spent\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "23942e31635401eaa234e19b90139342",
+        "source": "贵州省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602578",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "—Why are you so late?\n—Because I ________ last night.",
+      "passage": "【题干原文】\n—Why are you so late?\n—Because I ________ last night.\n\n【考点】实义动词的过去式,副词\n【出处】同步题 · 2012 · 题庄题号 11602578",
+      "options": [
+        {
+          "key": "A",
+          "text": "got up late",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "sleep late",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "slept late",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "slept lately",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "39c966d15a0bedea8fef6f11e8be745e",
+      "raw": {
+        "id": 11602578,
+        "title_html": "—Why are you so late?<br>—Because I ________ last night.<br><div align=\"right\">[     ]</div><br>A. got up late   <br>B. sleep late    <br>C. slept late    <br>D. slept lately",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "39c966d15a0bedea8fef6f11e8be745e",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式,副词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602596",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "He __________ off the bike and broke his left leg.",
+      "passage": "【题干原文】\nHe __________ off the bike and broke his left leg.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11602596",
+      "options": [
+        {
+          "key": "A",
+          "text": "fall",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "falls",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "felt",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "fell",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3ae9174799f5a2e8a352e5c8aa79a464",
+      "raw": {
+        "id": 11602596,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tHe __________ off the bike and broke his left leg.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. fall    <br>B. falls<br>C. felt    <br>D. fell\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "3ae9174799f5a2e8a352e5c8aa79a464",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602606",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "Tom __ to cook when he got home.",
+      "passage": "【题干原文】\nTom __ to cook when he got home.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11602606",
+      "options": [
+        {
+          "key": "A",
+          "text": "began",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "begins",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "likes",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "made",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "0b85f45057a9cc343db1bf35dc289151",
+      "raw": {
+        "id": 11602606,
+        "title_html": "Tom __ to cook when he got home.<br><div align=\"right\">[     ]</div><br>A. began     <br>B. begins    <br>C. likes     <br>D. made",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "0b85f45057a9cc343db1bf35dc289151",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602639",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "I’m sorry, I_________ the book in my home.",
+      "passage": "【题干原文】\nI’m sorry, I_________ the book in my home.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11602639",
+      "options": [
+        {
+          "key": "A",
+          "text": "forget",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "forgot",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "left",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "leave",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "c142d1e9b46a082f68ca0dffef744127",
+      "raw": {
+        "id": 11602639,
+        "title_html": "I’m sorry, I_________ the book in my home.<br><div align=\"right\">[     ]</div><br>A. forget <br>B. forgot <br>C. left <br>D. leave",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "c142d1e9b46a082f68ca0dffef744127",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602651",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "She saw a boy's picture when she____the book.",
+      "passage": "【题干原文】\nShe saw a boy's picture when she____the book.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11602651",
+      "options": [
+        {
+          "key": "A",
+          "text": "opens",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "will open",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "opened",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "has opened",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "c76ef22aa87e1d04ba21f985c756eb9a",
+      "raw": {
+        "id": 11602651,
+        "title_html": "She saw a boy&#x27;s picture when she____the book.  <br><div align=\"right\">[     ]</div><br>A. opens    <br>B. will open  <br>C. opened   <br>D. has opened",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "c76ef22aa87e1d04ba21f985c756eb9a",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602665",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "Heavy ram ________ us from going to have a picnic yesterday.",
+      "passage": "【题干原文】\nHeavy ram ________ us from going to have a picnic yesterday.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11602665",
+      "options": [
+        {
+          "key": "A",
+          "text": "keep",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "make",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "kept",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "made",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5eb1f86e11f8c3e45b240eef70573901",
+      "raw": {
+        "id": 11602665,
+        "title_html": "Heavy ram ________ us from going to have a picnic yesterday.<br><div align=\"right\">[     ]</div><br>A. keep    <br>B. make   <br>C. kept    <br>D. made",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "5eb1f86e11f8c3e45b240eef70573901",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602824",
+      "source": "题庄真题 · 江苏期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "He _____and his friends took her to hospital just now.",
+      "passage": "【题干原文】\nHe _____and his friends took her to hospital just now.\n\n【考点】实义动词的过去式,形容词\n【出处】江苏期中题 · 2012 · 题庄题号 11602824",
+      "options": [
+        {
+          "key": "A",
+          "text": "felt excited",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "became interested",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "became happy",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "felt sick",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "72725935a292c5c1676aaa70efed2b85",
+      "raw": {
+        "id": 11602824,
+        "title_html": "He _____and his friends took her to hospital just now.<br><div align=\"right\">[     ]</div><br>A. felt excited     <br>B. became interested      <br>C. became happy    <br>D. felt sick",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "72725935a292c5c1676aaa70efed2b85",
+        "source": "江苏期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式,形容词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11602947",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "The woman ________ her dog everywhere, but she didn't ________ it.",
+      "passage": "【题干原文】\nThe woman ________ her dog everywhere, but she didn't ________ it.\n\n【考点】实义动词的过去式,实义动词\n【出处】同步题 · 2012 · 题庄题号 11602947",
+      "options": [
+        {
+          "key": "A",
+          "text": "looks for; found",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "looked for; find",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "found; look for",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "find; looked for",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "8e0be3977c7045f648ba3a632f961a95",
+      "raw": {
+        "id": 11602947,
+        "title_html": "The woman ________ her dog everywhere, but she didn&#x27;t ________ it.  <br><div align=\"right\">[     ]</div><br>A. looks for; found    <br>B. looked for; find    <br>C. found; look for   <br>D. find; looked for",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "8e0be3977c7045f648ba3a632f961a95",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式,实义动词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603059",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "The foreign guest ______ that he could______ three languages.",
+      "passage": "【题干原文】\nThe foreign guest ______ that he could______ three languages.\n\n【考点】实义动词的过去式,实义动词\n【出处】同步题 · 2012 · 题庄题号 11603059",
+      "options": [
+        {
+          "key": "A",
+          "text": "said; speak",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "said; say",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "spoke; say",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "said; tell",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a3744252e99f53d98f0edad6ab87f578",
+      "raw": {
+        "id": 11603059,
+        "title_html": "The foreign guest ______ that he could______ three languages.           <br><div align=\"right\">[     ]</div><br>A. said; speak    <br>B. said; say       <br>C. spoke; say     <br>D. said; tell",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "a3744252e99f53d98f0edad6ab87f578",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式,实义动词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603125",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "Almost every one of us ______the final examination.?",
+      "passage": "【题干原文】\nAlmost every one of us ______the final examination.?\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603125",
+      "options": [
+        {
+          "key": "A",
+          "text": "pass",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "passed",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "passing",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "past",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "ec732a62871c43bf2949b276f08ab2d2",
+      "raw": {
+        "id": 11603125,
+        "title_html": "Almost every one of us ______the final examination.?<br><div align=\"right\">[     ]</div><br>A. pass      <br>B. passed     <br>C. passing     <br>D. past",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "ec732a62871c43bf2949b276f08ab2d2",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603174",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "I met my old friend when I _____ to hotel.",
+      "passage": "【题干原文】\nI met my old friend when I _____ to hotel.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603174",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go back",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "come back",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "went back",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "come",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "fb330344c2f484d79f6239e4fefa72cc",
+      "raw": {
+        "id": 11603174,
+        "title_html": "I met my old friend when I _____ to hotel.<br><div align=\"right\">[     ]</div><br>A. Go back    <br>B. come back    <br>C. went back    <br>D. come",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "fb330344c2f484d79f6239e4fefa72cc",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603225",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "—What did you do last week?\n—I_____my mother do housework.",
+      "passage": "【题干原文】\n—What did you do last week?\n—I_____my mother do housework.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603225",
+      "options": [
+        {
+          "key": "A",
+          "text": "helped",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "helping",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "helps",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "help",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e555caa441081f47716509ade24e8bb8",
+      "raw": {
+        "id": 11603225,
+        "title_html": "—What did you do last week?         <br>—I_____my mother do housework.   <br><div align=\"right\">[     ]</div><br>A. helped        <br>B. helping      <br>C. helps         <br>D. help",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "e555caa441081f47716509ade24e8bb8",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603248",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "Wei Hua _____ a busy day yesterday.",
+      "passage": "【题干原文】\nWei Hua _____ a busy day yesterday.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603248",
+      "options": [
+        {
+          "key": "A",
+          "text": "has",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "had",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "was",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "have",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "955501f9e11a5dac000761703dcbff3b",
+      "raw": {
+        "id": 11603248,
+        "title_html": "Wei Hua _____ a busy day yesterday.        <br><div align=\"right\">[     ]</div><br>A. has <br>B. had <br>C. was <br>D. have",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "955501f9e11a5dac000761703dcbff3b",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
         "year": 2012
       }
     }

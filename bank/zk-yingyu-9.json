@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-20T22:51:12.956822+00:00",
+  "generatedAt": "2026-12-22T02:40:11.594783+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 377,
-    "skipped": 5,
-    "thisRun": 30,
-    "added": 30
+    "usable": 408,
+    "skipped": 4,
+    "thisRun": 31,
+    "added": 31
   },
   "items": [
     {
@@ -28977,6 +28977,2393 @@
         "is_auto_gradable": true,
         "knowledges": "连词辨析",
         "year": 2014
+      }
+    },
+    {
+      "id": "TZ2832921",
+      "source": "题庄真题 · 2015•南充",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "It’s necessary for us English well．（ ）",
+      "passage": "【题干原文】\nIt’s necessary for us English well．（ ）\n\n【考点】主语\n【出处】2015•南充 · 2015 · 题庄题号 2832921",
+      "options": [
+        {
+          "key": "A",
+          "text": "to learn",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】对于我们来说，学好英语是必要的．"
+        },
+        {
+          "key": "B",
+          "text": "learning",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "learn",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "learns",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】对于我们来说，学好英语是必要的．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "feb2ed358364103a11d138517e43fdb2",
+      "raw": {
+        "id": 2832921,
+        "title_html": "It’s necessary for us <u>        </u>English well．（　　）",
+        "options_html": {
+          "A": "to learn",
+          "B": "learning",
+          "C": "learn",
+          "D": "learns"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A．<br>根据句子结构可知该句中含有固定句型It&#x27;s+形容词+for sb．+to do sth． 意为“对于某人来说，做某事怎么样”，其中it作形式主语，动词不定式作真正的主语．故填入动词不定式to learn 在句中做真正的主语，故选A",
+        "analysis_html": "【分析】对于我们来说，学好英语是必要的．",
+        "content_hash": "feb2ed358364103a11d138517e43fdb2",
+        "source": "2015•南充",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "主语",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ2832959",
+      "source": "题庄真题 · 2012•温州模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "-________will it take us to get there by bus？\n-About two hours．（ ）",
+      "passage": "【题干原文】\n-________will it take us to get there by bus？\n-About two hours．（ ）\n\n【考点】疑问词组\n【出处】2012•温州模拟 · 2012 · 题庄题号 2832959",
+      "options": [
+        {
+          "key": "A",
+          "text": "How soon",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "How often",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "How long",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--乘公共汽车去那儿将花费多长时间？\n--大约两小时．"
+        },
+        {
+          "key": "D",
+          "text": "How much",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】--乘公共汽车去那儿将花费多长时间？\n--大约两小时．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "c960036790e85f3399426a7fc6521931",
+      "raw": {
+        "id": 2832959,
+        "title_html": "-________will it take us to get there by bus？<br>-About two hours．（　　）",
+        "options_html": {
+          "A": "How soon",
+          "B": "How often",
+          "C": "How long",
+          "D": "How much"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C how soon“要多久”，常对将来的时间提问，其答语通常是“in+一段时间”；how often多久一次，回答一般是表频率的短语；how long问的是多长时间，主要是对一段时间进行提问，答语通常是（For）three days/weeks/months等时间段；how much问多少，后面跟的是不可数名词；/How much“多少钱”；一般针对钱提问；根据答语About two hours．大约两小时．可知上文应该是问：多长时间，应该用How long，故选：C．",
+        "analysis_html": "【分析】--乘公共汽车去那儿将花费多长时间？<br>--大约两小时．",
+        "content_hash": "c960036790e85f3399426a7fc6521931",
+        "source": "2012•温州模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "疑问词组",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833011",
+      "source": "题庄真题 · 2014•淮北二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "I’ve never seen ______ match before．（ ）",
+      "passage": "【题干原文】\nI’ve never seen ______ match before．（ ）\n\n【考点】ing形容词和ed形容词\n【出处】2014•淮北二模 · 2014 · 题庄题号 2833011",
+      "options": [
+        {
+          "key": "A",
+          "text": "such an exciting",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】翻译：我以前从来没有看过那么令人兴奋的比赛．"
+        },
+        {
+          "key": "B",
+          "text": "so an exciting",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "such an excited",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "so an excited",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】翻译：我以前从来没有看过那么令人兴奋的比赛．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "cd44cc47641f949b1b56b3ff73ca734b",
+      "raw": {
+        "id": 2833011,
+        "title_html": "I’ve never seen ______ match before．（　　）",
+        "options_html": {
+          "A": "such an exciting",
+          "B": "so an exciting",
+          "C": "such an excited",
+          "D": "so an excited"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A．so，如此，那么，用法是so+形容词或副词，such，如此，那么．用法是：such+（a/an）+（形容词）+名词，但名词前有few，little，many，much修饰时只用so．又根据-ed的形容词，感到…，修饰人．-ing的形容词，令人…，修饰物，所以这里用exciting修饰match．故选A．",
+        "analysis_html": "【分析】翻译：我以前从来没有看过那么令人兴奋的比赛．",
+        "content_hash": "cd44cc47641f949b1b56b3ff73ca734b",
+        "source": "2014•淮北二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "ing形容词和ed形容词",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ2833024",
+      "source": "题庄真题 · 2014•黄浦区二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "Over 20countries joined to search _________ Flight MH370in the southern Indian Ocean．（ ）",
+      "passage": "【题干原文】\nOver 20countries joined to search _________ Flight MH370in the southern Indian Ocean．（ ）\n\n【考点】目的介词\n【出处】2014•黄浦区二模 · 2014 · 题庄题号 2833024",
+      "options": [
+        {
+          "key": "A",
+          "text": "of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "for",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】翻译：20多个国家加入到在南印度洋搜寻MH370航班．"
+        },
+        {
+          "key": "C",
+          "text": "in",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "from",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】翻译：20多个国家加入到在南印度洋搜寻MH370航班．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f97633a9efef88e625e0bb8ee0c13670",
+      "raw": {
+        "id": 2833024,
+        "title_html": "Over 20countries joined to search _________ Flight MH370in the southern Indian Ocean．（　　）",
+        "options_html": {
+          "A": "of",
+          "B": "for",
+          "C": "in",
+          "D": "from"
+        },
+        "answer": "B",
+        "answer_html": "【解答】答案：B．in search of 寻找；寻求；Search for后面加具体的客体，表示搜寻…；Search in在…搜索；Search from从…搜索；结合语境，在南印度洋搜寻MH370，故用search for．选B．",
+        "analysis_html": "【分析】翻译：20多个国家加入到在南印度洋搜寻MH370航班．",
+        "content_hash": "f97633a9efef88e625e0bb8ee0c13670",
+        "source": "2014•黄浦区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "目的介词",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ2833060",
+      "source": "题庄真题 · 2013•红塔区二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "-How long have you ______ your watch？It looks new．\n-Only about three weeks．（ ）",
+      "passage": "【题干原文】\n-How long have you ______ your watch？It looks new．\n-Only about three weeks．（ ）\n\n【考点】实义动词的过去分词\n【出处】2013•红塔区二模 · 2013 · 题庄题号 2833060",
+      "options": [
+        {
+          "key": "A",
+          "text": "had",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--你买（拥有）这块手表多长时间了？它看起来是新的．\n--仅仅大约三周的时间．"
+        },
+        {
+          "key": "B",
+          "text": "bought",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "received",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "borrowed",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】--你买（拥有）这块手表多长时间了？它看起来是新的．\n--仅仅大约三周的时间．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "35d90f07c6d181bdcc84c730dc4db043",
+      "raw": {
+        "id": 2833060,
+        "title_html": "-How long have you ______ your watch？It looks new．<br>-Only about three weeks．（　　）",
+        "options_html": {
+          "A": "had",
+          "B": "bought",
+          "C": "received",
+          "D": "borrowed"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A<br> 根据空格前have you…可知该句为现在完成时态，又知该句疑问词how long“多久”用来询问时间段，故谓语动词要用延续性动词，结合选项buy“买”，receive“收到”borrow“借”都是非延续动词，故排除，have意为“拥有”，是延续性动词，可以和一段时间连用，结合现在完成时的结构为have/has+过去分词，故填have的过去分词had，故选A",
+        "analysis_html": "【分析】--你买（拥有）这块手表多长时间了？它看起来是新的．<br>--仅仅大约三周的时间．",
+        "content_hash": "35d90f07c6d181bdcc84c730dc4db043",
+        "source": "2013•红塔区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ2833079",
+      "source": "题庄真题 · 2016•黄浦区一模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "情景交际",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "情景交际",
+      "grammar_point": "情景交际 · 邀请与建议",
+      "mode": "single",
+      "stem": "-Could you help me put up the maps on the wall？-________（ ）",
+      "passage": "【题干原文】\n-Could you help me put up the maps on the wall？-________（ ）\n\n【考点】常用日常交际用语\n【出处】2016•黄浦区一模 · 2016 · 题庄题号 2833079",
+      "options": [
+        {
+          "key": "A",
+          "text": "No problem．",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】-你能帮我把地图挂在墙上吗？\n-没问题．"
+        },
+        {
+          "key": "B",
+          "text": "I hope so．",
+          "is_correct": false,
+          "trap_type": "交际用语误用",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "That’s all right．",
+          "is_correct": false,
+          "trap_type": "交际用语误用",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "That’s a good idea．",
+          "is_correct": false,
+          "trap_type": "交际用语误用",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "情景交际 · 邀请与建议",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】-你能帮我把地图挂在墙上吗？\n-没问题．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bda23443e1da9f945db9978d68e913ab",
+      "raw": {
+        "id": 2833079,
+        "title_html": "-Could you help me put up the maps on the wall？-________（　　）",
+        "options_html": {
+          "A": "No problem．",
+          "B": "I hope so．",
+          "C": "That’s all right．",
+          "D": "That’s a good idea．"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A；No problem没问题；I hope so我希望那样；That’s all right没关系；That’s a good idea那是个好主意；根据Could you help me put up the maps on the wall？“你能帮我把地图挂在墙上吗？”可知这是一个表示请求的一般疑问句，故答案选A，意为“没问题”；故选A．",
+        "analysis_html": "【分析】-你能帮我把地图挂在墙上吗？<br>-没问题．",
+        "content_hash": "bda23443e1da9f945db9978d68e913ab",
+        "source": "2016•黄浦区一模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "常用日常交际用语",
+        "year": 2016
+      }
+    },
+    {
+      "id": "TZ2833201",
+      "source": "题庄真题 · 2012•彭山县模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "I want to take the little girl back home with me．Her mother_______ for her at home．（ ）",
+      "passage": "【题干原文】\nI want to take the little girl back home with me．Her mother_______ for her at home．（ ）\n\n【考点】动词时态\n【出处】2012•彭山县模拟 · 2012 · 题庄题号 2833201",
+      "options": [
+        {
+          "key": "A",
+          "text": "waits",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "waited",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "is waiting",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "would wait",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】我想带这个小女孩回家，她的妈妈可能会在家等着她．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】我想带这个小女孩回家，她的妈妈可能会在家等着她．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d00bc9ec93b1d595b0eae21e4fe861e3",
+      "raw": {
+        "id": 2833201,
+        "title_html": "I want to take the little girl back home with me．Her mother_______ for her at home．（　　）",
+        "options_html": {
+          "A": "waits",
+          "B": "waited",
+          "C": "is waiting",
+          "D": "would wait"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：C<br>would在此是一个情态动词，后加动词原形，表示一种推测，语气较弱，此处指小女孩不在家，妈妈或许会在家等她，选项A，B，C的时态都不合题意，故选D．",
+        "analysis_html": "【分析】我想带这个小女孩回家，她的妈妈可能会在家等着她．",
+        "content_hash": "d00bc9ec93b1d595b0eae21e4fe861e3",
+        "source": "2012•彭山县模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "动词时态",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833256",
+      "source": "题庄真题 · 2014•昆明模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "There _______ a subway and many highways in our city．Would you like ________to see with me？（ ）",
+      "passage": "【题干原文】\nThere _______ a subway and many highways in our city．Would you like ________to see with me？（ ）\n\n【考点】非谓语动词,there be 句型\n【出处】2014•昆明模拟 · 2014 · 题庄题号 2833256",
+      "options": [
+        {
+          "key": "A",
+          "text": "is going to have…go",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "is going to be…to go",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】翻译：在我们的城市将会有一条地铁，许多公路．你愿意和我去看吗？"
+        },
+        {
+          "key": "C",
+          "text": "will have…to go",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "will be…going",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】翻译：在我们的城市将会有一条地铁，许多公路．你愿意和我去看吗？",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d8a07430285dfc79749de0ad588895dd",
+      "raw": {
+        "id": 2833256,
+        "title_html": "There _______ a subway and many highways in our city．Would you like ________to see with me？（　　）",
+        "options_html": {
+          "A": "is going to have…go",
+          "B": "is going to be…to go",
+          "C": "will have…to go",
+          "D": "will be…going"
+        },
+        "answer": "B",
+        "answer_html": "【解答】答案：B．there be结构将来时的两种用法，there will be与there be going to+动词原形，表示主观上打算在将来某个时间要做某事，一般情况均可使用，但多用于表示有迹象表明要发生的事情．在我们的城市将会有一条地铁，许多公路，表示有迹象表明要发生的事情，There be句型就变成了There is going to be…．like和go都是动词，用to连接强调动作本身，Would you like+to do sth．“你愿意做某事吗”，为固定句型，后跟不定式．故选B．",
+        "analysis_html": "【分析】翻译：在我们的城市将会有一条地铁，许多公路．你愿意和我去看吗？",
+        "content_hash": "d8a07430285dfc79749de0ad588895dd",
+        "source": "2014•昆明模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "非谓语动词,there be 句型",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ2833287",
+      "source": "题庄真题 · 2012•连云港模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "反意疑问句",
+      "mode": "single",
+      "stem": "--Let's go and play football，______？--That's wonderful．（反义疑问句 ）（ ）",
+      "passage": "【题干原文】\n--Let's go and play football，______？--That's wonderful．（反义疑问句 ）（ ）\n\n【考点】反意疑问句\n【出处】2012•连云港模拟 · 2012 · 题庄题号 2833287",
+      "options": [
+        {
+          "key": "A",
+          "text": "will you",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "do you",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "won't we",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "shall we",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--让我们去踢足球吧，好吗？\n--好极了．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "反意疑问句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】--让我们去踢足球吧，好吗？\n--好极了．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "2aeaecc15412c8f86a27bd222cc49fa3",
+      "raw": {
+        "id": 2833287,
+        "title_html": "--Let&#x27;s go and play football，______？--That&#x27;s wonderful．（反义疑问句 ）（　　）",
+        "options_html": {
+          "A": "will you",
+          "B": "do you",
+          "C": "won&#x27;t we",
+          "D": "shall we"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：D．根据Let&#x27;s go and play football，______？可知本句考查了祈使句的反义疑问句； Let us 的反意疑问句的结构是will you？Let’s反意疑问句的构成是固定结构：shall  we？故选D．",
+        "analysis_html": "【分析】--让我们去踢足球吧，好吗？<br>--好极了．",
+        "content_hash": "2aeaecc15412c8f86a27bd222cc49fa3",
+        "source": "2012•连云港模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "反意疑问句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833324",
+      "source": "题庄真题 · 2012•湖州模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "反意疑问句",
+      "mode": "single",
+      "stem": "Teachers will hardly use chalk in the future，______？（ ）",
+      "passage": "【题干原文】\nTeachers will hardly use chalk in the future，______？（ ）\n\n【考点】反意疑问句\n【出处】2012•湖州模拟 · 2012 · 题庄题号 2833324",
+      "options": [
+        {
+          "key": "A",
+          "text": "will he",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "won’t he",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "will they",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】老师们将来几乎不再用粉笔，是吗？"
+        },
+        {
+          "key": "D",
+          "text": "won’t they",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "反意疑问句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】老师们将来几乎不再用粉笔，是吗？",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "cedb832cde4220a0338fcbdc7c97ee3b",
+      "raw": {
+        "id": 2833324,
+        "title_html": "Teachers will hardly use chalk in the future，______？（　　）",
+        "options_html": {
+          "A": "will he",
+          "B": "won’t he",
+          "C": "will they",
+          "D": "won’t they"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C．根据Teachers will hardly use chalk in the future，可知本句考查反意疑问句，前面的hardly是具有否定意义的词，后面用肯定形式；根据will，可知本句是一般将来时态，使用了情态动词will，所以后面的疑问句还用will，主语teachers用they代替．故选C．",
+        "analysis_html": "【分析】老师们将来几乎不再用粉笔，是吗？",
+        "content_hash": "cedb832cde4220a0338fcbdc7c97ee3b",
+        "source": "2012•湖州模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "反意疑问句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833326",
+      "source": "题庄真题 · 2014•滨湖区二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "When First Lady Michel appeared in Peking University，all the students couldn’t control their_______ feelings and cheered up．（ ）",
+      "passage": "【题干原文】\nWhen First Lady Michel appeared in Peking University，all the students couldn’t control their_______ feelings and cheered up．（ ）\n\n【考点】ing形容词和ed形容词\n【出处】2014•滨湖区二模 · 2014 · 题庄题号 2833326",
+      "options": [
+        {
+          "key": "A",
+          "text": "excite",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "exciting",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "excited",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--当第一夫人米歇尔出现在北大的时候，所有的学生都控制不住他们激动的心情并且欢呼起来．"
+        },
+        {
+          "key": "D",
+          "text": "excitement",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】--当第一夫人米歇尔出现在北大的时候，所有的学生都控制不住他们激动的心情并且欢呼起来．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6b5df7323dd3d7da3dd3f6f390e468d1",
+      "raw": {
+        "id": 2833326,
+        "title_html": "When First Lady Michel appeared in Peking University，all the students couldn’t control their_______ feelings and cheered up．（　　）",
+        "options_html": {
+          "A": "excite",
+          "B": "exciting",
+          "C": "excited",
+          "D": "excitement"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C 首先来分析四个选项：excite 动词，兴奋；exciting 形容词，令人兴奋的，通常修饰物；excited 令人兴奋的，通常修饰人；excitement 名词兴奋；填入的单词修饰名词feelings，并且是修饰人的感情，所以填excited，故选C",
+        "analysis_html": "【分析】--当第一夫人米歇尔出现在北大的时候，所有的学生都控制不住他们激动的心情并且欢呼起来．",
+        "content_hash": "6b5df7323dd3d7da3dd3f6f390e468d1",
+        "source": "2014•滨湖区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "ing形容词和ed形容词",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ2833371",
+      "source": "题庄真题 · 2012•无锡模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "-Do you know the lady ________ in red？\n-I know her no matter what she _______．（ ）",
+      "passage": "【题干原文】\n-Do you know the lady ________ in red？\n-I know her no matter what she _______．（ ）\n\n【考点】实义动词的过去分词\n【出处】2012•无锡模拟 · 2012 · 题庄题号 2833371",
+      "options": [
+        {
+          "key": "A",
+          "text": "worn； wears",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "putting on； dresses",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "dressed； wears",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--你认识穿红色衣服的那位女士吗？\n--不论她穿什么我都认识她．"
+        },
+        {
+          "key": "D",
+          "text": "is； dresses",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】--你认识穿红色衣服的那位女士吗？\n--不论她穿什么我都认识她．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "c505ca446cb62868fd96d164a2df4cb9",
+      "raw": {
+        "id": 2833371,
+        "title_html": "-Do you know the lady ________ in red？<br>-I know her no matter what she _______．（　　）",
+        "options_html": {
+          "A": "worn； wears",
+          "B": "putting on； dresses",
+          "C": "dressed； wears",
+          "D": "is； dresses"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C．<br>根据Do you know the lady ________ in red，可知这里的意思是你认识穿红色衣服的那位女士吗，这里过去分词短语dressed in 作lady的后置定语，充当形容词的功能，dress in为固定搭配，表状态．wears表示的是穿的状态．故选C．",
+        "analysis_html": "【分析】--你认识穿红色衣服的那位女士吗？<br>--不论她穿什么我都认识她．",
+        "content_hash": "c505ca446cb62868fd96d164a2df4cb9",
+        "source": "2012•无锡模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833395",
+      "source": "题庄真题 · 2012•南京二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "---Mr Smith，please teach me how to draw on the computer today．\n---Oh，no．_______．You have to get familiar with the keyboard first．（ ）",
+      "passage": "【题干原文】\n---Mr Smith，please teach me how to draw on the computer today．\n---Oh，no．_______．You have to get familiar with the keyboard first．（ ）\n\n【考点】谚语\n【出处】2012•南京二模 · 2012 · 题庄题号 2833395",
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn to walk before you run",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--史密斯先生，今天请教我如何在电脑上画画．\n--噢，不行．要想画画之前先把基础打好．你必须首先熟悉键盘．"
+        },
+        {
+          "key": "B",
+          "text": "It's never too old to learn",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "A good beginning is half done",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "The early bird catches the worm",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】--史密斯先生，今天请教我如何在电脑上画画．\n--噢，不行．要想画画之前先把基础打好．你必须首先熟悉键盘．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "12d33f69e8a953f60c32ffd1e6b4ff00",
+      "raw": {
+        "id": 2833395,
+        "title_html": "---Mr Smith，please teach me how to draw on the computer today．<br>---Oh，no．_______．You have to get familiar with the keyboard first．（　　）",
+        "options_html": {
+          "A": "Learn to walk before you run",
+          "B": "It&#x27;s never too old to learn",
+          "C": "A good beginning is half done",
+          "D": "The early bird catches the worm"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A<br>选项A：要想跑先学会走；选项B：活到老学到老；选项C：好的开端是成功的一半；选项D：早起的鸟儿有虫吃．<br>根据题干及答语Oh，no．_______．You have to get familiar with the keyboard first（噢，不…你必须首先熟悉键盘．）可推出答语为先把基础打好再进行其他的之意，故选A．",
+        "analysis_html": "【分析】--史密斯先生，今天请教我如何在电脑上画画．<br>--噢，不行．要想画画之前先把基础打好．你必须首先熟悉键盘．",
+        "content_hash": "12d33f69e8a953f60c32ffd1e6b4ff00",
+        "source": "2012•南京二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "谚语",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833477",
+      "source": "题庄真题 · 2012•海安县模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "There are so many beautiful sweaters in the shop．I can’t decide _____．（ ）",
+      "passage": "【题干原文】\nThere are so many beautiful sweaters in the shop．I can’t decide _____．（ ）\n\n【考点】疑问词组\n【出处】2012•海安县模拟 · 2012 · 题庄题号 2833477",
+      "options": [
+        {
+          "key": "A",
+          "text": "what to buy",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "how to buy",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "where to buy",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "which to buy",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】这家商店里有很多漂亮的毛衣．我不能决定买哪一件．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】这家商店里有很多漂亮的毛衣．我不能决定买哪一件．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "56da1dd7a19d65b294983793c554b2cd",
+      "raw": {
+        "id": 2833477,
+        "title_html": "There are so many beautiful sweaters in the shop．I can’t decide _____．（　　）",
+        "options_html": {
+          "A": "what to buy",
+          "B": "how to buy",
+          "C": "where to buy",
+          "D": "which to buy"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：D 根据题干There are so many beautiful sweaters in the shop．I can’t decide _____．这家商店里有很多漂亮的毛衣．可知下文应该是：我不能决定买哪一件．所以要用到which，表示从这些里面选择；which to buy，属于“疑问词+动词不定式”结构，这种结构经常在句子里面作主语、宾语和表语，在此句中作宾语．故选：D．",
+        "analysis_html": "【分析】这家商店里有很多漂亮的毛衣．我不能决定买哪一件．",
+        "content_hash": "56da1dd7a19d65b294983793c554b2cd",
+        "source": "2012•海安县模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "疑问词组",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833529",
+      "source": "题庄真题 · 2015•南京校级一模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "-Shall we ask more friends to help raise money for charity？\n-Good idea．As an old saying goes， ．（ ）",
+      "passage": "【题干原文】\n-Shall we ask more friends to help raise money for charity？\n-Good idea．As an old saying goes， ．（ ）\n\n【考点】谚语\n【出处】2015•南京校级一模 · 2015 · 题庄题号 2833529",
+      "options": [
+        {
+          "key": "A",
+          "text": "never too late to learn",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "no pains，no gains",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "many hands make light work",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--我们可以要求更多的朋友为慈善组织捐款吗？\n--好主意．就像老话说的那样：众人拾柴火焰高．"
+        },
+        {
+          "key": "D",
+          "text": "don’t put all your eggs in one basket",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】--我们可以要求更多的朋友为慈善组织捐款吗？\n--好主意．就像老话说的那样：众人拾柴火焰高．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "001292da5552d81f2c8dacecb83face1",
+      "raw": {
+        "id": 2833529,
+        "title_html": "-Shall we ask more friends to help raise money for charity？<br>-Good idea．As an old saying goes，<u>        </u>．（　　）",
+        "options_html": {
+          "A": "never too late to learn",
+          "B": "no pains，no gains",
+          "C": "many hands make light work",
+          "D": "don’t put all your eggs in one basket"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C<br>选项A：活到老、学到老；选项B：没有付出就没有收获；选项C：众人拾柴火焰高；选项D：不要孤注一掷．<br>根据题干Shall we ask more friends to help raise money for charity（我们可以要求更多的朋友为慈善组织捐款吗？），故选C．",
+        "analysis_html": "【分析】--我们可以要求更多的朋友为慈善组织捐款吗？<br>--好主意．就像老话说的那样：众人拾柴火焰高．",
+        "content_hash": "001292da5552d81f2c8dacecb83face1",
+        "source": "2015•南京校级一模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "谚语",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ2833547",
+      "source": "题庄真题 · 2015•汕尾",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "---I am going to take this summer holiday in Taiwan．\n---Oh，really？Taiwan is ______ a beautiful island that ______ people in Guangdong go to visit it every year．（ ）",
+      "passage": "【题干原文】\n---I am going to take this summer holiday in Taiwan．\n---Oh，really？Taiwan is ______ a beautiful island that ______ people in Guangdong go to visit it every year．（ ）\n\n【考点】数词的用法,连词辨析\n【出处】2015•汕尾 · 2015 · 题庄题号 2833547",
+      "options": [
+        {
+          "key": "A",
+          "text": "so； thousands",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "so； thousands of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "such； many thousand",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "such； thousands of",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】-今年暑假我要去台湾．\n-噢，真的吗？台湾是如此美丽的一个岛以致于成千上万的广东人每年都去那儿参观．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】-今年暑假我要去台湾．\n-噢，真的吗？台湾是如此美丽的一个岛以致于成千上万的广东人每年都去那儿参观．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bef41b0293497f9bad3f4f1ccff1eaf1",
+      "raw": {
+        "id": 2833547,
+        "title_html": "---I am going to take this summer holiday in Taiwan．<br>---Oh，really？Taiwan<u> </u> is ______ a beautiful island that ______ people in Guangdong go to visit it every year．（　　）",
+        "options_html": {
+          "A": "so； thousands",
+          "B": "so； thousands of",
+          "C": "such； many thousand",
+          "D": "such； thousands of"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：D<br>so/such…that…如此…以致…，so后跟形容词或副词，such修饰名词；a beautiful island是名词，所以用such，排除选项A、B；thousands of成千上万的，固定短语，故选D．",
+        "analysis_html": "【分析】-今年暑假我要去台湾．<br>-噢，真的吗？台湾是如此美丽的一个岛以致于成千上万的广东人每年都去那儿参观．",
+        "content_hash": "bef41b0293497f9bad3f4f1ccff1eaf1",
+        "source": "2015•汕尾",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "数词的用法,连词辨析",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ2833573",
+      "source": "题庄真题 · 2012•槐荫区二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "-How long have you _______ in this school？\n-For almost three years．I’ll graduate in July．（ ）",
+      "passage": "【题干原文】\n-How long have you _______ in this school？\n-For almost three years．I’ll graduate in July．（ ）\n\n【考点】实义动词的过去分词\n【出处】2012•槐荫区二模 · 2012 · 题庄题号 2833573",
+      "options": [
+        {
+          "key": "A",
+          "text": "come",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "arrived",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "studied",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--你在这所学校学习已经多长时间了？--将近三年，我七月份毕业．"
+        },
+        {
+          "key": "D",
+          "text": "left",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】--你在这所学校学习已经多长时间了？--将近三年，我七月份毕业．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "b183dd271585bd99ec693da1961a1a9c",
+      "raw": {
+        "id": 2833573,
+        "title_html": "-How long have you _______ in this school？<br>-For almost three years．I’ll graduate in July．（　　）",
+        "options_html": {
+          "A": "come",
+          "B": "arrived",
+          "C": "studied",
+          "D": "left"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案C  疑问词how long多长时间，句子中动词要用延续性动词，表示动作或状态持续了多长时间，故要用现在完成时，其构成为have/has done，答案中come，arrive，leave为瞬间动词，不能和一段时间连用，故要用延续性动词study．故选：C．",
+        "analysis_html": "【分析】--你在这所学校学习已经多长时间了？--将近三年，我七月份毕业．",
+        "content_hash": "b183dd271585bd99ec693da1961a1a9c",
+        "source": "2012•槐荫区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833591",
+      "source": "题庄真题 · 2015•高邮市模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "-We’d better check the conditions of the car before starting our journey\n-OK_____________（ ）",
+      "passage": "【题干原文】\n-We’d better check the conditions of the car before starting our journey\n-OK_____________（ ）\n\n【考点】谚语\n【出处】2015•高邮市模拟 · 2015 · 题庄题号 2833591",
+      "options": [
+        {
+          "key": "A",
+          "text": "Better to be safe than sorry",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--在我们开始旅行之前最好先检查一下车的状况．\n--好的．安全胜过遗憾．"
+        },
+        {
+          "key": "B",
+          "text": "Many hands make light work",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "Don’t put all your eggs in one basket",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Too many cooks spoil the broth",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】--在我们开始旅行之前最好先检查一下车的状况．\n--好的．安全胜过遗憾．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "e06ccddd9218ccd2268105757bd0e2a0",
+      "raw": {
+        "id": 2833591,
+        "title_html": "-We’d better check the conditions of the car before starting our journey<br>-OK_____________（　　）",
+        "options_html": {
+          "A": "Better to be safe than sorry",
+          "B": "Many hands make light work",
+          "C": "Don’t put all your eggs in one basket",
+          "D": "Too many cooks spoil the broth"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A<br>选项A：安全胜过遗憾；选项B：众人拾柴火焰高；选项C：不要孤注一掷；选项D：厨师多了烧坏汤．<br>根据题干We’d better check the conditions of the car before starting our journey（在我们开始旅行之前最好先检查一下车的状况），与安全有关，故选A．",
+        "analysis_html": "【分析】--在我们开始旅行之前最好先检查一下车的状况．<br>--好的．安全胜过遗憾．",
+        "content_hash": "e06ccddd9218ccd2268105757bd0e2a0",
+        "source": "2015•高邮市模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "谚语",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ2833595",
+      "source": "题庄真题 · 2012•天桥区模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "I’d like _______ bowls of noodles．One is beef，the others are chicken．（ ）",
+      "passage": "【题干原文】\nI’d like _______ bowls of noodles．One is beef，the others are chicken．（ ）\n\n【考点】基数词\n【出处】2012•天桥区模拟 · 2012 · 题庄题号 2833595",
+      "options": [
+        {
+          "key": "A",
+          "text": "one",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "two",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "three",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】我想要三碗面条，一碗是牛肉的，另外两碗是鸡肉的．"
+        },
+        {
+          "key": "D",
+          "text": "four",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】我想要三碗面条，一碗是牛肉的，另外两碗是鸡肉的．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "aca4f5b5c93f2a2f891276b1e59585bd",
+      "raw": {
+        "id": 2833595,
+        "title_html": "I’d like _______ bowls of noodles．One is beef，the others are chicken．（　　）",
+        "options_html": {
+          "A": "one",
+          "B": "two",
+          "C": "three",
+          "D": "four"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C．<br>首先根据设空处后面的名词复数bowls判断需要用基数词表数量，再根据题干“一碗是牛肉的，另外两碗是鸡肉的，所以总共三碗”故选C．",
+        "analysis_html": "【分析】我想要三碗面条，一碗是牛肉的，另外两碗是鸡肉的．",
+        "content_hash": "aca4f5b5c93f2a2f891276b1e59585bd",
+        "source": "2012•天桥区模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "基数词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833605",
+      "source": "题庄真题 · 2014•港南区二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "形容词与副词",
+      "mode": "single",
+      "stem": "The show Dad，Where Are We Going is really _______，and it is a hit program on Hunan TV．（ ）",
+      "passage": "【题干原文】\nThe show Dad，Where Are We Going is really _______，and it is a hit program on Hunan TV．（ ）\n\n【考点】ing形容词和ed形容词\n【出处】2014•港南区二模 · 2014 · 题庄题号 2833605",
+      "options": [
+        {
+          "key": "A",
+          "text": "interesting",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】翻译：《爸爸去哪儿》这个节目真的有趣，是湖南台的热播节目．"
+        },
+        {
+          "key": "B",
+          "text": "interested",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "bored",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "boring",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "形容词与副词",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】翻译：《爸爸去哪儿》这个节目真的有趣，是湖南台的热播节目．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2046484a418d3c962c82e9d0f648251a",
+      "raw": {
+        "id": 2833605,
+        "title_html": "The show Dad，Where Are We Going is really _______，and it is a hit program on Hunan TV．（　　）",
+        "options_html": {
+          "A": "interesting",
+          "B": "interested",
+          "C": "bored",
+          "D": "boring"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A．interesting有趣的，interested感兴趣的，bored感到无聊的，boring无聊的；又根据-ed的形容词，感到…，修饰人．-ing的形容词，令人…，修饰物，《爸爸去哪儿》这个节目是有趣的，指物，所以用-ing的形容词，即interesting，故选A．",
+        "analysis_html": "【分析】翻译：《爸爸去哪儿》这个节目真的有趣，是湖南台的热播节目．",
+        "content_hash": "2046484a418d3c962c82e9d0f648251a",
+        "source": "2014•港南区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "ing形容词和ed形容词",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ2833607",
+      "source": "题庄真题 · 2013•江都区模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "- does your school have the parents’meeting？\n-Twice a year．（ ）",
+      "passage": "【题干原文】\n- does your school have the parents’meeting？\n-Twice a year．（ ）\n\n【考点】疑问词组\n【出处】2013•江都区模拟 · 2013 · 题庄题号 2833607",
+      "options": [
+        {
+          "key": "A",
+          "text": "How often",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--你学校多久开一次家长会？\n--每年两次．"
+        },
+        {
+          "key": "B",
+          "text": "How long",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "How many",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "How much",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】--你学校多久开一次家长会？\n--每年两次．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "cc52c888fb1b92d0adc3c2835d12ee9c",
+      "raw": {
+        "id": 2833607,
+        "title_html": "-<u>           </u> does your school have the parents’meeting？<br>-Twice a year．（　　）",
+        "options_html": {
+          "A": "How often",
+          "B": "How long",
+          "C": "How many",
+          "D": "How much"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A  how often多久一次，回答一般是表频率的短语；how long问的是多长时间；how many问多少，其后跟可数名词复数；how much问多少，其后跟不可数名词；根据Twice a year．每年两次．可知上文应该是问：多久开一次家长会？应该用How often，故选：A．",
+        "analysis_html": "【分析】--你学校多久开一次家长会？<br>--每年两次．",
+        "content_hash": "cc52c888fb1b92d0adc3c2835d12ee9c",
+        "source": "2013•江都区模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "疑问词组",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ2833654",
+      "source": "题庄真题 · 2014•包河区二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "---Hurry up．The train starts at 19：30．\n---Don’t worry．There is still time to go．（ ）",
+      "passage": "【题干原文】\n---Hurry up．The train starts at 19：30．\n---Don’t worry．There is still time to go．（ ）\n\n【考点】量词\n【出处】2014•包河区二模 · 2014 · 题庄题号 2833654",
+      "options": [
+        {
+          "key": "A",
+          "text": "no",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "any",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "little",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "some",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--快点．火车晚上7点30分发车．--别担心．还有一些时间．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】--快点．火车晚上7点30分发车．--别担心．还有一些时间．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a60b1d98696890fe9a124381c9e7c392",
+      "raw": {
+        "id": 2833654,
+        "title_html": "---Hurry up．The train starts at 19：30．<br>---Don’t worry．There is still <u>      </u> time to go．（　　）",
+        "options_html": {
+          "A": "no",
+          "B": "any",
+          "C": "little",
+          "D": "some"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：D 选项中no可作定语修饰可数名词或不可数名词，意为〝没有〞，little是来修饰不可数名词，表达否定意思意为“几乎没有”；any意为“一些”可以修饰可数名词复数和不可数名词，用在一般疑问句或者否定句中；some意为“一些”，用来修饰不可数名词和可数名词的复数；用在肯定句中，也可以用在一般疑问句中表示建议，请求希望得到对方的肯定回答．根据答语中〝Don’t worry〞There is still…time to go可知还有一些时间表达肯定意思可排除A，C，而且该句是肯定句可排除B，故选D",
+        "analysis_html": "【分析】--快点．火车晚上7点30分发车．--别担心．还有一些时间．",
+        "content_hash": "a60b1d98696890fe9a124381c9e7c392",
+        "source": "2014•包河区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "量词",
+        "year": 2014
+      }
+    },
+    {
+      "id": "TZ2833672",
+      "source": "题庄真题 · 2012•惠城区模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "名词与数",
+      "mode": "single",
+      "stem": "My school isn’t far from here，it’s only________ walk．（ ）",
+      "passage": "【题干原文】\nMy school isn’t far from here，it’s only________ walk．（ ）\n\n【考点】名词所有格\n【出处】2012•惠城区模拟 · 2012 · 题庄题号 2833672",
+      "options": [
+        {
+          "key": "A",
+          "text": "fifteen minutes",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "fifteen minutes’",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】我的学校离这里不远，只有十五分钟的步行路程．"
+        },
+        {
+          "key": "C",
+          "text": "fifteen minute’s",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "fifteen minutes’s",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "名词与数",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】我的学校离这里不远，只有十五分钟的步行路程．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "99cbda39f30b7ac69b12d6b766f619e3",
+      "raw": {
+        "id": 2833672,
+        "title_html": "My school isn’t far from here，it’s only________ walk．（　　）",
+        "options_html": {
+          "A": "fifteen minutes",
+          "B": "fifteen minutes’",
+          "C": "fifteen minute’s",
+          "D": "fifteen minutes’s"
+        },
+        "answer": "B",
+        "answer_html": "【解答】答案：B，这里walk名词，意思为“步行的距离”，表示时间的名词词组作定语，修饰名词时，要用名词所有格．“15分钟”英语为“fifteen minutes”，minutes为名词复数，以s结尾的名词复数，其名词所有格在词尾加’，答案A没有用名词所有格，答案C和D名词所有格有误，故选：B．",
+        "analysis_html": "【分析】我的学校离这里不远，只有十五分钟的步行路程．",
+        "content_hash": "99cbda39f30b7ac69b12d6b766f619e3",
+        "source": "2012•惠城区模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名词所有格",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833684",
+      "source": "题庄真题 · 2012•黄冈模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "The followings are from Chinese except_______．（ ）",
+      "passage": "【题干原文】\nThe followings are from Chinese except_______．（ ）\n\n【考点】英文常识\n【出处】2012•黄冈模拟 · 2012 · 题庄题号 2833684",
+      "options": [
+        {
+          "key": "A",
+          "text": "cent",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】下列不是起源于中国的是分．"
+        },
+        {
+          "key": "B",
+          "text": "Tai Chi",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "kowtow",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "tofu",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】下列不是起源于中国的是分．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "39382d05329fb47dfbf96cb35d90b2e7",
+      "raw": {
+        "id": 2833684,
+        "title_html": "The followings are from Chinese except_______．（　　）",
+        "options_html": {
+          "A": "cent",
+          "B": "Tai Chi",
+          "C": "kowtow",
+          "D": "tofu"
+        },
+        "answer": "A",
+        "answer_html": "【解答】答案：A．  A．分，B．太极，C．叩头，D．豆腐．根据常识太极，豆腐及叩头都是中国特有的，故选A",
+        "analysis_html": "【分析】下列不是起源于中国的是分．",
+        "content_hash": "39382d05329fb47dfbf96cb35d90b2e7",
+        "source": "2012•黄冈模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "英文常识",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833707",
+      "source": "题庄真题 · 2013•庐阳区一模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "They are all American cites except ______．（ ）",
+      "passage": "【题干原文】\nThey are all American cites except ______．（ ）\n\n【考点】英文常识\n【出处】2013•庐阳区一模 · 2013 · 题庄题号 2833707",
+      "options": [
+        {
+          "key": "A",
+          "text": "New York",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "Los Angeles",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "Santa Monica",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Cambridge",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】除了哪个，它们都是美国的城市？"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】除了哪个，它们都是美国的城市？",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "8612f2a9742f690ed746d672da406cb6",
+      "raw": {
+        "id": 2833707,
+        "title_html": "They are all American cites except ______．（　　）",
+        "options_html": {
+          "A": "New York",
+          "B": "Los Angeles",
+          "C": "Santa Monica",
+          "D": "Cambridge"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：D．New York纽约，Los Angeles洛杉矶，Santa Monica圣莫尼卡，这都是美国的城市．Cambridge剑桥，是英国的城市．故选D",
+        "analysis_html": "【分析】除了哪个，它们都是美国的城市？",
+        "content_hash": "8612f2a9742f690ed746d672da406cb6",
+        "source": "2013•庐阳区一模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "英文常识",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ2833710",
+      "source": "题庄真题 · 2012•宁波模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "-____ is“Lucky 52”shown on CCTV-2？-Every week．（ ）",
+      "passage": "【题干原文】\n-____ is“Lucky 52”shown on CCTV-2？-Every week．（ ）\n\n【考点】疑问词组\n【出处】2012•宁波模拟 · 2012 · 题庄题号 2833710",
+      "options": [
+        {
+          "key": "A",
+          "text": "How long",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "How often",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--“幸运52”，在CCTV-2多久播一次？\n--每周．"
+        },
+        {
+          "key": "C",
+          "text": "How far",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "How soon",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】--“幸运52”，在CCTV-2多久播一次？\n--每周．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "cbe3f939e0f9be096fd9eef42ec4d9a2",
+      "raw": {
+        "id": 2833710,
+        "title_html": "-____ is“Lucky 52”shown on CCTV-2？-Every week．（　　）",
+        "options_html": {
+          "A": "How long",
+          "B": "How often",
+          "C": "How far",
+          "D": "How soon"
+        },
+        "answer": "B",
+        "answer_html": "【解答】答案：B  how long问的是多长时间，答语通常是For three days/weeks/months等时间段；how often多久一次，回答一般是表频率的短语；How far“多远”，一般针对距离提问；how soon“要多久”，常对将来的时间提问，其答语通常是“in+一段时间”；根据答语Every week．每周．可知上文应该是问：多久播一次？应该用how often，故选：B．",
+        "analysis_html": "【分析】--“幸运52”，在CCTV-2多久播一次？<br>--每周．",
+        "content_hash": "cbe3f939e0f9be096fd9eef42ec4d9a2",
+        "source": "2012•宁波模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "疑问词组",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833782",
+      "source": "题庄真题 · 2013•莘县模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "About ________ of the workers in the factory were born in the ________．（ ）",
+      "passage": "【题干原文】\nAbout ________ of the workers in the factory were born in the ________．（ ）\n\n【考点】分数表达法,年份\n【出处】2013•莘县模拟 · 2013 · 题庄题号 2833782",
+      "options": [
+        {
+          "key": "A",
+          "text": "two-thirds，1970",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "two-thirds，1970s",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】句意：这家工厂的大约三分之二的工人出生于20世纪70年代．"
+        },
+        {
+          "key": "C",
+          "text": "two-third，1970",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "two-third，1970s",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】句意：这家工厂的大约三分之二的工人出生于20世纪70年代．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "adcbd06942f9508e0b0f6b2c6e012c3c",
+      "raw": {
+        "id": 2833782,
+        "title_html": "About ________ of the workers in the factory were born in the ________．（　　）",
+        "options_html": {
+          "A": "two-thirds，1970",
+          "B": "two-thirds，1970s",
+          "C": "two-third，1970",
+          "D": "two-third，1970s"
+        },
+        "answer": "B",
+        "answer_html": "【解答】答案：B<br>分数的表达法：先分子后分母，分子用基数词，分母用序数词，当分子大于1时，分母后加-s；所以三分之二表示为two-thirds；1970s表示20世纪70年代，而1970指年份，即1970年，故选B．",
+        "analysis_html": "【分析】句意：这家工厂的大约三分之二的工人出生于20世纪70年代．",
+        "content_hash": "adcbd06942f9508e0b0f6b2c6e012c3c",
+        "source": "2013•莘县模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "分数表达法,年份",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ2833792",
+      "source": "题庄真题 · 2012•濠江区模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "反意疑问句",
+      "mode": "single",
+      "stem": "-You haven’t been to Beijing，have you？-________．How I wish to go there!（ ）",
+      "passage": "【题干原文】\n-You haven’t been to Beijing，have you？-________．How I wish to go there!（ ）\n\n【考点】反意疑问句\n【出处】2012•濠江区模拟 · 2012 · 题庄题号 2833792",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes，I have",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "No，I have",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "No，I haven’t",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】--你没有去过北京，是吗？\n--是的，我没去过．我是多么希望去那里啊！"
+        },
+        {
+          "key": "D",
+          "text": "Yes，I haven’t",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "反意疑问句",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：【分析】--你没有去过北京，是吗？\n--是的，我没去过．我是多么希望去那里啊！",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "fcac3a61bd27099907b6ce060a86efd6",
+      "raw": {
+        "id": 2833792,
+        "title_html": "-You haven’t been to Beijing，have you？-________．How I wish to go there!（　　）",
+        "options_html": {
+          "A": "Yes，I have",
+          "B": "No，I have",
+          "C": "No，I haven’t",
+          "D": "Yes，I haven’t"
+        },
+        "answer": "C",
+        "answer_html": "【解答】答案：C．根据You haven’t been to Beijing，have you，可知本句考查了反意疑问句，再根据How I wish to go there．可知，我没有去过北京；回答时要根据这一事实回答，并且前后要保持一致；事实是否定的，所以用no来回答，但翻译成“是”，这里前面的句子中使用了助动词have，所以否定回答还用have的相应形式回答，其否定回答形式为No，I haven’t，故选C．",
+        "analysis_html": "【分析】--你没有去过北京，是吗？<br>--是的，我没去过．我是多么希望去那里啊！",
+        "content_hash": "fcac3a61bd27099907b6ce060a86efd6",
+        "source": "2012•濠江区模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "反意疑问句",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833803",
+      "source": "题庄真题 · 2012•温州模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "连词",
+      "mode": "single",
+      "stem": "Be more careful this time，______ you’ll make the same mistake again．（ ）",
+      "passage": "【题干原文】\nBe more careful this time，______ you’ll make the same mistake again．（ ）\n\n【考点】并列连词\n【出处】2012•温州模拟 · 2012 · 题庄题号 2833803",
+      "options": [
+        {
+          "key": "A",
+          "text": "and",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "or",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】这次一定要更细心，否则你将会再一次犯同样的错误．"
+        },
+        {
+          "key": "C",
+          "text": "so",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "but",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "连词",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】这次一定要更细心，否则你将会再一次犯同样的错误．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "bf909102e004c5af7a64d9a9065780aa",
+      "raw": {
+        "id": 2833803,
+        "title_html": "Be more careful this time，______ you’ll make the same mistake again．（　　）",
+        "options_html": {
+          "A": "and",
+          "B": "or",
+          "C": "so",
+          "D": "but"
+        },
+        "answer": "B",
+        "answer_html": "【解答】答案：B．根据语境以及上下文，本题考查的是连词的用法．根据选项的意思，A选项的意思是“和，并且”，表示并列关系；B选项意思是“否则”，表示相反的假设；C选项的意思是“因此”，表示因果关系；D选项的意思是“但是”，表示转折关系．根据句意“这次一定要更细心，___你将会再一次犯同样的错误．”可知，应该使用or来表示相反的假设，前后语义才会连贯．故选B",
+        "analysis_html": "【分析】这次一定要更细心，否则你将会再一次犯同样的错误．",
+        "content_hash": "bf909102e004c5af7a64d9a9065780aa",
+        "source": "2012•温州模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "并列连词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ2833807",
+      "source": "题庄真题 · 2013•莘县模拟",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句型与倒装",
+      "grammar_point": "反意疑问句",
+      "mode": "single",
+      "stem": "He has never told you how old he is，__________．（ ）",
+      "passage": "【题干原文】\nHe has never told you how old he is，__________．（ ）\n\n【考点】反意疑问句\n【出处】2013•莘县模拟 · 2013 · 题庄题号 2833807",
+      "options": [
+        {
+          "key": "A",
+          "text": "didn’t he",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "hadn’t he",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "hasn’t he",
+          "is_correct": false,
+          "trap_type": "语序错误",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "has he",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】他从来没有告诉你他有多大，是吗？"
+        }
+      ],
+      "points": [],
+      "formula_ref": "反意疑问句",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】他从来没有告诉你他有多大，是吗？",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "6d4596a67c4f19b26c6ab0cbaab3717e",
+      "raw": {
+        "id": 2833807,
+        "title_html": "He has never told you how old he is，__________．（　　）",
+        "options_html": {
+          "A": "didn’t he",
+          "B": "hadn’t he",
+          "C": "hasn’t he",
+          "D": "has he"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案：D．根据He has never told you how old he is，__________可知本句考查了反意疑问句，它的构成应该是“肯定的陈述句+否定的疑问句”或“否定的陈述句+肯定的疑问句”．根据题干中的never可知，上半句是否定的陈述句，故反意疑问句用肯定形式，本句使用的时态是现在完成时，由has或者have+动词的过去分词构成，在这里含有助动词has，所以反义疑问句还用has．故选：B",
+        "analysis_html": "【分析】他从来没有告诉你他有多大，是吗？",
+        "content_hash": "6d4596a67c4f19b26c6ab0cbaab3717e",
+        "source": "2013•莘县模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "反意疑问句",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ2833819",
+      "source": "题庄真题 · 2012•苏州二模",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "There is _______with your computer．Why not have it_______？（ ）",
+      "passage": "【题干原文】\nThere is _______with your computer．Why not have it_______？（ ）\n\n【考点】不定代词,实义动词的过去分词\n【出处】2012•苏州二模 · 2012 · 题庄题号 2833819",
+      "options": [
+        {
+          "key": "A",
+          "text": "nothing wrong； repaired",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "nothing wrong； repair",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "something wrong； to repair",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "something wrong； repaired",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】你的计算机有毛病了．为什么不去修理一下？"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】你的计算机有毛病了．为什么不去修理一下？",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "129636233bf66fc41d45e5ff3f09f850",
+      "raw": {
+        "id": 2833819,
+        "title_html": "There is _______with your computer．Why not have it_______？（　　）",
+        "options_html": {
+          "A": "nothing wrong； repaired",
+          "B": "nothing wrong； repair",
+          "C": "something wrong； to repair",
+          "D": "something wrong； repaired"
+        },
+        "answer": "D",
+        "answer_html": "【解答】答案为D．nothing没有什么事或物，本身表示否定； something一些事或物，常用于肯定句中．在英语中形容词修饰不定代词要后置，there’s sth wrong with某物出毛病了，have sth+过去分词，找别人做某事．故答案为D．",
+        "analysis_html": "【分析】你的计算机有毛病了．为什么不去修理一下？",
+        "content_hash": "129636233bf66fc41d45e5ff3f09f850",
+        "source": "2012•苏州二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "不定代词,实义动词的过去分词",
+        "year": 2012
       }
     }
   ]

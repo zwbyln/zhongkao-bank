@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-19T23:51:27.587001+00:00",
+  "generatedAt": "2026-12-22T02:39:56.723237+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 61,
+    "usable": 65,
     "skipped": 0,
     "thisRun": 4,
-    "added": 0
+    "added": 4
   },
   "items": [
     {
@@ -4665,6 +4665,314 @@
         "is_auto_gradable": true,
         "knowledges": "罗马帝国的扩张与文化传播",
         "year": 2019
+      }
+    },
+    {
+      "id": "TZ2880353",
+      "source": "题庄真题 · 2016•麒麟区二模",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "历史选择",
+      "content_scope": "世界史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“失败反把失败者变得更崇高了，倒了的波拿巴仿佛比立着的拿破仑还要高大些．”雨果之所以这样评价，主要是基于拿破仑（ ）",
+      "passage": "【题干原文】\n“失败反把失败者变得更崇高了，倒了的波拿巴仿佛比立着的拿破仑还要高大些．”雨果之所以这样评价，主要是基于拿破仑（ ）\n\n【考点】评价华盛顿与拿破仑\n【出处】2016•麒麟区二模 · 2016 · 题庄题号 2880353",
+      "options": [
+        {
+          "key": "A",
+          "text": "传播了大革命思想，加速欧洲封建制度瓦解",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查学生对拿破仑的认识．"
+        },
+        {
+          "key": "B",
+          "text": "发动了对外战争",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "建立了法兰西第一帝国",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "颁布了《人权宣言》",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "对当时 → 对后世；政治/经济/思想分层，注意程度词是否绝对化",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】本题考查学生对拿破仑的认识．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "84582fded4da89cf146554deb5e82a9e",
+      "raw": {
+        "id": 2880353,
+        "title_html": "“失败反把失败者变得更崇高了，倒了的波拿巴仿佛比立着的拿破仑还要高大些．”雨果之所以这样评价，主要是基于拿破仑（　　）",
+        "options_html": {
+          "A": "传播了大革命思想，加速欧洲封建制度瓦解",
+          "B": "发动了对外战争",
+          "C": "建立了法兰西第一帝国",
+          "D": "颁布了《人权宣言》"
+        },
+        "answer": "A",
+        "answer_html": "【解答】根据所学可知，拿破仑通过对外战争，传播了法国大革命的思想，加速了欧洲封建制度的瓦解．拿破仑建立帝国是恢复封建贵族特权，其后期的对外战争维护了大资产阶级的利益，损害了被侵略国家和人民的利益，故BC应排除；D与拿破仑无关，应予以排除．<br>故选A．",
+        "analysis_html": "【分析】本题考查学生对拿破仑的认识．",
+        "content_hash": "84582fded4da89cf146554deb5e82a9e",
+        "source": "2016•麒麟区二模",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "评价华盛顿与拿破仑",
+        "year": 2016
+      }
+    },
+    {
+      "id": "TZ2880355",
+      "source": "题庄真题 · 2015•济南模拟",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“土豪，我们做朋友吧”成为当今一种网络流行语．如果某一土豪生活在武则天时代，他能够显摆的财富不可能有（ ）",
+      "passage": "【题干原文】\n“土豪，我们做朋友吧”成为当今一种网络流行语．如果某一土豪生活在武则天时代，他能够显摆的财富不可能有（ ）\n\n【考点】女皇武则天\n【出处】2015•济南模拟 · 2015 · 题庄题号 2880355",
+      "options": [
+        {
+          "key": "A",
+          "text": "精美的青铜酒樽",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "色泽鲜艳的粉彩瓷",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查学生解读史料获取信息的能力．"
+        },
+        {
+          "key": "C",
+          "text": "削铁如泥的钢刀",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "田园中闲置的曲辕犁",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：【分析】本题考查学生解读史料获取信息的能力．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "dd11296fef474fd5cd38b42904e08f4c",
+      "raw": {
+        "id": 2880355,
+        "title_html": "“土豪，我们做朋友吧”成为当今一种网络流行语．如果某一土豪生活在武则天时代，他能够显摆的财富不可能有（　　）",
+        "options_html": {
+          "A": "精美的青铜酒樽",
+          "B": "色泽鲜艳的粉彩瓷",
+          "C": "削铁如泥的钢刀",
+          "D": "田园中闲置的曲辕犁"
+        },
+        "answer": "B",
+        "answer_html": "【解答】材料中“如果某一土豪生活在武则天时代”等信息说明是在唐朝，色泽鲜艳的粉彩瓷出现在明清时期．<br>故选B．",
+        "analysis_html": "【分析】本题考查学生解读史料获取信息的能力．",
+        "content_hash": "dd11296fef474fd5cd38b42904e08f4c",
+        "source": "2015•济南模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "女皇武则天",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ2880358",
+      "source": "题庄真题 · 2015•丰台区校级模拟",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "历史选择",
+      "content_scope": "世界史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“没有永恒的敌人，只有永久的利益”，下列国家中最能体现这一点的是（ ）",
+      "passage": "【题干原文】\n“没有永恒的敌人，只有永久的利益”，下列国家中最能体现这一点的是（ ）\n\n【考点】三国同盟和三国协约,第一次世界大战的爆发\n【出处】2015•丰台区校级模拟 · 2015 · 题庄题号 2880358",
+      "options": [
+        {
+          "key": "A",
+          "text": "意大利",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查的是第一次世界大战的知识点．"
+        },
+        {
+          "key": "B",
+          "text": "德国",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "英国",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "日本",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：【分析】本题考查的是第一次世界大战的知识点．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4be14b658615066d58ac74be5cbb18ee",
+      "raw": {
+        "id": 2880358,
+        "title_html": "“没有永恒的敌人，只有永久的利益”，下列国家中最能体现这一点的是（　　）",
+        "options_html": {
+          "A": "意大利",
+          "B": "德国",
+          "C": "英国",
+          "D": "日本"
+        },
+        "answer": "A",
+        "answer_html": "【解答】一战前，德国、意大利和奥匈帝国组成了三国同盟．一战爆发后，意大利考虑自身利益，加入了协约国集团作战．<br>故选A．",
+        "analysis_html": "【分析】本题考查的是第一次世界大战的知识点．",
+        "content_hash": "4be14b658615066d58ac74be5cbb18ee",
+        "source": "2015•丰台区校级模拟",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "三国同盟和三国协约,第一次世界大战的爆发",
+        "year": 2015
+      }
+    },
+    {
+      "id": "TZ2880359",
+      "source": "题庄真题 · 2016春•临沂期中",
+      "subject": "history",
+      "stage": "初中",
+      "grade": "九",
+      "genre": "历史选择",
+      "content_scope": "中国古代史",
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "中国是一个统一的多民族国家，西藏自古以来就是中国不可分割的一部分．代表清朝中央政府和达赖、班禅共同管理这一地区事务的是（ ）",
+      "passage": "【题干原文】\n中国是一个统一的多民族国家，西藏自古以来就是中国不可分割的一部分．代表清朝中央政府和达赖、班禅共同管理这一地区事务的是（ ）\n\n【考点】册封达赖、班禅与设置驻藏大臣\n【出处】2016春•临沂期中 · 2016 · 题庄题号 2880359",
+      "options": [
+        {
+          "key": "A",
+          "text": "盛京将军",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "伊犁将军",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "乌里雅苏台将军",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "驻藏大臣",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "【分析】本题考查了清设置驻藏大臣的职责．"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先看时间/人物是否匹配，再看程度词是否绝对化，最后回材料找依据",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：【分析】本题考查了清设置驻藏大臣的职责．",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "历史",
+        "九年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "3004d786258c0479d2520b0d77945bc6",
+      "raw": {
+        "id": 2880359,
+        "title_html": "中国是一个统一的多民族国家，西藏自古以来就是中国不可分割的一部分．代表清朝中央政府和达赖、班禅共同管理这一地区事务的是（　　）",
+        "options_html": {
+          "A": "盛京将军",
+          "B": "伊犁将军",
+          "C": "乌里雅苏台将军",
+          "D": "驻藏大臣"
+        },
+        "answer": "D",
+        "answer_html": "【解答】1727年（雍正帝时），清朝开始设置驻藏大臣，代表中央同达赖、班禅共同管理西藏事务．<br>故选D．",
+        "analysis_html": "【分析】本题考查了清设置驻藏大臣的职责．",
+        "content_hash": "3004d786258c0479d2520b0d77945bc6",
+        "source": "2016春•临沂期中",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "册封达赖、班禅与设置驻藏大臣",
+        "year": 2016
       }
     }
   ]
