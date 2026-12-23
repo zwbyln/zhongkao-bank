@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-22T02:40:07.558911+00:00",
+  "generatedAt": "2026-12-23T00:54:13.986532+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 170,
-    "skipped": 17,
-    "thisRun": 18,
-    "added": 18
+    "usable": 199,
+    "skipped": 6,
+    "thisRun": 29,
+    "added": 29
   },
   "items": [
     {
@@ -12613,6 +12613,2094 @@
         "is_auto_gradable": true,
         "knowledges": "实义动词的过去式",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603381",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "When Jim was a child, they _____ to France.",
+      "passage": "【题干原文】\nWhen Jim was a child, they _____ to France.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603381",
+      "options": [
+        {
+          "key": "A",
+          "text": "lived",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "worked",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "reached",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "moved",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6830b3d5b8a76d3cd6847b98a6ed7599",
+      "raw": {
+        "id": 11603381,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tWhen Jim was a child, they _____ to France.        \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. lived <br>B. worked<br>C. reached <br>D. moved\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "6830b3d5b8a76d3cd6847b98a6ed7599",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603439",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "Who _____ the world record _____ sneezing?",
+      "passage": "【题干原文】\nWho _____ the world record _____ sneezing?\n\n【考点】实义动词的过去式,介词\n【出处】同步题 · 2012 · 题庄题号 11603439",
+      "options": [
+        {
+          "key": "A",
+          "text": "keep; for",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "keeping; of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "kept; for",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "kept; of",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4824fa6b01a512b73455ef3b7fb9a9cb",
+      "raw": {
+        "id": 11603439,
+        "title_html": "Who _____ the world record _____ sneezing?     <br><div align=\"right\">[     ]</div><br>A. keep; for <br>B. keeping; of <br>C. kept; for <br>D. kept; of",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "4824fa6b01a512b73455ef3b7fb9a9cb",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式,介词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603489",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "The end _____ me.",
+      "passage": "【题干原文】\nThe end _____ me.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603489",
+      "options": [
+        {
+          "key": "A",
+          "text": "surprised",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "surprising",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "is surprising",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "is surprised to",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1c4160f39099d240cb6bb9fc222a176b",
+      "raw": {
+        "id": 11603489,
+        "title_html": "The end _____ me.<br><div align=\"right\">[     ]</div><br>A. surprised    <br>B. surprising     <br>C. is surprising    <br>D. is surprised to",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "1c4160f39099d240cb6bb9fc222a176b",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603549",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "They _____ some candles and had a dance with the girl.",
+      "passage": "【题干原文】\nThey _____ some candles and had a dance with the girl.\n\n【考点】实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603549",
+      "options": [
+        {
+          "key": "A",
+          "text": "lit",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "turn on",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "light",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "turned on",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7ae6ead135f15ef96d9a477c591e8878",
+      "raw": {
+        "id": 11603549,
+        "title_html": "They _____ some candles and had a dance with the girl. <br><div align=\"right\">[     ]</div><br>A. lit        <br>B. turn on <br>C. light      <br>D. turned on",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "7ae6ead135f15ef96d9a477c591e8878",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603566",
+      "source": "题庄真题 · 山东省期末题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "You may play football if your homework _______.",
+      "passage": "【题干原文】\nYou may play football if your homework _______.\n\n【考点】实义动词的过去分词,现在完成时\n【出处】山东省期末题        · 2010 · 题庄题号 11603566",
+      "options": [
+        {
+          "key": "A",
+          "text": "finishes",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "is finished",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "will be finished",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "has finished",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "91db18f3e2e196959e28ba567ac40ece",
+      "raw": {
+        "id": 11603566,
+        "title_html": "You may play football if your homework _______. <br><div align=\"right\">[     ]</div><br>A. finishes <br>B. is finished <br>C. will be finished <br>D. has finished",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "91db18f3e2e196959e28ba567ac40ece",
+        "source": "山东省期末题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词,现在完成时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11603580",
+      "source": "题庄真题 · 江苏省期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "I ______ the book for two weeks. I must return it to the school library.",
+      "passage": "【题干原文】\nI ______ the book for two weeks. I must return it to the school library.\n\n【考点】实义动词的过去分词,现在完成时\n【出处】江苏省期中题 · 2010 · 题庄题号 11603580",
+      "options": [
+        {
+          "key": "A",
+          "text": "borrow",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "have borrowed",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "kept",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "have kept",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3c4c4f4bbba4743e14f0f7470c185cbb",
+      "raw": {
+        "id": 11603580,
+        "title_html": "I ______ the book for two weeks. I must return it to the school library.<br><div align=\"right\">[     ]</div><br>A. borrow <br>B. have borrowed <br>C. kept <br>D. have kept",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "3c4c4f4bbba4743e14f0f7470c185cbb",
+        "source": "江苏省期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词,现在完成时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11603600",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "The sweater is _______ of wool.",
+      "passage": "【题干原文】\nThe sweater is _______ of wool.\n\n【考点】实义动词的过去分词\n【出处】期中题 · 2012 · 题庄题号 11603600",
+      "options": [
+        {
+          "key": "A",
+          "text": "make",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "makes",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "made",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "making",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "49aabb64b3a09e0b714255e1dd67a76c",
+      "raw": {
+        "id": 11603600,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tThe sweater is _______ of wool.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\tA. make <br>B. makes <br>C. made <br>D. making\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "49aabb64b3a09e0b714255e1dd67a76c",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603728",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "—Are you going on a cruise to Europe, Henry?\n—I haven't _____ yet.",
+      "passage": "【题干原文】\n—Are you going on a cruise to Europe, Henry?\n—I haven't _____ yet.\n\n【考点】实义动词的过去分词\n【出处】期末题 · 2012 · 题庄题号 11603728",
+      "options": [
+        {
+          "key": "A",
+          "text": "idea",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "any idea",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "decided",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "make up my mind",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d84c4e95a4650711b39614260cfcad5a",
+      "raw": {
+        "id": 11603728,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Are you going on a cruise to Europe, Henry?<br>—I  haven&#x27;t _____ yet.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. idea          <br>B. any idea         <br>C. decided           <br>D. make up my mind\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "d84c4e95a4650711b39614260cfcad5a",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603762",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "不定式表目的",
+      "mode": "single",
+      "stem": "Have you _______what you want to do after school?",
+      "passage": "【题干原文】\nHave you _______what you want to do after school?\n\n【考点】实义动词的过去分词\n【出处】同步题 · 2012 · 题庄题号 11603762",
+      "options": [
+        {
+          "key": "A",
+          "text": "noticed",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "see",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "think",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "decided",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "不定式表目的",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "59cbc94c0b5baf67e2b0837aa8ed0a8d",
+      "raw": {
+        "id": 11603762,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tHave you _______what you want to do after school?    \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. noticed  <br>B. see    <br>C. think   <br>D. decided\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "59cbc94c0b5baf67e2b0837aa8ed0a8d",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603809",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "Have you ever ________ anything you didn't want to say?",
+      "passage": "【题干原文】\nHave you ever ________ anything you didn't want to say?\n\n【考点】实义动词的过去分词\n【出处】同步题 · 2012 · 题庄题号 11603809",
+      "options": [
+        {
+          "key": "A",
+          "text": "say",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "said",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "saying",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "say",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2a188cbc665f3031c1f563002298f5d0",
+      "raw": {
+        "id": 11603809,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tHave you ever ________ anything you didn&#x27;t want to say?\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. say                      <br>B. said<br>C. saying                   <br>D. say\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "2a188cbc665f3031c1f563002298f5d0",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603821",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "—Mrs. Green, your hat looks nice. Is it new?\n—No, I it for two months.",
+      "passage": "【题干原文】\n—Mrs. Green, your hat looks nice. Is it new?\n—No, I it for two months.\n\n【考点】实义动词的过去分词,现在完成时\n【出处】同步题 · 2012 · 题庄题号 11603821",
+      "options": [
+        {
+          "key": "A",
+          "text": "had",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "bought",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "have had",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "have bought",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6ba42793cc92aed75833c3064e9e0610",
+      "raw": {
+        "id": 11603821,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Mrs. Green, your hat looks nice. Is it new?      <br>—No, I <u>      </u> it for two months.   \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. had                        <br>B. bought    <br>C. have had                     <br>D. have bought\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "6ba42793cc92aed75833c3064e9e0610",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词,现在完成时",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603868",
+      "source": "题庄真题 · 期中题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "— Can you go shopping with us?\n— Sorry, I can't. I _____ my house.",
+      "passage": "【题干原文】\n— Can you go shopping with us?\n— Sorry, I can't. I _____ my house.\n\n【考点】实义动词的现在分词,现在进行时\n【出处】期中题        · 2010 · 题庄题号 11603868",
+      "options": [
+        {
+          "key": "A",
+          "text": "cleaning",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "am cleaning",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "clean",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "cleaned",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "310f7bf3cc097eb363b4d73199b56998",
+      "raw": {
+        "id": 11603868,
+        "title_html": "— Can you go shopping with us? <br>— Sorry, I can&#x27;t. I _____ my house. <br><div align=\"right\">[     ]</div><br>A. cleaning<br>B. am cleaning <br>C. clean <br>D. cleaned",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "310f7bf3cc097eb363b4d73199b56998",
+        "source": "期中题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词,现在进行时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11603913",
+      "source": "题庄真题 · 山东省期中题       ",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "My mother when I got home yesterday afternoon.",
+      "passage": "【题干原文】\nMy mother when I got home yesterday afternoon.\n\n【考点】实义动词的现在分词,过去进行时\n【出处】山东省期中题        · 2010 · 题庄题号 11603913",
+      "options": [
+        {
+          "key": "A",
+          "text": "is cooking",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "was cooking",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "are cooking",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "cooks",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "696755aeec4963472bba7af1628abb28",
+      "raw": {
+        "id": 11603913,
+        "title_html": "My mother <u>           </u> when I got home yesterday afternoon. <br><div align=\"right\">[      ]</div><br>A．is cooking <br>B．was cooking<br>C．are cooking <br>D．cooks",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "696755aeec4963472bba7af1628abb28",
+        "source": "山东省期中题       ",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词,过去进行时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11603930",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "—Have you from your mother?\n—Not yet.",
+      "passage": "【题干原文】\n—Have you from your mother?\n—Not yet.\n\n【考点】实义动词的过去分词\n【出处】期中题 · 2012 · 题庄题号 11603930",
+      "options": [
+        {
+          "key": "A",
+          "text": "heared",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "heard",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "hears",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "hearing",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "00f6a3412003d789b2b0ce09262c7aa0",
+      "raw": {
+        "id": 11603930,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Have you <u>          </u> from your mother?<br>—Not yet.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. heared               <br>B. heard<br>C. hears     <br>D. hearing\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "00f6a3412003d789b2b0ce09262c7aa0",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603945",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "I have ________ the man. I ________ him 3 days ago.",
+      "passage": "【题干原文】\nI have ________ the man. I ________ him 3 days ago.\n\n【考点】实义动词的过去分词,实义动词的过去式\n【出处】同步题 · 2012 · 题庄题号 11603945",
+      "options": [
+        {
+          "key": "A",
+          "text": "see; saw",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "seen; see",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "see; sees",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "seen; saw",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "73c35aa0e6b98e94cbfb232c3cf92531",
+      "raw": {
+        "id": 11603945,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI have ________ the man. I ________ him 3 days ago.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. see; saw<br>B. seen; see<br>C. see; sees<br>D. seen; saw\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "73c35aa0e6b98e94cbfb232c3cf92531",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的过去分词,实义动词的过去式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11603970",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "— I called you yesterday evening, but there was no answer.\n— Oh, I am sorry. I _____ dinner at my friend's home.",
+      "passage": "【题干原文】\n— I called you yesterday evening, but there was no answer.\n— Oh, I am sorry. I _____ dinner at my friend's home.\n\n【考点】实义动词的现在分词,过去进行时\n【出处】期末题 · 2010 · 题庄题号 11603970",
+      "options": [
+        {
+          "key": "A",
+          "text": "have",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "had",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "was having",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "have had",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "ae1779f1ada37ea470746e59918d7ef8",
+      "raw": {
+        "id": 11603970,
+        "title_html": "— I called you yesterday evening, but there was no answer.<br>— Oh, I am sorry. I _____ dinner at my friend&#x27;s home. <br><div align=\"right\">[     ]</div><br>A: have <br>B: had<br>C: was having <br>D: have had",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "ae1779f1ada37ea470746e59918d7ef8",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词,过去进行时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11603984",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "It's ten o'clock! Are you still ______ TV?",
+      "passage": "【题干原文】\nIt's ten o'clock! Are you still ______ TV?\n\n【考点】实义动词的现在分词,现在进行时\n【出处】期中题 · 2010 · 题庄题号 11603984",
+      "options": [
+        {
+          "key": "A",
+          "text": "watch",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "watches",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "watching",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "watched",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "6278949c3e571c34776434d6c5bb5eea",
+      "raw": {
+        "id": 11603984,
+        "title_html": "It&#x27;s ten o&#x27;clock! Are you still ______ TV? <br><div align=\"right\">[     ]</div><br>A. watch <br>B. watches<br>C. watching <br>D. watched",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "6278949c3e571c34776434d6c5bb5eea",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词,现在进行时",
+        "year": 2010
+      }
+    },
+    {
+      "id": "TZ11604038",
+      "source": "题庄真题 · 山东省期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "The girl was ______ ice cream in the sofa while the boy was ______ paper at the table.",
+      "passage": "【题干原文】\nThe girl was ______ ice cream in the sofa while the boy was ______ paper at the table.\n\n【考点】实义动词的现在分词\n【出处】山东省期末题 · 2012 · 题庄题号 11604038",
+      "options": [
+        {
+          "key": "A",
+          "text": "eating, cuting",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "eatting, cutting",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "eating, cutting",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "eatting, cuting",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "19eab525617c085d96b337f7e538b293",
+      "raw": {
+        "id": 11604038,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tThe girl was ______ ice cream in the sofa while the boy was ______ paper at the table.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. eating, cuting <br>B. eatting, cutting <br>C. eating, cutting <br>D. eatting, cuting\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "19eab525617c085d96b337f7e538b293",
+        "source": "山东省期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11604051",
+      "source": "题庄真题 · 山东省期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "I saw some boys _______ soccer on the playground.",
+      "passage": "【题干原文】\nI saw some boys _______ soccer on the playground.\n\n【考点】实义动词的现在分词\n【出处】山东省期中题 · 2012 · 题庄题号 11604051",
+      "options": [
+        {
+          "key": "A",
+          "text": "are playing",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "to play",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "played",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "playing",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "893f61889f4efff9a0a1d3a3407329db",
+      "raw": {
+        "id": 11604051,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tI saw some boys _______ soccer on the playground.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. are playing <br>B. to play <br>C. played<br>D. playing\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "893f61889f4efff9a0a1d3a3407329db",
+        "source": "山东省期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11604102",
+      "source": "题庄真题 · 山东省同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "When are you ________home?",
+      "passage": "【题干原文】\nWhen are you ________home?\n\n【考点】实义动词的现在分词\n【出处】山东省同步题 · 2012 · 题庄题号 11604102",
+      "options": [
+        {
+          "key": "A",
+          "text": "left",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "leave",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "to leave",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "leaving",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "68f693a2058992dd0b4be9b4a705a442",
+      "raw": {
+        "id": 11604102,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tWhen are you ________home?\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. left <br>B. leave <br>C. to leave <br>D. leaving\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "68f693a2058992dd0b4be9b4a705a442",
+        "source": "山东省同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11604184",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "You can wait here. I think he is ______back before 7:00.",
+      "passage": "【题干原文】\nYou can wait here. I think he is ______back before 7:00.\n\n【考点】实义动词的现在分词\n【出处】同步题 · 2012 · 题庄题号 11604184",
+      "options": [
+        {
+          "key": "A",
+          "text": "going",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "returning",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "getting",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "coming",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a9444e428523be201489ca9be8ae46fe",
+      "raw": {
+        "id": 11604184,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tYou can wait here. I think he is ______back before 7:00.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. going          <br>B. returning        <br>C. getting          <br>D. coming\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "a9444e428523be201489ca9be8ae46fe",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11604200",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "Look, she is ______ the flowers.",
+      "passage": "【题干原文】\nLook, she is ______ the flowers.\n\n【考点】实义动词的现在分词,现在进行时\n【出处】同步题 · 2012 · 题庄题号 11604200",
+      "options": [
+        {
+          "key": "A",
+          "text": "water",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "watered",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "watering",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "to water",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "86013fdeb8ddd409f4e8df5260ba527c",
+      "raw": {
+        "id": 11604200,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tLook, she is ______ the flowers. \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. water                    <br>B. watered           <br>C. watering             <br>D. to water\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "86013fdeb8ddd409f4e8df5260ba527c",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词,现在进行时",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11604245",
+      "source": "题庄真题 · 期中题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "—Do you have any plans for your summer vacation?\n—I am ____ for London next Sunday.",
+      "passage": "【题干原文】\n—Do you have any plans for your summer vacation?\n—I am ____ for London next Sunday.\n\n【考点】实义动词的现在分词\n【出处】期中题 · 2012 · 题庄题号 11604245",
+      "options": [
+        {
+          "key": "A",
+          "text": "going to",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "leaving",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "will go",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "leave",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 B。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "617fe4bc08bafe13da9d0815e2cc8bd3",
+      "raw": {
+        "id": 11604245,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Do you have any plans for your summer vacation?       <br>—I am ____ for London next Sunday.      \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. going to    <br>B. leaving    <br>C. will go    <br>D. leave\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "B",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>B</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "617fe4bc08bafe13da9d0815e2cc8bd3",
+        "source": "期中题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11604256",
+      "source": "题庄真题 · 山东省同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "非谓语动词",
+      "grammar_point": "分词作定语",
+      "mode": "single",
+      "stem": "They are _____ basketball now.",
+      "passage": "【题干原文】\nThey are _____ basketball now.\n\n【考点】实义动词的现在分词\n【出处】山东省同步题 · 2012 · 题庄题号 11604256",
+      "options": [
+        {
+          "key": "A",
+          "text": "play",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "plays",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "to play",
+          "is_correct": false,
+          "trap_type": "非谓语误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "playing",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "分词作定语",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5ca40153c690b0cd39374995e576bccb",
+      "raw": {
+        "id": 11604256,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tThey are _____ basketball now.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. play <br>B. plays <br>C. to play <br>D. playing\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "5ca40153c690b0cd39374995e576bccb",
+        "source": "山东省同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "实义动词的现在分词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11652496",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "—Who cleans the blackboard?\n—Tom _________.",
+      "passage": "【题干原文】\n—Who cleans the blackboard?\n—Tom _________.\n\n【考点】助动词的单数第三人称形式\n【出处】同步题 · 2012 · 题庄题号 11652496",
+      "options": [
+        {
+          "key": "A",
+          "text": "does",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "will",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "was",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "is",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 A。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "a7622337027740048109e6e4cc2d4816",
+      "raw": {
+        "id": 11652496,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t—Who cleans the blackboard?        <br>—Tom _________.\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. does<br>B. will          <br>C. was               <br>D. is\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "A",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>A</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "a7622337027740048109e6e4cc2d4816",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "助动词的单数第三人称形式",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11652564",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "My brother a watch, but he a nice alarm clock.",
+      "passage": "【题干原文】\nMy brother a watch, but he a nice alarm clock.\n\n【考点】助动词的单数第三人称形式,实义动词\n【出处】同步题 · 2012 · 题庄题号 11652564",
+      "options": [
+        {
+          "key": "A",
+          "text": "has; has",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "doesn't has; has",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "doesn't have; has",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "isn't have; has",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4cb2e2f1a53656b46c83a341f569155b",
+      "raw": {
+        "id": 11652564,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tMy brother <u>         </u> a watch, but he <u>         </u> a nice alarm clock.  \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. has; has        <br>B. doesn&#x27;t has; has    <br>C. doesn&#x27;t have; has <br>D. isn&#x27;t have; has\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "4cb2e2f1a53656b46c83a341f569155b",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "助动词的单数第三人称形式,实义动词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11652602",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "句子理解",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "句子理解",
+      "grammar_point": "句子成分",
+      "mode": "single",
+      "stem": "your teacher sports?",
+      "passage": "【题干原文】\nyour teacher sports?\n\n【考点】助动词的单数第三人称形式,实义动词\n【出处】同步题 · 2012 · 题庄题号 11652602",
+      "options": [
+        {
+          "key": "A",
+          "text": "Does; likes",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "Is; like",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "Do; likes",
+          "is_correct": false,
+          "trap_type": "句意理解偏差",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "Does; like",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "句子成分",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "eb61c5019033f154919596d91fc50a69",
+      "raw": {
+        "id": 11652602,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\t<u>       </u> your teacher <u>        </u> sports?  \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. Does; likes     <br>B. Is; like   <br>C. Do; likes       <br>D. Does; like\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "eb61c5019033f154919596d91fc50a69",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "助动词的单数第三人称形式,实义动词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11652618",
+      "source": "题庄真题 · 同步题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "词法",
+      "grammar_point": "介词",
+      "mode": "single",
+      "stem": "He ______ agree ______ me.",
+      "passage": "【题干原文】\nHe ______ agree ______ me.\n\n【考点】助动词的单数第三人称形式,介词\n【出处】同步题 · 2012 · 题庄题号 11652618",
+      "options": [
+        {
+          "key": "A",
+          "text": "don't, with",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "doesn't, to",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "doesn't with",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "don't, to",
+          "is_correct": false,
+          "trap_type": "词形误判",
+          "option_analysis": "本题标答为 C。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "介词",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "43f2a20ee7f57ad846f7d0ebb2915082",
+      "raw": {
+        "id": 11652618,
+        "title_html": "<table class=\"ke-zeroborder\" border=\"0\" cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tHe ______ agree ______  me.   \t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. don&#x27;t, with                             <br>B. doesn&#x27;t, to  <br>C. doesn&#x27;t with                           <br>D. don&#x27;t, to\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "C",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>C</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "43f2a20ee7f57ad846f7d0ebb2915082",
+        "source": "同步题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "助动词的单数第三人称形式,介词",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ11652726",
+      "source": "题庄真题 · 期末题",
+      "subject": "english",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "语法单选",
+      "content_scope": null,
+      "memory_type": null,
+      "grammar_group": "动词时态",
+      "grammar_point": "一般过去时",
+      "mode": "single",
+      "stem": "How long _____ you live in Shanghai?",
+      "passage": "【题干原文】\nHow long _____ you live in Shanghai?\n\n【考点】助动词的过去式\n【出处】期末题 · 2011 · 题庄题号 11652726",
+      "options": [
+        {
+          "key": "A",
+          "text": "are",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "was",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "were",
+          "is_correct": false,
+          "trap_type": "时态误判",
+          "option_analysis": "本题标答为 D。这一项与题干的时间、主语或搭配对不上（原题解析见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "did",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "一般过去时",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "英语",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "f1182f4a046da22baa4651b882ad1178",
+      "raw": {
+        "id": 11652726,
+        "title_html": "<table cellspacing=\"0\">\t<tbody>\t\t<tr>\t\t\t<td>\t\t\t\tHow long _____ you live in Shanghai?\t\t\t</td>\t\t</tr>\t\t<tr>\t\t\t<td>\t\t\t\t<br>A. are <br>B. was <br>C. were <br>D. did\t\t\t</td>\t\t</tr>\t</tbody></table>",
+        "options_html": {},
+        "answer": "D",
+        "answer_html": "<table style=\"word-break:break-all\"><tr><td>D</td></tr></table>",
+        "analysis_html": "",
+        "content_hash": "f1182f4a046da22baa4651b882ad1178",
+        "source": "期末题",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "助动词的过去式",
+        "year": 2011
       }
     }
   ]

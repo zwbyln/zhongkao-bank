@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-22T02:39:27.150614+00:00",
+  "generatedAt": "2026-12-23T00:54:00.566431+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 121,
-    "skipped": 0,
-    "thisRun": 10,
-    "added": 10
+    "usable": 130,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
   },
   "items": [
     {
@@ -9314,6 +9314,699 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "诚信",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10458715",
+      "source": "题庄真题 · 2011-2012学年山东宁津县实验中学初二第二次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“龟兔赛跑新传”：陆地上，兔子驮着龟跑，很快到了河边；到了河里，乌龟驮着兔子游，很快到了对岸。结果龟兔实现了双赢。新“龟兔赛跑”的故事给我们的启示是\n①良好的合作能创造竞争中的双赢\n②合作与竞争是对立的\n③要学会在竞争中合作\n④合作是一种力量也是一笔财富",
+      "passage": "【题干原文】\n“龟兔赛跑新传”：陆地上，兔子驮着龟跑，很快到了河边；到了河里，乌龟驮着兔子游，很快到了对岸。结果龟兔实现了双赢。新“龟兔赛跑”的故事给我们的启示是\n①良好的合作能创造竞争中的双赢\n②合作与竞争是对立的\n③要学会在竞争中合作\n④合作是一种力量也是一笔财富\n\n【考点】合作和团队精神\n【出处】2011-2012学年山东宁津县实验中学初二第二次月考政治试卷（带解析） · 2012 · 题庄题号 10458715",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "0fd4130494f7e224f859a6f231bc97ec",
+      "raw": {
+        "id": 10458715,
+        "title_html": "“龟兔赛跑新传”：陆地上，兔子驮着龟跑，很快到了河边；到了河里，乌龟驮着兔子游，很快到了对岸。结果龟兔实现了双赢。新“龟兔赛跑”的故事给我们的启示是<br>①良好的合作能创造竞争中的双赢<br>②合作与竞争是对立的<br>③要学会在竞争中合作<br>④合作是一种力量也是一笔财富",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "0fd4130494f7e224f859a6f231bc97ec",
+        "source": "2011-2012学年山东宁津县实验中学初二第二次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "合作和团队精神",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10461114",
+      "source": "题庄真题 · 2011-2012学年辽宁省辽阳九中八年级上学期期末质量检测政治试题（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "友谊是天地间最珍贵的东西，真挚的友谊是人生最大的一种安慰。这说明",
+      "passage": "【题干原文】\n友谊是天地间最珍贵的东西，真挚的友谊是人生最大的一种安慰。这说明\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年辽宁省辽阳九中八年级上学期期末质量检测政治试题（带解析） · 2012 · 题庄题号 10461114",
+      "options": [
+        {
+          "key": "A",
+          "text": "我们要与认识的人发展友谊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "我们应珍视与同学的友谊，和谐相处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "友谊比什么都重要",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "只要有了友谊，我们就一定能成功",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "5e591be15021f3a118a2f680e065d482",
+      "raw": {
+        "id": 10461114,
+        "title_html": "友谊是天地间最珍贵的东西，真挚的友谊是人生最大的一种安慰。这说明",
+        "options_html": {
+          "A": "我们要与认识的人发展友谊",
+          "B": "我们应珍视与同学的友谊，和谐相处",
+          "C": "友谊比什么都重要",
+          "D": "只要有了友谊，我们就一定能成功"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "5e591be15021f3a118a2f680e065d482",
+        "source": "2011-2012学年辽宁省辽阳九中八年级上学期期末质量检测政治试题（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10461991",
+      "source": "题庄真题 · 2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "一位外国作家说：“要想吸引朋友，需有优秀品质。自私、小气、嫉妒、不喜欢成人之美、不乐闻人之誉的人，是不会获得朋友的。”这句话说明（ ）",
+      "passage": "【题干原文】\n一位外国作家说：“要想吸引朋友，需有优秀品质。自私、小气、嫉妒、不喜欢成人之美、不乐闻人之誉的人，是不会获得朋友的。”这句话说明（ ）\n\n【考点】传统美德 优秀品质、交友的益处 学会交往\n【出处】2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析） · 2012 · 题庄题号 10461991",
+      "options": [
+        {
+          "key": "A",
+          "text": "朋友能使人具有优良品质",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "只有十全十美的人才能获得友谊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要想获得友谊，必须培养多方面的优秀品质",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "自私的人与小气的人是朋友",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a3c7ec4ab751fd12e950f3259c74a1f7",
+      "raw": {
+        "id": 10461991,
+        "title_html": "一位外国作家说：“要想吸引朋友，需有优秀品质。自私、小气、嫉妒、不喜欢成人之美、不乐闻人之誉的人，是不会获得朋友的。”这句话说明（  ）",
+        "options_html": {
+          "A": "朋友能使人具有优良品质",
+          "B": "只有十全十美的人才能获得友谊",
+          "C": "要想获得友谊，必须培养多方面的优秀品质",
+          "D": "自私的人与小气的人是朋友"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "a3c7ec4ab751fd12e950f3259c74a1f7",
+        "source": "2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "传统美德 优秀品质；交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10462021",
+      "source": "题庄真题 · 2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小茜和同桌小明互相帮助，关系很好，经常一同进出教室，于是有同学议论他俩“早恋”，小茜为此非常苦恼和困惑。由此在班里引起了关于异性交往问题的讨论，你认为下列观点正确的是（ ）\n①男女生交往，要讲究交往的艺术\n②男女生之间要少说话，保持一定的距离\n③早恋有坏处，也有好处，不应提倡也不必反对\n④异性同学纯真的友谊，有利于我们健康成长",
+      "passage": "【题干原文】\n小茜和同桌小明互相帮助，关系很好，经常一同进出教室，于是有同学议论他俩“早恋”，小茜为此非常苦恼和困惑。由此在班里引起了关于异性交往问题的讨论，你认为下列观点正确的是（ ）\n①男女生交往，要讲究交往的艺术\n②男女生之间要少说话，保持一定的距离\n③早恋有坏处，也有好处，不应提倡也不必反对\n④异性同学纯真的友谊，有利于我们健康成长\n\n【考点】男女同学交往\n【出处】2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析） · 2012 · 题庄题号 10462021",
+      "options": [
+        {
+          "key": "A",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "9ed8859ca6c5fa41ddb9e9d61875c0b9",
+      "raw": {
+        "id": 10462021,
+        "title_html": "小茜和同桌小明互相帮助，关系很好，经常一同进出教室，于是有同学议论他俩“早恋”，小茜为此非常苦恼和困惑。由此在班里引起了关于异性交往问题的讨论，你认为下列观点正确的是（ ）<br>①男女生交往，要讲究交往的艺术<br>②男女生之间要少说话，保持一定的距离<br>③早恋有坏处，也有好处，不应提倡也不必反对<br>④异性同学纯真的友谊，有利于我们健康成长",
+        "options_html": {
+          "A": "②③",
+          "B": "①②③",
+          "C": "②③④",
+          "D": "①④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "9ed8859ca6c5fa41ddb9e9d61875c0b9",
+        "source": "2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "男女同学交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10462044",
+      "source": "题庄真题 · 2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "老师被誉为“人类灵魂的工程师”。下列关于老师工作特点的说法，正确的是（ ）\n①老师是人类文明的传播者\n②老师的巨大力量在于做出榜样\n③老师可以给我们物质财富\n④老师在我们的成长中发挥着不可替代的作用",
+      "passage": "【题干原文】\n老师被誉为“人类灵魂的工程师”。下列关于老师工作特点的说法，正确的是（ ）\n①老师是人类文明的传播者\n②老师的巨大力量在于做出榜样\n③老师可以给我们物质财富\n④老师在我们的成长中发挥着不可替代的作用\n\n【考点】知师爱师敬师\n【出处】2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析） · 2012 · 题庄题号 10462044",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "ad1bcd4ea30f50fef46f3b44f5f44981",
+      "raw": {
+        "id": 10462044,
+        "title_html": "老师被誉为“人类灵魂的工程师”。下列关于老师工作特点的说法，正确的是（ ）<br>①老师是人类文明的传播者<br>②老师的巨大力量在于做出榜样<br>③老师可以给我们物质财富<br>④老师在我们的成长中发挥着不可替代的作用",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "ad1bcd4ea30f50fef46f3b44f5f44981",
+        "source": "2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "知师爱师敬师",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10462102",
+      "source": "题庄真题 · 2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "当遇到妈妈对你说个不休时；当遇到爸爸打你骂你时，正确的做法是（ ）\n①认识自己的不足，找自身的原因 ②正确对待父母的良苦用心\n③不再理父母 ④与父母争论不休",
+      "passage": "【题干原文】\n当遇到妈妈对你说个不休时；当遇到爸爸打你骂你时，正确的做法是（ ）\n①认识自己的不足，找自身的原因 ②正确对待父母的良苦用心\n③不再理父母 ④与父母争论不休\n\n【考点】理解和体谅父母\n【出处】2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析） · 2012 · 题庄题号 10462102",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1d3d49669a3ce21b23c613b692f4a290",
+      "raw": {
+        "id": 10462102,
+        "title_html": "当遇到妈妈对你说个不休时；当遇到爸爸打你骂你时，正确的做法是（ ）<br>①认识自己的不足，找自身的原因    ②正确对待父母的良苦用心<br>③不再理父母                      ④与父母争论不休",
+        "options_html": {
+          "A": "①②",
+          "B": "①③",
+          "C": "②③",
+          "D": "②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "1d3d49669a3ce21b23c613b692f4a290",
+        "source": "2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "理解和体谅父母",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10462134",
+      "source": "题庄真题 · 2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在中外文化交流中，面对文化差异我们应持的正确态度是（ ）",
+      "passage": "【题干原文】\n在中外文化交流中，面对文化差异我们应持的正确态度是（ ）\n\n【考点】正确对待外来文化\n【出处】2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析） · 2012 · 题庄题号 10462134",
+      "options": [
+        {
+          "key": "A",
+          "text": "珍视本民族文化的价值，漠视甚至歧视其他民族文化的价值",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "外国的文化不适合我国的国情，应该排斥",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "全盘接受发达国家的文化，全盘否定落后国家的文化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "以平等、尊重的态度对待其他国家和民族的文化",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "193efe2cc707d46a47fcb9d6fa22ec2c",
+      "raw": {
+        "id": 10462134,
+        "title_html": "在中外文化交流中，面对文化差异我们应持的正确态度是（  ）",
+        "options_html": {
+          "A": "珍视本民族文化的价值，漠视甚至歧视其他民族文化的价值",
+          "B": "外国的文化不适合我国的国情，应该排斥",
+          "C": "全盘接受发达国家的文化，全盘否定落后国家的文化",
+          "D": "以平等、尊重的态度对待其他国家和民族的文化"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "193efe2cc707d46a47fcb9d6fa22ec2c",
+        "source": "2011-2012学年新疆石河子十中初二（1-11）上期阶段检测政治卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确对待外来文化",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10463431",
+      "source": "题庄真题 · 2011-2012学年北京市朝阳区八年级第二学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2006年苹果发现iPad商标权归“唯冠国际”所有。2009年“唯冠台北”将iPad全球商标以3.5万英镑的价格转让给苹果。“深圳唯冠”表示，“唯冠台北”无权出售内地商标。苹果在中国大陆销售iPad纯属侵权行为!可见，在上述案例中",
+      "passage": "【题干原文】\n2006年苹果发现iPad商标权归“唯冠国际”所有。2009年“唯冠台北”将iPad全球商标以3.5万英镑的价格转让给苹果。“深圳唯冠”表示，“唯冠台北”无权出售内地商标。苹果在中国大陆销售iPad纯属侵权行为!可见，在上述案例中\n\n【考点】智力成果权\n【出处】2011-2012学年北京市朝阳区八年级第二学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10463431",
+      "options": [
+        {
+          "key": "A",
+          "text": "美国苹果侵犯了深圳唯冠的商标权",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "深圳唯冠想用已有商标权迫使美国苹果产品退出中国市场",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "美国苹果侵犯了唯冠台北的商标权",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "深圳唯冠想用已有商标权迫使美国苹果公司做出天价赔偿",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "3c191ba64dd7450eda0a242a7a2893f1",
+      "raw": {
+        "id": 10463431,
+        "title_html": "2006年苹果发现iPad商标权归“唯冠国际”所有。2009年“唯冠台北”将iPad全球商标以3.5万英镑的价格转让给苹果。“深圳唯冠”表示，“唯冠台北”无权出售内地商标。苹果在中国大陆销售iPad纯属侵权行为!可见，在上述案例中",
+        "options_html": {
+          "A": "美国苹果侵犯了深圳唯冠的商标权",
+          "B": "深圳唯冠想用已有商标权迫使美国苹果产品退出中国市场",
+          "C": "美国苹果侵犯了唯冠台北的商标权",
+          "D": "深圳唯冠想用已有商标权迫使美国苹果公司做出天价赔偿"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "3c191ba64dd7450eda0a242a7a2893f1",
+        "source": "2011-2012学年北京市朝阳区八年级第二学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "智力成果权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10463537",
+      "source": "题庄真题 · 2011-2012学年北京市朝阳区八年级第二学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "春秋战国时期，齐国的公孙接、田开疆、古冶子功高震主，行事无礼。对此，晏子为景公设计，让三人论功争二桃。公孙接和田开疆率先抢到鲜桃，又愧不如古冶子先后自责刎颈。古冶子见状暗叹独享鲜桃不仁不义不勇，也刎颈而亡。此计的核心是",
+      "passage": "【题干原文】\n春秋战国时期，齐国的公孙接、田开疆、古冶子功高震主，行事无礼。对此，晏子为景公设计，让三人论功争二桃。公孙接和田开疆率先抢到鲜桃，又愧不如古冶子先后自责刎颈。古冶子见状暗叹独享鲜桃不仁不义不勇，也刎颈而亡。此计的核心是\n\n【考点】公平是相对的\n【出处】2011-2012学年北京市朝阳区八年级第二学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10463537",
+      "options": [
+        {
+          "key": "A",
+          "text": "利用了公平的相对性",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "利用了公平的公开性",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "利用了公平的绝对性",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "利用了公平的隐秘性",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "69ed9a9fad028dbc5269487afe506fbb",
+      "raw": {
+        "id": 10463537,
+        "title_html": "春秋战国时期，齐国的公孙接、田开疆、古冶子功高震主，行事无礼。对此，晏子为景公设计，让三人论功争二桃。公孙接和田开疆率先抢到鲜桃，又愧不如古冶子先后自责刎颈。古冶子见状暗叹独享鲜桃不仁不义不勇，也刎颈而亡。此计的核心是",
+        "options_html": {
+          "A": "利用了公平的相对性",
+          "B": "利用了公平的公开性",
+          "C": "利用了公平的绝对性",
+          "D": "利用了公平的隐秘性"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "69ed9a9fad028dbc5269487afe506fbb",
+        "source": "2011-2012学年北京市朝阳区八年级第二学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "公平是相对的",
         "year": 2012
       }
     }

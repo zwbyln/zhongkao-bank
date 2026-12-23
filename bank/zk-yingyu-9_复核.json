@@ -2,32 +2,32 @@
   "note": "以下题未入库，供教师人工复核；脚本不擅自更正答案。",
   "items": [
     {
-      "id": 2833261,
+      "id": 2833915,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "-______ do you like koala bears？\n-Because they are cute．（ ）",
-      "answer": "A",
-      "analysis": "【分析】-你为什么喜欢考拉熊？\n-因为它们可爱．"
-    },
-    {
-      "id": 2833284,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "__________ house will be built for the people in my hometown．（ ）",
-      "answer": "B",
-      "analysis": "【分析】在我的家乡将为人们建起成百上千所房子．"
-    },
-    {
-      "id": 2833380,
-      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "I need your help．I won’t pass the driving test __________ your help．（ ）",
+      "title": "-Could you please pass ________？I want to read it．\n-OK．Here you are．（ ）",
       "answer": "C",
-      "analysis": "【分析】我需要你的帮助．没有你的帮助，我就不能通过驾驶考试．"
+      "analysis": "【分析】--请你把那本书递给我好吗？我想读一下那本书．\n--当然，给你．"
     },
     {
-      "id": 2833604,
+      "id": 2833949,
       "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
-      "title": "My grandfather lives ______，but he doesn’t feel ______，for we often go back to see him．（ ）",
+      "title": "-______ will it take to go from Xiamen to Longyan by 140km high-speed train after June 30th，2012？\n-Sorry，I have no idea．We had better check on line．（ ）",
+      "answer": "C",
+      "analysis": "【分析】--在2012年6月30日后，乘140公里的高速列车从厦门到龙岩，需要花费多长时间？\n--对不起，我不知道．我们最好在网上查一下．"
+    },
+    {
+      "id": 2834262,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "---Nick，would you mind out of the bathroom？\n---Sorry．I won't be long．（ ）",
+      "answer": "C",
+      "analysis": "【分析】--Nick，你介意从浴室出来吗？\n--抱歉，我不会太久的．"
+    },
+    {
+      "id": 2834369,
+      "reason": "不是标准 A/B/C/D 四选一（选项数 3）",
+      "title": "More than five __________ people went to the concert last night．（ ）",
       "answer": "A",
-      "analysis": "【分析】我的爷爷一个人生活，但他不感到孤独，因为我们经常回去看望他．"
+      "analysis": "【分析】昨晚超出5000人去看演唱会．"
     }
   ]
 }

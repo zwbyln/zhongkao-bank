@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-22T02:39:16.896676+00:00",
+  "generatedAt": "2026-12-23T00:53:55.773071+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 120,
-    "skipped": 0,
-    "thisRun": 10,
-    "added": 10
+    "usable": 129,
+    "skipped": 1,
+    "thisRun": 9,
+    "added": 9
   },
   "items": [
     {
@@ -9248,6 +9248,699 @@
         "is_auto_gradable": true,
         "knowledges": "责任的含义、来源、意义",
         "year": 2011
+      }
+    },
+    {
+      "id": "TZ10453703",
+      "source": "题庄真题 · 2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "为了更好地完善自己，“吾日三省吾身”，这是对自我负责；经营者诚实守信，经销优质的商品是对消费者负责；报纸杂志撰写文章真实，正确掌握舆论导向，这是对社会负责；我们人人保护环境，美化我们共同的家园，这是对全社会、全人类负责。下面对责任的理解你认为正确的是",
+      "passage": "【题干原文】\n为了更好地完善自己，“吾日三省吾身”，这是对自我负责；经营者诚实守信，经销优质的商品是对消费者负责；报纸杂志撰写文章真实，正确掌握舆论导向，这是对社会负责；我们人人保护环境，美化我们共同的家园，这是对全社会、全人类负责。下面对责任的理解你认为正确的是\n\n【考点】责任的含义、来源、意义\n【出处】2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析） · 2011 · 题庄题号 10453703",
+      "options": [
+        {
+          "key": "A",
+          "text": "负责只是对成人的道德要求",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "我们现在还是孩子，不用承担责任",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "责任感和负责态度是对职业人员的要求",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "负责是对每个人在人生各个阶段承担的多重角色的共同的道德要求",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "5ad03ddd4d3d0c30b2713576c1120d11",
+      "raw": {
+        "id": 10453703,
+        "title_html": "为了更好地完善自己，“吾日三省吾身”，这是对自我负责；经营者诚实守信，经销优质的商品是对消费者负责；报纸杂志撰写文章真实，正确掌握舆论导向，这是对社会负责；我们人人保护环境，美化我们共同的家园，这是对全社会、全人类负责。下面对责任的理解你认为正确的是",
+        "options_html": {
+          "A": "负责只是对成人的道德要求",
+          "B": "我们现在还是孩子，不用承担责任",
+          "C": "责任感和负责态度是对职业人员的要求",
+          "D": "负责是对每个人在人生各个阶段承担的多重角色的共同的道德要求"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "5ad03ddd4d3d0c30b2713576c1120d11",
+        "source": "2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "责任的含义、来源、意义",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10453718",
+      "source": "题庄真题 · 2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“当你能带着微笑，带着温馨，自然、坦诚地伸出你热情的手时，一定会有一双和你一样真挚的手向你伸来。”我们要获得真挚的友情，交到更多的知心朋友，就要",
+      "passage": "【题干原文】\n“当你能带着微笑，带着温馨，自然、坦诚地伸出你热情的手时，一定会有一双和你一样真挚的手向你伸来。”我们要获得真挚的友情，交到更多的知心朋友，就要\n\n【考点】闭锁心理、交友的原则\n【出处】2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析） · 2011 · 题庄题号 10453718",
+      "options": [
+        {
+          "key": "A",
+          "text": "消除闭锁心理，不讲原则地与任何人交往",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "以积极开放的心态主动与他人沟通、交往",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "要求朋友服从自己的意志",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "强迫朋友满足自己的所有要求",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d2f3bf3809176267b67566e247a7558f",
+      "raw": {
+        "id": 10453718,
+        "title_html": "“当你能带着微笑，带着温馨，自然、坦诚地伸出你热情的手时，一定会有一双和你一样真挚的手向你伸来。”我们要获得真挚的友情，交到更多的知心朋友，就要",
+        "options_html": {
+          "A": "消除闭锁心理，不讲原则地与任何人交往",
+          "B": "以积极开放的心态主动与他人沟通、交往",
+          "C": "要求朋友服从自己的意志",
+          "D": "强迫朋友满足自己的所有要求"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d2f3bf3809176267b67566e247a7558f",
+        "source": "2011－2012学年度广东省罗定市七年级第一学期阶段检测思想品德试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "闭锁心理；交友的原则",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10455209",
+      "source": "题庄真题 · 2011-2012学年福建省邵武市邵中片七年级下学期期中测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列说法不正确的是（ ）",
+      "passage": "【题干原文】\n下列说法不正确的是（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年福建省邵武市邵中片七年级下学期期中测试政治试卷（带解析） · 2012 · 题庄题号 10455209",
+      "options": [
+        {
+          "key": "A",
+          "text": "做自信的中国人，就是把个人的命运与祖国的发展结合在一起",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "做自信的中国人，就是要坚信我们的祖国是最伟大的国家，其他国家都不如我国",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "自信是我们人生道路上最宝贵的财富",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自尊自信的民族精神是一个民族赖心生存和发展的精神支柱",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "be574dd387e80c79cf26939b431e80ff",
+      "raw": {
+        "id": 10455209,
+        "title_html": "下列说法<u>不正确</u>的是（          ）",
+        "options_html": {
+          "A": "做自信的中国人，就是把个人的命运与祖国的发展结合在一起",
+          "B": "做自信的中国人，就是要坚信我们的祖国是最伟大的国家，其他国家都不如我国",
+          "C": "自信是我们人生道路上最宝贵的财富",
+          "D": "自尊自信的民族精神是一个民族赖心生存和发展的精神支柱"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "be574dd387e80c79cf26939b431e80ff",
+        "source": "2011-2012学年福建省邵武市邵中片七年级下学期期中测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10455285",
+      "source": "题庄真题 · 2011-2012学年福建省邵武市邵中片七年级下学期期中测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "节日来临，当老师让几个同学负责布置一个活动会场时，往往会问：“行吗？”这几位同学思忖一下，做出回答：“行，我能行！”这种表现是（ ）",
+      "passage": "【题干原文】\n节日来临，当老师让几个同学负责布置一个活动会场时，往往会问：“行吗？”这几位同学思忖一下，做出回答：“行，我能行！”这种表现是（ ）\n\n【考点】唱响自信之歌\n【出处】2011-2012学年福建省邵武市邵中片七年级下学期期中测试政治试卷（带解析） · 2012 · 题庄题号 10455285",
+      "options": [
+        {
+          "key": "A",
+          "text": "自负",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "自卑",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "缺乏自尊",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "自信",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "72ceb784002c032a2931689716ce86a5",
+      "raw": {
+        "id": 10455285,
+        "title_html": "节日来临，当老师让几个同学负责布置一个活动会场时，往往会问：“行吗？”这几位同学思忖一下，做出回答：“行，我能行！”这种表现是（　　  ）",
+        "options_html": {
+          "A": "自负",
+          "B": "自卑",
+          "C": "缺乏自尊",
+          "D": "自信"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "72ceb784002c032a2931689716ce86a5",
+        "source": "2011-2012学年福建省邵武市邵中片七年级下学期期中测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10456111",
+      "source": "题庄真题 · 2011-2012学年吉林松原市扶余县七年级第一学期期中考试政治试题（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在新的班级里，有那么多新的面孔，慢慢地就成了好朋友。每个人都需要朋友。这是因为",
+      "passage": "【题干原文】\n在新的班级里，有那么多新的面孔，慢慢地就成了好朋友。每个人都需要朋友。这是因为\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年吉林松原市扶余县七年级第一学期期中考试政治试题（带解析） · 2012 · 题庄题号 10456111",
+      "options": [
+        {
+          "key": "A",
+          "text": "友情能使我们的生活充满快乐，有助于我们健康地成长",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "拥有朋友可以显示自己的好人缘",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "友情可以在适当的时候运用",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "生活中要依赖朋友",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3bb3bf7f218f57d3fab9f6dec6e0abf2",
+      "raw": {
+        "id": 10456111,
+        "title_html": "在新的班级里，有那么多新的面孔，慢慢地就成了好朋友。每个人都需要朋友。这是因为",
+        "options_html": {
+          "A": "友情能使我们的生活充满快乐，有助于我们健康地成长",
+          "B": "拥有朋友可以显示自己的好人缘",
+          "C": "友情可以在适当的时候运用",
+          "D": "生活中要依赖朋友"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "3bb3bf7f218f57d3fab9f6dec6e0abf2",
+        "source": "2011-2012学年吉林松原市扶余县七年级第一学期期中考试政治试题（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10456121",
+      "source": "题庄真题 · 2011-2012学年吉林松原市扶余县七年级第一学期期中考试政治试题（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列行为，属于有利于同学之间相互促进、共同进步的是",
+      "passage": "【题干原文】\n下列行为，属于有利于同学之间相互促进、共同进步的是\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年吉林松原市扶余县七年级第一学期期中考试政治试题（带解析） · 2012 · 题庄题号 10456121",
+      "options": [
+        {
+          "key": "A",
+          "text": "遇到挫折，有朋友劝慰；享受欢乐，有朋友祝愿",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "争论问题，一定要争个你输我赢；受到批评，有朋友帮腔",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "同窗好友一起爬山登高，攀折花木，共同欣赏",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "同学之间交往只为了开开玩笑，热闹热闹",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2871f127794f15b12eefb2c359491cc2",
+      "raw": {
+        "id": 10456121,
+        "title_html": "下列行为，属于有利于同学之间相互促进、共同进步的是",
+        "options_html": {
+          "A": "遇到挫折，有朋友劝慰；享受欢乐，有朋友祝愿",
+          "B": "争论问题，一定要争个你输我赢；受到批评，有朋友帮腔",
+          "C": "同窗好友一起爬山登高，攀折花木，共同欣赏",
+          "D": "同学之间交往只为了开开玩笑，热闹热闹"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "2871f127794f15b12eefb2c359491cc2",
+        "source": "2011-2012学年吉林松原市扶余县七年级第一学期期中考试政治试题（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10458853",
+      "source": "题庄真题 · 2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "建立和发展友情的前提是 （ ）",
+      "passage": "【题干原文】\n建立和发展友情的前提是 （ ）\n\n【考点】人生而平等\n【出处】2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析） · 2012 · 题庄题号 10458853",
+      "options": [
+        {
+          "key": "A",
+          "text": "兴趣相投",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "平等待人",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "互相帮助",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "平易近人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "484ae38156e893d79f90398ade6d4bcd",
+      "raw": {
+        "id": 10458853,
+        "title_html": "建立和发展友情的前提是 （   ）",
+        "options_html": {
+          "A": "兴趣相投",
+          "B": "平等待人",
+          "C": "互相帮助",
+          "D": "平易近人"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "484ae38156e893d79f90398ade6d4bcd",
+        "source": "2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10458892",
+      "source": "题庄真题 · 2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "《中国青年报》曾就中学生在择友、交友方面做过专门调查。在“你有知心朋友吗”这一栏的回答中，2500多名中学生，72％的同学非常肯定地回答自己有知心朋友。这表明（ ）",
+      "passage": "【题干原文】\n《中国青年报》曾就中学生在择友、交友方面做过专门调查。在“你有知心朋友吗”这一栏的回答中，2500多名中学生，72％的同学非常肯定地回答自己有知心朋友。这表明（ ）\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析） · 2012 · 题庄题号 10458892",
+      "options": [
+        {
+          "key": "A",
+          "text": "中学生缺乏友情",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "友情是我们健康成长中不可缺少的精 神营养",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "中学生出现滥交朋友",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "中学生交友不讲原则",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "0b1baca9844cfeb3ee012f0ed7115f34",
+      "raw": {
+        "id": 10458892,
+        "title_html": "《中国青年报》曾就中学生在择友、交友方面做过专门调查。在“你有知心朋友吗”这一栏的回答中，2500多名中学生，72％的同学非常肯定地回答自己有知心朋友。这表明（   ）",
+        "options_html": {
+          "A": "中学生缺乏友情",
+          "B": "友情是我们健康成长中不可缺少的精 神营养",
+          "C": "中学生出现滥交朋友",
+          "D": "中学生交友不讲原则"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "0b1baca9844cfeb3ee012f0ed7115f34",
+        "source": "2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10458924",
+      "source": "题庄真题 · 2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列关于友情的说法，不正确的是 （ ）",
+      "passage": "【题干原文】\n下列关于友情的说法，不正确的是 （ ）\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析） · 2012 · 题庄题号 10458924",
+      "options": [
+        {
+          "key": "A",
+          "text": "友情能使我们互相启发、取长补短、相互激励",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "友情有助于我们增长智慧和才干，更快地进步和发展",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "友情有助于我们满足物质生活上的需求",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "友情有助于我们克服困难和挫折",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "3472fe7927f4d411c2cbb56afcdf08b4",
+      "raw": {
+        "id": 10458924,
+        "title_html": "下列关于友情的说法，不正确的是 （   ）",
+        "options_html": {
+          "A": "友情能使我们互相启发、取长补短、相互激励",
+          "B": "友情有助于我们增长智慧和才干，更快地进步和发展",
+          "C": "友情有助于我们满足物质生活上的需求",
+          "D": "友情有助于我们克服困难和挫折"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "3472fe7927f4d411c2cbb56afcdf08b4",
+        "source": "2011-2012学年山东宁津县实验中学初一第二次月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
       }
     }
   ]
