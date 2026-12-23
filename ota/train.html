@@ -21059,6 +21059,8 @@ window.EN_VSRC = {
         parentBridge: '',
         tz: { bridge: '', url: '', apiKey: '', token: '', subject: '历史',
               grade: '九年级', limit: 10, keepScope: true },
+        /* 题庄取题授权（仅存本机）：未阅读并同意《题庄取题合规说明》前，禁止发起任何取题请求 */
+        tzConsent: null,
         customBank: [], aiBank: [],
         /* 本地来源优先：抽新题时给本地（湖南）题加权，省示范性学校再加一档。
            'hunan'=温和加权 / 'strong'=强加权 / 'off'=关闭。默认温和加权。 */
@@ -23472,6 +23474,16 @@ window.EN_VSRC = {
     STORE.settings.tz = Object.assign(tzConfig(), patch || {});
     save(); return STORE.settings.tz;
   }
+  /* 题庄取题合规授权：只在用户主动确认后写入，随时可撤销。
+     撤销即清除授权记录，并调用方同步清空本机保存的题庄 Key，停止一切取题行为。 */
+  function tzConsent() { return STORE.settings.tzConsent || null; }
+  function saveTZConsent(agree) {
+    STORE.settings.tzConsent = agree
+      ? { agreed: true, at: new Date().toISOString() }
+      : null;
+    save();
+    return STORE.settings.tzConsent;
+  }
   /* 中转地址解析。只认用户明确填的那一个。
      以前这里写的是「没填就当成 location.origin」，在电脑上跑中转时是对的，
      在 App 里却是灾难：页面跑在 http://127.0.0.1:8788，那是家长端服务，
@@ -23603,6 +23615,9 @@ window.EN_VSRC = {
     return await res.json();
   }
   async function tzPull(opts) {
+    if (!tzConsent() || !tzConsent().agreed) {
+      throw new Error('请先阅读并同意《题庄取题合规说明与授权规则》，再发起取题');
+    }
     var c = Object.assign(tzConfig(), opts || {});
     var ch = await tzChannel(c);
     if (!window.TZ) throw new Error('题庄适配器未加载');
@@ -24298,7 +24313,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.58';
+  var BANK_VERSION = 'v2.59';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -24850,7 +24865,8 @@ window.EN_VSRC = {
     aiCoach: aiCoach, aiFeiman: aiFeiman, aiModels: aiModels, examTypeOf: examTypeOf, examGroups: EXAM_GROUPS,
     recordGuess: recordGuess, guessStats: guessStats,
     settings: settings, saveSettings: saveSettings, saveAI: saveAI,
-    tzConfig: tzConfig, saveTZ: saveTZ, tzPing: tzPing, tzPull: tzPull, tzSameOrigin: tzSameOrigin,
+    tzConfig: tzConfig, saveTZ: saveTZ, tzConsent: tzConsent, saveTZConsent: saveTZConsent,
+    tzPing: tzPing, tzPull: tzPull, tzSameOrigin: tzSameOrigin,
     tzNative: function () { return TZNET.has(); },
     tzDownloadUrl: tzDownloadUrl,
     importBank: importBank, migratePoliticsMismatch: migratePoliticsMismatch_,
@@ -33166,6 +33182,37 @@ window.CNDEEP = (function () {
       }).join('') : '<div class="section-sub">暂无记录。</div>') + '</div>';
   }
 
+  /* ---------- 题庄取题合规说明与授权（原文，仅存本机，随时可撤销） ---------- */
+  var TZ_COMPLIANCE_PARAS = [
+    '本APP的取题功能仅为你提供学习辅助，取题来源是你本人注册的题庄个人账户。你授权后，APP会在你当日免费额度范围内调取题目，不会超出题庄官方允许的个人使用规则。所有调取的题目仅展示给你本人使用，不会批量存储、对外分发或用于任何商业展示。APP不会收集、上传或保存你的题庄账号密码等隐私信息，取题全程由你主动发起，你随时可以关闭授权，停止所有取题行为。',
+    '你确认授权后，即同意以下规则：取题行为属于你个人使用行为，所有题目仅用于你本人学习，不用于二次分发、转售或公开传播。APP仅提供展示工具，不改变题庄原有用户协议和版权约定，你不得通过本功能实施任何侵犯第三方知识产权的行为。',
+    '本功能严格遵循题庄官方免费额度规则，每日取题上限不超过你个人账户的可用额度，不会通过脚本、爬虫等方式绕过平台限制批量获取题目。你授权后，APP不会将你的取题结果用于其他用户或其他业务场景。'
+  ];
+  function tzComplianceTextHtml(cls) {
+    return TZ_COMPLIANCE_PARAS.map(function (t) {
+      return '<p class="' + (cls || '') + '" style="margin:0 0 10px;line-height:1.75">' + esc(t) + '</p>';
+    }).join('');
+  }
+  function tzConsentPill() {
+    var c = E.tzConsent();
+    return c && c.agreed
+      ? '<span class="pill ok">已授权题庄取题</span>'
+      : '<span class="pill gray">未授权题庄取题</span>';
+  }
+  function tzComplianceDetailsHtml(openByDefault) {
+    return '<details class="how" id="tz-compliance-details"' + (openByDefault ? ' open' : '') + ' style="margin-top:10px">' +
+      '<summary>题庄取题合规说明与授权规则（点开阅读）</summary>' +
+      '<div class="how-body">' + tzComplianceTextHtml() +
+      '<div style="font-size:12px;color:var(--ink2)">授权记录与题庄 Key 仅保存在这台设备，不上传；关闭授权会同时清除本机保存的题庄 Key。</div>' +
+      '</div></details>';
+  }
+  function tzRevokeBtnHtml() {
+    var c = E.tzConsent(), tz = E.tzConfig();
+    return (c && c.agreed || tz.apiKey)
+      ? '<button class="btn ghost" data-act="tz-consent-revoke" style="margin-left:8px">关闭取题授权</button>'
+      : '';
+  }
+
   /* ---------- 题库页 ---------- */
   var lastTZReview = [];
   function tzForm() {
@@ -33215,6 +33262,23 @@ window.CNDEEP = (function () {
     return h;
   }
   function setTZStatus(html) { var s = $('#tz-status'); if (s) s.innerHTML = html; }
+  /* 用户已确认合规说明后，才真正发起题庄取题请求 */
+  async function doTZPull(btn) {
+    var el = btn || document.querySelector('[data-act="tz-pull"]');
+    var form = tzForm();
+    E.saveTZ(form);
+    setTZStatus('<span class="pill gray">正在从题庄取题…</span>');
+    if (el) el.disabled = true;
+    try {
+      var pull = await E.tzPull(form);
+      render();
+      setTZStatus(tzResultHtml(pull));
+      toast(pull.added ? '新增 ' + pull.added + ' 道'
+                       : (pull.dup ? '这 ' + pull.dup + ' 道本地都有' : '本次没有可用题'));
+    } catch (ePull) {
+      setTZStatus('<span class="pill bad">下载失败</span> ' + esc(ePull.message));
+    } finally { if (el) el.disabled = false; }
+  }
   function setParentStatus(html) { var s = $('#parent-status'); if (s) s.innerHTML = html; }
   /* 推送没成功时，别只甩一个红色「失败」圈：把「现在能怎么做」写清楚，
      顺手把同步码 / 周报两个替代入口摆出来。数据都还在平板上，不会丢。 */
@@ -33317,15 +33381,20 @@ window.CNDEEP = (function () {
         return '<button data-act="bank-tab" data-tab="' + kv[0] + '"' + (tab === kv[0] ? ' class="on"' : '') + '>' + kv[1] + '</button>';
       }).join('') + '</div>';
 
+    var tzCompliance =
+      '<div class="notice" style="margin-bottom:12px">' + tzConsentPill() +
+        ' <b>取题合规提示</b>：仅在你本人授权后，按题庄个人账户当日免费额度取题，题目只展示给你本人学习使用，不批量存储、不对外分发、不用于商业展示。' +
+        tzRevokeBtnHtml() + '</div>' +
+      tzComplianceDetailsHtml(false);
     var tzBody;
     if (!tzReady) {
-      tzBody = '<div class="notice">网页版还没配中转地址。题庄接口只对自己的域名开放跨域，浏览器从本地页面直连会被拦，必须经一次中转。' +
+      tzBody = tzCompliance + '<div class="notice">网页版还没配中转地址。题庄接口只对自己的域名开放跨域，浏览器从本地页面直连会被拦，必须经一次中转。' +
         '在「设置 → Key 与连接」填一次就能用，之后不用再管。' +
         '<b>手机 App 不用配</b>——App 里的请求由系统发出，没有跨域限制，点开就能取题。</div>' +
         '<div class="actions" style="margin-top:0"><button class="btn" data-act="view" data-view="settings">去设置填写中转地址</button>' +
         '<button class="btn ghost" data-act="bank-tab" data-tab="url">改用网址导题库</button></div>';
     } else {
-      tzBody =
+      tzBody = tzCompliance +
         (function () {
           if (tzNat) return '<div class="section-sub" style="margin-bottom:12px">手机 App 直连题庄，' +
             '<b>不用开电脑、不用填中转地址</b>，点下面按钮就能取题。' +
@@ -33652,6 +33721,11 @@ window.CNDEEP = (function () {
           esc(location.origin) + '）。这类访问<b>不用填任何地址</b>：题目下载、大模型调用都自动走同源，' +
           'Key 也可以只放在电脑那边。想换回本地文件打开，再回来填地址即可。</div>'
         : '') +
+      '<div class="notice" style="margin-top:10px">' + tzConsentPill() +
+        ' <b>题庄取题授权</b>：首次点「从题庄下载真题」时需阅读并确认合规说明；' +
+        '题庄 Key 仅存这台设备，取题全程由你主动发起，随时可关闭授权并停止取题。' +
+        tzRevokeBtnHtml() + '</div>' +
+      tzComplianceDetailsHtml(false) +
       '<details class="how"><summary>云端中转地址从哪来？（4 步，约 2 分钟，免费）</summary><div class="how-body">' + howTo + '</div></details>' +
       '<details class="how"><summary>能不能完全不注册、不部署？能，四条替代路线</summary><div class="how-body">' + alts + '</div></details>' +
       '<div class="field-row">' +
@@ -33971,6 +34045,13 @@ window.CNDEEP = (function () {
       return '<h2>' + esc(d.step) + ' · ' + esc(d.name) + '</h2><p class="sub">系统内置提示词原文，可复制用于自己的服务端</p>' +
         '<pre class="prompt" id="prompt-text">' + esc(d.prompt) + '</pre>' +
         '<div class="modal-actions"><button class="btn ghost" data-act="copy-prompt">复制</button><button class="btn" data-act="close-modal">关闭</button></div>';
+    }
+    if (state.modal === 'tz-consent') {
+      return '<h2>' + ic('key', 'h2-icon') + '题庄取题合规说明与授权规则</h2>' +
+        '<p class="sub">请阅读并确认以下规则。确认后，仅在你主动点「从题庄下载真题」时，才会在本人账户当日免费额度内取题。</p>' +
+        '<div class="notice" style="max-height:52vh;overflow:auto;line-height:1.75">' + tzComplianceTextHtml() + '</div>' +
+        '<div class="modal-actions"><button class="btn ghost" data-act="close-modal">暂不取题</button>' +
+        '<button class="btn" data-act="tz-consent-agree">我已阅读并同意，开始取题</button></div>';
     }
     if (state.modal === 'confirm') {
       return '<h2>' + esc(d.title) + '</h2><p class="sub">' + esc(d.text) + '</p>' +
@@ -34796,6 +34877,11 @@ window.CNDEEP = (function () {
           var d = state.modalData;
           if (d.kind === 'delete-profile') { E.deleteProfile(d.id); closeModal(); render(); toast('已删除'); }
           else if (d.kind === 'reset-all') { E.resetAll(); closeModal(); state.view = 'exercise'; render(); toast('已重置'); }
+          else if (d.kind === 'revoke-tz-consent') {
+            E.saveTZConsent(false);
+            E.saveTZ({ apiKey: '' });
+            closeModal(); render(); toast('已关闭题庄取题授权，并清除本机题庄 Key');
+          }
           break;
         case 'save-profile':
           var n = ($('#np-name') || {}).value;
@@ -34979,19 +35065,26 @@ window.CNDEEP = (function () {
           } finally { el.disabled = false; }
           break;
         case 'tz-pull':
-          var form = tzForm();
-          E.saveTZ(form);
-          setTZStatus('<span class="pill gray">正在从题庄取题…</span>');
-          el.disabled = true;
-          try {
-            var pull = await E.tzPull(form);
-            render();
-            setTZStatus(tzResultHtml(pull));
-            toast(pull.added ? '新增 ' + pull.added + ' 道'
-                             : (pull.dup ? '这 ' + pull.dup + ' 道本地都有' : '本次没有可用题'));
-          } catch (ePull) {
-            setTZStatus('<span class="pill bad">下载失败</span> ' + esc(ePull.message));
-          } finally { el.disabled = false; }
+          if (!E.tzConsent() || !E.tzConsent().agreed) {
+            openModal('tz-consent', { pending: 'tz-pull' });
+            break;
+          }
+          await doTZPull(el);
+          break;
+        case 'tz-consent-agree':
+          var pending = (state.modalData || {}).pending;
+          E.saveTZConsent(true);
+          closeModal();
+          render();
+          if (pending === 'tz-pull') await doTZPull(document.querySelector('[data-act="tz-pull"]'));
+          else toast('已授权题庄取题');
+          break;
+        case 'tz-consent-revoke':
+          openModal('confirm', {
+            title: '关闭题庄取题授权？',
+            text: '关闭后会清除本机保存的题庄 Key 与授权记录，停止所有取题行为；已经导入本地的题目不受影响，需要时可重新授权。',
+            kind: 'revoke-tz-consent'
+          });
           break;
         case 'tz-url':
           var uf = tzForm();
