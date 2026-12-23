@@ -45,12 +45,17 @@ jobs:
           fi
           echo "密钥已配置（${#KEY} 字符）"
 
-      # 时政健康度检查：内容人工审核写入，这里只提醒「该补了」，不自动抓新闻
-      # （时政直接进政治科训练，表述必须与官方口径一致）。不是故障，不阻塞采集。
-      - name: 时政新鲜度提醒
+      # 自动采集权威时政：只取中国政府网官方 JSON 接口的事件型条目（会议/文件/声明），
+      # 标题、日期、摘要、链接全部原文照录；考点映射与设问用审核过的教材通法模板，
+      # 不做政策定性推断。写 bank/shishi.json 与 ota/bank/shishi.json，
+      # 前端点「同步时政」即可拉到，不依赖发版。失败不阻塞题庄采集。
+      - name: 自动采集权威时政
         run: |
-          python3 shishi_freshness.py --warn-days 45 || true
-          python3 shishi_freshness.py --warn-days 45 >> "${GITHUB_STEP_SUMMARY:-/dev/null}" || true
+          SUM="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          echo "### 时政自动采集" >> "$SUM"
+          echo "" >> "$SUM"
+          python3 shishi_auto.py --max-new 4 2>&1 | tee /tmp/shishi_auto.log >> "$SUM" || true
+          python3 shishi_freshness.py --warn-days 45 >> "$SUM" || true
 
       # 先用「取 1 道题」探一次额度。题庄没有独立的额度查询接口，
       # 剩余额度只在取题响应的 quota_remaining_today 里出现（采集脚本会打印它）。
@@ -291,23 +296,21 @@ jobs:
           fi
 
       - name: 提交回仓库
-        if: env.SKIP_FETCH != '1'
+        # 即使题庄额度用尽或本轮没有新题，时政自动采集仍可能产出新条目，
+        # 所以这一步总是运行（步骤内部按实际 diff 决定要不要 commit）。
         run: |
           # 这一步也要写 $SUM（见下面「题库没有变化」「合并后题库共」两处）。
           # 之前只有「检查密钥 / 试探额度 / 采集真题」三步定义了它，这一步漏了，
           # 于是推送明明成功，却在写摘要时 `>> ""` 报 No such file or directory、
           # exit 1——邮件就显示「All jobs have failed」，看着像题库又坏了。
           SUM="${GITHUB_STEP_SUMMARY:-/dev/null}"
-          # 跳过采集的那轮，没有任何新题，不必提交，也别报错
+          # 额度不足 / 没有新题时，题库部分不动，但时政自动采集的产物仍要提交
           if [ "${SKIP_FETCH:-0}" = "1" ]; then
-            echo "本轮跳过采集，没有需要提交的内容"
-            echo "- 本轮跳过：额度不足，题库保持原样" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
-            exit 0
+            echo "本轮跳过题库采集（额度不足），仍检查并提交时政更新"
+            echo "- 本轮题库跳过：额度不足，题库保持原样" >> "$SUM"
           fi
-          # append_bank 判定「全是重复题、文件没动」时写下来的标记
           if [ "${SKIP_COMMIT:-0}" = "1" ]; then
-            echo "本轮没有新题，跳过提交"
-            exit 0
+            echo "本轮题库没有新题，仍检查并提交时政更新"
           fi
           git config user.name  "bank-bot"
           git config user.email "bank-bot@users.noreply.github.com"
@@ -315,26 +318,31 @@ jobs:
           # 把 all.json.gz 和 meta.json 一起存出来：这两个是 merge 步骤生成的，
           # reset --hard 之后虽然未跟踪文件通常还在，但别赌这个行为——
           # 少一个 meta.json，手机端就退化成每次重下 1.38 MB，正好是这轮要解决的问题。
-          mkdir -p /tmp/bank-out
+          # 时政成品放子目录，避免 cp 回 bank/ 时污染题库目录。
+          mkdir -p /tmp/bank-out/ota
           cp -f bank/*.json /tmp/bank-out/
           # 分开写：zsh 下 *.gz 没匹配到会把字面量传进去，一个失败连累前半句
           cp -f bank/all.json.gz bank/meta.json /tmp/bank-out/ 2>/dev/null || true
+          cp -f ota/bank/shishi.json /tmp/bank-out/ota/shishi.json 2>/dev/null || true
           for i in 1 2 3 4 5; do
             git fetch -q origin main
             # 对齐远端最新。采集那两三分钟里若有别人也提交（手动改文件、另一个 run），
             # 直接 push 会被「fetch first」拒掉；题库是生成物，冲突时以本轮结果为准。
             git reset -q --hard origin/main
-            cp -f /tmp/bank-out/* bank/ 2>/dev/null || true
-            git add bank
+            cp -f /tmp/bank-out/*.json bank/ 2>/dev/null || true
+            cp -f /tmp/bank-out/ota/shishi.json ota/bank/shishi.json 2>/dev/null || true
+            git add bank ota/bank/shishi.json
             if git diff --staged --quiet; then
-              echo "题库没有变化，跳过提交"
-              echo "- 本轮题库无变化（取到的都是已有题，游标也没动）" >> "$SUM"
+              echo "题库与时政都没有变化，跳过提交"
+              echo "- 本轮题库与时政无变化（取到的都是已有题，游标也没动）" >> "$SUM"
               exit 0
             fi
             # 提交标题要说清这轮到底改了什么：只改了游标却写「更新题库」，
             # 下次查「题库怎么没涨」时会被这条提交误导。
             if git diff --staged --name-only | grep -qx 'bank/all.json'; then
               CMSG="自动更新题库 $(date +%F)"
+            elif git diff --staged --name-only | grep -qx 'ota/bank/shishi.json'; then
+              CMSG="自动更新时政 $(date +%F)"
             else
               CMSG="自动更新题库游标 $(date +%F)（本轮无新题）"
             fi
