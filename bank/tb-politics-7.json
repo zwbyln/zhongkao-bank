@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-23T00:53:55.773071+00:00",
+  "generatedAt": "2026-12-23T01:18:48.280171+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 129,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 137,
+    "skipped": 2,
+    "thisRun": 8,
+    "added": 8
   },
   "items": [
     {
@@ -9941,6 +9941,622 @@
         "is_auto_gradable": true,
         "knowledges": "交友的益处 学会交往",
         "year": 2012
+      }
+    },
+    {
+      "id": "TZ10459780",
+      "source": "题庄真题 · 2011-2012学年安徽桐城黄冈初中初一下学期阶段检测（二）政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "青海玉树地震后，灾区的不少中学生出现了严重的心理问题，急需心理援助。假如请你去进行心理援助的话，你的谈话内容会是：\n①困难与挫折无处不有，我们要勇敢面对；\n②过去的生活是美好的，我们要留念；\n③坚强的意志可以帮助人在困境中发挥潜力；\n④要做一个自信的人，充满信心地活下去",
+      "passage": "【题干原文】\n青海玉树地震后，灾区的不少中学生出现了严重的心理问题，急需心理援助。假如请你去进行心理援助的话，你的谈话内容会是：\n①困难与挫折无处不有，我们要勇敢面对；\n②过去的生活是美好的，我们要留念；\n③坚强的意志可以帮助人在困境中发挥潜力；\n④要做一个自信的人，充满信心地活下去\n\n【考点】人生挫折难免、挫折的两重性、少年当自强\n【出处】2011-2012学年安徽桐城黄冈初中初一下学期阶段检测（二）政治试卷（带解析） · 2012 · 题庄题号 10459780",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "df2f12c8893fd15dac5eee12f5dc4f0f",
+      "raw": {
+        "id": 10459780,
+        "title_html": "青海玉树地震后，灾区的不少中学生出现了严重的心理问题，急需心理援助。假如请你去进行心理援助的话，你的谈话内容会是：<br>①困难与挫折无处不有，我们要勇敢面对；<br>②过去的生活是美好的，我们要留念；<br>③坚强的意志可以帮助人在困境中发挥潜力；<br>④要做一个自信的人，充满信心地活下去",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①②④",
+          "D": "①③④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "df2f12c8893fd15dac5eee12f5dc4f0f",
+        "source": "2011-2012学年安徽桐城黄冈初中初一下学期阶段检测（二）政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生挫折难免；挫折的两重性；少年当自强",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10460226",
+      "source": "题庄真题 · 2011-2012学年广东中山大学附属中学七年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "据报道，某县工商局置国家的法律法规于不顾，自行设立收费项目，自1997年1月起，向全县87家个体屠宰户按每头3元的标准收取“屠宰费”。这些被“宰”的个体户在忍无可忍的情况下，集体状告县工商局。为此，县工商局受到市局批评并被勒令改正。该县个体户状告工商局的行为属于（ ）",
+      "passage": "【题干原文】\n据报道，某县工商局置国家的法律法规于不顾，自行设立收费项目，自1997年1月起，向全县87家个体屠宰户按每头3元的标准收取“屠宰费”。这些被“宰”的个体户在忍无可忍的情况下，集体状告县工商局。为此，县工商局受到市局批评并被勒令改正。该县个体户状告工商局的行为属于（ ）\n\n【考点】非诉讼手段和诉讼手段\n【出处】2011-2012学年广东中山大学附属中学七年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10460226",
+      "options": [
+        {
+          "key": "A",
+          "text": "民事诉讼",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "行政诉讼",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "刑事诉讼",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "海事诉讼",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "d86ebb0045757a400fe8183b21134e94",
+      "raw": {
+        "id": 10460226,
+        "title_html": "据报道，某县工商局置国家的法律法规于不顾，自行设立收费项目，自1997年1月起，向全县87家个体屠宰户按每头3元的标准收取“屠宰费”。这些被“宰”的个体户在忍无可忍的情况下，集体状告县工商局。为此，县工商局受到市局批评并被勒令改正。该县个体户状告工商局的行为属于（   ）",
+        "options_html": {
+          "A": "民事诉讼",
+          "B": "行政诉讼",
+          "C": "刑事诉讼",
+          "D": "海事诉讼"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "d86ebb0045757a400fe8183b21134e94",
+        "source": "2011-2012学年广东中山大学附属中学七年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "非诉讼手段和诉讼手段",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10460800",
+      "source": "题庄真题 · 2011-2012学年海南省洋浦中学七年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "维护合法权益最正规、最权威、最有效的途径是",
+      "passage": "【题干原文】\n维护合法权益最正规、最权威、最有效的途径是\n\n【考点】非诉讼手段和诉讼手段\n【出处】2011-2012学年海南省洋浦中学七年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10460800",
+      "options": [
+        {
+          "key": "A",
+          "text": "紧急避险",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "通过调解、仲裁机构解决",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "诉讼",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "向法律援助中心求助",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "7bc02a6611d89baccc38d5fd812bf588",
+      "raw": {
+        "id": 10460800,
+        "title_html": "维护合法权益最正规、最权威、最有效的途径是",
+        "options_html": {
+          "A": "紧急避险",
+          "B": "通过调解、仲裁机构解决",
+          "C": "诉讼",
+          "D": "向法律援助中心求助"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "7bc02a6611d89baccc38d5fd812bf588",
+        "source": "2011-2012学年海南省洋浦中学七年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "非诉讼手段和诉讼手段",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10463958",
+      "source": "题庄真题 · 2011-2012学年安徽省淮北五校七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "所谓快乐人生三句话是 （ ）\n①太好了\n②我能行\n③我能帮助你吗\n④我为别人失败，自己成功而自豪",
+      "passage": "【题干原文】\n所谓快乐人生三句话是 （ ）\n①太好了\n②我能行\n③我能帮助你吗\n④我为别人失败，自己成功而自豪\n\n【考点】唱响自信之歌、自尊和尊重别人\n【出处】2011-2012学年安徽省淮北五校七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10463958",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 2,
+      "question_fingerprint": "986b8ad14b4334df24158a427ae113ea",
+      "raw": {
+        "id": 10463958,
+        "title_html": "所谓快乐人生三句话是　　　　　（　 　）<br>①太好了　　      <br>②我能行　 <br>③我能帮助你吗 　 <br>④我为别人失败，自己成功而自豪",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "986b8ad14b4334df24158a427ae113ea",
+        "source": "2011-2012学年安徽省淮北五校七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌；自尊和尊重别人",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10464132",
+      "source": "题庄真题 · 2011-2012学年安徽省淮北五校七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“古人学问无遗力，少壮工夫老始成。纸上学来终觉浅，绝知此事要躬行。”这是我国诗人陆游的诗作。这首诗对我们培养自立能力和自强精神启示是（ ）",
+      "passage": "【题干原文】\n“古人学问无遗力，少壮工夫老始成。纸上学来终觉浅，绝知此事要躬行。”这是我国诗人陆游的诗作。这首诗对我们培养自立能力和自强精神启示是（ ）\n\n【考点】少年当自强、人生需自立\n【出处】2011-2012学年安徽省淮北五校七年级下学期期中考试政治试卷（带解析） · 2012 · 题庄题号 10464132",
+      "options": [
+        {
+          "key": "A",
+          "text": "要认真学习，明白自立自强的道理",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "要认真思考，明白自己的长处和短处",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "要学习别人自立自强的经验",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "要多实践、多锻炼，培养自立自强精神",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "c33b79e79ee59f058fd9117b438ee698",
+      "raw": {
+        "id": 10464132,
+        "title_html": "“古人学问无遗力，少壮工夫老始成。纸上学来终觉浅，绝知此事要躬行。”这是我国诗人陆游的诗作。这首诗对我们培养自立能力和自强精神启示是（  ）",
+        "options_html": {
+          "A": "要认真学习，明白自立自强的道理",
+          "B": "要认真思考，明白自己的长处和短处",
+          "C": "要学习别人自立自强的经验",
+          "D": "要多实践、多锻炼，培养自立自强精神"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "c33b79e79ee59f058fd9117b438ee698",
+        "source": "2011-2012学年安徽省淮北五校七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "少年当自强；人生需自立",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10465045",
+      "source": "题庄真题 · 2011-2012学年江西吉安吉州七年级下学期期末检测政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“点燃蜡烛照亮他人者，也不会给自己带来黑暗。”对杰佛逊的这句话认识正确的是",
+      "passage": "【题干原文】\n“点燃蜡烛照亮他人者，也不会给自己带来黑暗。”对杰佛逊的这句话认识正确的是\n\n【考点】交友的益处 学会交往\n【出处】2011-2012学年江西吉安吉州七年级下学期期末检测政治试卷（带解析） · 2012 · 题庄题号 10465045",
+      "options": [
+        {
+          "key": "A",
+          "text": "能得到回报时我们才去帮助别人",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "助人不仅是付出，也是收获",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "助人的目的就是要得到别人更多的帮助",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "助人的目的是要让别人对我们感恩戴德",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "1b5c6838f085b3b607e5e030d1fe7cfe",
+      "raw": {
+        "id": 10465045,
+        "title_html": "“点燃蜡烛照亮他人者，也不会给自己带来黑暗。”对杰佛逊的这句话认识正确的是",
+        "options_html": {
+          "A": "能得到回报时我们才去帮助别人",
+          "B": "助人不仅是付出，也是收获",
+          "C": "助人的目的就是要得到别人更多的帮助",
+          "D": "助人的目的是要让别人对我们感恩戴德"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "1b5c6838f085b3b607e5e030d1fe7cfe",
+        "source": "2011-2012学年江西吉安吉州七年级下学期期末检测政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "交友的益处 学会交往",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10465893",
+      "source": "题庄真题 · 2011—2012学年福建福鼎十七中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "有一位哲人说过：“自尊心与自信心是相辅相成的，没有自尊心的人，决不会有自信心。”这句话说的是（ ）\n①自尊心与自信心紧密相连\n②有自尊心的人才会有自信心\n③有了自尊心必定有自信心\n④没有自信心的人，还会有自尊心",
+      "passage": "【题干原文】\n有一位哲人说过：“自尊心与自信心是相辅相成的，没有自尊心的人，决不会有自信心。”这句话说的是（ ）\n①自尊心与自信心紧密相连\n②有自尊心的人才会有自信心\n③有了自尊心必定有自信心\n④没有自信心的人，还会有自尊心\n\n【考点】唱响自信之歌、自尊和尊重别人\n【出处】2011—2012学年福建福鼎十七中学七年级下学期期中考试政治试卷（带解析） · 2011 · 题庄题号 10465893",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "aaea87cb906e3e1be3622b5a6b95db08",
+      "raw": {
+        "id": 10465893,
+        "title_html": "有一位哲人说过：“自尊心与自信心是相辅相成的，没有自尊心的人，决不会有自信心。”这句话说的是（    ）<br>①自尊心与自信心紧密相连<br>②有自尊心的人才会有自信心<br>③有了自尊心必定有自信心<br>④没有自信心的人，还会有自尊心",
+        "options_html": {
+          "A": "①③",
+          "B": "①②",
+          "C": "②③",
+          "D": "①④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "aaea87cb906e3e1be3622b5a6b95db08",
+        "source": "2011—2012学年福建福鼎十七中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "唱响自信之歌；自尊和尊重别人",
+        "year": 2011
+      }
+    },
+    {
+      "id": "TZ10465971",
+      "source": "题庄真题 · 2011—2012学年福建福鼎十七中学七年级下学期期中考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "七",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "发现自己的长处是自信的基础。但在不同的环境里，优点显露的机会并不均等，我们在评价自己的时候应该采取 方法寻找立体的我（ ）",
+      "passage": "【题干原文】\n发现自己的长处是自信的基础。但在不同的环境里，优点显露的机会并不均等，我们在评价自己的时候应该采取 方法寻找立体的我（ ）\n\n【考点】正确认识自己\n【出处】2011—2012学年福建福鼎十七中学七年级下学期期中考试政治试卷（带解析） · 2011 · 题庄题号 10465971",
+      "options": [
+        {
+          "key": "A",
+          "text": "场景变换法",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "理智控制法",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "寻求帮助法",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "比较法",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "七年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "0c21b066dad2d2e92893075fe66cf7b5",
+      "raw": {
+        "id": 10465971,
+        "title_html": "发现自己的长处是自信的基础。但在不同的环境里，优点显露的机会并不均等，我们在评价自己的时候应该采取<u>        </u>方法寻找立体的我（     ）",
+        "options_html": {
+          "A": "场景变换法",
+          "B": "理智控制法",
+          "C": "寻求帮助法",
+          "D": "比较法"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "0c21b066dad2d2e92893075fe66cf7b5",
+        "source": "2011—2012学年福建福鼎十七中学七年级下学期期中考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "正确认识自己",
+        "year": 2011
       }
     }
   ]

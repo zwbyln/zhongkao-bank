@@ -1,13 +1,13 @@
 {
   "format": "zx-trainer-bank-v1",
   "source": "题庄真题库（tizhuang.qcscience.cc）",
-  "generatedAt": "2026-12-23T00:54:00.566431+00:00",
+  "generatedAt": "2026-12-23T01:18:53.628407+00:00",
   "note": "本文件由 tizhuang_fetch.py 从题庄真题库生成。题干、选项、标答、解析均取自题庄原始字段，仅做 HTML 标签清洗，未改写/重排/重算；每道题的 raw 字段保留原始 HTML 供核对。formula_ref、genre、content_scope、memory_type、time_anchor 是训练系统的调度与教学标注，由脚本按关键词推断，建议教师复核；干扰项的 option_analysis 为本系统占位提示语，非原题解析。答案与解析冲突、含图片、非标准四选一、内容范围不匹配的题已剔除并写入同目录的复核文件。英语题的 grammar_group / grammar_point 由关键词推断（结构类优先于时态类），口语交际与语法填空等主观题不在采集范围内。",
   "stats": {
-    "usable": 130,
-    "skipped": 1,
-    "thisRun": 9,
-    "added": 9
+    "usable": 140,
+    "skipped": 0,
+    "thisRun": 10,
+    "added": 10
   },
   "items": [
     {
@@ -10007,6 +10007,776 @@
         "question_type": "选择题",
         "is_auto_gradable": true,
         "knowledges": "公平是相对的",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10465252",
+      "source": "题庄真题 · 2011-2012学年福建泉州三中八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "著名新闻传播学者、中国人民大学教授张隆栋将自己的一处房产留给了生前其11年的保姆——雷女士。雷女士所取得的房产（ ）",
+      "passage": "【题干原文】\n著名新闻传播学者、中国人民大学教授张隆栋将自己的一处房产留给了生前其11年的保姆——雷女士。雷女士所取得的房产（ ）\n\n【考点】财产继承权\n【出处】2011-2012学年福建泉州三中八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10465252",
+      "options": [
+        {
+          "key": "A",
+          "text": "属于法定继承",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "属于遗嘱继承",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "属于遗赠",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "不受我国法律保护",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "944a9851dbd753b3805d8dc0b1788a0f",
+      "raw": {
+        "id": 10465252,
+        "title_html": "著名新闻传播学者、中国人民大学教授张隆栋将自己的一处房产留给了生前其11年的保姆——雷女士。雷女士所取得的房产（   ）",
+        "options_html": {
+          "A": "属于法定继承",
+          "B": "属于遗嘱继承",
+          "C": "属于遗赠",
+          "D": "不受我国法律保护"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "944a9851dbd753b3805d8dc0b1788a0f",
+        "source": "2011-2012学年福建泉州三中八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "财产继承权",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10465366",
+      "source": "题庄真题 · 2011-2012学年福建泉州三中八年级下学期期末考试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "2011年1月25日，中国社科院 农村发展研究所研究员于建嵘开通了微博“随手拍照解救乞讨儿童”，希望借助博友的力量，为寻找国儿童提供线索。“微博打拐”行动（ ）\n①有利于保护未成年人的合法权益\n②体现了对未成年人的社会保护\n③侵害了未成年人的肖像权\n④有利于维护社会的公平正义",
+      "passage": "【题干原文】\n2011年1月25日，中国社科院 农村发展研究所研究员于建嵘开通了微博“随手拍照解救乞讨儿童”，希望借助博友的力量，为寻找国儿童提供线索。“微博打拐”行动（ ）\n①有利于保护未成年人的合法权益\n②体现了对未成年人的社会保护\n③侵害了未成年人的肖像权\n④有利于维护社会的公平正义\n\n【考点】自觉维护社会正义、自觉维护社会公平、人生而平等\n【出处】2011-2012学年福建泉州三中八年级下学期期末考试政治试卷（带解析） · 2012 · 题庄题号 10465366",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "9c600d2d533640918d78a137957d496f",
+      "raw": {
+        "id": 10465366,
+        "title_html": "2011年1月25日，中国社科院 农村发展研究所研究员于建嵘开通了微博“随手拍照解救乞讨儿童”，希望借助博友的力量，为寻找国儿童提供线索。“微博打拐”行动（   ）<br>①有利于保护未成年人的合法权益<br>②体现了对未成年人的社会保护<br>③侵害了未成年人的肖像权<br>④有利于维护社会的公平正义",
+        "options_html": {
+          "A": "①②③",
+          "B": "②③④",
+          "C": "①③④",
+          "D": "①②④"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "9c600d2d533640918d78a137957d496f",
+        "source": "2011-2012学年福建泉州三中八年级下学期期末考试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "自觉维护社会正义；自觉维护社会公平；人生而平等",
+        "year": 2012
+      }
+    },
+    {
+      "id": "TZ10465590",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小华的脚行动不便，张朵就拿她的生理缺陷取笑她，并给她取绰号，为此同学们很气愤，应该（ ）",
+      "passage": "【题干原文】\n小华的脚行动不便，张朵就拿她的生理缺陷取笑她，并给她取绰号，为此同学们很气愤，应该（ ）\n\n【考点】名誉权、肖像权、姓名权、荣誉权\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465590",
+      "options": [
+        {
+          "key": "A",
+          "text": "给张朵起一个最难听、最不雅的绰号",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "教育她这是侵犯他人人格尊严的行为",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "让她不要这样，否则就打她",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "所有的人都不要和张朵做朋友",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "4fbd6d602075639f95d5ae0291661c06",
+      "raw": {
+        "id": 10465590,
+        "title_html": "小华的脚行动不便，张朵就拿她的生理缺陷取笑她，并给她取绰号，为此同学们很气愤，应该（   ）",
+        "options_html": {
+          "A": "给张朵起一个最难听、最不雅的绰号",
+          "B": "教育她这是侵犯他人人格尊严的行为",
+          "C": "让她不要这样，否则就打她",
+          "D": "所有的人都不要和张朵做朋友"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "4fbd6d602075639f95d5ae0291661c06",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "名誉权、肖像权、姓名权、荣誉权",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10465649",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "人生来平等，我们要尊重这种平等。所谓平等集中表现在 （ ）",
+      "passage": "【题干原文】\n人生来平等，我们要尊重这种平等。所谓平等集中表现在 （ ）\n\n【考点】人生而平等\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465649",
+      "options": [
+        {
+          "key": "A",
+          "text": "家庭背景、社会阅历上的平等",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "地位、收入上的平等",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "人格和法律上的平等",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "体力和精力上的平等",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "f7cdb8c06faf4395ad6fa562a09a5290",
+      "raw": {
+        "id": 10465649,
+        "title_html": "人生来平等，我们要尊重这种平等。所谓平等集中表现在   （   ）",
+        "options_html": {
+          "A": "家庭背景、社会阅历上的平等",
+          "B": "地位、收入上的平等",
+          "C": "人格和法律上的平等",
+          "D": "体力和精力上的平等"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "f7cdb8c06faf4395ad6fa562a09a5290",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10465673",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "每个人的人格是平等的，这主要表现在 （ ）\n① 同等的生命权利\n②平等的发展权利\n③同等的语言文字权利\n④平等的追求幸福权利",
+      "passage": "【题干原文】\n每个人的人格是平等的，这主要表现在 （ ）\n① 同等的生命权利\n②平等的发展权利\n③同等的语言文字权利\n④平等的追求幸福权利\n\n【考点】人生而平等\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465673",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "①②④",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "②③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "①③④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "a87a07278e068507cb1a6b93519e2cbe",
+      "raw": {
+        "id": 10465673,
+        "title_html": "每个人的人格是平等的，这主要表现在     （   ） <br>① 同等的生命权利<br>②平等的发展权利<br>③同等的语言文字权利<br>④平等的追求幸福权利",
+        "options_html": {
+          "A": "①②③",
+          "B": "①②④",
+          "C": "②③④",
+          "D": "①③④"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "a87a07278e068507cb1a6b93519e2cbe",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10465691",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "“皇帝和鞋匠的灵魂都是用同样的模型铸造的。”这句话揭示了 （ ）",
+      "passage": "【题干原文】\n“皇帝和鞋匠的灵魂都是用同样的模型铸造的。”这句话揭示了 （ ）\n\n【考点】人生而平等\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465691",
+      "options": [
+        {
+          "key": "A",
+          "text": "皇帝和鞋匠长得很像",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "每个人的天赋是一样的",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "人格没有高低贵贱之分，都是平等的",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "人与人之间没有差别",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "2f235c82f55bf53bbd5d513d761865b4",
+      "raw": {
+        "id": 10465691,
+        "title_html": "“皇帝和鞋匠的灵魂都是用同样的模型铸造的。”这句话揭示了   （   ）",
+        "options_html": {
+          "A": "皇帝和鞋匠长得很像",
+          "B": "每个人的天赋是一样的",
+          "C": "人格没有高低贵贱之分，都是平等的",
+          "D": "人与人之间没有差别"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "2f235c82f55bf53bbd5d513d761865b4",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10465700",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "下列行为体现了平等意识的是 （ ）",
+      "passage": "【题干原文】\n下列行为体现了平等意识的是 （ ）\n\n【考点】人生而平等\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465700",
+      "options": [
+        {
+          "key": "A",
+          "text": "把农村人称为“乡巴佬”",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "德国法西斯把犹太人视为劣等人种",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "全国人大代表乘车去开会，遇到红灯也要停下",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "D",
+          "text": "印度种姓制度规定不同种姓的人禁止通婚",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 C。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：C\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "77fcb44cc4cd0f2dfac17a013e8acdac",
+      "raw": {
+        "id": 10465700,
+        "title_html": "下列行为体现了平等意识的是    （   ）",
+        "options_html": {
+          "A": "把农村人称为“乡巴佬”",
+          "B": "德国法西斯把犹太人视为劣等人种",
+          "C": "全国人大代表乘车去开会，遇到红灯也要停下",
+          "D": "印度种姓制度规定不同种姓的人禁止通婚"
+        },
+        "answer": "C",
+        "answer_html": "C",
+        "analysis_html": "",
+        "content_hash": "77fcb44cc4cd0f2dfac17a013e8acdac",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10465710",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "小松就读七年级时曾因患肝炎休学一年。小旺知道后将小松的这一秘密告诉了大家，引起一些同学的议论，有些同学还因此而疏远小松；还有些同学认为小旺“随意泄露别人的隐私，做人不诚实”。对此事的正确看法是 （ ）",
+      "passage": "【题干原文】\n小松就读七年级时曾因患肝炎休学一年。小旺知道后将小松的这一秘密告诉了大家，引起一些同学的议论，有些同学还因此而疏远小松；还有些同学认为小旺“随意泄露别人的隐私，做人不诚实”。对此事的正确看法是 （ ）\n\n【考点】诚信\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465710",
+      "options": [
+        {
+          "key": "A",
+          "text": "讲诚实就没有隐私，要隐私就做不到诚实",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "坚持诚信待人的同时，也要尊重别人的隐私",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "C",
+          "text": "坚持诚信会导致人际关系的紧张",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "待人诚信就应该把所有私事都公之于众",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 B。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：B\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "531730a78e2f88e16f62e94d89cdb8cc",
+      "raw": {
+        "id": 10465710,
+        "title_html": "小松就读七年级时曾因患肝炎休学一年。小旺知道后将小松的这一秘密告诉了大家，引起一些同学的议论，有些同学还因此而疏远小松；还有些同学认为小旺“随意泄露别人的隐私，做人不诚实”。对此事的正确看法是      （   ）",
+        "options_html": {
+          "A": "讲诚实就没有隐私，要隐私就做不到诚实",
+          "B": "坚持诚信待人的同时，也要尊重别人的隐私",
+          "C": "坚持诚信会导致人际关系的紧张",
+          "D": "待人诚信就应该把所有私事都公之于众"
+        },
+        "answer": "B",
+        "answer_html": "B",
+        "analysis_html": "",
+        "content_hash": "531730a78e2f88e16f62e94d89cdb8cc",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "诚信",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10465720",
+      "source": "题庄真题 · 2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "社会要建立彼此平等相待、真诚和谐的人际关系，必须 （ ）",
+      "passage": "【题干原文】\n社会要建立彼此平等相待、真诚和谐的人际关系，必须 （ ）\n\n【考点】人生而平等\n【出处】2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析） · 2013 · 题庄题号 10465720",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现财富平均化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "B",
+          "text": "工作等同化",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "普及九年义务教育",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 D。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "消除人与人之间的各种歧视",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "审设问指向 → 回教材原理定位 → 逐项核对（警惕绝对化、因果倒置、主体错位）",
+      "total_score": 2,
+      "reference_answer": "标答：D\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 3,
+      "question_fingerprint": "baa038e0f861c36a61a97d79d3746970",
+      "raw": {
+        "id": 10465720,
+        "title_html": "社会要建立彼此平等相待、真诚和谐的人际关系，必须 （   ）",
+        "options_html": {
+          "A": "实现财富平均化",
+          "B": "工作等同化",
+          "C": "普及九年义务教育",
+          "D": "消除人与人之间的各种歧视"
+        },
+        "answer": "D",
+        "answer_html": "D",
+        "analysis_html": "",
+        "content_hash": "baa038e0f861c36a61a97d79d3746970",
+        "source": "2012-2013学年广东江门福泉奥林匹克学校八年级9月月考政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "人生而平等",
+        "year": 2013
+      }
+    },
+    {
+      "id": "TZ10466498",
+      "source": "题庄真题 · 2011-2012学年福建邵武邵中片八年级下学期期中测试政治试卷（带解析）",
+      "subject": "politics",
+      "stage": "初中",
+      "grade": "八",
+      "genre": "政治单选",
+      "content_scope": null,
+      "memory_type": "concept",
+      "grammar_group": null,
+      "grammar_point": null,
+      "mode": "single",
+      "stem": "在我国现阶段，包括工人、农民、知识分子和其他社会主义劳动者、社会主义事业的建设者、拥护社会主义的爱国者、拥护祖国统一的爱国者在内的全体人民，都平等地享有管理国家和社会事物的权利，共同建设自己伟大的国家。这表明（ ）\n①一切权力属于人民\n②我国是人民当家作主的国家\n③现阶段，阶级斗争已经不存在\n④全体公民是国家的领导者和管理者",
+      "passage": "【题干原文】\n在我国现阶段，包括工人、农民、知识分子和其他社会主义劳动者、社会主义事业的建设者、拥护社会主义的爱国者、拥护祖国统一的爱国者在内的全体人民，都平等地享有管理国家和社会事物的权利，共同建设自己伟大的国家。这表明（ ）\n①一切权力属于人民\n②我国是人民当家作主的国家\n③现阶段，阶级斗争已经不存在\n④全体公民是国家的领导者和管理者\n\n【考点】我国的国家性质、人民和公民\n【出处】2011-2012学年福建邵武邵中片八年级下学期期中测试政治试卷（带解析） · 2012 · 题庄题号 10466498",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②",
+          "is_correct": true,
+          "trap_type": null,
+          "option_analysis": "题庄原题未提供解析，请以试卷标准答案为准。"
+        },
+        {
+          "key": "B",
+          "text": "①③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "C",
+          "text": "②③",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        },
+        {
+          "key": "D",
+          "text": "②④",
+          "is_correct": false,
+          "trap_type": null,
+          "option_analysis": "本题标答为 A。该项请回到题干与材料核对依据（原题解析原文见正确项）。"
+        }
+      ],
+      "points": [],
+      "formula_ref": "先定主体（国家/政府/公民/青少年）→ 找法律依据（宪法/法律条文）→ 排除主体错位与绝对化选项",
+      "total_score": 2,
+      "reference_answer": "标答：A\n原题解析：（原题未提供解析）",
+      "time_anchor": null,
+      "tags": [
+        "题庄真题",
+        "政治",
+        "八年级",
+        "需教师校对"
+      ],
+      "difficulty": 4,
+      "question_fingerprint": "1076380122d0f8ac4ffc3b5958c4c649",
+      "raw": {
+        "id": 10466498,
+        "title_html": "在我国现阶段，包括工人、农民、知识分子和其他社会主义劳动者、社会主义事业的建设者、拥护社会主义的爱国者、拥护祖国统一的爱国者在内的全体人民，都平等地享有管理国家和社会事物的权利，共同建设自己伟大的国家。这表明（  ）<br>①一切权力属于人民 <br>②我国是人民当家作主的国家 <br>③现阶段，阶级斗争已经不存在<br>④全体公民是国家的领导者和管理者",
+        "options_html": {
+          "A": "①②",
+          "B": "①③",
+          "C": "②③",
+          "D": "②④"
+        },
+        "answer": "A",
+        "answer_html": "A",
+        "analysis_html": "",
+        "content_hash": "1076380122d0f8ac4ffc3b5958c4c649",
+        "source": "2011-2012学年福建邵武邵中片八年级下学期期中测试政治试卷（带解析）",
+        "question_type": "选择题",
+        "is_auto_gradable": true,
+        "knowledges": "我国的国家性质；人民和公民",
         "year": 2012
       }
     }
