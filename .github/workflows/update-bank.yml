@@ -49,6 +49,9 @@ jobs:
       # 标题、日期、摘要、链接全部原文照录；考点映射与设问用审核过的教材通法模板，
       # 不做政策定性推断。写 bank/shishi.json 与 ota/bank/shishi.json，
       # 前端点「同步时政」即可拉到，不依赖发版。失败不阻塞题庄采集。
+      # 注意：这里**不更新 ota/manifest.json**——OTA 清单锁定静态发布件
+      # （train.html、book-chapters.json）的 sha256；时政是每日变化的动态数据，
+      # 一旦进清单就会让 App 端 OtaClient.install() 校验失败、整包回滚。
       - name: 自动采集权威时政
         run: |
           SUM="${GITHUB_STEP_SUMMARY:-/dev/null}"

@@ -17,20 +17,19 @@ OTA = os.path.join(ROOT, 'ota')
 HTML = os.path.join(OTA, 'train.html')
 MANIFEST = os.path.join(OTA, 'manifest.json')
 
-VERSION = '2.54'
-BUILD = 68  # 与 APK versionCode 一致（v2.49→63、v2.50→64、v2.51→65、v2.52→66、v2.53→67、v2.54→68）
-NOTE = ('2.54 政治题汇入可见题库 + 时政自动采集与 App 端自动同步：'
-        '① 修复政治题「一直不涨」根因：远端 all.json 已有 341 道道德与法治真题，'
-        '但客户端归一化白名单漏了 politics，全部被当成 chinese 入库；'
-        '现补上政治学科白名单、独立指纹域、政治题型（单选/材料/情境探究）、'
-        '教材通法公式、年级归一（「八年级」「高一下」等），并修正内置 PO 题 15 道年级写法；'
-        '新增 341 道真题内置快照，默认可见政治题 90→431 道，远端同步按指纹去重零重复；'
-        '② 修复时政「APP 一直获取不到」三层断点：工作流原先只提醒不采集→改为每日从中国政府网'
-        '官方接口自动采集事件型时政（标题/摘要/链接原文照录，考点与设问用审核过的教材通法模板，'
-        '同事件去重、正文过短过滤），现有 26→35 条；远端包原先未推送→随本次同步上线；'
-        '客户端原先只手动点按钮才同步→新增开机静默同步（20 小时节流、多镜像并发取最全版）；'
-        '③ 回归关卡：8 套测试全绿（32/35/44/237/34/18/17/3/22），'
-        '政治题同步去重 0 重复，时政静默同步实测通过，页面加载 0 JS 错误。'
+VERSION = '2.55'
+BUILD = 69  # 与 APK versionCode 一致（v2.49→63、v2.50→64、v2.51→65、v2.52→66、v2.53→67、v2.54→68、v2.55→69）
+NOTE = ('2.55 修复 OTA 整包回滚 + 老用户存量政治题自愈：'
+        '① 修复「时政涨了、政治题却还是 90 道」根因：每日时政采集会覆盖 ota/bank/shishi.json，'
+        '而发版时冻结的 ota/manifest.json 锁着该文件的 sha256，导致 App 端 OtaClient.install() '
+        '全量校验失败、整包回滚，train.html 一直装不上；现把动态时政包移出 OTA 清单，'
+        '清单只锁静态发布件（train.html、book-chapters.json），时政仍走独立同步通道；'
+        '② 新增存量数据自愈：v2.53 及以前下载题库时把 341 道道德与法治真题误归一化成语文，'
+        '升级后按内置政治真题指纹精确清理错归类副本，政治题恢复 431 道、语文不再虚高，'
+        '再同步远端零重复；'
+        '③ 内置最新时政 43 条（2026.12.6），收紧自动采集标题过滤（排除单行本、图表、通讯）；'
+        '④ 回归：老用户存量迁移实测 393 道副本清理、政治 431 道、0 JS 错误，'
+        'OTA 清单全部文件 sha256 与远端一致。'
         '说明：动画仍为本地 SVG 现画，不联网、不耗流量。')
 
 
@@ -43,15 +42,19 @@ def main():
     chapters_dst = os.path.join(OTA, 'bank', 'book-chapters.json')
     os.makedirs(os.path.dirname(chapters_dst), exist_ok=True)
     shutil.copyfile(chapters_src, chapters_dst)
-    # 时政包同样进 OTA：时政更新频率远高于 APK，必须能热更，
-    # 否则每加一条新闻都要重新发版，等于把这个模块做死。
+    # 时政包写到 ota/bank/shishi.json 供 App 本机路由 / 独立同步使用，
+    # 但**绝不能放进 manifest.json 的 files**：
+    # update-bank.yml 每天自动采集并覆盖 ota/bank/shishi.json，
+    # 而清单是发版时冻结 sha256 的；一旦文件变了，OtaClient.install()
+    # 全量校验就会失败并整包回滚——连 train.html 都装不上，用户端永远
+    # 停在旧版（表现为「时政涨了、政治题还是 90 道」）。
+    # 动态数据走各自的同步通道，清单只锁静态发布件。
     shishi_src = os.path.join(ROOT, 'bank', 'shishi.json')
     shishi_dst = os.path.join(OTA, 'bank', 'shishi.json')
     shutil.copyfile(shishi_src, shishi_dst)
     files = []
     for rel, path in [('train.html', HTML),
-                      ('bank/book-chapters.json', chapters_dst),
-                      ('bank/shishi.json', shishi_dst)]:
+                      ('bank/book-chapters.json', chapters_dst)]:
         raw = open(path, 'rb').read()
         files.append({
             'path': rel,
