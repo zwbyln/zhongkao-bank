@@ -18464,10 +18464,14 @@ window.EN_VSRC = {
        两个坑：① 填 raw.githubusercontent.com 在国内经常直接连不上（一次失败就报
        「请确认中转已启动」，可用户根本没用中转，纯属误导）；② 没有 gzip、没有重试、
        没有镜像兜底，3.2 MB 明文弱网下几乎必败。
-       现在统一交给 bankPull：填了地址就先试它，连不上自动降级到九个镜像（jsDelivr /
-       gcore / gh-proxy …）+ gz + 墙钟预算；留空则直接走默认镜像。两条按钮终于同一条路。 */
+       现在统一交给 bankPull：对外发布版没有任何默认镜像，只用本机与用户自己保存的地址。
+       已保存过私有仓库地址 + Token 时这里留空也直接走那条通道，不用把同一条地址填两遍。 */
     var u = String(url || '').trim();
-    if (!u) return await bankPull({ preferLocal: true, timeout: 30000 });
+    if (!u) {
+      var cfg = autoSyncCfg();
+      var hasPriv = bankPrivateFromUrl(cfg.url || '') || String(cfg.repo || '').trim();
+      return await bankPull({ preferLocal: !(hasPriv && cfg.token), timeout: 60000 });
+    }
     return await bankPull({ url: u, timeout: 60000 });
   }
 
@@ -19108,7 +19112,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.61';
+  var BANK_VERSION = 'v2.62';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
