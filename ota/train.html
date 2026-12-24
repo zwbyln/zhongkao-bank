@@ -19112,7 +19112,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.62';
+  var BANK_VERSION = 'v2.63';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -19326,33 +19326,62 @@ window.EN_VSRC = {
      为什么走 Contents API 而不是 raw 链接：raw.githubusercontent.com 对带
      Authorization 头的跨域预检返回 403，浏览器根本发不出带 Token 的请求；
      api.github.com 明确放行 Authorization 且允许跨域，5000 次/小时。
-     仓库里放 bank/all.json.gz（约 700 KB，小于 Contents API 的 1 MB 上限）。 */
+     Contents API 的 content(base64) 单次响应上限 1 MB，题库变大后靠
+     bank/manifest.json + bank/part-XX.json.gz 分片下发；老仓库没有清单时
+     自动回退单文件 bank/all.json.gz，用户填的地址完全不用改。 */
   function b64ToBytes(b64) {
     var bin = atob(String(b64 || '').replace(/\s+/g, ''));
     var out = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out;
   }
+  function b64ToUtf8(b64) {
+    try { return new TextDecoder().decode(b64ToBytes(b64)); }
+    catch (e) { return decodeURIComponent(escape(atob(String(b64 || '').replace(/\s+/g, '')))); }
+  }
   async function bankFetchPrivateRepo(repo, token, ms) {
     var m = String(repo || '').trim().replace(/^https?:\/\/github\.com\//i, '')
       .replace(/\.git$/, '').replace(/\/+$/, '');
     if (!/^[^/]+\/[^/]+$/.test(m)) throw new Error('私有仓库格式应为「用户名/仓库名」');
-    var url = 'https://api.github.com/repos/' + m + '/contents/bank/all.json.gz?ref=main';
-    var t = tzTimer(ms || 20000), r;
-    try {
-      r = await fetch(url, { signal: t.signal, cache: 'no-store',
-        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } });
-    } catch (e) { throw new Error('连不上 GitHub API：' + e.message); }
-    if (!r.ok) {
-      var d = ''; try { d = await r.text(); } catch (e) { }
-      throw new Error('私有仓库读取失败（HTTP ' + r.status + '）：' +
-        (r.status === 401 ? 'Token 无效或没有该私有仓库的 Contents: Read 权限'
-          : r.status === 404 ? '仓库里没有 bank/all.json.gz，或 Token 无权访问该仓库'
-          : d.slice(0, 120)));
+    var t = tzTimer(Math.max(ms || 20000, 60000));
+    async function ghGet(path) {
+      var url = 'https://api.github.com/repos/' + m + '/contents/' + path + '?ref=main';
+      var r;
+      try {
+        r = await fetch(url, { signal: t.signal, cache: 'no-store',
+          headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } });
+      } catch (e) { throw new Error('连不上 GitHub API：' + e.message); }
+      if (r.status === 404) return null;
+      if (!r.ok) {
+        var d = ''; try { d = await r.text(); } catch (e) { }
+        throw new Error('私有仓库读取失败（HTTP ' + r.status + '）：' +
+          (r.status === 401 ? 'Token 无效或没有该私有仓库的 Contents: Read 权限'
+            : d.slice(0, 120)));
+      }
+      return await r.json();
     }
-    var j = await r.json();
-    if (!j || !j.content) throw new Error('私有仓库返回内容为空（all.json.gz 需小于 1 MB）');
-    return await gunzipText(b64ToBytes(j.content));
+    var mf = await ghGet('bank/manifest.json');
+    if (mf && mf.content) {
+      var man = null;
+      try { man = JSON.parse(b64ToUtf8(mf.content)); } catch (e) { }
+      if (man && man.format === 'bank-parts-v1' && Array.isArray(man.parts) && man.parts.length) {
+        var all = [];
+        for (var i = 0; i < man.parts.length; i++) {
+          var p = String(man.parts[i]).replace(/^\/+/, '');
+          var j = await ghGet(p);
+          if (!j || !j.content) throw new Error('题库分片缺失：' + p);
+          var obj = JSON.parse(await gunzipText(b64ToBytes(j.content)));
+          var arr = Array.isArray(obj) ? obj : (obj.items || []);
+          all = all.concat(arr);
+        }
+        return JSON.stringify(all);
+      }
+    }
+    var j0 = await ghGet('bank/all.json.gz');
+    if (!j0 || !j0.content) {
+      throw new Error('仓库里没有 bank/manifest.json 或 bank/all.json.gz，或 Token 无权访问该仓库');
+    }
+    return await gunzipText(b64ToBytes(j0.content));
   }
 
   async function bankPull(opts) {
@@ -19368,8 +19397,8 @@ window.EN_VSRC = {
       var tok = String(opts.token || cfg.token || '').trim();
       if (!tok) throw new Error('填了私有仓库，还需要填对应的 GitHub Token');
       try {
-        // 私有题库走 Contents API，base64 包约 1 MB，弱网下 20 秒可能不够，给足 45 秒
-        return bankCommit(await bankFetchPrivateRepo(priv, tok, Math.max(budget, 45000)),
+        // 私有题库走 Contents API，可能要逐片拉取多个分片，整体给足 60 秒
+        return bankCommit(await bankFetchPrivateRepo(priv, tok, Math.max(budget, 60000)),
                           'private:' + priv, '');
       } catch (ePriv) {
         saveAutoSync({ lastTry: nowTs(), lastMsg: '失败 · ' + ePriv.message });
@@ -19695,6 +19724,7 @@ window.EN_VSRC = {
     parentManaged: parentManaged, parentCanStop: parentCanStop, parentAlive: parentAlive,
     parentBye: parentBye, parentShutdown: parentShutdown,
     autoSyncCfg: autoSyncCfg, saveAutoSync: saveAutoSync, autoSyncRun: autoSyncRun, bankPull: bankPull,
+    bankPrivateFromUrl: bankPrivateFromUrl, bankFetchPrivateRepo: bankFetchPrivateRepo,
     bankLocal: bankLocal, bankCount: bankCount,
     autoSyncDue: autoSyncDue, autoSyncMaybe: autoSyncMaybe,
     noteFormulaView: noteFormulaView, todayStr: todayStr, scopesFor: scopesFor, touchReview: touchReview,

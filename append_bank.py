@@ -88,8 +88,14 @@ def main(paths, bank_dir):
 
     raw = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     open(ALL, 'wb').write(raw)
+    # 下发到客户端的 gzip 剔除 raw（原始 HTML 备份，App 不读）。
+    # 全量保留时 gz 已 724 KB，base64 逼近 Contents API 1 MB 上限；
+    # 去掉 raw 后降到约 544 KB，给扩科后的持续新增留出空间。
+    slim = dict(doc)
+    slim['items'] = [{k: v for k, v in q.items() if k != 'raw'} for q in items]
+    slim_raw = json.dumps(slim, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     with gzip.open(GZ, 'wb', compresslevel=9) as f:
-        f.write(raw)
+        f.write(slim_raw)
 
     sha = hashlib.sha256(raw).hexdigest()[:12]
     meta = {

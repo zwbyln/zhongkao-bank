@@ -387,15 +387,109 @@ def infer_ch_genre(text, knowledges):
 
 
 # 政治（道德与法治）是 App 已支持的第四科（window.PO_BANK → window.BANK），
-# 题庄也有这个科目。之前采集脚本只跑三科，政治题库 90 道全靠内置补充、
-# 不再增长。加进来让每天的顺序扫描也能给政治科攒新题。
+# 题庄也有这个科目。私有仓库扩科后，数学/物理/化学/生物/地理也一并接入：
+# 前端 PRACTICE_TYPES 已为这五科备好完整题型枚举，按关键词归类即可被练习页命中。
 SUBJECT_OF = {"语文": "chinese", "历史": "history", "英语": "english",
-              "政治": "politics", "道德与法治": "politics"}
+              "政治": "politics", "道德与法治": "politics",
+              "数学": "math", "物理": "physics", "化学": "chemistry",
+              "生物": "biology", "地理": "geography"}
 SUBJECT_LABEL = {"chinese": "语文", "history": "历史", "english": "英语",
-                 "politics": "政治"}
+                 "politics": "政治", "math": "数学", "physics": "物理",
+                 "chemistry": "化学", "biology": "生物", "geography": "地理"}
+
+# 年级归一化与学段判定：不能把高一/高二/高三的题标成「初中」，
+# 否则客户端按当前档案过滤时会把高中题塞进初中练习、或反过来漏掉。
+GRADE_SHORT = {
+    "七年级": "七", "八年级": "八", "九年级": "九", "中考阶段": "九",
+    "高一": "高一", "高一上": "高一", "高一下": "高一",
+    "高二": "高二", "高二上": "高二", "高二下": "高二",
+    "高三": "高三", "高三上": "高三", "高三下": "高三", "高考阶段": "高三",
+}
+
+
+def stage_of(grade):
+    return "高中" if grade in ("高一", "高二", "高三") else "初中"
+
+
+# 理科/生物/地理题型关键词表（先特后泛），与前端 PRACTICE_TYPES 严格对齐
+SCI_GENRE = {
+    "math": [
+        ("初中", "统计与概率", r"统计|概率|平均数|中位数|众数|方差|频数|频率|抽样|条形图|扇形图|随机事件|摸球|掷"),
+        ("初中", "函数", r"函数|一次函数|二次函数|反比例函数|正比例|自变量|图象|抛物线|坐标|y="),
+        ("初中", "图形与几何", r"三角形|圆|四边形|平行|垂直|全等|相似|勾股|面积|体积|角|线段|矩形|菱形|正方形|梯形|多边形|切线|弦|弧"),
+        ("初中", "数与代数", r"."),
+        ("高中", "概率统计", r"概率|统计|分布列|期望|方差|回归|样本|频率|二项|正态|计数|排列|组合|随机变量"),
+        ("高中", "解析几何", r"直线|圆|椭圆|双曲线|抛物线|坐标|斜率|焦点|离心率|轨迹|准线|渐近线"),
+        ("高中", "立体几何", r"棱柱|棱锥|球|平面|体积|表面积|异面|二面角|线面|空间向量|三视图"),
+        ("高中", "数列", r"数列|等差|等比|通项|前.?[nN]项|递推|裂项|错位相减"),
+        ("高中", "三角与向量", r"三角|正弦|余弦|正切|向量|恒等变换|解三角形|诱导公式|数量积|sin|cos|tan"),
+        ("高中", "函数与导数", r"导数|函数|极值|单调|切线|指数|对数|幂函数|定义域|值域|零点|f\("),
+        ("高中", "集合与逻辑", r"."),
+    ],
+    "physics": [
+        ("初中", "声学", r"声音|音调|响度|音色|声速|回声|超声波|次声波|噪声"),
+        ("初中", "光学", r"光|反射|折射|透镜|凸透镜|凹透镜|平面镜|影子|色散|视力|成像"),
+        ("初中", "热学", r"温度|热量|比热容|熔化|凝固|汽化|液化|升华|凝华|内能|热机|热值|沸腾"),
+        ("初中", "电学", r"电流|电压|电阻|欧姆|电路|电功率|电功|串联|并联|电表|电磁|发电机|电动机|家庭电路|电荷"),
+        ("初中", "力学", r"."),
+        ("高中", "振动与波", r"振动|周期|频率|振幅|波|波长|简谐|干涉|衍射|多普勒|弹簧振子|单摆"),
+        ("高中", "磁场与电磁感应", r"磁场|磁感应|洛伦兹|安培|电磁感应|磁通量|楞次|法拉第|感应电流|感应电动势"),
+        ("高中", "电场与电路", r"电场|电势|电势能|电容|库仑|带电粒子|电路|电动势|电阻|电流|电压|欧姆定律"),
+        ("高中", "功与能动量", r"功|动能|势能|机械能|动量|冲量|能量守恒|碰撞|功率"),
+        ("高中", "运动与力", r"."),
+    ],
+    "chemistry": [
+        ("初中", "化学计算", r"质量分数|溶质|溶解度|相对分子质量|化学式计算|质量守恒|计算|质量比"),
+        ("初中", "化学实验与推断", r"实验|装置|操作|现象|检验|鉴别|除杂|推断|制取|收集"),
+        ("初中", "溶液与酸碱盐", r"溶液|酸|碱|盐|pH|指示剂|中和|置换|复分解|离子"),
+        ("初中", "化学基本概念", r"."),
+        ("高中", "物质结构", r"原子结构|元素周期|化学键|电子层|晶体|核素|半径|电负性|最外层"),
+        ("高中", "有机化学", r"有机|烃|烷|烯|炔|苯|醇|醛|羧酸|酯|同分异构|官能团|聚合|取代反应|加成反应"),
+        ("高中", "速率与平衡", r"速率|平衡|催化剂|转化率|勒夏特列|电离平衡|沉淀溶解|化学平衡"),
+        ("高中", "氧化还原与电化学", r"氧化还原|电极|原电池|电解|电池|电子转移|化合价升降|氧化剂|还原剂"),
+        ("高中", "物质的量与离子", r"."),
+    ],
+    "biology": [
+        ("初中", "遗传与进化", r"遗传|基因|染色体|DNA|减数分裂|孟德尔|基因型|表现型|突变|进化|自然选择|伴性"),
+        ("初中", "稳态与调节", r"稳态|激素|神经|反射|免疫|血糖|体温|水盐|调节|内环境|突触"),
+        ("初中", "生态与环境", r"生态|种群|群落|食物链|能量流动|物质循环|碳循环|群落演替|生物多样性|环境"),
+        ("初中", "细胞与代谢", r"."),
+        ("高中", "遗传与进化", r"遗传|基因|染色体|DNA|减数分裂|孟德尔|基因型|表现型|突变|进化|自然选择|伴性"),
+        ("高中", "稳态与调节", r"稳态|激素|神经|反射|免疫|血糖|体温|水盐|调节|内环境|突触"),
+        ("高中", "生态与环境", r"生态|种群|群落|食物链|能量流动|物质循环|碳循环|群落演替|生物多样性|环境"),
+        ("高中", "细胞与代谢", r"."),
+    ],
+    "geography": [
+        ("初中", "地球与地图", r"地球|经纬|地图|比例尺|等高线|方向|自转|公转|时区|昼夜|四季"),
+        ("初中", "人文地理", r"人口|城市|农业|工业|交通|商业|文化|聚落|城镇化|产业|区位|劳动力"),
+        ("初中", "区域发展", r"区域|可持续发展|荒漠化|水土流失|流域|资源开发|产业转移|因地制宜|地理信息技术"),
+        ("初中", "自然地理", r"."),
+        ("高中", "地球与地图", r"地球|经纬|地图|比例尺|等高线|方向|自转|公转|时区|昼夜|四季"),
+        ("高中", "人文地理", r"人口|城市|农业|工业|交通|商业|文化|聚落|城镇化|产业|区位|劳动力"),
+        ("高中", "区域发展", r"区域|可持续发展|荒漠化|水土流失|流域|资源开发|产业转移|因地制宜|地理信息技术"),
+        ("高中", "自然地理", r"."),
+    ],
+}
+SCI_FORMULA = {
+    "math": "读题定已知 → 选定理/公式 → 代入求解 → 核对范围、单位与根的意义",
+    "physics": "定研究对象 → 画过程与受力/电路 → 选规律 → 统一单位代入验算",
+    "chemistry": "写对化学式/方程式 → 找已知量 → 按守恒或比例求解 → 验算",
+    "biology": "先定结构与过程 → 再套教材概念/规律 → 逐项排除绝对化表述",
+    "geography": "定位置与尺度 → 判要素（气候/地形/水文/人文）→ 析因果 → 逐项核对",
+}
+
+
+def infer_sci_genre(subject, stage, text):
+    rules = [x for x in SCI_GENRE.get(subject, []) if x[0] == stage]
+    for st, genre, pat in rules:
+        if re.search(pat, text):
+            return genre
+    return rules[-1][1] if rules else "基础运用"
 
 
 def formula_for(subject, text, memory_type):
+    if subject in SCI_FORMULA:
+        return SCI_FORMULA[subject]
     if subject == "english":
         for pat, f in FORMULA_EN:
             if re.search(pat, text):
@@ -516,6 +610,7 @@ def convert(it, subject, grade, keep_out_of_scope=False, include_conflicts=False
     source = str(it.get("source") or "题庄题库")
     blob = title + " " + knowledges + " " + analysis[:300]
     sub_label = SUBJECT_LABEL.get(subject, "语文")
+    stage = stage_of(grade)
     gpoint = None
 
     if subject == "english":
@@ -537,6 +632,9 @@ def convert(it, subject, grade, keep_out_of_scope=False, include_conflicts=False
         # content_scope 留空、memory_type 标 concept（与内置政治题一致），
         # genre 固定「政治单选」，与 window.PO_BANK 的格式对齐。
         scope, mem, genre = None, "concept", "政治单选"
+    elif subject in SCI_GENRE:
+        scope, mem = None, None
+        genre = infer_sci_genre(subject, stage, title + " " + knowledges)
     else:
         scope, mem = None, None
         genre = infer_ch_genre(title, knowledges)
@@ -564,7 +662,7 @@ def convert(it, subject, grade, keep_out_of_scope=False, include_conflicts=False
         "id": "TZ%s" % qid,
         "source": "题庄真题 · " + source,
         "subject": subject,
-        "stage": "初中",
+        "stage": stage,
         "grade": grade,
         "genre": genre,
         "content_scope": scope,
@@ -585,7 +683,7 @@ def convert(it, subject, grade, keep_out_of_scope=False, include_conflicts=False
         "total_score": score_of(stem_text),
         "reference_answer": ref,
         "time_anchor": time_anchor(stem_text + " " + analysis[:200]) if subject == "history" else None,
-        "tags": ["题庄真题", sub_label, grade + "年级", "需教师校对"],
+        "tags": ["题庄真题", sub_label, grade if stage == "高中" else grade + "年级", "需教师校对"],
         "difficulty": max(1, min(5, round(float(it.get("difficulty") or 3)))),
         "question_fingerprint": str(it.get("content_hash") or hashlib.md5(stem_text.encode("utf-8")).hexdigest()[:12]),
     }
@@ -628,7 +726,9 @@ def fetch_batch(api_key, subject_label, grade_label, limit, keep_out, include_co
     sid, gid = smap[subject_label], gmap[grade_label]
     subject = SUBJECT_OF.get(subject_label, "chinese")
     # 中考阶段是全学段综合，客户端按「九」年级标签归类即可（中考复习群体）
-    grade = {"七年级": "七", "八年级": "八", "九年级": "九", "中考阶段": "九"}[grade_label]
+    if grade_label not in GRADE_SHORT:
+        raise RuntimeError("不支持的年级标签：%s" % grade_label)
+    grade = GRADE_SHORT[grade_label]
 
     # 三科都只取「选择题」：它们是唯一能自动批改的标准四选一。
     # 英语的语法填空/句型转换/改错在题庄是主观题（answer 不是单个字母），
@@ -761,8 +861,8 @@ def reclassify_file(path):
 
 def main():
     ap = argparse.ArgumentParser(description="题庄真题 → 专项训练系统题库 JSON")
-    ap.add_argument("--subject", choices=["语文", "历史", "英语", "政治", "道德与法治"], default="语文")
-    ap.add_argument("--grade", choices=["七年级", "八年级", "九年级", "中考阶段"], default="七年级")
+    ap.add_argument("--subject", choices=list(SUBJECT_OF.keys()), default="语文")
+    ap.add_argument("--grade", choices=list(GRADE_SHORT.keys()), default="七年级")
     ap.add_argument("--limit", type=int, default=15, help="本次最多取多少道（每道消耗 1 次额度）")
     ap.add_argument("--offset", type=int, default=0,
                     help="顺序扫描起点：跳过题库前 N 道再取。默认 0（从最前面取），"
@@ -800,7 +900,7 @@ def main():
         smap, gmap = resolve_meta(headers)
         print("学科：", json.dumps(smap, ensure_ascii=False))
         print("年级：", json.dumps(gmap, ensure_ascii=False))
-        for s in ("语文", "历史", "英语"):
+        for s in ("语文", "历史", "英语", "数学", "物理", "化学"):
             if s in smap:
                 ts = get("/v1/meta/question-types?subject_id=%d" % smap[s], headers)
                 names = sorted({x["name"] for x in ts}) if isinstance(ts, list) else ts
