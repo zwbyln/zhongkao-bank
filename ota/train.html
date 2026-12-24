@@ -18468,7 +18468,7 @@ window.EN_VSRC = {
        gcore / gh-proxy …）+ gz + 墙钟预算；留空则直接走默认镜像。两条按钮终于同一条路。 */
     var u = String(url || '').trim();
     if (!u) return await bankPull({ preferLocal: true, timeout: 30000 });
-    return await bankPull({ url: u, timeout: 30000 });
+    return await bankPull({ url: u, timeout: 60000 });
   }
 
   /* ---------- 题库导入 / 导出 ----------
@@ -19108,7 +19108,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.60';
+  var BANK_VERSION = 'v2.61';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -19303,6 +19303,21 @@ window.EN_VSRC = {
     return out;
   }
 
+  /* 把用户粘贴的「GitHub 私有仓库地址」归一成 用户名/仓库名。
+     支持直接粘贴 API 地址、仓库主页、设置页或 owner/repo，免得用户分不清该填哪个框：
+       https://api.github.com/repos/owner/repo/contents/bank/all.json.gz?ref=main
+       https://github.com/owner/repo/settings/actions
+       owner/repo
+     raw.githubusercontent.com / cdn.jsdelivr.net 等公开直链返回空串，走普通公开通道。 */
+  function bankPrivateFromUrl(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    var m = s.match(/^https?:\/\/(?:www\.)?api\.github\.com\/repos\/([^/?#]+)\/([^/?#]+)(?:[/?#]|$)/i)
+         || s.match(/^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\/([^/?#]+)(?:[/?#]|$)/i)
+         || s.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+    return m ? (m[1] + '/' + m[2]) : '';
+  }
+
   /* 从用户自己的私有 GitHub 仓库读题库。
      为什么走 Contents API 而不是 raw 链接：raw.githubusercontent.com 对带
      Authorization 头的跨域预检返回 403，浏览器根本发不出带 Token 的请求；
@@ -19327,8 +19342,8 @@ window.EN_VSRC = {
     if (!r.ok) {
       var d = ''; try { d = await r.text(); } catch (e) { }
       throw new Error('私有仓库读取失败（HTTP ' + r.status + '）：' +
-        (r.status === 401 ? 'Token 无效或无权访问该仓库'
-          : r.status === 404 ? '仓库里没有 bank/all.json.gz'
+        (r.status === 401 ? 'Token 无效或没有该私有仓库的 Contents: Read 权限'
+          : r.status === 404 ? '仓库里没有 bank/all.json.gz，或 Token 无权访问该仓库'
           : d.slice(0, 120)));
     }
     var j = await r.json();
@@ -19343,12 +19358,14 @@ window.EN_VSRC = {
 
     /* 0) 用户自己填的私有仓库（仅自己填、仅自己用）：
        绝不回退到任何默认地址——私有数据源一旦失败就明确报错，不能偷偷连去别处。 */
-    var priv = opts.preferLocal ? '' : String(cfg.repo || '').trim();
+    var priv = opts.preferLocal ? '' :
+      (bankPrivateFromUrl(opts.url || '') || String(cfg.repo || '').trim() || bankPrivateFromUrl(cfg.url || ''));
     if (priv) {
       var tok = String(opts.token || cfg.token || '').trim();
       if (!tok) throw new Error('填了私有仓库，还需要填对应的 GitHub Token');
       try {
-        return bankCommit(await bankFetchPrivateRepo(priv, tok, Math.min(budget, 20000)),
+        // 私有题库走 Contents API，base64 包约 1 MB，弱网下 20 秒可能不够，给足 45 秒
+        return bankCommit(await bankFetchPrivateRepo(priv, tok, Math.max(budget, 45000)),
                           'private:' + priv, '');
       } catch (ePriv) {
         saveAutoSync({ lastTry: nowTs(), lastMsg: '失败 · ' + ePriv.message });
@@ -28298,7 +28315,8 @@ window.CNDEEP = (function () {
     var urlBody =
       '<div class="field"><label>题库 JSON 地址</label>' +
         '<input id="tz-url" type="url" placeholder="https://…/中考真题合集_可直接导入.json" value="' + esc(tz.url) + '">' +
-        '<span class="hint">无需 Key、无需中转。GitHub raw / jsDelivr / 任意允许跨域的静态托管都能直读；也可填本地中转目录里的文件名。</span></div>' +
+        '<span class="hint">无需 Key、无需中转。GitHub raw / jsDelivr / 任意允许跨域的静态托管都能直读；' +
+        '私有仓库也可直接粘贴 API 地址，Token 在下方「私有仓库 Token」填一次即可；也可填本地中转目录里的文件名。</span></div>' +
       '<div class="actions" style="margin-top:0"><button class="btn soft" data-act="tz-url">从网址下载题库</button></div>' +
       '<div class="section-sub" style="margin-top:10px">下载时按<b>题干 + 材料 + 正确答案 + 采分点</b>做内容比对，' +
         '本地已有的题自动跳过——同一个网址天天点，题库也不会变胖。已入库题不会被云端旧版覆盖。</div>' +
@@ -28313,19 +28331,15 @@ window.CNDEEP = (function () {
           '<div class="section-sub" style="margin-bottom:8px"><b>每天自动更新</b>（不用管它，题库自己长）</div>' +
           '<label class="checkline"><input type="checkbox" id="autosync-on"' + (ac.on ? ' checked' : '') + '> 打开页面时自动检查更新' +
             '（距上次成功超过 20 小时才拉一次，拉不到不打扰）</label>' +
-          '<div class="field" style="margin-top:10px"><label>自己的题库地址（公开仓库 / 本机）</label>' +
-            '<input id="autosync-url" type="url" value="' + esc(ac.url || '') + '" ' +
-              'placeholder="https://raw.githubusercontent.com/你的账号/你的仓库/main/bank/all.json.gz">' +
-            '<span class="hint">留空只用 App 内置与同一 WiFi 的本机题库；填了地址就<b>只从你填的地址</b>取题，' +
-            '失败会直接提示，不会连到开发者的仓库。自己建了公开仓库就填它的 raw / jsDelivr 链接。</span></div>' +
-          '<div class="field" style="margin-top:10px"><label>自己的私有题库（选填，仅自己使用）</label>' +
-            '<input id="autosync-repo" type="text" value="' + esc(ac.repo || '') + '" ' +
-              'placeholder="用户名/仓库名（私有仓库需放 bank/all.json.gz）">' +
-            '<span class="hint">私有仓库通过 GitHub API 读取，需配合下方 Token；不填则完全不用。</span></div>' +
-          '<div class="field" style="margin-top:10px"><label>私有仓库 Token（选填，仅存本机）</label>' +
+          '<div class="field" style="margin-top:10px"><label>我的题库地址（只填这一处）</label>' +
+            '<input id="autosync-url" type="text" value="' + esc(ac.url || ac.repo || '') + '" ' +
+              'placeholder="https://api.github.com/repos/你的账号/你的仓库/contents/bank/all.json.gz?ref=main">' +
+            '<span class="hint">直接粘贴私有仓库的 API 地址（或 GitHub 仓库页、公开 raw / jsDelivr 链接）即可；' +
+            '留空只用内置与同一 WiFi 的本机题库。填了就<b>只从你填的地址</b>取题，失败会直接提示，不会连到别人的仓库。</span></div>' +
+          '<div class="field" style="margin-top:10px"><label>私有仓库 Token（仅私有仓库需填，仅存本机）</label>' +
             '<input id="autosync-token" type="password" value="' + esc(ac.token || '') + '" ' +
-              'placeholder="ghp_… 只授权该私有仓库的只读 Token" autocomplete="off">' +
-            '<span class="hint">Token 只保存在这台设备的本地设置里，不随安装包分发，也不会发往除 GitHub 之外的任何服务器。</span></div>' +
+              'placeholder="ghp_… 只授权该私有仓库 Contents: Read 的 Token" autocomplete="off">' +
+            '<span class="hint">API 地址必须带 Token 才能读取私有题库；Token 只保存在这台设备本地，不发往 GitHub 之外的任何服务器。</span></div>' +
           '<div class="actions" style="margin-top:10px;flex-wrap:wrap">' +
             '<button class="btn soft sm" data-act="autosync-save">保存设置</button>' +
             '<button class="btn ghost sm" data-act="autosync-now">立即检查一次</button>' +
@@ -28347,7 +28361,8 @@ window.CNDEEP = (function () {
       '<details class="how"><summary>用 GitHub 免费托管题库（可定时自动更新）</summary><div class="how-body">' +
         '把题库 JSON 放进一个<b>公开</b>仓库，平板填 <code>raw.githubusercontent.com/用户名/仓库/main/bank.json</code> ' +
         '或 <code>cdn.jsdelivr.net/gh/用户名/仓库@main/bank.json</code> 即可直读——两者都返回 <code>Access-Control-Allow-Origin: *</code>。' +
-        '私有仓库的链接需要 token，平板带不上，所以必须公开。' +
+        '私有仓库不用公开：直接粘贴 <code>https://api.github.com/repos/用户名/仓库/contents/bank/all.json.gz?ref=main</code>，' +
+        '并在「私有仓库 Token」填一个只授权该仓库 Contents: Read 的 Token，Token 仅存本机。' +
         '仓库里放 <code>.github/workflows/update-bank.yml</code> 就能每天定时采集并自动提交，平板这边只要点一下「从网址下载题库」。' +
         '完整说明见随附的 <b>github-actions/使用说明.md</b>。</div></details>';
 
@@ -30001,12 +30016,11 @@ window.CNDEEP = (function () {
         case 'autosync-save':
           var onEl = $('#autosync-on');
           var urlEl = $('#autosync-url');
-          var repoEl = $('#autosync-repo');
           var tokenEl = $('#autosync-token');
           E.saveAutoSync({
             on: !!onEl && onEl.checked,
             url: urlEl ? String(urlEl.value || '').trim() : '',
-            repo: repoEl ? String(repoEl.value || '').trim() : '',
+            repo: '',
             token: tokenEl ? String(tokenEl.value || '').trim() : ''
           });
           render();
@@ -30017,7 +30031,7 @@ window.CNDEEP = (function () {
           setSyncStatus('<span class="pill gray">正在检查…</span>');
           el.disabled = true;
           try {
-            var ar = await E.autoSyncRun({ timeout: 30000 });
+            var ar = await E.autoSyncRun({ timeout: 60000 });
             render();
             if (ar.unchanged) {
               setSyncStatus('<span class="pill ok">已是最新</span> 版本号没变，只花了一个 1 KB 的请求' +
