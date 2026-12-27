@@ -19112,7 +19112,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.64';
+  var BANK_VERSION = 'v2.65';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -63210,6 +63210,2566 @@ window.SCI_ANIM = (function () {
       return '<b>理想气体状态变化</b>：一定质量的理想气体满足 <b>pV/T = nR = 常量</b>（R≈0.082 L·atm/(mol·K)）。' +
         '三个特例：<b>等温 pV=常量</b>（p–V 图为双曲线）、<b>等压 V/T=常量</b>（V–T 图过原点直线）、<b>等容 p/T=常量</b>（p–T 图过原点直线）。' +
         '温度必须用<b>热力学温度 T(K) = t(℃)+273</b>；读图时先认清横纵坐标与过程方向，再判断体积、压强、做功和吸放热。';
+    }
+  });
+})();
+/* 99 项高中数学动态模型补全包（对照用户清单逐条核对：已有 44 项，本包补齐缺失 55 项）
+   遵守 PHYS_MODEL_GUIDE.md：P.arrow 唯一箭头画法（tip 在终点）、calc 无 NaN、
+   图示与读数同源、540×330 画布、文字自动 clamp 不越界。
+   编号映射：g01 机场模型、g02 分段交点、g03 对勾、g04 飘带、g07 复合单调、
+   g10 同构、g13 分离参数、g14 隐零点、g15 极值点偏移、g16 函数距离最值、
+   g21 定角定高、g22 定边定角、g24 三点共线、g25 极化恒等式、g27 等和线、
+   g32 递推蛛网、g33 数列单调最值、g35 直线过定点、g39 圆上点距离最值、
+   g45 椭圆中点弦、g46 椭圆定点定值、g50 抛物线焦点弦、g51 动点轨迹统一定义、
+   g52 阿氏圆、g53 米勒最大角、g58 墙角外接球、g59 三棱锥内切球、
+   g65 绝对值不等式、g66 权方和、g67 三角不等式、g70 频率分布直方图、
+   g74 将军饮马两点一线、g75 一点两线、g76 两定点定长、g77 瓜豆原理、
+   g78 手拉手旋转相似、g79 角平分线定理、g81 倍长中线、g82 一线三等角、
+   g83 定弦定角、g84 四点共圆、g85 反射模型、g86 多函数交点、
+   g87 距离和差最值、g89 切线切点弦、g90 双动点联动、g91 存在性验证、
+   g92 范围临界位置、g93 对称转化、g94 换元动态、g95 数列放缩、
+   g96 解析几何面积最值、g97 隐形轨迹寻点、g98 主元转换、g99 数形结合临界 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var P = A.P;
+  if (!P) return;
+  var BLUE = '#2f6fed', ORANGE = '#e8592a', GREEN = '#4a8f3c',
+      PURPLE = '#7b61ff', RED = '#c0392b', GRAY = '#5a6478', LGRAY = '#c3cad6';
+
+  function n(v, d) { return P.n(v, d); }
+  function clamp(v, a, b) { return P.clamp(v, a, b); }
+  function fin(v, fb) { return isFinite(v) ? v : (fb || 0); }
+  /* 文本自动按字符宽度左右修正，保证 getBBox 不越出 540×330 */
+  function T(x, y, s, col, size, weight, anchor) {
+    s = String(s);
+    var sz = size || 10.5, w = 0, i, ax = anchor || 'start';
+    for (i = 0; i < s.length; i++) w += s.charCodeAt(i) > 255 ? sz : sz * 0.56;
+    var left = ax === 'end' ? x - w : (ax === 'middle' ? x - w / 2 : x);
+    if (left < 6) x += (6 - left);
+    if (left + w > 534) x -= (left + w - 534);
+    return P.txt(clamp(x, 6, 534), clamp(y, 16, 316), s, col || GRAY, sz, weight || 700, ax);
+  }
+  function arr(x1, y1, x2, y2, col, w, dash) {
+    return P.arrow(clamp(x1, 6, 534), clamp(y1, 16, 314),
+                   clamp(x2, 6, 534), clamp(y2, 16, 314), col || ORANGE, w || 2.2, dash);
+  }
+  function seg(x1, y1, x2, y2, col, w, dash) {
+    return P.seg(clamp(x1, 6, 534), clamp(y1, 16, 314),
+                 clamp(x2, 6, 534), clamp(y2, 16, 314), col || LGRAY, w || 1.4, dash);
+  }
+  function dot(x, y, col, r) {
+    return P.dot(clamp(x, 8, 532), clamp(y, 18, 312), col || BLUE, r || 3.5);
+  }
+  /* 坐标系：(cx,cy) 为绘图区中心，宽 gw、高 gh，y 向上为正；箭头恒指向坐标轴正方向 */
+  function axes(cx, cy, gw, gh, xmin, xmax, ymin, ymax, xl, yl) {
+    var dx = Math.max(xmax - xmin, 1e-9), dy = Math.max(ymax - ymin, 1e-9);
+    var left = cx - gw / 2, right = cx + gw / 2;
+    var top = cy - gh / 2, bottom = cy + gh / 2;
+    var X = function (x) { return clamp(left + (x - xmin) / dx * gw, 8, 532); };
+    var Y = function (y) { return clamp(bottom - (y - ymin) / dy * gh, 18, 312); };
+    var y0 = clamp(Y(0), top, bottom), x0 = clamp(X(0), left, right);
+    var s = '';
+    s += seg(left, y0, right, y0, '#7b8494', 1.5);
+    s += seg(x0, bottom, x0, top, '#7b8494', 1.5);
+    s += arr(right - 7, y0, right, y0, '#7b8494', 1.5);
+    s += arr(x0, top + 7, x0, top, '#7b8494', 1.5);
+    s += T(right - 2, y0 > bottom - 18 ? y0 - 6 : y0 + 14, xl || 'x', GRAY, 10, 700, 'end');
+    s += T(x0 + 7, top + 1, yl || 'y', GRAY, 10, 700);
+    return { s: s, X: X, Y: Y, left: left, right: right, top: top, bottom: bottom };
+  }
+  function curve(fn, a, b, steps, X, Y, col, w) {
+    /* 超出可视范围的采样点直接断开，绝不 clamp 成「水平/竖直假线」 */
+    var segs = [], pts = [], i, t, y, px, py;
+    for (i = 0; i <= steps; i++) {
+      t = a + (b - a) * i / steps;
+      y = fn(t);
+      px = X(t); py = Y(y);
+      if (!isFinite(y) || Math.abs(y) > 1e7 || py <= 18.5 || py >= 311.5 || px <= 8.5 || px >= 531.5) {
+        if (pts.length > 1) segs.push(pts);
+        pts = [];
+        continue;
+      }
+      pts.push([px, py]);
+    }
+    if (pts.length > 1) segs.push(pts);
+    return segs.map(function (s) { return P.polyline(s, col || BLUE, w || 2.2); }).join('');
+  }
+  function reg(o) { o.subjects = ['math']; A.reg(o); }
+  function qbox(s) { return P.rect(30, 274, 480, 40, '#f7f9fc', '#d5dce8', 1.1) + T(40, 290, s, GRAY, 10.5, 700); }
+
+  /* ===== g01 机场模型：奇函数 + 常数 ===== */
+  reg({
+    id: 'math99-g01', title: '机场模型：奇函数 + 常数最值和',
+    match: ['机场模型', '奇函数加常数', '最值和', 'f(x)+f(-x)'],
+    formula: 'g(x) 为奇函数，f(x)=g(x)+c ⇒ f(x)+f(−x)=2c，且 fmax+fmin=2c（对称中心 (0,c)）',
+    hint: '拖动 a、c、x₀：P 与 P′ 关于 (0,c) 中心对称，两点纵坐标之和恒为 2c。',
+    params: [
+      { key: 'a', label: '奇函数振幅 a', min: 0.5, max: 4, step: 0.5, def: 2 },
+      { key: 'c', label: '常数 c', min: -2, max: 2, step: 0.5, def: 1 },
+      { key: 'k', label: '频率 k', min: 0.5, max: 2, step: 0.25, def: 1 },
+      { key: 'x0', label: '取点 x₀', min: 0.3, max: 3.5, step: 0.1, def: 1.2 }
+    ],
+    calc: function (v) {
+      var g = function (x) { return v.a * Math.sin(v.k * x); };
+      var f1 = g(v.x0) + v.c, f2 = g(-v.x0) + v.c;
+      return { f1: f1, f2: f2, sum: f1 + f2, target: 2 * v.c, fmax: v.a + v.c, fmin: -v.a + v.c, g: g };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('机场模型：奇函数 + 常数');
+      var ax = axes(270, 165, 440, 120, -4.6, 4.6, -6, 6, 'x', 'f(x)');
+      S += ax.s;
+      S += seg(ax.X(-4.6), ax.Y(v.c), ax.X(4.6), ax.Y(v.c), ORANGE, 1.2, true);
+      S += curve(function (x) { return c.g(x) + v.c; }, -4.6, 4.6, 160, ax.X, ax.Y, BLUE, 2.4);
+      S += dot(ax.X(0), ax.Y(v.c), ORANGE, 4);
+      S += T(ax.X(0) + 6, ax.Y(v.c) + 14, '对称中心 (0,' + n(v.c, 1) + ')', ORANGE, 10, 700);
+      S += dot(ax.X(v.x0), ax.Y(c.f1), BLUE, 4.5) + dot(ax.X(-v.x0), ax.Y(c.f2), GREEN, 4.5);
+      S += T(ax.X(v.x0) + 6, ax.Y(c.f1) - 6, 'P(' + n(v.x0, 1) + ',' + n(c.f1, 2) + ')', BLUE, 10, 700);
+      S += T(ax.X(-v.x0) - 6, ax.Y(c.f2) - 6, 'P′(' + n(-v.x0, 1) + ',' + n(c.f2, 2) + ')', GREEN, 10, 700, 'end');
+      S += seg(ax.X(-v.x0), ax.Y(c.f2), ax.X(v.x0), ax.Y(c.f1), PURPLE, 1.4, true);
+      S += qbox('f(x₀)+f(−x₀) = ' + n(c.f1, 2) + ' + ' + n(c.f2, 2) + ' = ' + n(c.sum, 2) +
+                ' = 2c = ' + n(c.target, 2) + '；fmax+fmin = ' + n(c.fmax, 2) + ' + ' + n(c.fmin, 2) + ' = ' + n(c.fmax + c.fmin, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('f(x₀) + f(−x₀)', n(c.sum, 3) + ' = 2c = ' + n(c.target, 3)) +
+             P.kv('fmax + fmin', n(c.fmax, 2) + ' + ' + n(c.fmin, 2) + ' = ' + n(c.fmax + c.fmin, 2));
+    },
+    note: function () {
+      return '<b>关键</b>：机场模型本质是中心对称——g 为奇函数时，g(x)+g(−x)=0，整体抬高 c 后对称中心变成 (0,c)，故 f(x)+f(−x)=2c；若 f 在定义域上有最大最小值，二者之和也等于 2c。';
+    }
+  });
+
+  /* ===== g02 分段函数动态交点 ===== */
+  reg({
+    id: 'math99-g02', title: '分段函数动态交点',
+    match: ['分段函数交点', '绝对值交点', '交点个数'],
+    formula: 'f(x)=|x−a|+b 与 g(x)=kx+m：分别在 x≥a、x<a 两段求解并检验区间有效性',
+    hint: '拖动 a、b、k、m，看折线与直线的交点实时增减，空心点不计入交点。',
+    params: [
+      { key: 'a', label: '折点横坐标 a', min: -2, max: 2, step: 0.5, def: 0 },
+      { key: 'b', label: '折点纵坐标 b', min: -1, max: 3, step: 0.5, def: 1 },
+      { key: 'k', label: '直线斜率 k', min: -2, max: 2, step: 0.25, def: 0.5 },
+      { key: 'm', label: '直线截距 m', min: -2, max: 4, step: 0.5, def: 0.5 }
+    ],
+    calc: function (v) {
+      var xs = [], x1, x2, eps = 1e-7;
+      if (Math.abs(1 - v.k) > eps) {
+        x1 = (v.a - v.b + v.m) / (1 - v.k);
+        if (x1 >= v.a - eps) xs.push(x1);
+      }
+      if (Math.abs(1 + v.k) > eps) {
+        x2 = (v.a + v.b - v.m) / (1 + v.k);
+        if (x2 < v.a - eps) xs.push(x2);
+      }
+      xs.sort(function (p, q) { return p - q; });
+      return { xs: xs, cnt: xs.length, f: function (x) { return Math.abs(x - v.a) + v.b; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('分段函数动态交点');
+      var ax = axes(270, 172, 440, 128, -5, 5, -3, 6, 'x', 'y');
+      S += ax.s;
+      S += curve(function (x) { return Math.abs(x - v.a) + v.b; }, -5, 5, 120, ax.X, ax.Y, BLUE, 2.5);
+      S += curve(function (x) { return v.k * x + v.m; }, -5, 5, 80, ax.X, ax.Y, ORANGE, 2.2);
+      dot(ax.X(v.a), ax.Y(v.b), BLUE, 3.5);
+      for (var i = 0; i < c.xs.length; i++) {
+        var xx = c.xs[i], yy = v.k * xx + v.m;
+        S += dot(ax.X(xx), ax.Y(yy), RED, 5);
+        S += T(ax.X(xx) + 7, ax.Y(yy) - 7, '(' + n(xx, 2) + ',' + n(yy, 2) + ')', RED, 10, 800);
+      }
+      S += qbox('交点个数 = ' + c.cnt + (c.cnt ? '：x = ' + c.xs.map(function (x) { return n(x, 2); }).join('、') : '（无交点）'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('交点个数', c.cnt + ' 个') + P.kv('交点横坐标', c.cnt ? c.xs.map(function (x) { return n(x, 2); }).join('、') : '无');
+    },
+    note: function () {
+      return '<b>关键</b>：分段函数求交点必须「先分界、后检验」——解出 x≥a 与 x<a 两分支的候选根后，要代回各自区间，不满足的舍去；k=1 或 k=−1 时直线与某分支平行，要单独判断。';
+    }
+  });
+
+  /* ===== g03 对勾函数 ===== */
+  reg({
+    id: 'math99-g03', title: '对勾函数 y = ax + b/x',
+    match: ['对勾函数', '耐克函数', 'ax+b/x', '对勾'],
+    formula: 'y=ax+b/x (ab>0)：极值点 x=±√(b/a)，极值 ±2√(ab)；渐近线 x=0、y=ax',
+    hint: '拖动 a、b：极值点横坐标随 √(b/a) 移动，极值恒为 ±2√(ab)。',
+    params: [
+      { key: 'a', label: '系数 a', min: 0.25, max: 3, step: 0.25, def: 1 },
+      { key: 'b', label: '系数 b', min: 0.25, max: 4, step: 0.25, def: 1 }
+    ],
+    calc: function (v) {
+      var xm = Math.sqrt(v.b / v.a), ym = 2 * Math.sqrt(v.a * v.b);
+      return { xm: xm, ym: ym, f: function (x) { return v.a * x + v.b / x; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('对勾函数 y = ax + b/x');
+      var ax = axes(270, 165, 440, 126, -5, 5, -6, 6, 'x', 'y');
+      S += ax.s;
+      S += seg(ax.X(-5), ax.Y(v.a * -5), ax.X(5), ax.Y(v.a * 5), LGRAY, 1.2, true);
+      S += curve(c.f, -5, -0.18, 100, ax.X, ax.Y, BLUE, 2.3);
+      S += curve(c.f, 0.18, 5, 100, ax.X, ax.Y, BLUE, 2.3);
+      S += dot(ax.X(c.xm), ax.Y(c.ym), ORANGE, 4.5) + dot(ax.X(-c.xm), ax.Y(-c.ym), ORANGE, 4.5);
+      S += T(ax.X(c.xm) + 7, ax.Y(c.ym) - 6, '极小 (' + n(c.xm, 2) + ',' + n(c.ym, 2) + ')', ORANGE, 10, 800);
+      S += T(ax.X(-c.xm) - 7, ax.Y(-c.ym) + 14, '极大 (' + n(-c.xm, 2) + ',' + n(-c.ym, 2) + ')', ORANGE, 10, 800, 'end');
+      S += qbox('x>0：(0,' + n(c.xm, 2) + '] 递减，[' + n(c.xm, 2) + ',+∞) 递增；极小值 2√(ab)=' + n(c.ym, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('极值点', 'x = ±' + n(c.xm, 3) + '，y = ±' + n(c.ym, 3)) +
+             P.kv('渐近线', 'x = 0 与 y = ' + n(v.a, 2) + 'x');
+    },
+    note: function () {
+      return '<b>关键</b>：y=ax+b/x（a,b 同号）用均值不等式得 x>0 时 ax+b/x ≥ 2√(ab)，等号在 ax=b/x 即 x=√(b/a)；x<0 时对应极大值 −2√(ab)。双勾两支关于原点中心对称。';
+    }
+  });
+
+  /* ===== g04 飘带函数 ===== */
+  reg({
+    id: 'math99-g04', title: '飘带函数 y = ax − b/x',
+    match: ['飘带函数', 'ax-b/x', '双曲线函数单调'],
+    formula: 'y=ax−b/x (ab>0)：y′=a+b/x²>0，在 (−∞,0)、(0,+∞) 上各自单调递增，无极值',
+    hint: '拖动 a、b 并切换「对勾对比」：飘带两支始终递增，对勾有极值点。',
+    params: [
+      { key: 'a', label: '系数 a', min: 0.25, max: 3, step: 0.25, def: 1 },
+      { key: 'b', label: '系数 b', min: 0.25, max: 4, step: 0.25, def: 1 },
+      { key: 'cmp', label: '叠加对勾对比', type: 'toggle', def: 0, options: ['关闭', '对比 y=ax+b/x'] }
+    ],
+    calc: function (v) {
+      return { df: function (x) { return v.a + v.b / (x * x); },
+               f: function (x) { return v.a * x - v.b / x; },
+               g: function (x) { return v.a * x + v.b / x; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('飘带函数 y = ax − b/x');
+      var ax = axes(270, 165, 440, 126, -5, 5, -6, 6, 'x', 'y');
+      S += ax.s;
+      S += seg(ax.X(-5), ax.Y(v.a * -5), ax.X(5), ax.Y(v.a * 5), LGRAY, 1.2, true);
+      S += curve(c.f, -5, -0.18, 100, ax.X, ax.Y, BLUE, 2.6);
+      S += curve(c.f, 0.18, 5, 100, ax.X, ax.Y, BLUE, 2.6);
+      if (v.cmp) {
+        S += curve(c.g, -5, -0.18, 100, ax.X, ax.Y, ORANGE, 1.6, true);
+        S += curve(c.g, 0.18, 5, 100, ax.X, ax.Y, ORANGE, 1.6, true);
+      }
+      var x0 = 1.4;
+      S += dot(ax.X(x0), ax.Y(c.f(x0)), GREEN, 4) + dot(ax.X(-x0), ax.Y(c.f(-x0)), GREEN, 4);
+      S += arr(ax.X(1.2), ax.Y(c.f(1.2)) - 12, ax.X(2.4), ax.Y(c.f(2.4)) - 12, GREEN, 2);
+      S += qbox('y′ = a + b/x² = ' + n(c.df(x0), 2) + ' > 0 恒成立：两支各自递增、无极值；渐近线 x=0 与 y=' + n(v.a, 2) + 'x');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('导数', 'y′ = a + b/x² > 0（x≠0）') + P.kv('单调性', '(−∞,0) 递增、(0,+∞) 递增，无极值');
+    },
+    note: function () {
+      return '<b>关键</b>：飘带函数 y=ax−b/x（a,b>0）与对勾函数只差一个符号，但导数由 a−b/x² 变成 a+b/x²，恒正，所以每个分支上单调递增、没有极值。注意不能说「在整个定义域上单调递增」——跨过 x=0 不连续。';
+    }
+  });
+
+  /* ===== g07 复合函数单调性联动 ===== */
+  reg({
+    id: 'math99-g07', title: '复合函数单调性联动：同增异减',
+    match: ['复合函数单调性', '同增异减', '复合函数'],
+    formula: 'y=f(g(x))：若 f 与 g 单调性相同则复合递增，不同则递减（同增异减）',
+    hint: '拖动 k 改变内层 g(x)=kx+b 的增减，切换 f 的增减，看三层直联动。',
+    params: [
+      { key: 'k', label: '内层斜率 k', min: -2, max: 2, step: 0.5, def: 1 },
+      { key: 'b', label: '内层截距 b', min: -2, max: 2, step: 0.5, def: 0 },
+      { key: 'fdec', label: '外层 f 单调', type: 'toggle', def: 0, options: ['f 递增', 'f 递减'] }
+    ],
+    calc: function (v) {
+      var s = v.fdec ? -1 : 1, ks = v.k;
+      return { s: s, ks: ks, comp: s * ks,
+               g: function (x) { return ks * x + v.b; },
+               f: function (u) { return s * (u + 1) + 0.5; },
+               fg: function (x) { return s * (ks * x + v.b + 1) + 0.5; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('复合函数单调性联动');
+      var gs = 'g 递增', fs = c.s > 0 ? 'f 递增' : 'f 递减';
+      var cs = c.comp > 0 ? 'f(g(x)) 递增' : (c.comp < 0 ? 'f(g(x)) 递减' : 'f(g(x)) 为常数');
+      /* 左：内层 u=g(x) */
+      var a1 = axes(100, 165, 130, 100, -3, 3, -4, 4, 'x', 'u');
+      S += a1.s + curve(c.g, -3, 3, 40, a1.X, a1.Y, BLUE, 2.4);
+      S += T(44, 242, '① u=g(x)：' + gs, BLUE, 10.5, 800);
+      /* 中：外层 y=f(u) */
+      var a2 = axes(270, 165, 130, 100, -4, 4, -4, 4, 'u', 'y');
+      S += a2.s + curve(c.f, -4, 4, 40, a2.X, a2.Y, PURPLE, 2.4);
+      S += T(210, 242, '② y=f(u)：' + fs, PURPLE, 10.5, 800);
+      /* 右：复合 y=f(g(x)) */
+      var a3 = axes(440, 165, 130, 100, -3, 3, -4, 4, 'x', 'y');
+      S += a3.s + curve(c.fg, -3, 3, 40, a3.X, a3.Y, GREEN, 2.4);
+      S += T(380, 242, '③ y=f(g(x))：' + cs, GREEN, 10.5, 800);
+      var x0 = 0.6, u0 = c.g(x0), y0 = c.f(u0);
+      S += dot(a1.X(x0), a1.Y(u0), ORANGE, 4);
+      S += dot(a2.X(u0), a2.Y(y0), ORANGE, 4);
+      S += dot(a3.X(x0), a3.Y(y0), ORANGE, 4);
+      S += arr(162, 54, 208, 54, ORANGE, 1.8);
+      S += arr(332, 54, 378, 54, ORANGE, 1.8);
+      S += qbox('x₀=' + n(x0, 1) + ' → u₀=g(x₀)=' + n(u0, 2) + ' → y₀=f(u₀)=' + n(y0, 2) +
+                '；' + gs + ' × ' + fs + ' ⇒ ' + (c.comp > 0 ? '同向→增' : c.comp < 0 ? '反向→减' : '常量'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('内层 g', v.k > 0 ? '递增' : v.k < 0 ? '递减' : '常数') +
+             P.kv('外层 f', c.s > 0 ? '递增' : '递减') +
+             P.kv('复合 f(g(x))', c.comp > 0 ? '递增（同增异减）' : c.comp < 0 ? '递减（同增异减）' : '常数');
+    },
+    note: function () {
+      return '<b>关键</b>：复合函数单调性只看「内外层方向是否一致」——同增异减，与具体解析式无关；若内层不是单调函数（如 g(x)=x²），需先分区间再套用。';
+    }
+  });
+
+  /* ===== g10 同构模型动态 ===== */
+  reg({
+    id: 'math99-g10', title: '同构模型：xeˣ = y ln y ⇒ y = eˣ',
+    match: ['同构', '同构函数', 'xe^x', 'xex', 'y ln y'],
+    formula: '令 h(t)=t·eᵗ（严格增）：x·eˣ = y·ln y = h(ln y)·? ⇒ 由 h(x)=h(ln y) 得 x=ln y，即 y=eˣ',
+    hint: '拖 x 与偏移 δ：δ=0 时 xeˣ 与 y·ln y 落入同一单调函数 h(t)，两点重合得 y=eˣ。',
+    params: [
+      { key: 'x', label: '变量 x', min: 0.2, max: 2, step: 0.1, def: 1 },
+      { key: 'd', label: '偏移 δ（y=eˣ⁺ᵟ）', min: -0.8, max: 0.8, step: 0.1, def: 0 }
+    ],
+    calc: function (v) {
+      var y = Math.exp(v.x + v.d), ly = Math.log(y);
+      var h = function (t) { return t * Math.exp(t); };
+      return { y: y, ly: ly, hx: h(v.x), hly: h(ly), h: h,
+               lhs: v.x * Math.exp(v.x), rhs: y * Math.log(y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('同构模型：xeˣ = y ln y');
+      var ax = axes(275, 170, 430, 118, -2.5, 2.5, -1, 8, 't', 'h(t)');
+      S += ax.s + curve(c.h, -2.5, 2.5, 120, ax.X, ax.Y, BLUE, 2.5);
+      S += dot(ax.X(v.x), ax.Y(c.hx), ORANGE, 5);
+      S += dot(ax.X(c.ly), ax.Y(c.hly), v.d === 0 ? GREEN : RED, 4);
+      S += T(ax.X(v.x) + 7, ax.Y(c.hx) - 7, 'h(x)=' + n(c.hx, 2), ORANGE, 10, 800);
+      S += T(ax.X(c.ly) - 7, ax.Y(c.hly) + 14, 'h(ln y)=' + n(c.hly, 2), v.d === 0 ? GREEN : RED, 10, 800, 'end');
+      S += qbox('x·eˣ=' + n(c.lhs, 3) + '，y·ln y=' + n(c.rhs, 3) +
+                (Math.abs(v.d) < 1e-9 ? ' ⇒ 同构，y=eˣ=' + n(c.y, 2) : ' ⇒ 不同构（δ≠0），无 h(x)=h(ln y)'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('h(x) = xeˣ', n(c.hx, 3)) + P.kv('h(ln y) = y ln y', n(c.hly, 3)) +
+             P.kv('结论', Math.abs(v.d) < 1e-9 ? 'x = ln y ⇒ y = eˣ' : 'δ≠0，两值不等');
+    },
+    note: function () {
+      return '<b>关键</b>：同构就是把等式两边凑成同一个单调函数 h 的两个值，如 aeᵃ = b ln b 中令 t=ln b，则 b ln b=eᵗ·t=h(t)，由 h 严格单调得 a=t=ln b，即 b=eᵃ。用 h′(t)=(t+1)eᵗ 判断单调区间后再用。';
+    }
+  });
+
+  /* ===== g13 导数恒成立分离参数 ===== */
+  reg({
+    id: 'math99-g13', title: '导数恒成立：分离参数',
+    match: ['分离参数', '恒成立', '导数恒成立', '参数范围'],
+    formula: '∀x∈[0,3]，x²−2x+a ≥ 0 ⇔ a ≥ max₍₀,₃₎(2x−x²) = 1（在 x=1 取到）',
+    hint: '拖动 a 看水平线 y=a 与 g(x)=2x−x²：红线区表示不成立，a≥1 时全部成立。',
+    params: [{ key: 'a', label: '参数 a', min: -1, max: 3, step: 0.1, def: 1.2 }],
+    calc: function (v) {
+      var g = function (x) { return 2 * x - x * x; };
+      return { g: g, gmax: 1, ok: v.a >= 1,
+               badL: v.a < 1 ? 1 - Math.sqrt(Math.max(0, 1 - v.a)) : null,
+               badR: v.a < 1 ? 1 + Math.sqrt(Math.max(0, 1 - v.a)) : null };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('导数恒成立：分离参数');
+      var ax = axes(270, 175, 420, 118, -0.5, 3.5, -2, 3, 'x', 'g(x)');
+      S += ax.s + curve(c.g, 0, 3, 90, ax.X, ax.Y, BLUE, 2.5);
+      S += seg(ax.X(-0.5), ax.Y(v.a), ax.X(3.5), ax.Y(v.a), c.ok ? GREEN : RED, 2.2);
+      S += T(ax.X(3.45), ax.Y(v.a) - 7, 'a=' + n(v.a, 1), c.ok ? GREEN : RED, 10.5, 800, 'end');
+      S += dot(ax.X(1), ax.Y(1), ORANGE, 4.5) + T(ax.X(1) + 7, ax.Y(1) + 14, 'max g = 1 @x=1', ORANGE, 10, 800);
+      if (!c.ok) {
+        S += P.fillPolygon([[ax.X(c.badL), ax.Y(0)], [ax.X(c.badR), ax.Y(0)],
+                            [ax.X(c.badR), ax.Y(v.a)], [ax.X(c.badL), ax.Y(v.a)]], 'rgba(192,57,43,0.16)', 'none');
+        S += T(ax.X(1.5), ax.Y(0) + 15, '不满足区间 (' + n(c.badL, 2) + ',' + n(c.badR, 2) + ')', RED, 10, 800, 'middle');
+      }
+      S += qbox('a ≥ max g(x) = ' + n(c.gmax, 1) + ' ⇒ 参数范围 a ∈ [1,+∞)；当前 a=' + n(v.a, 1) + ' → ' + (c.ok ? '恒成立' : '不恒成立'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('分离后条件', 'a ≥ max(2x−x²) = 1') + P.kv('当前 a=' + n(v.a, 1), c.ok ? '恒成立' : '在 (' + n(c.badL, 2) + ',' + n(c.badR, 2) + ') 不成立');
+    },
+    note: function () {
+      return '<b>关键</b>：能分离参数先分离，把「∀x 使 F(x,a)≥0」化为 a≥max g(x) 或 a≤min g(x)；注意 x 的取值区间是开还是闭，极值取不到时临界点不属于参数范围。';
+    }
+  });
+
+  /* ===== g14 隐零点模型 ===== */
+  reg({
+    id: 'math99-g14', title: '隐零点模型：eˣ − x − a',
+    match: ['隐零点', '隐零点代换', '超越方程零点'],
+    formula: 'f(x)=eˣ−x−a (a>1) 有两零点 x₁<0<x₂，满足 eˣⁱ=xᵢ+a（不能显式解出，需隐零点代换）',
+    hint: '拖动 a：两零点随之移动，读数给出数值逼近并用 eˣⁱ=xᵢ+a 验证。',
+    params: [{ key: 'a', label: '参数 a', min: 1.2, max: 5, step: 0.2, def: 2 }],
+    calc: function (v) {
+      var f = function (x) { return Math.exp(x) - x - v.a; };
+      var df = function (x) { return Math.exp(x) - 1; };
+      function newton(x0) {
+        var x = x0, i;
+        for (i = 0; i < 60; i++) {
+          var d = df(x);
+          if (Math.abs(d) < 1e-12) break;
+          x -= f(x) / d;
+          if (x < -30 || x > 30) break;
+        }
+        return x;
+      }
+      var x1 = newton(-v.a * 0.8 - 0.2), x2 = newton(Math.log(v.a) + 1);
+      return { f: f, x1: x1, x2: x2, f1: f(x1), f2: f(x2), xv: 1 - Math.log(v.a) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('隐零点模型：f(x)=eˣ−x−a');
+      var ax = axes(270, 178, 420, 118, -3, 3, -4, 6, 'x', 'f(x)');
+      S += ax.s + curve(c.f, -3, 3, 140, ax.X, ax.Y, BLUE, 2.5);
+      S += dot(ax.X(c.x1), ax.Y(0), ORANGE, 5) + dot(ax.X(c.x2), ax.Y(0), GREEN, 5);
+      S += T(ax.X(c.x1) - 6, ax.Y(0) + 16, 'x₁≈' + n(c.x1, 3), ORANGE, 10, 800, 'end');
+      S += T(ax.X(c.x2) + 6, ax.Y(0) - 8, 'x₂≈' + n(c.x2, 3), GREEN, 10, 800);
+      S += dot(ax.X(c.xv), ax.Y(c.f(c.xv)), PURPLE, 4);
+      S += T(ax.X(c.xv), ax.Y(c.f(c.xv)) - 8, '极小点 ln(1/a)', PURPLE, 9.8, 700, 'middle');
+      S += qbox('隐零点代换：eˣ¹=' + n(c.x1, 3) + '+' + n(v.a, 1) + '=' + n(Math.exp(c.x1), 3) +
+                '；eˣ²=' + n(c.x2, 3) + '+' + n(v.a, 1) + '=' + n(Math.exp(c.x2), 3));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('两零点', 'x₁ ≈ ' + n(c.x1, 3) + '，x₂ ≈ ' + n(c.x2, 3)) +
+             P.kv('隐零点关系', 'eˣⁱ = xᵢ + a，f(xᵢ) ≈ ' + n(c.f1, 4) + ' / ' + n(c.f2, 4));
+    },
+    note: function () {
+      return '<b>关键</b>：隐零点指零点不能用初等函数显式表示，但满足一个可代换的等式（如 eˣ⁰=x₀+a）。解题时不硬解 x₀，而是把 eˣ⁰ 换成 x₀+a，代入目标式约分化简。';
+    }
+  });
+
+  /* ===== g15 极值点偏移 ===== */
+  reg({
+    id: 'math99-g15', title: '极值点偏移：f(x) = x·e⁻ˣ',
+    match: ['极值点偏移', '偏移', 'x/e^x', 'xe^{-x}'],
+    formula: 'f(x)=x·e⁻ˣ 在 x=1 取极大 1/e；若 f(x₁)=f(x₂)=m 且 x₁<1<x₂，则 x₁+x₂>2（极值点右偏）',
+    hint: '拖动水平线高度 m：两交点关于 x=1 不对称，读数实时给出 x₁+x₂ 与 2 的比较。',
+    params: [{ key: 'm', label: '水平线高度 m', min: 0.04, max: 0.36, step: 0.01, def: 0.2 }],
+    calc: function (v) {
+      var f = function (x) { return x * Math.exp(-x); };
+      var m = Math.min(v.m, 1 / Math.E - 0.001);
+      function bis(a, b, inc) {
+        var i, mid;
+        for (i = 0; i < 70; i++) {
+          mid = (a + b) / 2;
+          if (inc ? f(mid) < m : f(mid) > m) a = mid; else b = mid;
+        }
+        return (a + b) / 2;
+      }
+      var x1 = bis(0, 1, true), x2 = bis(1, 30, false);
+      return { f: f, m: m, x1: x1, x2: x2, sum: x1 + x2, fmax: 1 / Math.E };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('极值点偏移：f(x)=x·e⁻ˣ');
+      var ax = axes(260, 175, 430, 125, -0.3, 6, -0.1, 0.5, 'x', 'y');
+      S += ax.s + curve(c.f, 0, 6, 140, ax.X, ax.Y, BLUE, 2.5);
+      S += seg(ax.X(-0.3), ax.Y(c.m), ax.X(6), ax.Y(c.m), ORANGE, 1.8);
+      S += dot(ax.X(1), ax.Y(c.fmax), PURPLE, 4) + T(ax.X(1), ax.Y(c.fmax) - 8, '极大点 x=1', PURPLE, 10, 800, 'middle');
+      S += dot(ax.X(c.x1), ax.Y(c.m), RED, 4.5) + dot(ax.X(c.x2), ax.Y(c.m), GREEN, 4.5);
+      S += T(ax.X(c.x1) - 6, ax.Y(c.m) - 8, 'x₁=' + n(c.x1, 2), RED, 10, 800, 'end');
+      S += T(ax.X(c.x2) + 6, ax.Y(c.m) - 8, 'x₂=' + n(c.x2, 2), GREEN, 10, 800);
+      S += arr(ax.X(1), ax.Y(0.045), ax.X(c.sum / 2), ax.Y(0.045), ORANGE, 2);
+      S += T(ax.X(c.sum / 2), ax.Y(0.045) - 7, '中点 ' + n(c.sum / 2, 2) + ' > 1', ORANGE, 10, 800, 'middle');
+      S += qbox('x₁+x₂ = ' + n(c.x1, 3) + ' + ' + n(c.x2, 3) + ' = ' + n(c.sum, 3) + ' > 2：两交点中点在极值点 x=1 右侧');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('两交点', 'x₁ ≈ ' + n(c.x1, 3) + '，x₂ ≈ ' + n(c.x2, 3)) +
+             P.kv('偏移判定', 'x₁ + x₂ = ' + n(c.sum, 3) + ' > 2');
+    },
+    note: function () {
+      return '<b>关键</b>：极值点偏移是比较 f(2−x₁) 与 f(x₂)=f(x₁) 的大小；若 f 在极值点右侧下降更快（此处 x>1 时 |f′| 较小），则 x₂ 被推得更远，从而 x₁+x₂>2。构造 g(t)=f(t)−f(2−t) 判定。';
+    }
+  });
+
+  /* ===== g16 函数距离最值 ===== */
+  reg({
+    id: 'math99-g16', title: '函数距离最值：抛物线与直线',
+    match: ['函数距离最值', '最短距离', '两曲线距离', '点到直线距离'],
+    formula: 'P(x,x²) 到直线 x−y−d=0 的距离 D(x)=|x²−x+d|/√2；d≥1/4 时 Dmin=(d−1/4)/√2（x=1/2）',
+    hint: '拖 d 与 P 的横坐标 xₚ：垂线段 PQ 始终垂直直线，P* 处距离最小。',
+    params: [
+      { key: 'd', label: '直线参数 d', min: 0.4, max: 2.5, step: 0.1, def: 1.2 },
+      { key: 'xp', label: '动点横坐标 xₚ', min: -1.5, max: 2.5, step: 0.1, def: 0.5 }
+    ],
+    calc: function (v) {
+      var yp = v.xp * v.xp, s = (v.xp - yp - v.d) / Math.SQRT2;
+      var xq = v.xp - s / Math.SQRT2, yq = yp + s / Math.SQRT2;
+      var dmin = (v.d - 0.25) / Math.SQRT2;
+      return { yp: yp, xq: xq, yq: yq, D: Math.abs(s), dmin: dmin,
+               xs: 0.5, ys: 0.25, xqs: 0.5 + dmin / Math.SQRT2, yqs: 0.25 - dmin / Math.SQRT2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('函数距离最值：y=x² 与 y=x−d');
+      var ax = axes(270, 185, 420, 128, -2, 3, -2.5, 3.5, 'x', 'y');
+      S += ax.s;
+      S += curve(function (x) { return x * x; }, -1.7, 1.9, 100, ax.X, ax.Y, BLUE, 2.5);
+      S += curve(function (x) { return x - v.d; }, -2, 3, 60, ax.X, ax.Y, ORANGE, 2.2);
+      S += seg(ax.X(v.xp), ax.Y(c.yp), ax.X(c.xq), ax.Y(c.yq), GREEN, 2.2);
+      S += dot(ax.X(v.xp), ax.Y(c.yp), BLUE, 4.5) + dot(ax.X(c.xq), ax.Y(c.yq), GREEN, 4.5);
+      S += T(ax.X(v.xp) + 6, ax.Y(c.yp) - 6, 'P', BLUE, 10.5, 800);
+      S += dot(ax.X(c.xs), ax.Y(c.ys), PURPLE, 4);
+      S += seg(ax.X(c.xs), ax.Y(c.ys), ax.X(c.xqs), ax.Y(c.yqs), PURPLE, 1.5, true);
+      S += T(ax.X(c.xs) + 6, ax.Y(c.ys) + 12, 'P*(0.5,0.25)', PURPLE, 10, 800);
+      S += qbox('当前 D = ' + n(c.D, 3) + '；最小值 Dmin = ' + n(c.dmin, 3) + '（x=0.5，即切线斜率=1 处）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前距离 PQ', n(c.D, 3)) + P.kv('最小距离', n(c.dmin, 3) + '（P*=(0.5,0.25)）');
+    },
+    note: function () {
+      return '<b>关键</b>：两曲线间最短距离落在公垂线段上——平移直线 y=x−d 直到与 y=x² 相切（斜率相等 x=1/2），此时切点到原直线的距离即 Dmin=|x²−x+d|/√2 的最小值。';
+    }
+  });
+
+  /* ===== g21 定角定高 ===== */
+  reg({
+    id: 'math99-g21', title: '定角定高：底边与面积最小值',
+    match: ['定角定高', '定高', '三角形面积最小'],
+    formula: '∠A=α、A 到 BC 的高 h 固定：a = h(cot B + cot C)，B=C=(π−α)/2 时 a_min = 2h·tan(α/2)',
+    hint: '拖动 B（C 随之确定）：当 △ABC 关于高 AH 对称时底边 a 与面积 S 同时最小。',
+    params: [
+      { key: 'al', label: '顶角 α (°)', min: 20, max: 120, step: 5, def: 60 },
+      { key: 'h', label: '高 h', min: 1, max: 4, step: 0.5, def: 2 },
+      { key: 'B', label: '角 B (°)', min: 10, max: 155, step: 5, def: 55 }
+    ],
+    calc: function (v) {
+      var al = v.al * Math.PI / 180, B = clamp(v.B, 5, 175 - v.al) * Math.PI / 180;
+      var C = Math.PI - al - B, h = v.h;
+      var BH = h / Math.tan(B), CH = h / Math.tan(C);
+      var a = BH + CH, amin = 2 * h * Math.tan(al / 2);
+      return { B: B, C: C, BH: BH, CH: CH, a: a, amin: amin,
+               S: 0.5 * a * h, Smin: 0.5 * amin * h, b: h / Math.sin(C), c: h / Math.sin(B) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('定角定高：底边与面积最小值');
+      var sc = clamp(150 / Math.max(c.BH + c.CH + 2, 2), 14, 56);
+      var ox = 270, oy = 200, Hx = ox, Hy = oy, Ax = Hx, Ay = Hy - v.h * sc;
+      var Bx = Hx - c.BH * sc, Cx = Hx + c.CH * sc;
+      S += seg(34, oy, 506, oy, '#7b8494', 1.8);
+      S += seg(Ax, Ay, Bx, oy, BLUE, 2.5) + seg(Ax, Ay, Cx, oy, BLUE, 2.5);
+      S += seg(Ax, Ay, Hx, Hy, GREEN, 1.6, true);
+      S += dot(Ax, Ay, BLUE, 4) + dot(Bx, oy, BLUE, 4) + dot(Cx, oy, BLUE, 4) + dot(Hx, Hy, GREEN, 3.5);
+      S += T(Ax + 6, Ay - 6, 'A', BLUE, 10.5, 800);
+      S += T(Bx - 8, oy + 14, 'B', BLUE, 10.5, 800, 'end');
+      S += T(Cx + 8, oy + 14, 'C', BLUE, 10.5, 800);
+      S += T(Hx + 6, oy - 10, 'H', GREEN, 10, 800);
+      S += T(Hx + 8, (Ay + Hy) / 2, 'h=' + n(v.h, 1), GREEN, 10.5, 800);
+      S += T((Bx + Cx) / 2, oy + 30, 'BC = a = ' + n(c.a, 2) + '（最小 ' + n(c.amin, 2) + '）', ORANGE, 10.5, 800, 'middle');
+      S += qbox('∠B=' + n(v.B * 180 / Math.PI, 0) + '°，∠C=' + n(c.C * 180 / Math.PI, 1) +
+                '°；S=' + n(c.S, 2) + ' ≥ Smin=' + n(c.Smin, 2) + '（B=C 时取等）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('底边 a', n(c.a, 3) + ' ≥ ' + n(c.amin, 3)) +
+             P.kv('面积 S = ½ah', n(c.S, 3) + ' ≥ ' + n(c.Smin, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：a = h(cot B + cot C) = h·sinα/(sin B sin C)，积 sin B sin C 在 B=C=(π−α)/2 时最大，故 a、S 同时最小；反之「定角定高求周长最小」也在等腰时取到。';
+    }
+  });
+
+  /* ===== g22 定边定角（隐圆） ===== */
+  reg({
+    id: 'math99-g22', title: '定边定角（隐圆）：∠APB 恒定',
+    match: ['定边定角', '隐圆', '定弦定角', '圆周角轨迹'],
+    formula: 'AB=c 固定、∠APB=θ ⇒ P 在圆弧上，R = c/(2sinθ)，圆心 O 在 AB 中垂线上且距中点 R·cosθ',
+    hint: '拖 θ 与 P 的位置参数 ψ：P 沿隐圆弧运动，∠APB 始终等于 θ。',
+    params: [
+      { key: 'c', label: '定边 AB=c', min: 1, max: 4, step: 0.5, def: 2 },
+      { key: 'th', label: '定角 θ (°)', min: 25, max: 150, step: 5, def: 60 },
+      { key: 'psi', label: '弧上位置 ψ (%)', min: -90, max: 90, step: 2, def: 0 }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180, R = v.c / (2 * Math.sin(th));
+      var oy = R * Math.cos(th), ph0 = Math.PI - th;
+      var psi = clamp(v.psi / 100, -0.98, 0.98) * ph0;
+      var P = { x: R * Math.sin(psi), y: oy + R * Math.cos(psi) };
+      var A = { x: -v.c / 2, y: 0 }, B = { x: v.c / 2, y: 0 };
+      var u1 = { x: A.x - P.x, y: A.y - P.y }, u2 = { x: B.x - P.x, y: B.y - P.y };
+      var cosv = clamp((u1.x * u2.x + u1.y * u2.y) /
+        (Math.hypot(u1.x, u1.y) * Math.hypot(u2.x, u2.y) || 1e-9), -1, 1);
+      return { A: A, B: B, P: P, R: R, O: { x: 0, y: oy }, ang: Math.acos(cosv) * 180 / Math.PI };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('定边定角（隐圆）：∠APB = θ');
+      var sc = clamp(125 / Math.max(c.R * 1.4, 1.5), 12, 60);
+      var ox = 270, oy = 235;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      var th = v.th * Math.PI / 180, ph0 = Math.PI - th, pts = [], i, psi;
+      for (i = 0; i <= 80; i++) {
+        psi = -0.98 * ph0 + 1.96 * ph0 * i / 80;
+        pts.push([X(c.R * Math.sin(psi)), Y(c.O.y + c.R * Math.cos(psi))]);
+      }
+      S += P.polyline(pts, ORANGE, 2.4);
+      S += seg(X(c.A.x), Y(0), X(c.B.x), Y(0), BLUE, 2.6);
+      S += seg(X(c.A.x), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.8);
+      S += seg(X(c.B.x), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.8);
+      S += seg(X(c.O.x), Y(c.O.y), X(c.P.x), Y(c.P.y), GREEN, 1.4, true);
+      S += dot(X(c.O.x), Y(c.O.y), GREEN, 3.5) + T(X(c.O.x) + 6, Y(c.O.y) + 14, 'O 隐圆心', GREEN, 10, 700);
+      S += dot(X(c.A.x), Y(0), BLUE, 4) + dot(X(c.B.x), Y(0), BLUE, 4) + dot(X(c.P.x), Y(c.P.y), RED, 5);
+      S += T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', RED, 11, 800);
+      S += qbox('AB=' + n(v.c, 1) + '，R=AB/(2sinθ)=' + n(c.R, 2) + '；实测 ∠APB=' + n(c.ang, 1) + '° = θ');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('隐圆半径 R', n(c.R, 3)) + P.kv('实测 ∠APB', n(c.ang, 2) + '°');
+    },
+    note: function () {
+      return '<b>关键</b>：定边定角为「隐圆」——先由正弦定理 2R=AB/sinθ 求半径，再在 AB 中垂线上定圆心 O（距 AB 中点 R·cosθ，θ<90° 与 P 同侧、θ>90° 与 P 异侧），P 的轨迹即该圆弧。';
+    }
+  });
+
+  /* ===== g24 向量三点共线 ===== */
+  reg({
+    id: 'math99-g24', title: '向量三点共线：λ + μ = 1',
+    match: ['三点共线', '向量共线', 'λ+μ=1', '向量等和'],
+    formula: 'O 为任意点，P = λ·OA + μ·OB ⇒ A、P、B 三点共线 ⇔ λ + μ = 1',
+    hint: '拖 λ，δ=0 时 μ=1−λ，P 严格落在 AB 上；δ≠0 时 P 离开直线。',
+    params: [
+      { key: 'l', label: '系数 λ', min: -0.5, max: 1.5, step: 0.05, def: 0.6 },
+      { key: 'd', label: '偏离 δ（μ=1−λ+δ）', min: -0.5, max: 0.5, step: 0.05, def: 0 }
+    ],
+    calc: function (v) {
+      var A = { x: 3, y: 1 }, B = { x: 1, y: 3 };
+      var mu = 1 - v.l + v.d;
+      var P = { x: v.l * A.x + mu * B.x, y: v.l * A.y + mu * B.y };
+      var cross = (B.x - A.x) * (P.y - A.y) - (B.y - A.y) * (P.x - A.x);
+      return { A: A, B: B, P: P, mu: mu, sum: v.l + mu, cross: cross, online: Math.abs(cross) < 1e-9 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('向量三点共线：λ + μ = 1');
+      var sc = 52, ox = 150, oy = 235;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      /* 延长 AB 直线 */
+      var dx = c.B.x - c.A.x, dy = c.B.y - c.A.y;
+      S += seg(X(c.A.x - 1.6 * dx), Y(c.A.y - 1.6 * dy), X(c.A.x + 2.2 * dx), Y(c.A.y + 2.2 * dy), LGRAY, 1.5, true);
+      S += arr(X(0), Y(0), X(c.A.x), Y(c.A.y), BLUE, 2.2);
+      S += arr(X(0), Y(0), X(c.B.x), Y(c.B.y), GREEN, 2.2);
+      S += arr(X(0), Y(0), X(c.P.x), Y(c.P.y), c.online ? ORANGE : RED, 2.4);
+      S += dot(X(0), Y(0), GRAY, 4) + T(X(0) - 10, Y(0) + 14, 'O', GRAY, 10.5, 800);
+      S += dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + T(X(c.A.x) + 7, Y(c.A.y) - 5, 'A', BLUE, 10.5, 800);
+      S += dot(X(c.B.x), Y(c.B.y), GREEN, 4.5) + T(X(c.B.x) - 9, Y(c.B.y) - 6, 'B', GREEN, 10.5, 800, 'end');
+      S += dot(X(c.P.x), Y(c.P.y), c.online ? ORANGE : RED, 5);
+      S += T(X(c.P.x) + 8, Y(c.P.y) + 14, 'P', c.online ? ORANGE : RED, 10.5, 800);
+      S += qbox('λ=' + n(v.l, 2) + '，μ=' + n(c.mu, 2) + '，λ+μ=' + n(c.sum, 2) +
+                ' → ' + (c.online ? 'A、P、B 共线' : '不共线（叉积 ' + n(c.cross, 2) + '≠0）'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('λ + μ', n(c.sum, 3)) + P.kv('判定', c.online ? 'A、P、B 三点共线' : '不共线');
+    },
+    note: function () {
+      return '<b>关键</b>：若 OP=λOA+μOB，则 P 在直线 AB 上 ⇔ λ+μ=1；P 在线段 AB 上还需 λ≥0、μ≥0。此结论与 O 的位置无关，是处理三点共线的通用向量判据。';
+    }
+  });
+
+  /* ===== g25 向量极化恒等式 ===== */
+  reg({
+    id: 'math99-g25', title: '向量极化恒等式',
+    match: ['极化恒等式', '中点向量', 'PA·PB'],
+    formula: 'M 为 AB 中点：PA⃗·PB⃗ = |PM⃗|² − |AM⃗|² = PM² − (AB/2)²',
+    hint: '拖动 P 与半长 a：左右两式始终相等，数量积只取决于 PM 与 AB 中点。',
+    params: [
+      { key: 'a', label: '半弦长 a=AM', min: 0.5, max: 2.5, step: 0.5, def: 1.5 },
+      { key: 'x', label: 'P 横坐标 x', min: -2.5, max: 2.5, step: 0.2, def: 0.6 },
+      { key: 'y', label: 'P 纵坐标 y', min: -1.5, max: 3, step: 0.2, def: 2 }
+    ],
+    calc: function (v) {
+      var A = { x: -v.a, y: 0 }, B = { x: v.a, y: 0 }, M = { x: 0, y: 0 }, Q = { x: v.x, y: v.y };
+      var pa = { x: A.x - Q.x, y: A.y - Q.y }, pb = { x: B.x - Q.x, y: B.y - Q.y };
+      var dotv = pa.x * pb.x + pa.y * pb.y;
+      var pm2 = (Q.x - M.x) * (Q.x - M.x) + (Q.y - M.y) * (Q.y - M.y);
+      return { A: A, B: B, M: M, Q: Q, dot: dotv, pm2: pm2, am2: v.a * v.a, rhs: pm2 - v.a * v.a };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('向量极化恒等式：PA⃗·PB⃗ = PM² − AM²');
+      var sc = 54, ox = 270, oy = 215;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(X(c.A.x), Y(0), X(c.B.x), Y(0), BLUE, 2.6);
+      S += arr(X(c.Q.x), Y(c.Q.y), X(c.A.x), Y(c.A.y), BLUE, 2.2);
+      S += arr(X(c.Q.x), Y(c.Q.y), X(c.B.x), Y(c.B.y), GREEN, 2.2);
+      S += arr(X(c.Q.x), Y(c.Q.y), X(c.M.x), Y(c.M.y), ORANGE, 2.2, true);
+      S += dot(X(c.A.x), Y(0), BLUE, 4) + T(X(c.A.x) - 8, Y(0) + 15, 'A', BLUE, 10.5, 800, 'end');
+      S += dot(X(c.B.x), Y(0), BLUE, 4) + T(X(c.B.x) + 8, Y(0) + 15, 'B', BLUE, 10.5, 800);
+      S += dot(X(c.M.x), Y(0), ORANGE, 4) + T(X(c.M.x) + 6, Y(0) + 15, 'M 中点', ORANGE, 10, 800);
+      S += dot(X(c.Q.x), Y(c.Q.y), RED, 5) + T(X(c.Q.x) + 8, Y(c.Q.y) - 6, 'P', RED, 10.5, 800);
+      S += qbox('PA⃗·PB⃗ = ' + n(c.dot, 2) + '；PM²−AM² = ' + n(c.pm2, 2) + '−' + n(c.am2, 2) + ' = ' + n(c.rhs, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('PA⃗·PB⃗', n(c.dot, 3)) + P.kv('PM² − AM²', n(c.rhs, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：极化恒等式 PA⃗·PB⃗=PM²−AM² 把「两向量数量积」化为「中点到动点距离」——遇到共起点或共终点的两向量，取两端点中点 M 即可秒算最值或范围。';
+    }
+  });
+
+  /* ===== g27 向量等和线 ===== */
+  reg({
+    id: 'math99-g27', title: '向量等和线：x + y = k',
+    match: ['等和线', '向量等和线', 'x+y=k'],
+    formula: 'OP = x·OA + y·OB：x+y=k 的 P 轨迹是平行于 AB 的直线（过 k·OA 与 k·OB），k=1 即直线 AB',
+    hint: '拖动 k 看等和线整体平移；拖动 t 看 P 在同一条等和线上滑动而 x+y 不变。',
+    params: [
+      { key: 'k', label: '等和常数 k', min: -0.5, max: 2, step: 0.1, def: 1 },
+      { key: 't', label: '线上位置 t（x=t·k）', min: 0, max: 1, step: 0.05, def: 0.5 }
+    ],
+    calc: function (v) {
+      var A = { x: 3, y: 0.6 }, B = { x: 0.6, y: 3 };
+      var x = v.t * v.k, y = (1 - v.t) * v.k;
+      var P = { x: x * A.x + y * B.x, y: x * A.y + y * B.y };
+      return { A: A, B: B, P: P, x: x, y: y, sum: x + y };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('向量等和线：x + y = k');
+      var sc = 52, ox = 130, oy = 230;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      var kA = { x: v.k * c.A.x, y: v.k * c.A.y }, kB = { x: v.k * c.B.x, y: v.k * c.B.y };
+      var dx = kB.x - kA.x, dy = kB.y - kA.y;
+      S += seg(X(kA.x - 1.2 * dx), Y(kA.y - 1.2 * dy), X(kA.x + 1.6 * dx), Y(kA.y + 1.6 * dy), ORANGE, 2.2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.B.x), Y(c.B.y), LGRAY, 1.4, true);
+      S += T(X(c.A.x + c.B.x) / 2 + 8, Y(c.A.y + c.B.y) / 2 - 8, 'k=1（AB）', GRAY, 10, 700);
+      S += arr(X(0), Y(0), X(c.A.x), Y(c.A.y), BLUE, 1.8);
+      S += arr(X(0), Y(0), X(c.B.x), Y(c.B.y), GREEN, 1.8);
+      S += arr(X(0), Y(0), X(c.P.x), Y(c.P.y), RED, 2.4);
+      S += dot(X(kA.x), Y(kA.y), ORANGE, 3.5) + dot(X(kB.x), Y(kB.y), ORANGE, 3.5);
+      S += dot(X(c.P.x), Y(c.P.y), RED, 5) + T(X(c.P.x) + 8, Y(c.P.y) - 5, 'P', RED, 10.5, 800);
+      S += qbox('x=' + n(c.x, 2) + '，y=' + n(c.y, 2) + ' ⇒ x+y=' + n(c.sum, 2) + ' = k；P 始终在过 kOA、kOB 的等和线上');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('x + y', n(c.sum, 3) + ' = k = ' + n(v.k, 2)) + P.kv('几何意义', '平行于 AB 的等和线');
+    },
+    note: function () {
+      return '<b>关键</b>：等和线把系数和 x+y 变成「到原点的有向距离」——所有 x+y=k 的点落在与 AB 平行的同一直线上，k 越大线离 O 越远，k=0 过原点，k=1 就是 AB。';
+    }
+  });
+
+  /* ===== g32 递推数列轨迹（蛛网图） ===== */
+  reg({
+    id: 'math99-g32', title: '递推数列轨迹：蛛网迭代图',
+    match: ['递推数列', '蛛网图', 'a(n+1)=f(a(n))', '不动点'],
+    formula: 'aₙ₊₁ = r·aₙ(1−aₙ)；与 y=x 交点即不动点：0 与 x* = 1 − 1/r（r>1）',
+    hint: '拖 r、a₁、步数 N：折线在 y=f(x) 与 y=x 之间交替，直观看到收敛或震荡。',
+    params: [
+      { key: 'r', label: '增长系数 r', min: 1.4, max: 3.4, step: 0.1, def: 2.4 },
+      { key: 'a1', label: '首项 a₁', min: 0.05, max: 0.95, step: 0.05, def: 0.2 },
+      { key: 'N', label: '迭代步数 N', min: 1, max: 8, step: 1, def: 5 }
+    ],
+    calc: function (v) {
+      var f = function (x) { return v.r * x * (1 - x); };
+      var seq = [v.a1], i, x = v.a1;
+      for (i = 0; i < v.N; i++) { x = f(x); seq.push(x); }
+      return { f: f, seq: seq, star: 1 - 1 / v.r, last: seq[seq.length - 1] };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('递推数列轨迹：蛛网迭代图');
+      var ax = axes(270, 185, 320, 132, 0, 1, 0, 1, 'aₙ', 'aₙ₊₁');
+      S += ax.s + seg(ax.X(0), ax.Y(0), ax.X(1), ax.Y(1), LGRAY, 1.6, true);
+      S += curve(c.f, 0, 1, 80, ax.X, ax.Y, BLUE, 2.4);
+      S += dot(ax.X(c.star), ax.Y(c.star), GREEN, 4) + T(ax.X(c.star) + 6, ax.Y(c.star) - 7, '不动点 ' + n(c.star, 2), GREEN, 10, 800);
+      var pts = [], i, cur = v.a1, nx;
+      pts.push([ax.X(cur), ax.Y(0)]);
+      for (i = 0; i < v.N; i++) {
+        nx = c.f(cur);
+        pts.push([ax.X(cur), ax.Y(nx)], [ax.X(nx), ax.Y(nx)]);
+        cur = nx;
+      }
+      S += P.polyline(pts, ORANGE, 1.8);
+      for (i = 0; i < pts.length; i++) S += dot(pts[i][0], pts[i][1], ORANGE, 2);
+      S += qbox('aₙ = ' + c.seq.map(function (t) { return n(t, 2); }).join(' → ') + '；不动点 x*=1−1/r=' + n(c.star, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('不动点', n(c.star, 3)) + P.kv('aₙ 轨迹', c.seq.slice(0, 6).map(function (t) { return n(t, 3); }).join(' → '));
+    },
+    note: function () {
+      return '<b>关键</b>：蛛网图从 (a₁,0) 先竖直到曲线 y=f(x) 得 a₂，再水平到 y=x 把 a₂ 转到横轴，如此交替；与 y=x 的交点即不动点，斜率 |f′(x*)|<1 时吸引、>1 时排斥。';
+    }
+  });
+
+  /* ===== g33 数列单调性与最值 ===== */
+  reg({
+    id: 'math99-g33', title: '数列单调性与最值：aₙ = n² − kn',
+    match: ['数列单调性', '数列最值', '最小项', '作差法'],
+    formula: 'aₙ=n²−kn，Δ=aₙ₊₁−aₙ=2n+1−k：Δ<0 递减、Δ>0 递增，最小项在 n≈k/2 的整数处',
+    hint: '拖动 k 与项数 N：折线先降后升，标出最小项与差分变号位置。',
+    params: [
+      { key: 'k', label: '参数 k', min: 1, max: 12, step: 0.5, def: 5 },
+      { key: 'N', label: '展示项数 N', min: 5, max: 12, step: 1, def: 8 }
+    ],
+    calc: function (v) {
+      var a = [], i;
+      for (i = 1; i <= v.N; i++) a.push(i * i - v.k * i);
+      var mi = 0;
+      for (i = 1; i < a.length; i++) if (a[i] < a[mi]) mi = i;
+      return { a: a, minN: mi + 1, minV: a[mi], lastD: 2 * v.N + 1 - v.k, k: v.k };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('数列单调性与最值：aₙ = n² − kn');
+      var miny = Math.min(-2, c.minV - 2), maxy = Math.max(8, c.a[c.a.length - 1] + 2);
+      var ax = axes(278, 190, 445, 120, 0, v.N + 1, miny, maxy, 'n', 'aₙ');
+      S += ax.s;
+      var pts = [], i;
+      for (i = 0; i < c.a.length; i++) pts.push([ax.X(i + 1), ax.Y(c.a[i])]);
+      S += P.polyline(pts, BLUE, 2.2);
+      for (i = 0; i < c.a.length; i++) {
+        S += dot(pts[i][0], pts[i][1], i + 1 === c.minN ? RED : BLUE, i + 1 === c.minN ? 5 : 3);
+        S += T(pts[i][0], pts[i][1] - 8, 'a' + (i + 1), i + 1 === c.minN ? RED : GRAY, 9, 700, 'middle');
+      }
+      S += T(pts[c.minN - 1][0] + 12, Math.min(pts[c.minN - 1][1] + 24, 266), '最小项 a' + c.minN + '=' + n(c.minV, 1), RED, 10.5, 800);
+      S += qbox('Δ=aₙ₊₁−aₙ=2n+1−' + n(v.k, 1) + '；n<' + n((v.k - 1) / 2, 2) + ' 递减，n>' + n((v.k - 1) / 2, 2) + ' 递增；最小项 n=' + c.minN);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('最小项', 'a' + c.minN + ' = ' + n(c.minV, 2)) + P.kv('作差判据', 'Δ = 2n + 1 − ' + n(v.k, 1));
+    },
+    note: function () {
+      return '<b>关键</b>：数列单调性首选作差 aₙ₊₁−aₙ（或作商 aₙ₊₁/aₙ）判号；离散 n 只能取整数，连续二次函数顶点 k/2 两侧最近的整数才是最小项，顶点恰在半整数时有两项并列最小。';
+    }
+  });
+
+  /* ===== g35 直线过定点 ===== */
+  reg({
+    id: 'math99-g35', title: '含参直线过定点',
+    match: ['直线过定点', '恒过定点', '含参直线'],
+    formula: 'm(x−2)+(y−3)=0 对任意 m 成立 ⇒ x−2=0 且 y−3=0，恒过定点 P(2,3)',
+    hint: '拖动 m：直线绕定点 P(2,3) 转动，浅色为其他 m 值的直线族。',
+    params: [{ key: 'm', label: '参数 m', min: -3, max: 3, step: 0.25, def: -1 }],
+    calc: function (v) {
+      return { P: { x: 2, y: 3 }, val: v.m * (2 - 2) + (3 - 3),
+               f: function (x) { return -v.m * x + 2 * v.m + 3; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('含参直线过定点 P(2,3)');
+      var ax = axes(270, 180, 420, 130, -4, 6, -4, 7, 'x', 'y');
+      S += ax.s;
+      for (var mm = -2; mm <= 2; mm += 1) {
+        if (Math.abs(mm - v.m) < 0.01) continue;
+        S += curve(function (x, k) { return -k * x + 2 * k + 3; }.bind(null, mm), -4, 6, 20, ax.X, ax.Y, '#d7deea', 1.2);
+      }
+      S += curve(c.f, -4, 6, 40, ax.X, ax.Y, BLUE, 2.8);
+      S += dot(ax.X(2), ax.Y(3), RED, 5.5) + T(ax.X(2) + 8, ax.Y(3) - 8, 'P(2,3)', RED, 11, 800);
+      S += qbox('代入 P(2,3)：m(2−2)+(3−3) = 0 恒成立 ⇒ 直线族恒过 P(2,3)');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('直线方程', 'y = ' + n(-v.m, 2) + 'x + ' + n(2 * v.m + 3, 2)) +
+             P.kv('P(2,3) 代入值', n(c.val, 3) + '（恒为 0）');
+    },
+    note: function () {
+      return '<b>关键</b>：含参直线恒过定点，把方程按参数整理为 m·A(x,y)+B(x,y)=0，令 A=0、B=0 解方程组即得定点；也可取两个特殊 m 值的直线求交点再代入验证。';
+    }
+  });
+
+  /* ===== g39 圆上点到定点距离最值 ===== */
+  reg({
+    id: 'math99-g39', title: '圆上点到定点距离最值',
+    match: ['圆上点到定点距离', '圆上动点最值', 'PA最大最小'],
+    formula: '圆心 O、半径 r、定点 A，d=|OA|：|PA|max = d+r，|PA|min = |d−r|（P 在直线 OA 与圆交点处）',
+    hint: '拖动 P 沿圆周与定点 A：最近/最远点都在 OA 所在直线上，读数实时对照。',
+    params: [
+      { key: 'r', label: '半径 r', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'u', label: 'A 横坐标 u', min: -4, max: 4, step: 0.25, def: 3 },
+      { key: 'v', label: 'A 纵坐标 v', min: -2, max: 3, step: 0.25, def: 1.5 },
+      { key: 't', label: 'P 极角 (°)', min: 0, max: 360, step: 5, def: 30 }
+    ],
+    calc: function (v) {
+      var d = Math.hypot(v.u, v.v) || 1e-6, t = v.t * Math.PI / 180;
+      var P = { x: v.r * Math.cos(t), y: v.r * Math.sin(t) };
+      var A = { x: v.u, y: v.v };
+      var cur = Math.hypot(A.x - P.x, A.y - P.y);
+      var ux = v.u / d, uy = v.v / d;
+      var Pmin = { x: v.r * ux, y: v.r * uy }, Pmax = { x: -v.r * ux, y: -v.r * uy };
+      return { A: A, P: P, Pmin: Pmin, Pmax: Pmax, d: d, cur: cur,
+               dmax: d + v.r, dmin: Math.abs(d - v.r) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('圆上点到定点距离最值');
+      var sc = 38, ox = 230, oy = 170;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), BLUE, v.r * sc);
+      S += dot(X(0), Y(0), GRAY, 3.5) + T(X(0) - 12, Y(0) + 14, 'O', GRAY, 10, 800);
+      S += seg(X(c.Pmin.x), Y(c.Pmin.y), X(c.A.x), Y(c.A.y), GREEN, 1.3, true);
+      S += seg(X(c.Pmax.x), Y(c.Pmax.y), X(c.A.x), Y(c.A.y), RED, 1.3, true);
+      S += seg(X(c.P.x), Y(c.P.y), X(c.A.x), Y(c.A.y), ORANGE, 2.3);
+      S += dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + T(X(c.A.x) + 7, Y(c.A.y) - 6, 'A', BLUE, 10.5, 800);
+      S += dot(X(c.P.x), Y(c.P.y), ORANGE, 4.5) + T(X(c.P.x) + 7, Y(c.P.y) + 13, 'P', ORANGE, 10.5, 800);
+      S += dot(X(c.Pmin.x), Y(c.Pmin.y), GREEN, 4) + dot(X(c.Pmax.x), Y(c.Pmax.y), RED, 4);
+      S += T(350, 80, '近点 Pmin', GREEN, 10.5, 800) + T(350, 104, '|PA|min = ' + n(c.dmin, 2), GREEN, 10, 700);
+      S += T(350, 138, '远点 Pmax', RED, 10.5, 800) + T(350, 162, '|PA|max = ' + n(c.dmax, 2), RED, 10, 700);
+      S += qbox('d=|OA|=' + n(c.d, 2) + '，r=' + n(v.r, 2) + '；当前 |PA|=' + n(c.cur, 2) + '，范围 [' + n(c.dmin, 2) + ',' + n(c.dmax, 2) + ']');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前 |PA|', n(c.cur, 3)) + P.kv('最小 / 最大', n(c.dmin, 3) + ' / ' + n(c.dmax, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：圆外一点到圆上动点距离的最值一定在过圆心与该点的直线上取到——d=|OA| 时 max=d+r、min=d−r；A 在圆内时 min=r−d；A 在圆上 min=0。统一写 min=|d−r|。';
+    }
+  });
+
+  /* ===== g45 椭圆中点弦（点差法） ===== */
+  reg({
+    id: 'math99-g45', title: '椭圆中点弦：点差法',
+    match: ['中点弦', '点差法', '椭圆中点弦'],
+    formula: 'M(x₀,y₀) 为弦中点：弦所在直线斜率 k = −b²x₀/(a²y₀)，即 (x₀/a²)x + (y₀/b²)y = x₀²/a² + y₀²/b²',
+    hint: '拖动中点 M（自动限制在椭圆内），弦 AB 始终以 M 为中点，斜率实时联动。',
+    params: [
+      { key: 'a', label: '半长轴 a', min: 2, max: 5, step: 0.5, def: 4 },
+      { key: 'b', label: '半短轴 b', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'x0', label: '中点横坐标 x₀', min: -3, max: 3, step: 0.2, def: 1 },
+      { key: 'y0', label: '中点纵坐标 y₀', min: -1.8, max: 1.8, step: 0.2, def: 0.8 }
+    ],
+    calc: function (v) {
+      var b = Math.min(v.b, v.a - 0.25);
+      /* 将 M 约束在椭圆内 0.85 等值线内（用局部变量，不修改传入参数） */
+      var mx = v.x0, my = v.y0;
+      var sx = mx / (v.a * 0.85), sy = my / (b * 0.85), r = Math.hypot(sx, sy);
+      if (r > 1) { mx /= r; my /= r; }
+      var dx = v.a * v.a * my, dy = -b * b * mx;
+      var A = dx * dx / (v.a * v.a) + dy * dy / (b * b);
+      var C = mx * mx / (v.a * v.a) + my * my / (b * b) - 1;
+      var s = Math.sqrt(Math.max(0, -C / Math.max(A, 1e-9)));
+      var P1 = { x: mx + s * dx, y: my + s * dy }, P2 = { x: mx - s * dx, y: my - s * dy };
+      var k = Math.abs(my) < 1e-6 ? null : -b * b * mx / (v.a * v.a * my);
+      return { b: b, M: { x: mx, y: my }, P1: P1, P2: P2, k: k,
+               midx: (P1.x + P2.x) / 2, midy: (P1.y + P2.y) / 2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('椭圆中点弦：点差法');
+      var sc = clamp(115 / Math.max(v.a, 2), 16, 52), ox = 250, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), LGRAY, v.a * sc);
+      S += seg(X(-v.a - 0.5), Y(0), X(v.a + 0.5), Y(0), '#8a94a6', 1.2);
+      S += seg(X(0), Y(-c.b - 0.5), X(0), Y(c.b + 0.5), '#8a94a6', 1.2);
+      S += curve(function (t) { return c.b * Math.sqrt(Math.max(0, 1 - t * t / (v.a * v.a))); }, -v.a, v.a, 90, X, Y, BLUE, 2.3);
+      S += curve(function (t) { return -c.b * Math.sqrt(Math.max(0, 1 - t * t / (v.a * v.a))); }, -v.a, v.a, 90, X, Y, BLUE, 2.3);
+      S += seg(X(c.P1.x), Y(c.P1.y), X(c.P2.x), Y(c.P2.y), ORANGE, 2.6);
+      S += dot(X(c.M.x), Y(c.M.y), RED, 5) + T(X(c.M.x) + 7, Y(c.M.y) - 6, 'M(' + n(c.M.x, 2) + ',' + n(c.M.y, 2) + ')', RED, 10, 800);
+      S += dot(X(c.P1.x), Y(c.P1.y), ORANGE, 4) + dot(X(c.P2.x), Y(c.P2.y), ORANGE, 4);
+      S += qbox('k = −b²x₀/(a²y₀) = ' + (c.k === null ? '竖直（x₀处）' : n(c.k, 3)) +
+                '；验证弦中点 = (' + n(c.midx, 2) + ',' + n(c.midy, 2) + ') = M');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('弦斜率 k', c.k === null ? '不存在（弦竖直）' : n(c.k, 3)) +
+             P.kv('弦方程', '(' + n(c.M.x, 2) + '/' + n(v.a * v.a, 2) + ')x + (' + n(c.M.y, 2) + '/' + n(c.b * c.b, 2) + ')y = ' + n(c.M.x * c.M.x / (v.a * v.a) + c.M.y * c.M.y / (c.b * c.b), 3));
+    },
+    note: function () {
+      return '<b>关键</b>：点差法——设 A(x₁,y₁)、B(x₂,y₂)，两式相减得 (x₁+x₂)(x₁−x₂)/a² + (y₁+y₂)(y₁−y₂)/b²=0，代入中点 (x₀,y₀) 得 k=−b²x₀/(a²y₀)；求出后必须联立检验判别式 Δ>0（M 须在椭圆内）。';
+    }
+  });
+
+  /* ===== g46 椭圆定点定值：焦点弦倒数和 ===== */
+  reg({
+    id: 'math99-g46', title: '椭圆定点定值：1/AF + 1/BF',
+    match: ['椭圆定值', '定点定值', '焦点弦倒数和', '椭圆焦点弦'],
+    formula: '过左焦点 F₁ 的弦 AB：1/|AF₁| + 1/|BF₁| = 2a/b²（与弦方向 θ 无关的定值）',
+    hint: '转动焦点弦倾角 θ：两焦点半径各自变化，但倒数和恒为 2a/b²。',
+    params: [
+      { key: 'a', label: '半长轴 a', min: 2, max: 5, step: 0.5, def: 4 },
+      { key: 'b', label: '半短轴 b', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'th', label: '弦倾角 θ (°)', min: 5, max: 175, step: 5, def: 40 }
+    ],
+    calc: function (v) {
+      var b = Math.min(v.b, v.a - 0.3), c = Math.sqrt(v.a * v.a - b * b);
+      var th = v.th * Math.PI / 180;
+      var r1 = b * b / (v.a - c * Math.cos(th));
+      var r2 = b * b / (v.a + c * Math.cos(th));
+      var F = { x: -c, y: 0 };
+      var A = { x: F.x + r1 * Math.cos(th), y: r1 * Math.sin(th) };
+      var B = { x: F.x - r2 * Math.cos(th), y: -r2 * Math.sin(th) };
+      return { b: b, c: c, F: F, A: A, B: B, r1: r1, r2: r2,
+               inv: 1 / r1 + 1 / r2, target: 2 * v.a / (b * b) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('椭圆定点定值：焦点弦倒数和');
+      var sc = clamp(115 / Math.max(v.a, 2), 16, 52), ox = 250, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += curve(function (t) { return c.b * Math.sqrt(Math.max(0, 1 - t * t / (v.a * v.a))); }, -v.a, v.a, 90, X, Y, BLUE, 2.2);
+      S += curve(function (t) { return -c.b * Math.sqrt(Math.max(0, 1 - t * t / (v.a * v.a))); }, -v.a, v.a, 90, X, Y, BLUE, 2.2);
+      S += seg(X(-v.a - 0.5), Y(0), X(v.a + 0.5), Y(0), '#8a94a6', 1.2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.B.x), Y(c.B.y), ORANGE, 2.6);
+      S += dot(X(c.F.x), Y(0), RED, 5) + T(X(c.F.x) - 8, Y(0) + 15, 'F₁', RED, 10.5, 800, 'end');
+      S += dot(X(c.A.x), Y(c.A.y), ORANGE, 4) + T(X(c.A.x) + 7, Y(c.A.y) - 6, 'A', ORANGE, 10.5, 800);
+      S += dot(X(c.B.x), Y(c.B.y), GREEN, 4) + T(X(c.B.x) + 7, Y(c.B.y) + 13, 'B', GREEN, 10.5, 800);
+      S += qbox('|AF₁|=' + n(c.r1, 2) + '，|BF₁|=' + n(c.r2, 2) + ' ⇒ 1/AF₁+1/BF₁ = ' + n(c.inv, 4) + ' = 2a/b² = ' + n(c.target, 4));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('|AF₁| / |BF₁|', n(c.r1, 3) + ' / ' + n(c.r2, 3)) +
+             P.kv('倒数和（定值）', n(c.inv, 4) + ' = 2a/b²');
+    },
+    note: function () {
+      return '<b>关键</b>：以左焦点为极点，焦点弦两端极径 r₁=b²/(a−c·cosθ)、r₂=b²/(a+c·cosθ)，故 1/r₁+1/r₂=2a/b² 是定值；同法可推出焦点弦长 2ab²/(a²−c²cos²θ)。';
+    }
+  });
+
+  /* ===== g50 抛物线焦点弦 ===== */
+  reg({
+    id: 'math99-g50', title: '抛物线焦点弦：弦长与倒数和',
+    match: ['抛物线焦点弦', '焦点弦', '通径'],
+    formula: 'y²=2px 过焦点 F(p/2,0) 的弦：|AB| = 2p/sin²θ，1/|AF| + 1/|BF| = 2/p，x₁x₂ = p²/4',
+    hint: '转动焦点弦倾角 θ：θ=90° 为通径（最短焦点弦 2p），读数验证三个定值关系。',
+    params: [
+      { key: 'p', label: '焦参数 p', min: 0.5, max: 2, step: 0.1, def: 1 },
+      { key: 'th', label: '弦倾角 θ (°)', min: 10, max: 170, step: 5, def: 60 }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180, r1 = v.p / (1 - Math.cos(th)), r2 = v.p / (1 + Math.cos(th));
+      var F = { x: v.p / 2, y: 0 };
+      var A = { x: F.x + r1 * Math.cos(th), y: r1 * Math.sin(th) };
+      var B = { x: F.x - r2 * Math.cos(th), y: -r2 * Math.sin(th) };
+      return { F: F, A: A, B: B, r1: r1, r2: r2, L: r1 + r2,
+               inv: 1 / r1 + 1 / r2, xp: A.x * B.x,
+               Lform: 2 * v.p / (Math.sin(th) * Math.sin(th)), target: 2 / v.p };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('抛物线焦点弦：y² = 2px');
+      var xmax = Math.max(4, Math.min(c.A.x, c.B.x) + 1.5);
+      var ax = axes(280, 175, 420, 125, -1, xmax, -5, 5, 'x', 'y');
+      S += ax.s;
+      S += curve(function (x) { return Math.sqrt(2 * v.p * Math.max(0, x)); }, 0, xmax, 90, ax.X, ax.Y, BLUE, 2.3);
+      S += curve(function (x) { return -Math.sqrt(2 * v.p * Math.max(0, x)); }, 0, xmax, 90, ax.X, ax.Y, BLUE, 2.3);
+      S += seg(ax.X(-v.p / 2), ax.Y(-5), ax.X(-v.p / 2), ax.Y(5), GREEN, 1.4, true);
+      S += T(ax.X(-v.p / 2) - 4, ax.top + 8, '准线 x=−p/2', GREEN, 9.5, 800, 'end');
+      S += seg(ax.X(c.A.x), ax.Y(c.A.y), ax.X(c.B.x), ax.Y(c.B.y), ORANGE, 2.5);
+      S += dot(ax.X(c.F.x), ax.Y(0), RED, 5) + T(ax.X(c.F.x) + 6, ax.Y(0) + 15, 'F(' + n(c.F.x, 2) + ',0)', RED, 10, 800);
+      S += dot(ax.X(c.A.x), ax.Y(c.A.y), ORANGE, 4) + T(ax.X(c.A.x) + 7, ax.Y(c.A.y) - 6, 'A', ORANGE, 10.5, 800);
+      S += dot(ax.X(c.B.x), ax.Y(c.B.y), GREEN, 4) + T(ax.X(c.B.x) + 7, ax.Y(c.B.y) + 13, 'B', GREEN, 10.5, 800);
+      S += qbox('|AB|=' + n(c.L, 2) + '=2p/sin²θ；1/AF+1/BF=' + n(c.inv, 3) + '=2/p；x₁x₂=' + n(c.xp, 3) + '=p²/4');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('焦点弦长 |AB|', n(c.L, 3) + '（θ=90° 通径 ' + n(2 * v.p, 2) + '）') +
+             P.kv('1/AF + 1/BF', n(c.inv, 3) + ' = 2/p');
+    },
+    note: function () {
+      return '<b>关键</b>：以焦点为极点，抛物线极坐标方程 r=p/(1−cosφ)，两端极径 r₁=p/(1−cosθ)、r₂=p/(1+cosθ)；由焦点定义 |AF|=x₁+p/2 也可得 x₁x₂=p²/4。θ=90° 的通径 2p 是所有焦点弦中最短的。';
+    }
+  });
+
+  /* ===== g51 圆锥曲线动点轨迹统一定义 ===== */
+  reg({
+    id: 'math99-g51', title: '圆锥曲线统一定义：PF / d = e',
+    match: ['动点轨迹', '圆锥曲线统一定义', '离心率定义', '第二定义'],
+    formula: '到定点 F(0,0) 与定直线 x=−p 距离之比 e：r = e·p/(1−e·cosφ)；e<1 椭圆、e=1 抛物线、e>1 双曲线',
+    hint: '拖 e 跨过 1，看动点轨迹在椭圆、抛物线、双曲线之间切换；拖 φ 看动点 P 沿轨迹运动。',
+    params: [
+      { key: 'e', label: '离心率 e', min: 0.3, max: 2.2, step: 0.1, def: 0.7 },
+      { key: 'p', label: '焦点到准线距离 p', min: 1, max: 3, step: 0.5, def: 1.5 },
+      { key: 'phi', label: '极角 φ (°)', min: 20, max: 340, step: 10, def: 90 }
+    ],
+    calc: function (v) {
+      var phi = v.phi * Math.PI / 180, den = 1 - v.e * Math.cos(phi);
+      /* 渐近线附近把 φ 夹到有效边界，始终严格满足 r = e(r·cosφ + p) */
+      if (den <= 0.05) {
+        phi = Math.acos(clamp((1 - 0.05) / v.e, -1, 1));
+        den = 1 - v.e * Math.cos(phi);
+      }
+      var r = v.e * v.p / den;
+      var P = { x: r * Math.cos(phi), y: r * Math.sin(phi) };
+      var distLine = P.x + v.p;
+      var kind = v.e < 0.99 ? '椭圆' : (v.e > 1.01 ? '双曲线' : '抛物线');
+      return { P: P, r: r, distLine: Math.abs(distLine), ratio: Math.abs(r / (distLine || 1e-9)), kind: kind };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('圆锥曲线统一定义：PF / d = e');
+      var sc = clamp(170 / Math.max(v.p * 2.2, 3), 14, 46), ox = 220, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(X(-v.p), Y(-4), X(-v.p), Y(4), GREEN, 2.2);
+      S += T(X(-v.p) - 6, 48, '准线 x=−p', GREEN, 10, 800, 'end');
+      S += seg(X(-v.p + 0.2), Y(0), X(6), Y(0), '#8a94a6', 1.2);
+      var pts = [], i, phi, den, rr;
+      for (i = 0; i <= 200; i++) {
+        phi = -Math.PI + 2 * Math.PI * i / 200;
+        den = 1 - v.e * Math.cos(phi);
+        if (den <= 0.04) { if (pts.length > 1) S += P.polyline(pts, BLUE, 2.3); pts = []; continue; }
+        rr = v.e * v.p / den;
+        if (rr > 8) { if (pts.length > 1) S += P.polyline(pts, BLUE, 2.3); pts = []; continue; }
+        pts.push([X(rr * Math.cos(phi)), Y(rr * Math.sin(phi))]);
+      }
+      if (pts.length > 1) S += P.polyline(pts, BLUE, 2.3);
+      var foot = { x: -v.p, y: c.P.y };
+      S += seg(X(c.P.x), Y(c.P.y), X(foot.x), Y(foot.y), ORANGE, 1.8, true);
+      S += arr(X(0), Y(0), X(c.P.x), Y(c.P.y), PURPLE, 2.2);
+      S += dot(X(0), Y(0), RED, 4.5) + T(X(0) + 6, Y(0) + 14, 'F', RED, 10.5, 800);
+      S += dot(X(c.P.x), Y(c.P.y), ORANGE, 5) + T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', ORANGE, 10.5, 800);
+      S += qbox('e=' + n(v.e, 2) + '（' + c.kind + '）；|PF|=' + n(c.r, 2) + '，d(P,准线)=' + n(c.distLine, 2) + '，比值=' + n(c.ratio, 3));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('轨迹类型', c.kind + '（e=' + n(v.e, 2) + '）') + P.kv('|PF| / d', n(c.r, 2) + ' / ' + n(c.distLine, 2) + ' = ' + n(c.ratio, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：圆锥曲线第二定义统一为「到焦点距离 / 到准线距离 = e」：0<e<1 椭圆、e=1 抛物线、e>1 双曲线。以焦点为极点、焦轴为极轴时 r=ep/(1−e·cosφ)。';
+    }
+  });
+
+  /* ===== g52 阿氏圆 ===== */
+  reg({
+    id: 'math99-g52', title: '阿氏圆：|PA| / |PB| = k',
+    match: ['阿氏圆', '阿波罗尼斯圆', '定比轨迹'],
+    formula: 'A(−2,0)、B(2,0)，|PA|/|PB|=k (k≠1) ⇒ 圆：圆心 C = −2(1+k²)/(1−k²)，半径 R = 4k/|1−k²|',
+    hint: '拖动 k 与圆上动点 P：比值恒为 k；k 接近 1 时圆退化为 AB 的中垂线。',
+    params: [
+      { key: 'k', label: '比值 k', min: 0.3, max: 2.8, step: 0.1, def: 2 },
+      { key: 't', label: '圆上极角 (°)', min: 0, max: 360, step: 10, def: 0 }
+    ],
+    calc: function (v) {
+      var k = Math.abs(v.k - 1) < 0.06 ? (v.k < 1 ? 0.94 : 1.06) : v.k;
+      var Cx = -2 * (1 + k * k) / (1 - k * k), R = 4 * k / Math.abs(1 - k * k);
+      var t = v.t * Math.PI / 180, P = { x: Cx + R * Math.cos(t), y: R * Math.sin(t) };
+      var pa = Math.hypot(P.x + 2, P.y), pb = Math.hypot(P.x - 2, P.y);
+      return { k: k, C: { x: Cx, y: 0 }, R: R, P: P, pa: pa, pb: pb, ratio: pa / (pb || 1e-9) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('阿氏圆：|PA| / |PB| = k');
+      var sc = clamp(310 / Math.max(c.R * 2 + Math.abs(c.C.x) + 2, 4), 8, 40);
+      var ox = 270 - c.C.x * sc * 0.5, oy = 175;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(X(-5), Y(0), X(8), Y(0), '#8a94a6', 1.2);
+      S += P.ring(X(c.C.x), Y(0), ORANGE, c.R * sc);
+      S += dot(X(-2), Y(0), BLUE, 4.5) + T(X(-2) - 8, Y(0) + 15, 'A', BLUE, 10.5, 800, 'end');
+      S += dot(X(2), Y(0), GREEN, 4.5) + T(X(2) + 8, Y(0) + 15, 'B', GREEN, 10.5, 800);
+      S += dot(X(c.C.x), Y(0), RED, 3.5) + T(X(c.C.x) + 6, Y(0) - 8, 'C', RED, 10, 800);
+      S += seg(X(-2), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.6);
+      S += seg(X(2), Y(0), X(c.P.x), Y(c.P.y), GREEN, 1.6);
+      S += dot(X(c.P.x), Y(c.P.y), ORANGE, 5) + T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', ORANGE, 10.5, 800);
+      S += qbox('k=' + n(c.k, 2) + '：|PA|=' + n(c.pa, 2) + '，|PB|=' + n(c.pb, 2) + ' ⇒ 比值=' + n(c.ratio, 3) + '；圆心 C(' + n(c.C.x, 2) + ',0)，R=' + n(c.R, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('圆心 / 半径', '(' + n(c.C.x, 3) + ',0) / ' + n(c.R, 3)) + P.kv('实测 |PA|/|PB|', n(c.ratio, 4) + ' = k');
+    },
+    note: function () {
+      return '<b>关键</b>：阿氏圆是「到两定点距离之比为常数 k≠1」的动点轨迹，用坐标法平方整理即得圆；k=1 时退化为 AB 的中垂线。常用于把 PA+k·PB 的最值化为「圆外一点到圆上距离」。';
+    }
+  });
+
+  /* ===== g53 米勒最大角 ===== */
+  reg({
+    id: 'math99-g53', title: '米勒最大角：同侧两点对直线上动点张角',
+    match: ['米勒最大角', '米勒问题', '最大张角'],
+    formula: 'A(x₁,y₁)、B(x₂,y₂) 在 x 轴同侧，P(t,0) 使 ∠APB 最大 ⇔ 过 A、B、P 的圆与 x 轴相切于 P',
+    hint: '拖动 P：当过 A、B、P 的圆恰好与 x 轴相切（图中虚线圆）时张角达到最大。',
+    params: [{ key: 't', label: 'P 横坐标 t', min: -2, max: 8, step: 0.1, def: 0.5 }],
+    calc: function (v) {
+      var A = { x: 0, y: 2 }, B = { x: 4, y: 1 };
+      var ang = function (t) {
+        var u = { x: A.x - t, y: A.y }, w = { x: B.x - t, y: B.y };
+        var co = clamp((u.x * w.x + u.y * w.y) / ((Math.hypot(u.x, u.y) * Math.hypot(w.x, w.y)) || 1e-9), -1, 1);
+        return Math.acos(co) * 180 / Math.PI;
+      };
+      var best = -1e9, bt = 0, i, tt;
+      for (i = 0; i <= 1200; i++) {
+        tt = -2 + 10 * i / 1200;
+        if (ang(tt) > best) { best = ang(tt); bt = tt; }
+      }
+      var R = (bt * bt + A.y * A.y) / (2 * A.y);
+      return { A: A, B: B, P: { x: v.t, y: 0 }, cur: ang(v.t),
+               tStar: bt, amax: best, R: R, O: { x: bt, y: R } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('米勒最大角：相切圆定最大张角');
+      var sc = 40, ox = 70, oy = 222;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(34, oy, 506, oy, '#7b8494', 2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.P.x), Y(c.P.y), BLUE, 2);
+      S += seg(X(c.B.x), Y(c.B.y), X(c.P.x), Y(c.P.y), BLUE, 2);
+      S += P.ring(X(c.O.x), Y(c.O.y), ORANGE, c.R * sc);
+      S += dot(X(c.O.x), Y(c.O.y), ORANGE, 3.5) + T(X(c.O.x) + 6, Y(c.O.y) - 5, 'O*', ORANGE, 10, 800);
+      S += dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + T(X(c.A.x) - 8, Y(c.A.y) - 6, 'A(0,2)', BLUE, 10, 800, 'end');
+      S += dot(X(c.B.x), Y(c.B.y), GREEN, 4.5) + T(X(c.B.x) + 7, Y(c.B.y) - 6, 'B(4,1)', GREEN, 10, 800);
+      S += dot(X(c.P.x), Y(0), RED, 5) + T(X(c.P.x), oy + 16, 'P(' + n(v.t, 1) + ')', RED, 10, 800, 'middle');
+      S += dot(X(c.tStar), Y(0), ORANGE, 4);
+      S += qbox('当前 ∠APB=' + n(c.cur, 2) + '°；最大于 t*=' + n(c.tStar, 2) + ' 取到，∠max=' + n(c.amax, 2) + '°（圆与 x 轴相切）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前 ∠APB', n(c.cur, 2) + '°') + P.kv('最大张角', n(c.amax, 2) + '°（t* ≈ ' + n(c.tStar, 3) + '）');
+    },
+    note: function () {
+      return '<b>关键</b>：米勒最大角——过 A、B 作与直线 l 相切的圆，切点 P 即最大张角位置；若有多个切圆，取半径较小的切点。本例 A(0,2)、B(4,1) 时解析解 t*=8−√34≈2.169（与读数一致）。';
+    }
+  });
+
+  /* ===== g58 外接球（墙角模型） ===== */
+  reg({
+    id: 'math99-g58', title: '墙角模型：三棱锥外接球',
+    match: ['外接球', '墙角模型', '补形法', '长方体外接球'],
+    formula: 'OA、OB、OC 两两垂直（长 a,b,c）⇒ 补成长方体，2R = √(a²+b²+c²)，R = ½√(a²+b²+c²)',
+    hint: '拖动三条直角棱 a、b、c：球心始终在长方体对角线的中点，直径等于体对角线。',
+    params: [
+      { key: 'a', label: '棱 OA=a', min: 1, max: 5, step: 0.5, def: 3 },
+      { key: 'b', label: '棱 OB=b', min: 1, max: 5, step: 0.5, def: 4 },
+      { key: 'c', label: '棱 OC=c', min: 1, max: 5, step: 0.5, def: 3 }
+    ],
+    calc: function (v) {
+      var diag = Math.sqrt(v.a * v.a + v.b * v.b + v.c * v.c);
+      return { diag: diag, R: diag / 2, center: { x: v.a / 2, y: v.b / 2, z: v.c / 2 } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('墙角模型：补成长方体求外接球');
+      var ox = 255, oy = 180;
+      /* 自适应比例：保证外接球圆与长方体顶点在任意 a,b,c 下均完整落在画布内 */
+      var ky = 0.21 * (v.a + v.b) - 0.575 * v.c, kr = 0.5 * c.diag;
+      var sc = clamp(Math.min(190 / (0.42 * (v.a + v.b) + 1.15 * v.c + 1),
+                              (268 - oy) / Math.max(ky + kr, 0.1),
+                              (oy - 40) / Math.max(-(ky - kr), 0.1)), 10, 36);
+      var sx = 0.95 * sc, sy = 0.42 * sc, sz = 1.15 * sc;
+      function X(x, y, z) { return [ox + (x - y) * sx, oy + (x + y) * sy - z * sz]; }
+      function E(p, q, col, w, dash) { var a1 = X(p[0], p[1], p[2]), a2 = X(q[0], q[1], q[2]); return seg(a1[0], a1[1], a2[0], a2[1], col, w, dash); }
+      var P0 = [0,0,0], A = [v.a,0,0], B = [0,v.b,0], C = [0,0,v.c];
+      var AB = [v.a,v.b,0], AC = [v.a,0,v.c], BC = [0,v.b,v.c], D = [v.a,v.b,v.c];
+      /* 长方体 12 棱：背棱虚线、可见棱实线，三条直角棱加粗 */
+      var back = [[P0,A],[P0,B],[P0,C],[A,AB],[B,AB],[C,BC]];
+      var fore = [[A,AC],[B,BC],[AB,D],[AC,D],[BC,D],[C,AC]];
+      for (var i = 0; i < back.length; i++) S += E(back[i][0], back[i][1], '#9aa7bb', 1.2, true);
+      for (i = 0; i < fore.length; i++) S += E(fore[i][0], fore[i][1], '#6e7c91', 1.5);
+      S += E(P0, A, BLUE, 2.5); S += E(P0, B, GREEN, 2.5); S += E(P0, C, ORANGE, 2.5);
+      S += E(A, B, BLUE, 1.7); S += E(A, C, ORANGE, 1.7); S += E(B, C, GREEN, 1.7);
+      S += E(P0, D, RED, 2.4);
+      var o = X(c.center.x, c.center.y, c.center.z);
+      S += '<circle cx="' + n(o[0],1) + '" cy="' + n(o[1],1) + '" r="' + n(c.R * sc,1) +
+           '" fill="rgba(192,57,43,0.07)" stroke="' + RED + '" stroke-width="2"/>';
+      S += dot(o[0], o[1], RED, 3.5) + T(o[0] + 9, o[1] + 14, 'O球', RED, 10, 800);
+      var pt = X(v.a, v.b, v.c);
+      S += dot(pt[0], pt[1], RED, 3) + T(pt[0] - 8, pt[1] - 9, 'D', RED, 10.5, 800, 'end');
+      var ma = X(v.a / 2, 0, 0), mb = X(0, v.b / 2, 0), mc = X(0, 0, v.c / 2);
+      S += T(ma[0], ma[1] + 14, 'a=' + n(v.a,1), BLUE, 9.5, 700, 'middle');
+      S += T(mb[0], mb[1] + 14, 'b=' + n(v.b,1), GREEN, 9.5, 700, 'middle');
+      S += T(mc[0] - 7, mc[1], 'c=' + n(v.c,1), ORANGE, 9.5, 700, 'end');
+      S += qbox('2R = OD = √(a²+b²+c²) = ' + n(c.diag, 2) + ' ⇒ R = ' + n(c.R, 2) + '；球心为长方体中心');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('体对角线 2R', n(c.diag, 3)) + P.kv('外接球半径 R', n(c.R, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：三条棱两两垂直的墙角三棱锥，补成长方体后四个顶点同在长方体的外接球上，球心即体对角线中点，2R=√(a²+b²+c²)。遇到「三侧棱两两垂直」先想补形。';
+    }
+  });
+
+  /* ===== g59 内切球（直角三棱锥） ===== */
+  reg({
+    id: 'math99-g59', title: '直角三棱锥内切球：r = 3V/S',
+    match: ['内切球', '三棱锥内切球', '等体积法', 'r=3V/S'],
+    formula: '三条直角棱 a,b,c：V=abc/6，S=½(ab+ac+bc+√(a²b²+a²c²+b²c²))，r = 3V/S = abc/[ab+ac+bc+√(a²b²+a²c²+b²c²)]',
+    hint: '拖动 a、b、c：内切球心到四个面距离均为 r，红点为球心 I=(r,r,r)。',
+    params: [
+      { key: 'a', label: '棱 OA=a', min: 1, max: 5, step: 0.5, def: 3 },
+      { key: 'b', label: '棱 OB=b', min: 1, max: 5, step: 0.5, def: 4 },
+      { key: 'c', label: '棱 OC=c', min: 1, max: 5, step: 0.5, def: 3 }
+    ],
+    calc: function (v) {
+      var V = v.a * v.b * v.c / 6;
+      var slant = 0.5 * Math.sqrt(v.a * v.a * v.b * v.b + v.a * v.a * v.c * v.c + v.b * v.b * v.c * v.c);
+      var S = 0.5 * (v.a * v.b + v.a * v.c + v.b * v.c) + slant;
+      return { V: V, S: S, slant: slant, r: 3 * V / S };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('直角三棱锥内切球：r = 3V / S表');
+      var sc = clamp(190 / (0.42 * (v.a + v.b) + 1.15 * v.c + 1), 12, 28);
+      var ox = 255, oy = 180, sx = 0.95 * sc, sy = 0.42 * sc, sz = 1.15 * sc;
+      function X(x, y, z) { return [ox + (x - y) * sx, oy + (x + y) * sy - z * sz]; }
+      function E(p, q, col, w, dash) { var a1 = X(p[0], p[1], p[2]), a2 = X(q[0], q[1], q[2]); return seg(a1[0], a1[1], a2[0], a2[1], col, w, dash); }
+      var P0 = [0,0,0], A = [v.a,0,0], B = [0,v.b,0], C = [0,0,v.c];
+      S += E(P0,A,BLUE,2.5); S += E(P0,B,GREEN,2.5); S += E(P0,C,ORANGE,2.5);
+      S += E(A,B,BLUE,2); S += E(A,C,ORANGE,2); S += E(B,C,GREEN,2.2);
+      var ip = X(c.r, c.r, c.r);
+      /* 球心 I(r,r,r) 到三个坐标面的垂足，长度均为 r */
+      var feet = [[c.r,c.r,0],[c.r,0,c.r],[0,c.r,c.r]], i;
+      for (i = 0; i < feet.length; i++) {
+        var f = X(feet[i][0], feet[i][1], feet[i][2]);
+        S += seg(ip[0], ip[1], f[0], f[1], GREEN, 1.3, true) + dot(f[0], f[1], GREEN, 2.2);
+      }
+      /* 到斜面 x/a+y/b+z/c=1 的垂足：法向 (bc,ac,ab)，沿法向平移 r 恰好到面 */
+      var nx = v.b * v.c, ny = v.a * v.c, nz = v.a * v.b, nm = Math.hypot(nx, ny, nz);
+      var hp = X(c.r + c.r * nx / nm, c.r + c.r * ny / nm, c.r + c.r * nz / nm);
+      S += seg(ip[0], ip[1], hp[0], hp[1], PURPLE, 1.6, true) + dot(hp[0], hp[1], PURPLE, 2.5);
+      S += '<circle cx="' + n(ip[0],1) + '" cy="' + n(ip[1],1) + '" r="' + n(c.r * sc,1) +
+           '" fill="rgba(192,57,43,0.14)" stroke="' + RED + '" stroke-width="2"/>';
+      S += dot(ip[0], ip[1], RED, 3.5) + T(ip[0] + 8, ip[1] - 7, 'I(r,r,r)', RED, 10, 800);
+      S += T(172, 72, '绿虚线：到三个直角面距离 r；紫虚线：到斜面距离 r', GRAY, 9.5, 700);
+      S += qbox('V=' + n(c.V, 2) + '，S表=' + n(c.S, 2) + '（斜面 ' + n(c.slant, 2) + '）⇒ r=3V/S=' + n(c.r, 3));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('体积 / 表面积', n(c.V, 3) + ' / ' + n(c.S, 3)) + P.kv('内切球半径 r', n(c.r, 4) + ' = 3V/S');
+    },
+    note: function () {
+      return '<b>关键</b>：任何多面体的内切球都用「等体积法」——把球心与各个面连成小棱锥，V=⅓·S表·r，故 r=3V/S表。直角三棱锥中球心坐标为 (r,r,r)，斜面面积用向量叉积求。';
+    }
+  });
+
+  /* ===== g65 绝对值不等式 ===== */
+  reg({
+    id: 'math99-g65', title: '绝对值不等式：|x−a| + |x−b| ≥ |a−b|',
+    match: ['绝对值不等式', '绝对值三角不等式', '距离和最小值'],
+    formula: '|x−a| + |x−b| ≥ |a−b|（x∈[a,b] 取等）；−|a−b| ≤ |x−a| − |x−b| ≤ |a−b|',
+    hint: '拖 x 沿数轴移动：折线在 a 与 b 之间形成平坦的最小值 |a−b|。',
+    params: [
+      { key: 'a', label: '定点 a', min: -3, max: 2, step: 0.5, def: -2 },
+      { key: 'b', label: '定点 b', min: -1, max: 4, step: 0.5, def: 2 },
+      { key: 'x', label: '动点 x', min: -4, max: 5, step: 0.2, def: 0.5 }
+    ],
+    calc: function (v) {
+      var A = Math.min(v.a, v.b), B = Math.max(v.a, v.b);
+      var s = Math.abs(v.x - A) + Math.abs(v.x - B), dd = Math.abs(v.x - A) - Math.abs(v.x - B);
+      return { s: s, dd: dd, min: B - A, f: function (t) { return Math.abs(t - A) + Math.abs(t - B); } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('绝对值不等式：距离和的最小值');
+      var ax = axes(270, 188, 450, 96, -4.5, 5.5, -0.5, 9, 'x', 'f(x)');
+      S += ax.s;
+      S += curve(c.f, -4.5, 5.5, 120, ax.X, ax.Y, BLUE, 2.5);
+      S += seg(ax.X(Math.min(v.a, v.b)), ax.Y(c.min), ax.X(Math.max(v.a, v.b)), ax.Y(c.min), GREEN, 2.8);
+      S += dot(ax.X(v.x), ax.Y(c.s), ORANGE, 5) + T(ax.X(v.x) + 7, ax.Y(c.s) - 7, 'x=' + n(v.x, 1), ORANGE, 10, 800);
+      S += seg(ax.X(v.x), 258, ax.X(v.x), 286, ORANGE, 1.4, true);
+      S += seg(40, 265, 500, 265, '#7b8494', 2);
+      S += dot(ax.X(Math.min(v.a, v.b)), 265, BLUE, 4) + dot(ax.X(Math.max(v.a, v.b)), 265, BLUE, 4) + dot(ax.X(v.x), 265, ORANGE, 4.5);
+      S += T(ax.X(Math.min(v.a, v.b)), 252, 'a', BLUE, 10, 800, 'middle');
+      S += T(ax.X(Math.max(v.a, v.b)), 252, 'b', BLUE, 10, 800, 'middle');
+      S += qbox('|x−a|+|x−b| = ' + n(c.s, 2) + ' ≥ |a−b| = ' + n(c.min, 2) + '；|x−a|−|x−b| = ' + n(c.dd, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('距离和', n(c.s, 3) + ' ≥ ' + n(c.min, 3)) + P.kv('距离差', n(c.dd, 3) + ' ∈ [−' + n(c.min, 3) + ',' + n(c.min, 3) + ']');
+    },
+    note: function () {
+      return '<b>关键</b>：|x−a| 是数轴上 x 到 a 的距离；到两定点距离之和在两点之间恒定等于 |a−b|（最小值），距离之差的范围是 [−|a−b|,|a−b|]。这一几何解释比分类讨论快得多。';
+    }
+  });
+
+  /* ===== g66 权方和不等式 ===== */
+  reg({
+    id: 'math99-g66', title: '权方和不等式',
+    match: ['权方和不等式', '权方和', '柯西不等式分式'],
+    formula: 'x²/a + y²/b ≥ (x+y)²/(a+b)（a,b>0），等价于 (bx−ay)² ≥ 0，等号 ⇔ x/a = y/b',
+    hint: '拖动 x、y、a、b：右式与左式之差恰为 (bx−ay)²/[ab(a+b)] ≥ 0。',
+    params: [
+      { key: 'x', label: '分子 x', min: 0.5, max: 5, step: 0.5, def: 2 },
+      { key: 'y', label: '分子 y', min: 0.5, max: 5, step: 0.5, def: 3 },
+      { key: 'a', label: '分母 a', min: 0.5, max: 5, step: 0.5, def: 1 },
+      { key: 'b', label: '分母 b', min: 0.5, max: 5, step: 0.5, def: 2 }
+    ],
+    calc: function (v) {
+      var L = v.x * v.x / v.a + v.y * v.y / v.b, R = (v.x + v.y) * (v.x + v.y) / (v.a + v.b);
+      return { L: L, R: R, diff: L - R, sq: (v.b * v.x - v.a * v.y) * (v.b * v.x - v.a * v.y) /
+               (v.a * v.b * (v.a + v.b)),
+               eq: Math.abs(v.b * v.x - v.a * v.y) < 1e-9, rx: v.x / v.a, ry: v.y / v.b };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('权方和不等式：x²/a + y²/b ≥ (x+y)²/(a+b)');
+      var top = Math.max(c.L, c.R, 1) * 1.15;
+      var x1 = 120, x2 = 310, y0 = 225, bh = 155;
+      var h1 = c.L / top * bh, h2 = c.R / top * bh;
+      S += seg(50, y0, 490, y0, '#7b8494', 1.8);
+      S += P.rect(x1, y0 - h1, 90, h1, '#dbeafe', BLUE, 2);
+      S += P.rect(x2, y0 - h2, 90, h2, '#ffeede', ORANGE, 2);
+      S += T(x1 + 45, y0 - h1 - 8, '左式 ' + n(c.L, 2), BLUE, 10.5, 800, 'middle');
+      S += T(x2 + 45, y0 - h2 - 8, '右式 ' + n(c.R, 2), ORANGE, 10.5, 800, 'middle');
+      S += T(x1 + 45, y0 + 16, 'x²/a + y²/b', BLUE, 10, 700, 'middle');
+      S += T(x2 + 45, y0 + 16, '(x+y)²/(a+b)', ORANGE, 10, 700, 'middle');
+      S += arr(x1 + 95, y0 - Math.min(h1, h2), x2 - 5, y0 - Math.min(h1, h2), GREEN, 1.8);
+      S += T(270, y0 - Math.min(h1, h2) - 8, '差 = ' + n(c.diff, 3), GREEN, 10, 800, 'middle');
+      S += qbox('(bx−ay)² = ' + n(Math.pow(v.b * v.x - v.a * v.y, 2), 2) + ' ≥ 0；x/a=' + n(c.rx, 2) + '，y/b=' + n(c.ry, 2) +
+                (c.eq ? ' ⇒ 等号成立' : ' ⇒ 左式 > 右式'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('左式 − 右式', n(c.diff, 4) + ' = (bx−ay)²/[ab(a+b)]') + P.kv('等号条件', 'x/a = y/b' + (c.eq ? '（已成立）' : '（未成立）'));
+    },
+    note: function () {
+      return '<b>关键</b>：权方和不等式 x²/a+y²/b ≥ (x+y)²/(a+b)（a,b>0）由柯西不等式而来，可推广到 n 项；把分子配成平方、分母为正即可使用，等号条件是各比值 x/a=y/b 相等。';
+    }
+  });
+
+  /* ===== g67 三角不等式（向量模） ===== */
+  reg({
+    id: 'math99-g67', title: '向量三角不等式：||u|−|v|| ≤ |u+v| ≤ |u|+|v|',
+    match: ['三角不等式', '向量模不等式', '平行四边形不等式'],
+    formula: '||u|−|v|| ≤ |u+v| ≤ |u|+|v|；等号：反向共线取左等，同向共线取右等',
+    hint: '拖动两向量长度与夹角 θ：合力 |u+v| 是平行四边形的对角线，随 θ 增大而减小。',
+    params: [
+      { key: 'u', label: '|u|', min: 1, max: 5, step: 0.5, def: 3 },
+      { key: 'w', label: '|v|', min: 1, max: 5, step: 0.5, def: 2 },
+      { key: 'th', label: '夹角 θ (°)', min: 0, max: 180, step: 5, def: 70 }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180;
+      var L = Math.sqrt(v.u * v.u + v.w * v.w + 2 * v.u * v.w * Math.cos(th));
+      return { L: L, low: Math.abs(v.u - v.w), high: v.u + v.w,
+               ux: v.u, uy: 0, vx: v.w * Math.cos(th), vy: v.w * Math.sin(th) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('向量三角不等式（平行四边形）');
+      var sc = clamp(180 / Math.max(v.u + v.w, 3), 18, 55);
+      var ox = 120, oy = 220;
+      var U = [ox + c.ux * sc, oy], V = [ox + c.vx * sc, oy - c.vy * sc], W = [ox + (c.ux + c.vx) * sc, oy - c.vy * sc];
+      S += seg(U[0], U[1], W[0], W[1], LGRAY, 1.6, true);
+      S += seg(V[0], V[1], W[0], W[1], LGRAY, 1.6, true);
+      S += arr(ox, oy, U[0], U[1], BLUE, 2.6);
+      S += arr(ox, oy, V[0], V[1], GREEN, 2.6);
+      S += arr(ox, oy, W[0], W[1], ORANGE, 3);
+      S += T(U[0] - 4, oy + 16, 'u (' + n(v.u, 1) + ')', BLUE, 10, 800, 'middle');
+      S += T(V[0] - 10, V[1] - 8, 'v (' + n(v.w, 1) + ')', GREEN, 10, 800, 'end');
+      S += T(W[0] + 6, W[1] - 5, 'u+v = ' + n(c.L, 2), ORANGE, 10.5, 800);
+      S += qbox('| |u|−|v| | = ' + n(c.low, 2) + ' ≤ |u+v| = ' + n(c.L, 2) + ' ≤ |u|+|v| = ' + n(c.high, 2) + '（θ=' + n(v.th, 0) + '°）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('|u+v|', n(c.L, 3)) + P.kv('夹逼范围', '[' + n(c.low, 3) + ', ' + n(c.high, 3) + ']');
+    },
+    note: function () {
+      return '<b>关键</b>：向量三角不等式来自「两边之和大于第三边」；θ=180° 反向共线时 |u+v|=||u|−|v||，θ=0° 同向共线时 |u+v|=|u|+|v|。同理 |u−v| 的范围也是 [||u|−|v||,|u|+|v|]。';
+    }
+  });
+
+  /* ===== g70 频率分布直方图 ===== */
+  reg({
+    id: 'math99-g70', title: '频率分布直方图：面积和为 1',
+    match: ['频率分布直方图', '直方图', '频率组距', '中位数估计'],
+    formula: '矩形面积 = 频率 = 频数/n，纵轴 = 频率/组距，所有矩形面积之和 = 1',
+    hint: '拖动样本中心 μ 与样本量 n：柱高变化，但所有柱面积之和恒为 1。',
+    params: [
+      { key: 'mu', label: '分布中心 μ', min: 12, max: 48, step: 2, def: 30 },
+      { key: 'N', label: '样本量 n', min: 20, max: 120, step: 10, def: 60 }
+    ],
+    calc: function (v) {
+      var mids = [5, 15, 25, 35, 45, 55], wt = [], sum = 0, i;
+      for (i = 0; i < 6; i++) { wt.push(Math.exp(-Math.pow(mids[i] - v.mu, 2) / (2 * 12 * 12))); sum += wt[i]; }
+      var freq = wt.map(function (w) { return w / sum; });
+      var mean = 0, cum = 0, med = 3;
+      for (i = 0; i < 6; i++) mean += mids[i] * freq[i];
+      for (i = 0; i < 6; i++) { cum += freq[i]; if (cum >= 0.5) { med = i; break; } }
+      return { mids: mids, freq: freq, h: freq.map(function (f) { return f / 10; }),
+               area: freq.reduce(function (a, b) { return a + b; }, 0), mean: mean, medGroup: med };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('频率分布直方图（组距 = 10）');
+      var x0 = 65, y0 = 235, gw = 420, gh = 155, maxh = 0.075;
+      S += seg(x0, y0, x0 + gw, y0, '#7b8494', 1.8);
+      S += arr(x0, y0, x0, y0 - gh - 10, '#7b8494', 1.6);
+      S += T(x0 - 10, y0 - gh - 6, '频率/组距', GRAY, 10, 700, 'end');
+      for (var i = 0; i < 6; i++) {
+        var bx = x0 + i * 70, bh = clamp(c.h[i] / maxh * gh, 1, gh);
+        S += P.rect(bx + 3, y0 - bh, 64, bh, i === c.medGroup ? '#ffe6d5' : '#dbeafe', i === c.medGroup ? ORANGE : BLUE, 1.8);
+        S += T(bx + 35, y0 - bh - 6, n(c.freq[i] * 100, 1) + '%', i === c.medGroup ? ORANGE : BLUE, 10, 800, 'middle');
+        S += T(bx + 35, y0 + 15, (i * 10) + '–' + ((i + 1) * 10), GRAY, 9.5, 700, 'middle');
+      }
+      S += T(x0 + gw + 6, y0 + 15, 'x', GRAY, 10, 700);
+      S += qbox('总面积 = Σ(频率/组距)×组距 = ' + n(c.area, 3) + ' = 1；均值估计 ≈ ' + n(c.mean, 2) +
+                '，中位数落在 [' + (c.medGroup * 10) + ',' + ((c.medGroup + 1) * 10) + ')');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('矩形总面积', n(c.area, 4) + ' = 1') + P.kv('均值估计 / 中位组', n(c.mean, 2) + ' / [' + (c.medGroup * 10) + ',' + ((c.medGroup + 1) * 10) + ')');
+    },
+    note: function () {
+      return '<b>关键</b>：频率分布直方图的纵轴是「频率/组距」而不是频率，故每个矩形面积才是频率，全部面积之和恒为 1；中位数估计需先找到累计频率达 0.5 的组再按比例内插。';
+    }
+  });
+
+  /* ===== g74 将军饮马（两点一线） ===== */
+  reg({
+    id: 'math99-g74', title: '将军饮马：两点一线最短路径',
+    match: ['将军饮马', '两点一线', '最短路径', '对称求最值'],
+    formula: 'A、B 在直线 l 同侧，作 A 关于 l 的对称点 A′，则 P∈l 使 PA+PB 最小 = |A′B|（P 在 A′B 与 l 交点）',
+    hint: '移动 P：折线 A→P→B 在 P 与 P* 重合时最短，此时 A′、P、B 三点共线。',
+    params: [
+      { key: 'xa', label: 'A 横坐标', min: -3, max: 2, step: 0.25, def: -1.5 },
+      { key: 'xb', label: 'B 横坐标', min: 0, max: 5, step: 0.25, def: 3 },
+      { key: 't', label: 'P 横坐标', min: -3, max: 5, step: 0.1, def: 0.5 }
+    ],
+    calc: function (v) {
+      var A = { x: v.xa, y: 2 }, B = { x: v.xb, y: 3 }, Ai = { x: v.xa, y: -2 };
+      var s = -Ai.y / (B.y - Ai.y), xs = Ai.x + s * (B.x - Ai.x);
+      var P = { x: v.t, y: 0 }, Ps = { x: xs, y: 0 };
+      return { A: A, B: B, Ai: Ai, P: P, Ps: Ps,
+               cur: Math.hypot(A.x - P.x, A.y) + Math.hypot(B.x - P.x, B.y),
+               best: Math.hypot(B.x - Ai.x, B.y - Ai.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('将军饮马：两点一线最短路径');
+      var sc = 44, ox = 120, oy = 195;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(30, oy, 510, oy, '#7b8494', 2);
+      S += T(490, oy + 16, '直线 l', GRAY, 10, 800, 'end');
+      S += seg(X(c.Ai.x), Y(c.Ai.y), X(c.B.x), Y(c.B.y), ORANGE, 1.8, true);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.P.x), Y(0), BLUE, 2.2);
+      S += seg(X(c.B.x), Y(c.B.y), X(c.P.x), Y(0), BLUE, 2.2);
+      S += dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + T(X(c.A.x) - 8, Y(c.A.y) - 6, 'A', BLUE, 10.5, 800, 'end');
+      S += dot(X(c.B.x), Y(c.B.y), GREEN, 4.5) + T(X(c.B.x) + 7, Y(c.B.y) - 6, 'B', GREEN, 10.5, 800);
+      S += dot(X(c.Ai.x), Y(c.Ai.y), ORANGE, 4) + T(X(c.Ai.x) - 8, Y(c.Ai.y) + 12, 'A′ 对称点', ORANGE, 10, 800, 'end');
+      S += dot(X(c.P.x), Y(0), RED, 5) + T(X(c.P.x), oy + 16, 'P', RED, 10.5, 800, 'middle');
+      S += dot(X(c.Ps.x), Y(0), ORANGE, 4);
+      S += qbox('当前 PA+PB=' + n(c.cur, 2) + ' ≥ 最小 |A′B|=' + n(c.best, 2) + '（P* 横坐标 ' + n(c.Ps.x, 2) + '）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前 PA + PB', n(c.cur, 3)) + P.kv('最小值 |A′B|', n(c.best, 3) + '（P* x=' + n(c.Ps.x, 2) + '）');
+    },
+    note: function () {
+      return '<b>关键</b>：将军饮马用「对称化折为直」——作 A 关于 l 的对称点 A′，PA=PA′，故 PA+PB=PA′+PB ≥ |A′B|，等号在 A′、P、B 共线时取到。异侧求 |PA−PB| 最大则用另一侧对称。';
+    }
+  });
+
+  /* ===== g75 将军饮马一点两线 ===== */
+  reg({
+    id: 'math99-g75', title: '将军饮马：一点两线最短折线',
+    match: ['一点两线', '将军饮马两线', '角内最短路径', '双对称'],
+    formula: '∠XOY=θ 内一点 P，分别作关于 OX、OY 的对称点 P₁、P₂：PM+MN+NP 最小 = |P₁P₂| = 2r·sinθ',
+    hint: '拖 P 的极坐标 (r,α)：双对称把三段折线拉直为 P₁P₂，交点即最优 M、N。',
+    params: [
+      { key: 'th', label: '张角 θ (°)', min: 40, max: 140, step: 5, def: 70 },
+      { key: 'r', label: 'OP 长度 r', min: 2, max: 5, step: 0.25, def: 3 },
+      { key: 'al', label: 'P 极角 α (°)', min: 5, max: 135, step: 5, def: 30 }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180, al = clamp(v.al, 4, v.th - 4) * Math.PI / 180;
+      var P = { x: v.r * Math.cos(al), y: v.r * Math.sin(al) };
+      var P1 = { x: P.x, y: -P.y };
+      var a2 = 2 * th - al, P2 = { x: v.r * Math.cos(a2), y: v.r * Math.sin(a2) };
+      var dx = P2.x - P1.x, dy = P2.y - P1.y;
+      var s1 = clamp(-P1.y / (dy || 1e-9), 0, 1), M = { x: P1.x + s1 * dx, y: 0 };
+      var nx = -Math.sin(th), ny = Math.cos(th);
+      var h1 = P1.x * nx + P1.y * ny, h2 = P2.x * nx + P2.y * ny;
+      var s2 = clamp(-h1 / (h2 - h1 || 1e-9), 0, 1), N = { x: P1.x + s2 * dx, y: P1.y + s2 * dy };
+      return { P: P, P1: P1, P2: P2, M: M, N: N, al: al, th: th,
+               best: Math.hypot(dx, dy), bestTheory: 2 * v.r * Math.sin(th) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('将军饮马：一点两线（双对称）');
+      var sc = 36, ox = 150, oy = 215;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      var L = 6;
+      S += seg(X(0), Y(0), X(L), Y(0), '#7b8494', 2);
+      S += seg(X(0), Y(0), X(L * Math.cos(c.th)), Y(L * Math.sin(c.th)), '#7b8494', 2);
+      S += T(X(L * Math.cos(c.th)) + 4, Y(L * Math.sin(c.th)) - 4, 'OY', GRAY, 10, 700);
+      S += seg(X(c.P1.x), Y(c.P1.y), X(c.P2.x), Y(c.P2.y), ORANGE, 1.8, true);
+      S += seg(X(c.P.x), Y(c.P.y), X(c.M.x), Y(c.M.y), BLUE, 2.2);
+      S += seg(X(c.M.x), Y(c.M.y), X(c.N.x), Y(c.N.y), BLUE, 2.2);
+      S += seg(X(c.N.x), Y(c.N.y), X(c.P.x), Y(c.P.y), BLUE, 2.2);
+      S += dot(X(c.P.x), Y(c.P.y), RED, 4.5) + T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', RED, 10.5, 800);
+      S += dot(X(c.P1.x), Y(c.P1.y), ORANGE, 3.5) + dot(X(c.P2.x), Y(c.P2.y), ORANGE, 3.5);
+      S += dot(X(c.M.x), Y(0), GREEN, 4) + T(X(c.M.x), oy + 14, 'M', GREEN, 10, 800, 'middle');
+      S += dot(X(c.N.x), Y(c.N.y), GREEN, 4) + T(X(c.N.x) + 7, Y(c.N.y) - 5, 'N', GREEN, 10, 800);
+      S += qbox('最小周长 PM+MN+NP = |P₁P₂| = ' + n(c.best, 2) + ' = 2r·sinθ');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('最短折线长', n(c.best, 3) + ' = 2r·sinθ') + P.kv('最优 M / N', '(' + n(c.M.x, 2) + ',0) / (' + n(c.N.x, 2) + ',' + n(c.N.y, 2) + ')');
+    },
+    note: function () {
+      return '<b>关键</b>：角内一点到两边各取一点构成最短三角形周长，需作 P 关于两边的两个对称点 P₁、P₂，把 PM+MN+NP 拉直为线段 P₁P₂；由对称性 |P₁P₂|=2·OP·sinθ。';
+    }
+  });
+
+  /* ===== g76 两定点定长（圆轨迹） ===== */
+  reg({
+    id: 'math99-g76', title: '两定点定长：圆轨迹',
+    match: ['两定点定长', '圆轨迹', '动点轨迹圆', '定长轨迹'],
+    formula: '定点 A 与动点 P 满足 |PA| = R（定值）⇒ P 的轨迹是以 A 为圆心、R 为半径的圆',
+    hint: '拖动半径 R 与 P 的极角：|PA| 恒等于 R，动点始终在圆上。',
+    params: [
+      { key: 'R', label: '定长 R', min: 1, max: 3.5, step: 0.25, def: 2 },
+      { key: 't', label: '极角 (°)', min: 0, max: 360, step: 10, def: 40 }
+    ],
+    calc: function (v) {
+      var t = v.t * Math.PI / 180, P = { x: v.R * Math.cos(t), y: v.R * Math.sin(t) };
+      return { P: P, R: v.R, d: Math.hypot(P.x, P.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('两定点定长：|PA| = R ⇒ 圆轨迹');
+      var sc = 42, ox = 260, oy = 170;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), BLUE, v.R * sc);
+      S += arr(X(0), Y(0), X(c.P.x), Y(c.P.y), ORANGE, 2.6);
+      S += dot(X(0), Y(0), RED, 4.5) + T(X(0) - 10, Y(0) + 15, 'A 定点', RED, 10, 800, 'end');
+      S += dot(X(c.P.x), Y(c.P.y), ORANGE, 5) + T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', ORANGE, 10.5, 800);
+      S += qbox('|PA| = √(' + n(c.P.x, 2) + '²+' + n(c.P.y, 2) + '²) = ' + n(c.d, 2) + ' = R，故 P 的轨迹为圆');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('|PA|', n(c.d, 3) + ' = R') + P.kv('轨迹', '圆心 A(0,0)、半径 ' + n(v.R, 2) + ' 的圆');
+    },
+    note: function () {
+      return '<b>关键</b>：平面内到定点距离等于定长的点的集合就是圆——这是圆的定义，也是识别「两定点定长」隐形圆轨迹的直接依据。';
+    }
+  });
+
+  /* ===== g77 瓜豆原理（旋转缩放轨迹） ===== */
+  reg({
+    id: 'math99-g77', title: '瓜豆原理：旋转缩放轨迹',
+    match: ['瓜豆原理', '旋转缩放', '主从动点轨迹', '种豆得豆'],
+    formula: '主动点 A 在圆 (O,R) 上，OP⃗ = k·Rot(φ)·OA⃗ ⇒ 从动点 P 的轨迹是圆 (O,kR)',
+    hint: '拖动主动点极角 t 与旋转角 φ、缩放 k：A 与 P 同步转动，两圆半径比恒为 k。',
+    params: [
+      { key: 'R', label: '主动圆半径 R', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'k', label: '缩放比 k', min: 0.4, max: 2, step: 0.1, def: 1.5 },
+      { key: 'ph', label: '旋转角 φ (°)', min: -120, max: 120, step: 10, def: 60 },
+      { key: 't', label: '主动点极角 t (°)', min: 0, max: 360, step: 10, def: 30 }
+    ],
+    calc: function (v) {
+      var t = v.t * Math.PI / 180, ph = v.ph * Math.PI / 180;
+      var A = { x: v.R * Math.cos(t), y: v.R * Math.sin(t) };
+      var P = { x: v.k * v.R * Math.cos(t + ph), y: v.k * v.R * Math.sin(t + ph) };
+      return { A: A, P: P, R: v.R, Rp: v.k * v.R,
+               dA: Math.hypot(A.x, A.y), dP: Math.hypot(P.x, P.y),
+               ang: Math.atan2(A.y * P.x - A.x * P.y, A.x * P.x + A.y * P.y) * 180 / Math.PI };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('瓜豆原理：主从动点旋转缩放');
+      var sc = clamp(125 / Math.max(c.Rp, c.R, 1), 16, 50), ox = 260, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), BLUE, c.R * sc);
+      S += P.ring(X(0), Y(0), ORANGE, c.Rp * sc);
+      S += arr(X(0), Y(0), X(c.A.x), Y(c.A.y), BLUE, 2.2);
+      S += arr(X(0), Y(0), X(c.P.x), Y(c.P.y), ORANGE, 2.4);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.P.x), Y(c.P.y), GREEN, 1.4, true);
+      S += dot(X(0), Y(0), GRAY, 4) + dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + dot(X(c.P.x), Y(c.P.y), ORANGE, 5);
+      S += T(X(c.A.x) + 7, Y(c.A.y) - 5, 'A 主动', BLUE, 10, 800);
+      S += T(X(c.P.x) + 7, Y(c.P.y) - 5, 'P 从动', ORANGE, 10, 800);
+      S += qbox('|OA|=' + n(c.dA, 2) + '，|OP|=' + n(c.dP, 2) + ' = k·|OA|；夹角 ' + n(v.ph, 0) + '° 恒定 ⇒ P 的轨迹圆半径 kR=' + n(c.Rp, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('主动 / 从动半径', n(c.R, 2) + ' / ' + n(c.Rp, 2)) + P.kv('|OP| / |OA|', n(c.dP / (c.dA || 1e-9), 3) + ' = k');
+    },
+    note: function () {
+      return '<b>关键</b>：瓜豆原理（主从联动）——从动点由主动点经固定的旋转+缩放得到，主动点走直线/圆，从动点就走直线/圆；轨迹形状相同，长度与半径按 k 缩放，方向旋转 φ。';
+    }
+  });
+
+  /* ===== g78 手拉手旋转相似 ===== */
+  reg({
+    id: 'math99-g78', title: '手拉手模型：旋转相似 ⇒ AC = BD',
+    match: ['手拉手模型', '手拉手旋转相似', '旋转全等', '等腰直角三角形旋转'],
+    formula: 'OA=OB=m、OC=OD=n、∠AOB=∠COD=α（同向）⇒ △AOC ≌ △BOD，AC=BD 且夹角为 α',
+    hint: '拖动两等腰三角形的顶角 α 与相对转角 β：AC、BD 始终等长且夹角为 α。',
+    params: [
+      { key: 'm', label: 'OA=OB=m', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'n', label: 'OC=OD=n', min: 1, max: 3, step: 0.25, def: 1.5 },
+      { key: 'al', label: '顶角 α (°)', min: 30, max: 150, step: 5, def: 90 },
+      { key: 'be', label: '相对转角 β (°)', min: 20, max: 180, step: 5, def: 60 }
+    ],
+    calc: function (v) {
+      var al = v.al * Math.PI / 180, be = v.be * Math.PI / 180;
+      var A = { x: v.m, y: 0 }, B = { x: v.m * Math.cos(al), y: v.m * Math.sin(al) };
+      var C = { x: v.n * Math.cos(be), y: v.n * Math.sin(be) };
+      var D = { x: v.n * Math.cos(be + al), y: v.n * Math.sin(be + al) };
+      var ac = Math.hypot(C.x - A.x, C.y - A.y), bd = Math.hypot(D.x - B.x, D.y - B.y);
+      var u = { x: C.x - A.x, y: C.y - A.y }, w = { x: D.x - B.x, y: D.y - B.y };
+      var cross = u.x * w.y - u.y * w.x, dot = u.x * w.x + u.y * w.y;
+      var ang = Math.abs(Math.atan2(cross, dot) * 180 / Math.PI);
+      return { A: A, B: B, C: C, D: D, ac: ac, bd: bd, ang: ang };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('手拉手模型：绕 O 旋转 α 重合');
+      var sc = 46, ox = 250, oy = 170;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += arr(X(0), Y(0), X(c.A.x), Y(c.A.y), BLUE, 2);
+      S += arr(X(0), Y(0), X(c.B.x), Y(c.B.y), BLUE, 2);
+      S += arr(X(0), Y(0), X(c.C.x), Y(c.C.y), GREEN, 2);
+      S += arr(X(0), Y(0), X(c.D.x), Y(c.D.y), GREEN, 2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.C.x), Y(c.C.y), ORANGE, 2.6);
+      S += seg(X(c.B.x), Y(c.B.y), X(c.D.x), Y(c.D.y), PURPLE, 2.6);
+      S += dot(X(0), Y(0), GRAY, 4) + T(X(0) - 12, Y(0) + 15, 'O', GRAY, 10.5, 800);
+      var L = [['A',BLUE],['B',BLUE],['C',GREEN],['D',GREEN]];
+      ['A','B','C','D'].forEach(function (k, i) {
+        S += dot(X(c[k].x), Y(c[k].y), L[i][1], 4);
+        S += T(X(c[k].x) + 7, Y(c[k].y) - 5, k, L[i][1], 10.5, 800);
+      });
+      S += qbox('AC=' + n(c.ac, 2) + '，BD=' + n(c.bd, 2) + '；夹角 ∠(AC,BD)=' + n(c.ang, 1) + '° = α');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('AC / BD', n(c.ac, 3) + ' / ' + n(c.bd, 3) + '（相等）') + P.kv('夹角', n(c.ang, 2) + '° = α');
+    },
+    note: function () {
+      return '<b>关键</b>：手拉手模型由「共顶点两组等腰（顶角相等）」构成，绕公共顶点 O 旋转 α 把 A→B、C→D，于是线段 AC 旋转 α 后与 BD 重合，故 AC=BD 且夹角=α。证法多用 SAS 全等。';
+    }
+  });
+
+  /* ===== g79 角平分线定理 ===== */
+  reg({
+    id: 'math99-g79', title: '角平分线定理：BD/DC = AB/AC',
+    match: ['角平分线定理', '角平分线模型', 'BD/DC'],
+    formula: 'AD 平分 ∠A 交 BC 于 D ⇒ BD/DC = AB/AC；面积法：S△ABD/S△ACD = BD/DC = AB/AC',
+    hint: '拖动 AB、AC 与顶角 α：D 随之比移动，读数实时验证 BD/DC = AB/AC。',
+    params: [
+      { key: 'c', label: 'AB=c', min: 1, max: 5, step: 0.25, def: 3 },
+      { key: 'b', label: 'AC=b', min: 1, max: 5, step: 0.25, def: 2 },
+      { key: 'al', label: '顶角 A (°)', min: 20, max: 120, step: 5, def: 60 }
+    ],
+    calc: function (v) {
+      var h = v.al * Math.PI / 360;
+      var A = { x: 0, y: 2.6 }, B = { x: -v.c * Math.sin(h), y: 2.6 - v.c * Math.cos(h) };
+      var C = { x: v.b * Math.sin(h), y: 2.6 - v.b * Math.cos(h) };
+      var k = v.c / (v.b + v.c);
+      var D = { x: B.x + k * (C.x - B.x), y: B.y + k * (C.y - B.y) };
+      var BD = Math.hypot(D.x - B.x, D.y - B.y), DC = Math.hypot(C.x - D.x, C.y - D.y);
+      return { A: A, B: B, C: C, D: D, BD: BD, DC: DC, ratio: BD / (DC || 1e-9), target: v.c / v.b };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('角平分线定理：BD / DC = AB / AC');
+      var sc = 45, ox = 270, oy = 195;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(X(c.A.x), Y(c.A.y), X(c.B.x), Y(c.B.y), BLUE, 2.4);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.C.x), Y(c.C.y), GREEN, 2.4);
+      S += seg(X(c.B.x), Y(c.B.y), X(c.C.x), Y(c.C.y), '#7b8494', 2.2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.D.x), Y(c.D.y), ORANGE, 2.4, true);
+      S += dot(X(c.A.x), Y(c.A.y), GRAY, 4) + dot(X(c.B.x), Y(c.B.y), BLUE, 4) +
+           dot(X(c.C.x), Y(c.C.y), GREEN, 4) + dot(X(c.D.x), Y(c.D.y), ORANGE, 5);
+      S += T(X(c.A.x) + 7, Y(c.A.y) - 6, 'A', GRAY, 10.5, 800);
+      S += T(X(c.B.x) - 8, Y(c.B.y) - 6, 'B', BLUE, 10.5, 800, 'end');
+      S += T(X(c.C.x) + 8, Y(c.C.y) - 6, 'C', GREEN, 10.5, 800);
+      S += T(X(c.D.x), Y(c.D.y) + 16, 'D', ORANGE, 10.5, 800, 'middle');
+      S += qbox('AB=' + n(v.c, 2) + '，AC=' + n(v.b, 2) + '；BD=' + n(c.BD, 2) + '，DC=' + n(c.DC, 2) +
+                ' ⇒ BD/DC = ' + n(c.ratio, 3) + ' = AB/AC');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('BD / DC', n(c.ratio, 4)) + P.kv('AB / AC', n(c.target, 4) + '（相等）');
+    },
+    note: function () {
+      return '<b>关键</b>：角平分线定理用面积法证明——△ABD 与 △ACD 同高（到 BC），面积比=BD/DC；又分别以 AB、AC 为底时高相等（D 在角平分线上到两边距离相等），面积比=AB/AC。';
+    }
+  });
+
+  /* ===== g81 倍长中线 ===== */
+  reg({
+    id: 'math99-g81', title: '倍长中线：构造全等与边不等式',
+    match: ['倍长中线', '中线倍长', '构造全等', '2AM'],
+    formula: 'M 为 BC 中点，延长 AM 至 D 使 MD=AM ⇒ △ACM≌△DBM，BD=AC，故 AB+AC > 2AM',
+    hint: '拖动 A 的位置与底边半长：D 是 A 关于 M 的中心对称点，读数验证 BD=AC 与 2AM<AB+AC。',
+    params: [
+      { key: 'x', label: 'A 横坐标', min: -2, max: 2, step: 0.25, def: 0.5 },
+      { key: 'y', label: 'A 高度', min: 1, max: 3.5, step: 0.25, def: 2.5 },
+      { key: 'a', label: 'BM=MC=a', min: 1, max: 3, step: 0.25, def: 2 }
+    ],
+    calc: function (v) {
+      var B = { x: -v.a, y: 0 }, C = { x: v.a, y: 0 }, M = { x: 0, y: 0 };
+      var A = { x: v.x, y: v.y }, D = { x: -v.x, y: -v.y };
+      return { A: A, B: B, C: C, M: M, D: D,
+               AM: Math.hypot(A.x, A.y), BD: Math.hypot(D.x - B.x, D.y - B.y),
+               AC: Math.hypot(C.x - A.x, C.y - A.y), AB: Math.hypot(B.x - A.x, B.y - A.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('倍长中线：△ACM ≌ △DBM');
+      var sc = 42, ox = 270, oy = 180;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(X(c.A.x), Y(c.A.y), X(c.D.x), Y(c.D.y), ORANGE, 2.4, true);
+      S += seg(X(c.B.x), Y(c.B.y), X(c.C.x), Y(c.C.y), GRAY, 2.2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.B.x), Y(c.B.y), BLUE, 2.2);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.C.x), Y(c.C.y), BLUE, 2.2);
+      S += seg(X(c.D.x), Y(c.D.y), X(c.B.x), Y(c.B.y), GREEN, 2.2);
+      S += seg(X(c.D.x), Y(c.D.y), X(c.C.x), Y(c.C.y), LGRAY, 1.3, true);
+      [['A',c.A,BLUE],['B',c.B,GRAY],['C',c.C,GRAY],['D',c.D,GREEN],['M',c.M,ORANGE]].forEach(function (r) {
+        S += dot(X(r[1].x), Y(r[1].y), r[2], 4.5) + T(X(r[1].x) + 7, Y(r[1].y) - 6, r[0], r[2], 10.5, 800);
+      });
+      S += qbox('MD=AM=' + n(c.AM, 2) + '，BD=AC=' + n(c.AC, 2) + '；三角形 ABD 中 AB+BD>AD ⇒ AB+AC > 2AM = ' + n(2*c.AM, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('BD / AC', n(c.BD, 3) + ' / ' + n(c.AC, 3) + '（相等）') +
+             P.kv('边不等式', 'AB+AC=' + n(c.AB + c.AC, 3) + ' > 2AM=' + n(2*c.AM, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：遇到中线常「倍长」——延长 AM 到 D 使 AM=MD，由 SAS 得 △ACM≌△DBM，把 AC 转移到 BD，从而把 AB、AC、2AM 集中到 △ABD 中用三边关系比较。';
+    }
+  });
+
+  /* ===== g82 一线三等角（K 字型相似） ===== */
+  reg({
+    id: 'math99-g82', title: '一线三等角：K 字型相似',
+    match: ['一线三等角', 'K字型相似', '三等角模型', '相似构造'],
+    formula: '直线 l 上 B,P,C，∠ABP=∠APD=∠PCD=θ ⇒ △ABP∽△PCD，AB·CD = BP·PC',
+    hint: '拖动 θ 与 BP、PC、AB：D 的位置由相似比自动确定，∠APD 恒等于 θ。',
+    params: [
+      { key: 'th', label: '等角 θ (°)', min: 30, max: 120, step: 5, def: 90 },
+      { key: 'p', label: 'BP', min: 1, max: 4, step: 0.25, def: 2 },
+      { key: 'q', label: 'PC', min: 1, max: 4, step: 0.25, def: 2.5 },
+      { key: 's', label: 'AB=s', min: 0.8, max: 4, step: 0.2, def: 2 }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180;
+      var B = { x: 0, y: 0 }, P = { x: v.p, y: 0 }, C = { x: v.p + v.q, y: 0 };
+      var A = { x: v.s * Math.cos(th), y: v.s * Math.sin(th) };
+      var cd = v.p * v.q / v.s;
+      var D = { x: C.x - cd * Math.cos(th), y: cd * Math.sin(th) };
+      var u = { x: A.x - P.x, y: A.y - P.y }, w = { x: D.x - P.x, y: D.y - P.y };
+      var co = clamp((u.x * w.x + u.y * w.y) / ((Math.hypot(u.x, u.y) * Math.hypot(w.x, w.y)) || 1e-9), -1, 1);
+      var angP = Math.acos(co) * 180 / Math.PI;
+      return { A: A, B: B, C: C, D: D, P: P, cd: cd, angP: angP,
+               prod1: v.s * cd, prod2: v.p * v.q };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('一线三等角：K 字型相似');
+      var sc = clamp(340 / Math.max(v.p + v.q + 2, 4), 18, 56), ox = 55, oy = 220;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(30, oy, 510, oy, '#7b8494', 2);
+      S += seg(X(c.B.x), Y(0), X(c.A.x), Y(c.A.y), BLUE, 2.3);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.P.x), Y(0), BLUE, 2.3);
+      S += seg(X(c.P.x), Y(0), X(c.D.x), Y(c.D.y), ORANGE, 2.3);
+      S += seg(X(c.D.x), Y(c.D.y), X(c.C.x), Y(0), ORANGE, 2.3);
+      [['B',c.B],['P',c.P],['C',c.C],['A',c.A],['D',c.D]].forEach(function (r) {
+        S += dot(X(r[1].x), Y(r[1].y), 4.5);
+        S += T(X(r[1].x), Y(r[1].y) + (r[1].y === 0 ? 16 : -8), r[0], GRAY, 10.5, 800, 'middle');
+      });
+      S += qbox('∠ABP=∠APD=' + n(c.angP, 1) + '°=∠PCD=' + n(v.th, 0) + '°；AB·CD=' + n(c.prod1, 2) + ' = BP·PC=' + n(c.prod2, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('实测 ∠APD', n(c.angP, 2) + '° = θ') + P.kv('相似结论', 'AB·CD = BP·PC = ' + n(c.prod2, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：一线三等角（含 θ=90° 的 K 字型）利用平角补角推出 △ABP∽△PCD，对应边成比例 AB/PC=BP/CD，即 AB·CD=BP·PC；常用于构造相似求线段与坐标。';
+    }
+  });
+
+  /* ===== g83 定弦定角（同弧等角、异弧互补） ===== */
+  reg({
+    id: 'math99-g83', title: '定弦定角：同弧等角、异弧互补',
+    match: ['定弦定角', '同弧圆周角', '异弧互补', '双弧轨迹'],
+    formula: '定弦 AB=c、圆周角 θ ⇒ R=c/(2sinθ)；同弧上 ∠APB=θ，另一弧上 ∠AQB=180°−θ',
+    hint: '切换同弧/异弧：两段圆弧上动点的张角一个是 θ，一个是 180°−θ。',
+    params: [
+      { key: 'c', label: '定弦 AB=c', min: 1, max: 4, step: 0.5, def: 2 },
+      { key: 'th', label: '圆周角 θ (°)', min: 25, max: 155, step: 5, def: 55 },
+      { key: 'psi', label: '弧上位置 (%)', min: -90, max: 90, step: 3, def: 0 },
+      { key: 'other', label: '动点所在弧', type: 'toggle', def: 0, options: ['同弧（θ）', '异弧（180°−θ）'] }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180, R = v.c / (2 * Math.sin(th));
+      var oy = R * Math.cos(th), ph0 = Math.PI - th;
+      var psi = clamp(v.psi / 100, -0.96, 0.96) * ph0;
+      var Q = { x: R * Math.sin(psi), y: oy + (v.other ? -R * Math.cos(psi) : R * Math.cos(psi)) };
+      var A = { x: -v.c / 2, y: 0 }, B = { x: v.c / 2, y: 0 };
+      var u = { x: A.x - Q.x, y: A.y - Q.y }, w = { x: B.x - Q.x, y: B.y - Q.y };
+      var co = clamp((u.x * w.x + u.y * w.y) / ((Math.hypot(u.x, u.y) * Math.hypot(w.x, w.y)) || 1e-9), -1, 1);
+      return { A: A, B: B, Q: Q, O: { x: 0, y: oy }, R: R,
+               ang: Math.acos(co) * 180 / Math.PI, target: v.other ? 180 - v.th : v.th };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('定弦定角：同弧等角，异弧互补');
+      var sc = clamp(120 / Math.max(c.R * 1.5, 1.5), 12, 55), ox = 270, oy = 175;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(c.O.x), Y(c.O.y), LGRAY, c.R * sc);
+      S += seg(X(c.A.x), Y(0), X(c.B.x), Y(0), BLUE, 2.8);
+      S += seg(X(c.A.x), Y(0), X(c.Q.x), Y(c.Q.y), ORANGE, 1.8);
+      S += seg(X(c.B.x), Y(0), X(c.Q.x), Y(c.Q.y), ORANGE, 1.8);
+      S += dot(X(c.O.x), Y(c.O.y), GRAY, 3.5) + T(X(c.O.x) + 6, Y(c.O.y) + 14, 'O', GRAY, 10, 800);
+      S += dot(X(c.A.x), Y(0), BLUE, 4) + dot(X(c.B.x), Y(0), BLUE, 4) + dot(X(c.Q.x), Y(c.Q.y), RED, 5);
+      S += T(X(c.Q.x) + 7, Y(c.Q.y) - 6, 'Q (' + n(c.ang, 1) + '°)', RED, 10, 800);
+      S += qbox('R = AB/(2sinθ) = ' + n(c.R, 2) + '；当前 ∠AQB = ' + n(c.ang, 1) + '° = ' + n(c.target, 1) + '°');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('轨迹圆半径 R', n(c.R, 3)) + P.kv('实测 ∠AQB', n(c.ang, 2) + '°（目标 ' + n(c.target, 1) + '°）');
+    },
+    note: function () {
+      return '<b>关键</b>：定弦定角是隐圆的另一种表述——同弧所对圆周角相等（θ），圆内接四边形对角互补，故另一弧上张角为 180°−θ；圆心 O 在弦的中垂线上，R=弦长/(2sinθ)。';
+    }
+  });
+
+  /* ===== g84 四点共圆 ===== */
+  reg({
+    id: 'math99-g84', title: '四点共圆判定：同角或互补',
+    match: ['四点共圆', '共圆判定', '对角互补', '同弧等角'],
+    formula: 'A(−2,0)、B(1,0)、P(−0.5,2) 确定圆 (x+0.5)²+(y−0.4375)²=1.5625²；Q 在圆上 ⇔ ∠AQB=∠APB（同侧）或互补（异侧）',
+    hint: '拖动 Q：看虚线圆与 ∠AQB 的变化，Q 落到圆上时立即触发共圆判定。',
+    params: [
+      { key: 'x', label: 'Q 横坐标', min: -3, max: 2.5, step: 0.1, def: -0.5 },
+      { key: 'y', label: 'Q 纵坐标', min: -2, max: 2.5, step: 0.1, def: 1 }
+    ],
+    calc: function (v) {
+      var A = { x: -2, y: 0 }, B = { x: 1, y: 0 }, P = { x: -0.5, y: 2 };
+      var O = { x: -0.5, y: 0.4375 }, R = 1.5625, Q = { x: v.x, y: v.y };
+      var angle = function (X, Y, V) {
+        var u = { x: X.x - V.x, y: X.y - V.y }, w = { x: Y.x - V.x, y: Y.y - V.y };
+        var co = clamp((u.x * w.x + u.y * w.y) / ((Math.hypot(u.x, u.y) * Math.hypot(w.x, w.y)) || 1e-9), -1, 1);
+        return Math.acos(co) * 180 / Math.PI;
+      };
+      var dist = Math.hypot(Q.x - O.x, Q.y - O.y);
+      return { A: A, B: B, P: P, Q: Q, O: O, R: R, dist: dist,
+               angP: angle(A, B, P), angQ: angle(A, B, Q),
+               onCircle: Math.abs(dist - R) < 0.06 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('四点共圆：∠AQB = ∠APB 或互补');
+      var sc = 52, ox = 250, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(c.O.x), Y(c.O.y), LGRAY, c.R * sc);
+      S += seg(X(c.A.x), Y(0), X(c.B.x), Y(0), BLUE, 2.4);
+      S += seg(X(c.A.x), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.7);
+      S += seg(X(c.B.x), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.7);
+      S += seg(X(c.A.x), Y(0), X(c.Q.x), Y(c.Q.y), c.onCircle ? GREEN : ORANGE, 1.8);
+      S += seg(X(c.B.x), Y(0), X(c.Q.x), Y(c.Q.y), c.onCircle ? GREEN : ORANGE, 1.8);
+      S += dot(X(c.O.x), Y(c.O.y), GRAY, 3.5) + T(X(c.O.x) + 6, Y(c.O.y) + 14, 'O', GRAY, 10, 800);
+      [['A',c.A,BLUE],['B',c.B,BLUE],['P',c.P,BLUE],['Q',c.Q,c.onCircle?GREEN:RED]].forEach(function (r) {
+        S += dot(X(r[1].x), Y(r[1].y), r[2], 4.5) + T(X(r[1].x) + 7, Y(r[1].y) - 5, r[0], r[2], 10.5, 800);
+      });
+      S += qbox('∠APB=' + n(c.angP, 1) + '°，∠AQB=' + n(c.angQ, 1) + '°；|QO|−R=' + n(c.dist - c.R, 2) +
+                ' ⇒ ' + (c.onCircle ? 'A、B、P、Q 四点共圆' : '不共圆'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('∠APB / ∠AQB', n(c.angP, 2) + '° / ' + n(c.angQ, 2) + '°') + P.kv('判定', c.onCircle ? '四点共圆' : '不共圆');
+    },
+    note: function () {
+      return '<b>关键</b>：四点共圆常用判定——同侧两点对定弦张角相等（∠AQB=∠APB），或四边形对角互补（异侧张角和 180°）；也可证个点对定圆幂相等或用相交弦定理逆定理。';
+    }
+  });
+
+  /* ===== g85 反射模型（光路） ===== */
+  reg({
+    id: 'math99-g85', title: '反射模型：入射角 = 反射角',
+    match: ['反射模型', '反射光路', '入射角等于反射角', '光线反射'],
+    formula: 'A(xₐ,yₐ)、B(xᵦ,yᵦ) 在镜面上方，作 A 关于镜面（x 轴）的对称点 A′：反射点 t* = xₐ + (xᵦ−xₐ)·yₐ/(yₐ+yᵦ)',
+    hint: '移动反射点 P：当 A′、P、B 共线时入射角=反射角，光路最短。',
+    params: [
+      { key: 'xa', label: 'A 横坐标', min: -3, max: 1, step: 0.25, def: -2 },
+      { key: 'xb', label: 'B 横坐标', min: 0, max: 4, step: 0.25, def: 2.5 },
+      { key: 't', label: '反射点 P 横坐标', min: -3, max: 4, step: 0.1, def: 0 }
+    ],
+    calc: function (v) {
+      var yA = 2, yB = 1.5, A = { x: v.xa, y: yA }, B = { x: v.xb, y: yB }, Ai = { x: v.xa, y: -yA };
+      var ts = v.xa + (v.xb - v.xa) * yA / (yA + yB);
+      var P = { x: v.t, y: 0 }, Ps = { x: ts, y: 0 };
+      var inc = Math.atan2(Math.abs(P.x - A.x), A.y) * 180 / Math.PI;
+      var ref = Math.atan2(Math.abs(B.x - P.x), B.y) * 180 / Math.PI;
+      return { A: A, B: B, Ai: Ai, P: P, Ps: Ps, ts: ts, inc: inc, ref: ref,
+               curLen: Math.hypot(A.x - P.x, A.y) + Math.hypot(B.x - P.x, B.y),
+               bestLen: Math.hypot(B.x - Ai.x, B.y - Ai.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('反射模型：入射角 = 反射角');
+      var sc = 44, ox = 150, oy = 190;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(30, oy, 510, oy, '#7b8494', 2);
+      S += T(490, oy + 16, '镜面', GRAY, 10, 800, 'end');
+      S += seg(X(c.P.x), oy - 62, X(c.P.x), oy + 18, GREEN, 1.4, true);
+      S += T(X(c.P.x) + 7, oy - 58, '法线', GREEN, 9.8, 700);
+      S += arr(X(c.A.x), Y(c.A.y), X(c.P.x), Y(0), BLUE, 2.6);
+      S += arr(X(c.P.x), Y(0), X(c.B.x), Y(c.B.y), ORANGE, 2.6);
+      S += seg(X(c.Ai.x), Y(c.Ai.y), X(c.B.x), Y(c.B.y), LGRAY, 1.4, true);
+      S += dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + T(X(c.A.x) - 8, Y(c.A.y) - 6, 'A', BLUE, 10.5, 800, 'end');
+      S += dot(X(c.B.x), Y(c.B.y), ORANGE, 4.5) + T(X(c.B.x) + 7, Y(c.B.y) - 6, 'B', ORANGE, 10.5, 800);
+      S += dot(X(c.Ai.x), Y(c.Ai.y), GRAY, 3.5) + T(X(c.Ai.x) - 8, Y(c.Ai.y) + 12, 'A′', GRAY, 10, 800, 'end');
+      S += dot(X(c.P.x), Y(0), RED, 5) + dot(X(c.Ps.x), Y(0), GREEN, 4);
+      S += T(X(c.P.x), oy + 16, 'P', RED, 10.5, 800, 'middle');
+      S += qbox('入射角 i=' + n(c.inc, 1) + '°，反射角 r=' + n(c.ref, 1) + '°；t*=' + n(c.ts, 2) + ' 时 i=r，光程最短 ' + n(c.bestLen, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('入射角 / 反射角', n(c.inc, 2) + '° / ' + n(c.ref, 2) + '°') + P.kv('最优反射点 t*', n(c.ts, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：反射定律「入射角=反射角」（均相对法线）等价于把 A 关于镜面对称为 A′ 后 A′→P→B 为直线；箭头方向从光源 A 射向镜面 P、再由 P 射向 B，不能画反。';
+    }
+  });
+
+  /* ===== g86 多函数交点与参数范围 ===== */
+  reg({
+    id: 'math99-g86', title: '多函数交点：|x²−2x| = k 的根分布',
+    match: ['多函数交点', '交点个数', '参数范围', '含参方程根'],
+    formula: 'f(x)=|x²−2x| 在 [−1,3]：极小 0（x=0,2），极大 1（x=1）；k=0→2 根，0<k<1→4 根，k=1→3 根，1<k≤3→2 根，k>3→0 根',
+    hint: '上下拖动水平线 y=k：交点个数在 k=0、1、3 三个临界值处跳变，读数给出全部根。',
+    params: [{ key: 'k', label: '水平线高度 k', min: 0, max: 3.5, step: 0.05, def: 0.6 }],
+    calc: function (v) {
+      var f = function (x) { return Math.abs(x * x - 2 * x); };
+      var xs = [], i, a, b, fa, fb, mid;
+      for (i = 0; i < 400; i++) {
+        a = -1 + 4 * i / 400; b = -1 + 4 * (i + 1) / 400;
+        fa = f(a) - v.k; fb = f(b) - v.k;
+        if (Math.abs(fb) < 1e-7) xs.push(b);
+        else if (fa * fb < 0) {
+          for (var j = 0; j < 40; j++) { mid = (a + b) / 2; if ((f(a) - v.k) * (f(mid) - v.k) <= 0) b = mid; else a = mid; }
+          xs.push((a + b) / 2);
+        }
+      }
+      var uniq = [];
+      xs.forEach(function (x) { if (!uniq.some(function (u) { return Math.abs(u - x) < 1e-3; })) uniq.push(x); });
+      uniq.sort(function (p, q) { return p - q; });
+      return { f: f, xs: uniq, cnt: uniq.length };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('多函数交点：|x²−2x| = k');
+      var ax = axes(270, 180, 440, 125, -1.2, 3.2, -0.5, 4, 'x', 'y');
+      S += ax.s + curve(c.f, -1, 3, 160, ax.X, ax.Y, BLUE, 2.6);
+      S += seg(ax.X(-1.2), ax.Y(v.k), ax.X(3.2), ax.Y(v.k), ORANGE, 2.1);
+      S += T(ax.X(3.15), ax.Y(v.k) - 7, 'y=k=' + n(v.k, 2), ORANGE, 10, 800, 'end');
+      for (var i = 0; i < c.xs.length; i++) {
+        S += dot(ax.X(c.xs[i]), ax.Y(v.k), RED, 4.5);
+        S += T(ax.X(c.xs[i]), ax.Y(v.k) + 15, 'x' + (i + 1), RED, 9.5, 800, 'middle');
+      }
+      S += qbox('交点个数 = ' + c.cnt + '（临界 k=0、1、3）；根 x = ' + (c.cnt ? c.xs.map(function (x) { return n(x, 2); }).join('、') : '无'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('在 [−1,3] 内交点数', c.cnt + ' 个') + P.kv('交点横坐标', c.cnt ? c.xs.map(function (x) { return n(x, 3); }).join('、') : '无');
+    },
+    note: function () {
+      return '<b>关键</b>：多函数交点个数随参数跳变，临界位置出现在「水平线经过极值点或区间端点」时；分段画准 |x²−2x| 的波谷（0）与波峰（1），再看水平线 y=k 与各支的交点总数。';
+    }
+  });
+
+  /* ===== g87 动态距离之和差最值 ===== */
+  reg({
+    id: 'math99-g87', title: '动态距离和差最值：圆上动点到双焦点',
+    match: ['距离和差最值', '动态距离最值', '和差最值', '椭圆定义最值'],
+    formula: 'P 在圆 (O,R) 上，F₁(−d,0)、F₂(d,0)：数值扫描求 |PF₁|+|PF₂| 或 ||PF₁|−|PF₂|| 的最大与最小',
+    hint: '切换「和 / 差」并拖动 P：绿点为当前最小位置，红点为当前最大位置。',
+    params: [
+      { key: 'R', label: '圆半径 R', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'd', label: '焦点距中心 d', min: 0.5, max: 4, step: 0.25, def: 3 },
+      { key: 't', label: 'P 极角 (°)', min: 0, max: 360, step: 5, def: 40 },
+      { key: 'mode', label: '求和最 / 差绝对值', type: 'toggle', def: 0, options: ['|PF₁|+|PF₂|', '||PF₁|−|PF₂||'] }
+    ],
+    calc: function (v) {
+      var F1 = { x: -v.d, y: 0 }, F2 = { x: v.d, y: 0 };
+      function val(t) {
+        var P = { x: v.R * Math.cos(t), y: v.R * Math.sin(t) };
+        var a = Math.hypot(P.x - F1.x, P.y - F1.y), b = Math.hypot(P.x - F2.x, P.y - F2.y);
+        return v.mode ? Math.abs(a - b) : a + b;
+      }
+      var t = v.t * Math.PI / 180, cur = val(t), lo = 1e9, hi = -1e9, tlo = 0, thi = 0, i, tt, q;
+      for (i = 0; i < 360; i++) {
+        tt = i * Math.PI / 180; q = val(tt);
+        if (q < lo) { lo = q; tlo = tt; }
+        if (q > hi) { hi = q; thi = tt; }
+      }
+      return { F1: F1, F2: F2, P: { x: v.R * Math.cos(t), y: v.R * Math.sin(t) },
+               Pmin: { x: v.R * Math.cos(tlo), y: v.R * Math.sin(tlo) },
+               Pmax: { x: v.R * Math.cos(thi), y: v.R * Math.sin(thi) },
+               cur: cur, lo: lo, hi: hi };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('圆上动点到双焦点：和 / 差最值');
+      var sc = clamp(150 / Math.max(v.R, v.d, 2), 16, 52), ox = 250, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), LGRAY, v.R * sc);
+      S += seg(X(c.F1.x), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.7);
+      S += seg(X(c.F2.x), Y(0), X(c.P.x), Y(c.P.y), GREEN, 1.7);
+      S += dot(X(c.F1.x), Y(0), BLUE, 4.5) + T(X(c.F1.x) - 8, Y(0) + 15, 'F₁', BLUE, 10, 800, 'end');
+      S += dot(X(c.F2.x), Y(0), GREEN, 4.5) + T(X(c.F2.x) + 8, Y(0) + 15, 'F₂', GREEN, 10, 800);
+      S += dot(X(c.P.x), Y(c.P.y), ORANGE, 5) + T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', ORANGE, 10.5, 800);
+      S += dot(X(c.Pmin.x), Y(c.Pmin.y), GREEN, 4) + dot(X(c.Pmax.x), Y(c.Pmax.y), RED, 4);
+      S += qbox('当前=' + n(c.cur, 2) + '；最小=' + n(c.lo, 2) + '（绿点），最大=' + n(c.hi, 2) + '（红点）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前值', n(c.cur, 3)) + P.kv('最小 / 最大', n(c.lo, 3) + ' / ' + n(c.hi, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：圆上动点到两定点的距离和/差最值，一般用「几何对称 + 数形结合」定位（如和最小常关联椭圆、差最大关联双曲线），也可参数化 P=R(cos t,sin t) 后用三角或数值扫描求临界位置，务必核对最值点确实在圆上。';
+    }
+  });
+
+  /* ===== g89 切线切点弦（极线） ===== */
+  reg({
+    id: 'math99-g89', title: '切线切点弦：极线方程 x₀x + y₀y = r²',
+    match: ['切点弦', '极线', '切线长', '两切点'],
+    formula: '圆 x²+y²=r² 外点 P(x₀,y₀)：两切点弦 AB 方程 x₀x+y₀y=r²，切线长 |PA|=√(x₀²+y₀²−r²)',
+    hint: '拖动外点 P 与半径 r：两切点连线（极线）始终垂直 OP，且两切线长相等。',
+    params: [
+      { key: 'x0', label: 'P 横坐标 x₀', min: -4, max: 4, step: 0.25, def: 3 },
+      { key: 'y0', label: 'P 纵坐标 y₀', min: -3, max: 3, step: 0.25, def: 2 },
+      { key: 'r', label: '圆半径 r', min: 1, max: 2.5, step: 0.25, def: 1.5 }
+    ],
+    calc: function (v) {
+      var d0 = Math.hypot(v.x0, v.y0), r = Math.min(v.r, Math.max(0.5, d0 - 0.15));
+      var ux = v.x0 / (d0 || 1), uy = v.y0 / (d0 || 1);
+      var a = r * r / d0, h = r * Math.sqrt(Math.max(0, 1 - r * r / (d0 * d0)));
+      var A = { x: a * ux - h * uy, y: a * uy + h * ux };
+      var B = { x: a * ux + h * uy, y: a * uy - h * ux };
+      var P = { x: v.x0, y: v.y0 };
+      return { r: r, P: P, A: A, B: B, d: d0,
+               chord: v.x0 * A.x + v.y0 * A.y, chordB: v.x0 * B.x + v.y0 * B.y,
+               tlen: Math.sqrt(Math.max(0, d0 * d0 - r * r)),
+               PA: Math.hypot(A.x - P.x, A.y - P.y), PB: Math.hypot(B.x - P.x, B.y - P.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('切线切点弦：x₀x + y₀y = r²');
+      var sc = clamp(160 / Math.max(c.d, c.r + 1, 2), 18, 50), ox = 240, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), BLUE, c.r * sc);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.B.x), Y(c.B.y), ORANGE, 2.6);
+      S += seg(X(c.P.x), Y(c.P.y), X(c.A.x), Y(c.A.y), GREEN, 2.2);
+      S += seg(X(c.P.x), Y(c.P.y), X(c.B.x), Y(c.B.y), GREEN, 2.2);
+      S += seg(X(0), Y(0), X(c.P.x), Y(c.P.y), LGRAY, 1.4, true);
+      S += dot(X(0), Y(0), GRAY, 3.5) + dot(X(c.P.x), Y(c.P.y), RED, 5);
+      S += dot(X(c.A.x), Y(c.A.y), ORANGE, 4) + dot(X(c.B.x), Y(c.B.y), ORANGE, 4);
+      S += T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', RED, 10.5, 800);
+      S += T(X(c.A.x) + 7, Y(c.A.y) - 6, 'A', ORANGE, 10, 800);
+      S += T(X(c.B.x) + 7, Y(c.B.y) + 13, 'B', ORANGE, 10, 800);
+      S += qbox('切点弦：x₀x+y₀y=' + n(c.r * c.r, 2) + '（代入 A、B 均得 ' + n(c.chord, 2) + '）；|PA|=|PB|=' + n(c.tlen, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('切点弦方程', n(v.x0, 2) + 'x + ' + n(v.y0, 2) + 'y = ' + n(c.r * c.r, 2)) +
+             P.kv('切线长', n(c.tlen, 3));
+    },
+    note: function () {
+      return '<b>关键</b>：由切点 A 处 OA⊥PA 得 (A−O)·(P−A)=0 ⇒ x₀x+y₀y=r²，A、B 均满足，故切点弦（极线）方程就是 x₀x+y₀y=r²；切线长由勾股定理 √(OP²−r²)。';
+    }
+  });
+
+  /* ===== g90 双动点联动约束 ===== */
+  reg({
+    id: 'math99-g90', title: '双动点联动：|AB| 定长 ⇒ 中点圆轨迹',
+    match: ['双动点联动', '定长线段中点轨迹', '联动约束', '中点轨迹'],
+    formula: 'A(L·cosθ,0)、B(0,L·sinθ)：|AB|=L 恒定，中点 M=(L/2·cosθ, L/2·sinθ) 的轨迹为 x²+y²=(L/2)²',
+    hint: '拖 θ：A、B 分别沿两轴滑动，线段 AB 长度不变，中点 M 画出半径 L/2 的圆。',
+    params: [
+      { key: 'L', label: '定长 AB=L', min: 2, max: 6, step: 0.5, def: 4 },
+      { key: 'th', label: '倾角 θ (°)', min: 5, max: 85, step: 5, def: 35 }
+    ],
+    calc: function (v) {
+      var th = v.th * Math.PI / 180;
+      var A = { x: v.L * Math.cos(th), y: 0 }, B = { x: 0, y: v.L * Math.sin(th) };
+      var M = { x: A.x / 2, y: B.y / 2 };
+      return { A: A, B: B, M: M, L: Math.hypot(A.x - B.x, A.y - B.y), R: v.L / 2,
+               onCircle: Math.hypot(M.x, M.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('双动点联动：定长线段的中点轨迹');
+      var sc = clamp(130 / Math.max(v.L, 2), 14, 34), ox = 85, oy = 200;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += seg(X(-0.5), Y(0), X(v.L + 0.5), Y(0), '#7b8494', 1.6);
+      S += seg(X(0), Y(-0.5), X(0), Y(v.L + 0.5), '#7b8494', 1.6);
+      S += T(X(0) + 7, Y(0) + 16, 'O', GRAY, 10, 800);
+      S += P.ring(X(0), Y(0), ORANGE, c.R * sc);
+      S += seg(X(c.A.x), Y(0), X(0), Y(c.B.y), BLUE, 2.8);
+      S += dot(X(c.A.x), Y(0), BLUE, 4.5) + T(X(c.A.x) + 7, Y(0) + 14, 'A', BLUE, 10.5, 800);
+      S += dot(X(0), Y(c.B.y), BLUE, 4.5) + T(X(0) - 10, Y(c.B.y) - 6, 'B', BLUE, 10.5, 800, 'end');
+      S += dot(X(c.M.x), Y(c.M.y), RED, 5) + T(X(c.M.x) + 7, Y(c.M.y) - 6, 'M', RED, 10.5, 800);
+      S += qbox('|AB|=' + n(c.L, 2) + ' = L；|OM|=' + n(c.onCircle, 2) + ' = L/2 ⇒ M 在圆 x²+y²=(L/2)² 上');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('|AB|', n(c.L, 3)) + P.kv('|OM|', n(c.onCircle, 3) + ' = L/2');
+    },
+    note: function () {
+      return '<b>关键</b>：直角三角形斜边中点到直角顶点距离为斜边一半——A、B 在两坐标轴上且 |AB|=L 时，中点 M 恒满足 |OM|=L/2，故隐形轨迹是以 O 为圆心、L/2 为半径的圆（第一象限弧）。';
+    }
+  });
+
+  /* ===== g91 存在性问题动态验证 ===== */
+  reg({
+    id: 'math99-g91', title: '存在性问题：∃x∈[m,n] 使 f(x)=k',
+    match: ['存在性问题', '方程有解', '值域判定', 'f(x)=k'],
+    formula: 'f(x)=x³−3x：方程 f(x)=k 在 [m,n] 有解 ⇔ k ∈ [min f, max f]（连续函数介值定理）',
+    hint: '拖动 k 与区间端点：水平线落在区间值域内时标出解点，否则提示无解。',
+    params: [
+      { key: 'm', label: '左端 m', min: -3, max: 0, step: 0.25, def: -2 },
+      { key: 'n', label: '右端 n', min: 0, max: 3, step: 0.25, def: 2 },
+      { key: 'k', label: '目标值 k', min: -4, max: 4, step: 0.1, def: 0.5 }
+    ],
+    calc: function (v) {
+      var m = Math.min(v.m, v.n - 0.5), nn = Math.max(v.n, m + 0.5);
+      var f = function (x) { return x * x * x - 3 * x; };
+      var lo = 1e9, hi = -1e9, i, x, y, roots = [];
+      var cand = [m, nn]; [-1, 1].forEach(function (t) { if (t >= m && t <= nn) cand.push(t); });
+      for (i = 0; i <= 400; i++) { x = m + (nn - m) * i / 400; y = f(x); if (y < lo) lo = y; if (y > hi) hi = y; }
+      for (i = 0; i < 400; i++) {
+        var a = m + (nn - m) * i / 400, b = m + (nn - m) * (i + 1) / 400;
+        var fa = f(a) - v.k, fb = f(b) - v.k;
+        if (Math.abs(fb) < 1e-6) roots.push(b);
+        else if (fa * fb < 0) {
+          for (var j = 0; j < 40; j++) { var mid = (a + b) / 2; if ((f(a) - v.k) * (f(mid) - v.k) <= 0) b = mid; else a = mid; }
+          roots.push((a + b) / 2);
+        }
+      }
+      var uniq = [];
+      roots.forEach(function (r) { if (!uniq.some(function (u) { return Math.abs(u - r) < 1e-3; })) uniq.push(r); });
+      return { f: f, m: m, n: nn, lo: lo, hi: hi, roots: uniq, exists: uniq.length > 0, cand: cand };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('存在性验证：f(x)=x³−3x');
+      var ax = axes(270, 175, 430, 120, -3.5, 3.5, -5, 5, 'x', 'y');
+      S += ax.s + curve(c.f, -3.2, 3.2, 140, ax.X, ax.Y, BLUE, 2.4);
+      S += P.rect(ax.X(c.m), ax.top, ax.X(c.n) - ax.X(c.m), ax.bottom - ax.top, 'rgba(47,111,237,0.08)', 'none');
+      S += seg(ax.X(c.m), ax.top, ax.X(c.m), ax.bottom, GREEN, 1.4, true);
+      S += seg(ax.X(c.n), ax.top, ax.X(c.n), ax.bottom, GREEN, 1.4, true);
+      S += seg(ax.X(-3.5), ax.Y(v.k), ax.X(3.5), ax.Y(v.k), ORANGE, 2);
+      for (var i = 0; i < c.roots.length; i++) {
+        S += dot(ax.X(c.roots[i]), ax.Y(v.k), RED, 5);
+        S += T(ax.X(c.roots[i]), ax.Y(v.k) - 8, 'x≈' + n(c.roots[i], 2), RED, 9.5, 800, 'middle');
+      }
+      S += qbox('[' + n(c.m, 1) + ',' + n(c.n, 1) + '] 上值域 [' + n(c.lo, 2) + ',' + n(c.hi, 2) + ']，k=' + n(v.k, 1) +
+                ' ⇒ ' + (c.exists ? '存在 ' + c.roots.length + ' 个解' : '无解'));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('区间值域', '[' + n(c.lo, 3) + ', ' + n(c.hi, 3) + ']') + P.kv('存在性', c.exists ? '有解：x ≈ ' + c.roots.map(function (r) { return n(r, 3); }).join('、') : '无解');
+    },
+    note: function () {
+      return '<b>关键</b>：连续函数在闭区间上的值域是闭区间 [min,max]，因此 ∃x 使 f(x)=k ⇔ k 落在该值域内；求 min/max 必须同时比较端点与区间内的极值点（此处 x=±1）。';
+    }
+  });
+
+  /* ===== g92 范围类临界位置 ===== */
+  reg({
+    id: 'math99-g92', title: '范围类临界：直线与圆有公共点',
+    match: ['范围类临界', '相切临界', '直线与圆参数', '有公共点'],
+    formula: '圆心 (2,1)、半径 1 到直线 y=kx+1 的距离 d=2|k|/√(k²+1) ≤ 1 ⇔ |k| ≤ √3/3',
+    hint: '拖 k：当圆心到直线的距离 d 超过半径 1 时相离，临界位置恰为相切 k=±√3/3。',
+    params: [{ key: 'k', label: '斜率 k', min: -1.5, max: 1.5, step: 0.05, def: 0.3 }],
+    calc: function (v) {
+      var d = 2 * Math.abs(v.k) / Math.sqrt(v.k * v.k + 1);
+      var den = v.k * v.k + 1, H = { x: 2 - 2 * v.k * v.k / den, y: 1 + 2 * v.k / den };
+      return { d: d, r: 1, ok: d <= 1, crit: Math.sqrt(3) / 3, H: H,
+               f: function (x) { return v.k * x + 1; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('范围类临界：d ≤ r ⇔ |k| ≤ √3/3');
+      var ax = axes(270, 175, 430, 120, -1.5, 5, -1.5, 4, 'x', 'y');
+      S += ax.s + P.ring(ax.X(2), ax.Y(1), BLUE, 1 / 5.5 * 120);
+      S += curve(c.f, -1.5, 5, 40, ax.X, ax.Y, ORANGE, 2.4);
+      S += seg(ax.X(2), ax.Y(1), ax.X(c.H.x), ax.Y(c.H.y), c.ok ? GREEN : RED, 2, true);
+      S += dot(ax.X(2), ax.Y(1), BLUE, 4) + T(ax.X(2) + 6, ax.Y(1) + 14, 'O(2,1)', BLUE, 10, 800);
+      S += dot(ax.X(c.H.x), ax.Y(c.H.y), c.ok ? GREEN : RED, 4);
+      S += T(ax.X(c.H.x) + 6, ax.Y(c.H.y) - 6, 'd=' + n(c.d, 2), c.ok ? GREEN : RED, 10, 800);
+      S += qbox('d = 2|k|/√(1+k²) = ' + n(c.d, 3) + ' ' + (c.ok ? '≤' : '>') + ' r=1 ⇒ ' +
+                (c.ok ? '有公共点' : '相离') + '；临界 k=±√3/3≈±' + n(c.crit, 3));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('圆心到直线距离 d', n(c.d, 4) + ' / r=1') + P.kv('判定与临界', (c.ok ? '有公共点' : '相离') + '，|k| ≤ ' + n(c.crit, 4));
+    },
+    note: function () {
+      return '<b>关键</b>：求参数范围先找「临界位置」——直线与圆有公共点的临界是相切（d=r），再按几何连续性判定不等式方向；注意同时考虑割线与相切，故是 ≤ 而不是 <。';
+    }
+  });
+
+  /* ===== g93 对称转化模型（差最大） ===== */
+  reg({
+    id: 'math99-g93', title: '对称转化：|PA − PB| 的最大值',
+    match: ['对称转化', '距离差最大', '异侧对称', '化折为直'],
+    formula: 'A、B 在 l 异侧，A′ 为 A 关于 l 的对称点：|PA−PB| = |PA′−PB| ≤ |A′B|，P 在 A′B 延长线与 l 交点取等',
+    hint: 'A、B 在 l 异侧，作 A 关于 l 的对称点 A′（与 B 同侧）：|PA−PB|=|PA′−PB| ≤ |A′B|；P 移到 A′B 延长线与 l 交点 P* 时取等。',
+    params: [
+      { key: 'xa', label: 'A 横坐标', min: -3, max: 2, step: 0.25, def: 0.5 },
+      { key: 'xb', label: 'B 横坐标', min: 0, max: 5, step: 0.25, def: 1.5 },
+      { key: 't', label: 'P 横坐标', min: -3, max: 5, step: 0.1, def: 0 }
+    ],
+    calc: function (v) {
+      var A = { x: v.xa, y: 2 }, Ai = { x: v.xa, y: -2 }, B = { x: v.xb, y: -1.5 };
+      var s = (0 - Ai.y) / (B.y - Ai.y), xs = Ai.x + s * (B.x - Ai.x);
+      var P = { x: v.t, y: 0 };
+      var pa = Math.hypot(A.x - P.x, A.y), pb = Math.hypot(B.x - P.x, B.y);
+      return { A: A, Ai: Ai, B: B, P: P, Ps: { x: xs, y: 0 },
+               cur: Math.abs(pa - pb), best: Math.hypot(B.x - Ai.x, B.y - Ai.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('对称转化：|PA − PB| ≤ |A′B|');
+      var sc = 42, ox = 150, oy = 195;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      var inView = c.Ps.x >= -3 && c.Ps.x <= 5;
+      S += seg(30, oy, 510, oy, '#7b8494', 2);
+      /* A′B 延长线与 l 交于取等点 P*；出界时只画至画布边缘，避免误导 */
+      S += seg(X(c.Ai.x), Y(c.Ai.y), X(inView ? c.Ps.x : (c.Ps.x > 5 ? 5 : -3)), oy, ORANGE, 1.8, true);
+      S += seg(X(c.A.x), Y(c.A.y), X(c.P.x), Y(0), BLUE, 2.2);
+      S += seg(X(c.B.x), Y(c.B.y), X(c.P.x), Y(0), GREEN, 2.2);
+      S += dot(X(c.A.x), Y(c.A.y), BLUE, 4.5) + T(X(c.A.x) - 8, Y(c.A.y) - 6, 'A', BLUE, 10.5, 800, 'end');
+      S += dot(X(c.Ai.x), Y(c.Ai.y), ORANGE, 4) + T(X(c.Ai.x) - 8, Y(c.Ai.y) + 12, 'A′', ORANGE, 10, 800, 'end');
+      S += dot(X(c.B.x), Y(c.B.y), GREEN, 4.5) + T(X(c.B.x) + 7, Y(c.B.y) - 6, 'B', GREEN, 10.5, 800);
+      S += dot(X(c.P.x), Y(0), RED, 5) + T(X(c.P.x), oy + 15, 'P', RED, 10.5, 800, 'middle');
+      if (inView) S += dot(X(c.Ps.x), Y(0), ORANGE, 4.5) + T(X(c.Ps.x), oy - 8, 'P*', ORANGE, 10, 800, 'middle');
+      S += qbox('当前 |PA−PB| = ' + n(c.cur, 2) + ' ≤ 最大 |A′B| = ' + n(c.best, 2) + '（P* x=' + n(c.Ps.x, 2) + (inView ? '，图中橙点' : '，在图外') + '）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前 |PA − PB|', n(c.cur, 3)) + P.kv('最大值 |A′B|', n(c.best, 3) + '（P* x=' + n(c.Ps.x, 2) + '）');
+    },
+    note: function () {
+      return '<b>关键</b>：和最小用「同侧化异侧」（对称后作直线求交），差最大用「异侧化同侧」——本质都是三角不等式 |PA′−PB| ≤ |A′B| ≤ PA′+PB，等号条件为三点共线。';
+    }
+  });
+
+  /* ===== g94 换元动态 ===== */
+  reg({
+    id: 'math99-g94', title: '换元动态：t = x + 1/x',
+    match: ['换元法', '换元动态', 'x+1/x', 't²-2'],
+    formula: 'x>0 时 t = x + 1/x ≥ 2（x=1 取等），且 x² + 1/x² = t² − 2',
+    hint: '拖动 x：两幅图联动显示 t 与 x²+1/x²，验证换元后表达式化为 t²−2。',
+    params: [{ key: 'x', label: '正数 x', min: 0.2, max: 4, step: 0.05, def: 1.5 }],
+    calc: function (v) {
+      var t = v.x + 1 / v.x, q = v.x * v.x + 1 / (v.x * v.x);
+      return { t: t, q: q, q2: t * t - 2, diff: q - (t * t - 2) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('换元动态：t = x + 1/x ⇒ x² + 1/x² = t² − 2');
+      var a1 = axes(135, 185, 170, 110, 0, 4, -1, 8, 'x', 't');
+      S += a1.s + curve(function (x) { return x + 1 / Math.max(x, 0.05); }, 0.25, 4, 100, a1.X, a1.Y, BLUE, 2.4);
+      S += seg(a1.X(0), a1.Y(2), a1.X(4), a1.Y(2), GREEN, 1.2, true);
+      S += dot(a1.X(v.x), a1.Y(c.t), ORANGE, 5) + T(a1.X(v.x) + 6, a1.Y(c.t) - 7, 't=' + n(c.t, 2), ORANGE, 10, 800);
+      var a2 = axes(390, 185, 170, 110, 0, 4, 0, 18, 'x', 'q');
+      S += a2.s + curve(function (x) { return x * x + 1 / Math.max(x * x, 0.0025); }, 0.25, 4, 100, a2.X, a2.Y, PURPLE, 2.4);
+      S += dot(a2.X(v.x), a2.Y(c.q), ORANGE, 5) + T(a2.X(v.x) + 6, a2.Y(c.q) - 7, 'q=' + n(c.q, 2), ORANGE, 10, 800);
+      S += qbox('x=' + n(v.x, 2) + ' → t=' + n(c.t, 2) + ' ≥ 2；t²−2=' + n(c.q2, 2) + ' = x²+1/x²=' + n(c.q, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('换元 t = x + 1/x', n(c.t, 3) + ' ≥ 2') + P.kv('x² + 1/x²', n(c.q, 3) + ' = t² − 2');
+    },
+    note: function () {
+      return '<b>关键</b>：换元 x+1/x=t 的核心是把高次对称式降次——x²+1/x²=t²−2；注意 x>0 时 t≥2，x<0 时 t≤−2，换元后务必带上新元 t 的取值范围，否则容易增根。';
+    }
+  });
+
+  /* ===== g95 数列 + 不等式放缩 ===== */
+  reg({
+    id: 'math99-g95', title: '数列 + 不等式放缩：Σ1/k² < 2',
+    match: ['数列不等式', '放缩法', '裂项放缩', '1/k²'],
+    formula: 'k≥2 时 1/k² < 1/[k(k−1)] = 1/(k−1) − 1/k ⇒ Sₙ = Σₖ₌₁ⁿ 1/k² < 2 − 1/n < 2',
+    hint: '拖动 n：蓝点为真实部分和 Sₙ，橙线为放缩上界 2−1/n，二者始终夹在 2 以下。',
+    params: [{ key: 'n', label: '项数 n', min: 2, max: 20, step: 1, def: 10 }],
+    calc: function (v) {
+      var s = 0, list = [1], k;
+      for (k = 2; k <= v.n; k++) { s += 1 / (k * k); list.push(s); }
+      return { s: s, bound: 2 - 1 / v.n, list: list };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('数列 + 放缩：Sₙ = Σ 1/k² < 2');
+      var ax = axes(275, 172, 430, 155, 0, 21, 0, 2.2, 'n', 'Sₙ');
+      S += ax.s;
+      S += seg(ax.X(0), ax.Y(2), ax.X(21), ax.Y(2), RED, 1.6, true);
+      S += T(ax.X(20.5), ax.Y(2) - 8, '上界 2', RED, 10, 800, 'end');
+      S += curve(function (t) { return 2 - 1 / Math.max(t, 1); }, 1, 20, 60, ax.X, ax.Y, ORANGE, 1.9);
+      var pts = [], i;
+      for (i = 1; i <= v.n; i++) pts.push([ax.X(i), ax.Y(c.list[i - 1])]);
+      S += P.polyline(pts, BLUE, 2.3);
+      for (i = 0; i < pts.length; i++) S += dot(pts[i][0], pts[i][1], BLUE, i === v.n - 1 ? 5 : 2.2);
+      S += T(pts[pts.length - 1][0] - 6, pts[pts.length - 1][1] - 9, 'S' + v.n + '=' + n(c.s, 3), BLUE, 10, 800, 'end');
+      S += qbox('S' + v.n + '=' + n(c.s, 4) + ' < 2−1/' + v.n + '=' + n(c.bound, 4) + ' < 2；放缩关键 1/k² < 1/[k(k−1)]');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('部分和 Sₙ', n(c.s, 5)) + P.kv('放缩上界', n(c.bound, 5) + ' < 2');
+    },
+    note: function () {
+      return '<b>关键</b>：数列不等式放缩要「放缩后能裂项相消」——从第二项起把 1/k² 放大为 1/[k(k−1)]=1/(k−1)−1/k，累加后中间项全部消去得到 2−1/n<2；注意第一项 1 不能套用 k≥2 的放缩。';
+    }
+  });
+
+  /* ===== g96 解析几何面积最值 ===== */
+  reg({
+    id: 'math99-g96', title: '解析几何面积最值：椭圆焦点三角形',
+    match: ['解析几何面积最值', '焦点三角形面积', '面积最大值', 'cb'],
+    formula: 'P(a·cosφ, b·sinφ)，F₁(−c,0)、F₂(c,0)：S△PF₁F₂ = ½·2c·|y_P| = cb·|sinφ| ≤ cb',
+    hint: '让 P 沿椭圆转动：以 F₁F₂ 为底，高为 |y_P|，短轴端点处面积最大。',
+    params: [
+      { key: 'a', label: '半长轴 a', min: 2, max: 5, step: 0.5, def: 4 },
+      { key: 'b', label: '半短轴 b', min: 1, max: 3, step: 0.25, def: 2 },
+      { key: 'phi', label: 'P 参数角 φ (°)', min: 0, max: 360, step: 5, def: 60 }
+    ],
+    calc: function (v) {
+      var b = Math.min(v.b, v.a - 0.3), c = Math.sqrt(v.a * v.a - b * b), phi = v.phi * Math.PI / 180;
+      var P = { x: v.a * Math.cos(phi), y: b * Math.sin(phi) };
+      var F1 = { x: -c, y: 0 }, F2 = { x: c, y: 0 };
+      return { b: b, c: c, P: P, F1: F1, F2: F2,
+               S: c * Math.abs(P.y), Smax: c * b, h: Math.abs(P.y) };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('解析几何面积最值：S△ = c·|y_P| ≤ cb');
+      var sc = clamp(115 / Math.max(v.a, 2), 16, 50), ox = 250, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += curve(function (t) { return c.b * Math.sqrt(Math.max(0, 1 - t * t / (v.a * v.a))); }, -v.a, v.a, 90, X, Y, BLUE, 2.2);
+      S += curve(function (t) { return -c.b * Math.sqrt(Math.max(0, 1 - t * t / (v.a * v.a))); }, -v.a, v.a, 90, X, Y, BLUE, 2.2);
+      S += P.fillPolygon([[X(c.F1.x), Y(0)], [X(c.F2.x), Y(0)], [X(c.P.x), Y(c.P.y)]], 'rgba(232,89,42,0.16)', 'none');
+      S += seg(X(c.F1.x), Y(0), X(c.F2.x), Y(0), GREEN, 2.2);
+      S += seg(X(c.F1.x), Y(0), X(c.P.x), Y(c.P.y), ORANGE, 2);
+      S += seg(X(c.F2.x), Y(0), X(c.P.x), Y(c.P.y), ORANGE, 2);
+      S += seg(X(c.P.x), Y(c.P.y), X(c.P.x), Y(0), RED, 1.4, true);
+      S += dot(X(c.F1.x), Y(0), GREEN, 4) + dot(X(c.F2.x), Y(0), GREEN, 4) + dot(X(c.P.x), Y(c.P.y), RED, 5);
+      S += T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', RED, 10.5, 800);
+      S += T(X(c.F1.x) - 8, Y(0) + 14, 'F₁', GREEN, 10, 800, 'end');
+      S += T(X(c.F2.x) + 8, Y(0) + 14, 'F₂', GREEN, 10, 800);
+      S += qbox('高 |y_P|=' + n(c.h, 2) + '，底 2c=' + n(2*c.c, 2) + ' ⇒ S=' + n(c.S, 2) + ' ≤ Smax=cb=' + n(c.Smax, 2) + '（φ=90°/270°）');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('焦点三角形面积', n(c.S, 3) + ' = c·|y_P|') + P.kv('最大面积', n(c.Smax, 3) + ' = cb');
+    },
+    note: function () {
+      return '<b>关键</b>：焦点三角形以定长 2c 为底，面积 S=c·|y_P|，只由 P 的纵坐标决定；|y_P| 最大即短轴端点 b，故 Smax=cb。求解析几何面积最值先选「定底」再最大化高。';
+    }
+  });
+
+  /* ===== g97 隐形轨迹寻点 ===== */
+  reg({
+    id: 'math99-g97', title: '隐形轨迹：|PA|² + |PB|² = 定值',
+    match: ['隐形轨迹', '平方和定值', '寻点轨迹', '隐形圆'],
+    formula: 'A(−c,0)、B(c,0)，|PA|²+|PB|²=2m ⇒ 2(x²+y²+c²)=2m ⇒ x²+y²=m−c²（圆）',
+    hint: '拖动 m 与 P 的极角：平方和恒为 2m，看似无轨迹条件，实则暗藏一个圆。',
+    params: [
+      { key: 'm', label: '半和 m', min: 1, max: 9, step: 0.25, def: 5 },
+      { key: 'c', label: '半焦距 c', min: 0.5, max: 2, step: 0.25, def: 1.5 },
+      { key: 't', label: 'P 极角 (°)', min: 0, max: 360, step: 10, def: 40 }
+    ],
+    calc: function (v) {
+      var m = Math.max(v.m, v.c * v.c + 0.25), R = Math.sqrt(m - v.c * v.c), t = v.t * Math.PI / 180;
+      var P = { x: R * Math.cos(t), y: R * Math.sin(t) }, A = { x: -v.c, y: 0 }, B = { x: v.c, y: 0 };
+      var pa2 = (P.x - A.x) * (P.x - A.x) + P.y * P.y, pb2 = (P.x - B.x) * (P.x - B.x) + P.y * P.y;
+      return { A: A, B: B, P: P, R: R, m: m, pa2: pa2, pb2: pb2, sum: pa2 + pb2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('隐形轨迹寻点：|PA|² + |PB|² = 2m');
+      var sc = clamp(125 / Math.max(c.R + c.m * 0.1, 2), 14, 48), ox = 260, oy = 165;
+      var X = function (x) { return ox + x * sc; }, Y = function (y) { return oy - y * sc; };
+      S += P.ring(X(0), Y(0), ORANGE, c.R * sc);
+      S += seg(X(c.A.x), Y(0), X(c.P.x), Y(c.P.y), BLUE, 1.8);
+      S += seg(X(c.B.x), Y(0), X(c.P.x), Y(c.P.y), GREEN, 1.8);
+      S += dot(X(c.A.x), Y(0), BLUE, 4) + T(X(c.A.x) - 8, Y(0) + 15, 'A', BLUE, 10, 800, 'end');
+      S += dot(X(c.B.x), Y(0), GREEN, 4) + T(X(c.B.x) + 8, Y(0) + 15, 'B', GREEN, 10, 800);
+      S += dot(X(c.P.x), Y(c.P.y), RED, 5) + T(X(c.P.x) + 7, Y(c.P.y) - 6, 'P', RED, 10.5, 800);
+      S += qbox('|PA|²+|PB|² = ' + n(c.pa2, 2) + ' + ' + n(c.pb2, 2) + ' = ' + n(c.sum, 2) + ' = 2m；隐形轨迹：x²+y²=' + n(c.R * c.R, 2));
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('平方和', n(c.sum, 3) + ' = 2m') + P.kv('隐形轨迹', 'x² + y² = ' + n(c.R * c.R, 3) + '（R=' + n(c.R, 3) + '）');
+    },
+    note: function () {
+      return '<b>关键</b>：见到 |PA|²±|PB|² 为定值就设 P(x,y) 直接展开——平方和消去一次项得到圆，平方差得到直线；「隐形轨迹」常藏在向量数量积或中线公式（阿波罗尼斯定理）背后。';
+    }
+  });
+
+  /* ===== g98 主元转换模型 ===== */
+  reg({
+    id: 'math99-g98', title: '主元转换：关于参数 a 的一次函数',
+    match: ['主元转换', '主元法', '变换主元', '含参恒成立'],
+    formula: 'x²+(a−2)x+1−a>0 对 ∀a∈[−1,1] 恒成立 ⇔ h(a)=(x−1)a+(x−1)² 在端点同正 ⇔ h(−1)>0 且 h(1)>0 ⇔ x>2',
+    hint: '把 a 看成自变量：h(a) 是线段，只需检查两端点 a=−1 与 a=1 是否都大于 0。',
+    params: [{ key: 'x', label: '变量 x', min: -1, max: 4, step: 0.1, def: 2.5 }],
+    calc: function (v) {
+      var h = function (a) { return (v.x - 1) * a + (v.x - 1) * (v.x - 1); };
+      return { h: h, hm: h(-1), hp: h(1), ok: h(-1) > 0 && h(1) > 0 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('主元转换：h(a) 在 a∈[−1,1] 上恒正');
+      var ax = axes(270, 175, 410, 120, -1.6, 1.6, -9, 16, 'a', 'h(a)');
+      S += ax.s;
+      S += P.rect(ax.X(-1), ax.Y(16), ax.X(1) - ax.X(-1), ax.Y(-9) - ax.Y(16), 'rgba(74,143,60,0.08)', 'none');
+      S += seg(ax.X(-1), ax.Y(16), ax.X(-1), ax.Y(-9), GREEN, 1.3, true);
+      S += seg(ax.X(1), ax.Y(16), ax.X(1), ax.Y(-9), GREEN, 1.3, true);
+      S += seg(ax.X(-1), ax.Y(c.hm), ax.X(1), ax.Y(c.hp), c.ok ? GREEN : RED, 3);
+      S += dot(ax.X(-1), ax.Y(c.hm), c.ok ? GREEN : RED, 5) + T(ax.X(-1) + 8, ax.Y(c.hm) - 6, 'h(−1)=' + n(c.hm, 2), c.ok ? GREEN : RED, 10, 800);
+      S += dot(ax.X(1), ax.Y(c.hp), c.ok ? GREEN : RED, 5) + T(ax.X(1) - 8, ax.Y(c.hp) + 14, 'h(1)=' + n(c.hp, 2), c.ok ? GREEN : RED, 10, 800, 'end');
+      S += qbox('x=' + n(v.x, 2) + '：h(−1)=' + n(c.hm, 2) + '，h(1)=' + n(c.hp, 2) + ' ⇒ ' +
+                (c.ok ? '端点均正，∀a∈[−1,1] 恒成立' : '存在 a 使 h(a)≤0，不恒成立') + '；充要条件 x>2');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('h(−1) / h(1)', n(c.hm, 3) + ' / ' + n(c.hp, 3)) + P.kv('恒成立判定', c.ok ? '成立' : '不成立（条件 x>2）');
+    },
+    note: function () {
+      return '<b>关键</b>：主元转换——当「x 为主元的高次不等式」对参数 a 恒成立难解时，改把 a 视为主元，原式变成关于 a 的一次（或二次函数），一次函数在闭区间上恒正当且仅当两个端点值均正。';
+    }
+  });
+
+  /* ===== g99 数形结合临界图像 ===== */
+  reg({
+    id: 'math99-g99', title: '数形结合：x²−2x=k 在 (0,3) 内恰有一根',
+    match: ['数形结合临界', '根的分布', '恰有一个根', '含参根'],
+    formula: 'f(x)=x²−2x：f(0)=0、f(1)=−1、f(2)=0、f(3)=3 ⇒ x²−2x=k 在 (0,3) 恰有一根 ⇔ k∈[0,3)∪{−1}',
+    hint: '拖动 k：在 f(0)、f(1)、f(3) 三个临界高度处根数发生跳变，看水平线截出的根是否落在开区间 (0,3)。',
+    params: [{ key: 'k', label: '水平线 k', min: -1.5, max: 3.5, step: 0.05, def: 1 }],
+    calc: function (v) {
+      var roots = [];
+      if (v.k >= -1) {
+        var s = Math.sqrt(1 + v.k);
+        [1 - s, 1 + s].forEach(function (x) {
+          if (x > 0 && x < 3 && !roots.some(function (u) { return Math.abs(u - x) < 1e-9; })) roots.push(x);
+        });
+      }
+      roots.sort(function (a, b) { return a - b; });
+      return { roots: roots, cnt: roots.length, ok: roots.length === 1,
+               f: function (x) { return x * x - 2 * x; } };
+    },
+    draw: function (v) {
+      var c = this.calc(v), S = P.title('数形结合：开区间 (0,3) 内恰有一根');
+      var ax = axes(270, 175, 430, 120, -0.8, 3.6, -2, 4, 'x', 'y');
+      S += ax.s + curve(c.f, -0.6, 3.5, 100, ax.X, ax.Y, BLUE, 2.5);
+      S += P.rect(ax.X(0), ax.top, ax.X(3) - ax.X(0), ax.bottom - ax.top, 'rgba(74,143,60,0.08)', 'none');
+      S += seg(ax.X(0), ax.top, ax.X(0), ax.bottom, GREEN, 1.4, true);
+      S += seg(ax.X(3), ax.top, ax.X(3), ax.bottom, GREEN, 1.4, true);
+      S += seg(ax.X(-0.8), ax.Y(v.k), ax.X(3.6), ax.Y(v.k), ORANGE, 2);
+      S += dot(ax.X(0), ax.Y(0), GRAY, 3.5) + dot(ax.X(3), ax.Y(3), GRAY, 3.5) + dot(ax.X(1), ax.Y(-1), PURPLE, 3.5);
+      S += T(ax.X(1) + 6, ax.Y(-1) + 14, '(1,−1)', PURPLE, 9.5, 700);
+      for (var i = 0; i < c.roots.length; i++) {
+        S += dot(ax.X(c.roots[i]), ax.Y(v.k), RED, 5);
+        S += T(ax.X(c.roots[i]), ax.Y(v.k) - 8, 'x≈' + n(c.roots[i], 2), RED, 9.5, 800, 'middle');
+      }
+      S += qbox('k=' + n(v.k, 2) + ' 在 (0,3) 内有 ' + c.cnt + ' 根' + (c.ok ? ' ⇒ 满足恰有一根' : ' ⇒ 不满足') +
+                '；答案 k∈[0,3)∪{−1}');
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('(0,3) 内根数', c.cnt + ' 个') + P.kv('是否恰有一根', c.ok ? '是（k∈[0,3)∪{−1}）' : '否');
+    },
+    note: function () {
+      return '<b>关键</b>：根的分布看「端点与极值的函数值」：f(0)=0、f(1)=−1、f(3)=3；k=0 时 x=0 不在开区间、x=2 在内，故 k=0 可取；k=3 时 x=3 不在开区间、另一根为负，故 k=3 不可取，端点开闭要逐个验。';
     }
   });
 })();
