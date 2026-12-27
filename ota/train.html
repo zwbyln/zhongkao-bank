@@ -19112,7 +19112,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.63';
+  var BANK_VERSION = 'v2.64';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -61974,6 +61974,1245 @@ window.SCI_ANIM = (function () {
   });
 })();
 
+/* 59 项高中物理动态交互模型补全包（对照「易物理」公开动态演示清单）
+   已有模型不改动；本文件只注册缺失的 11 项 + 演示要点补强的 3 项，共 14 个。
+   全部遵守 PHYS_MODEL_GUIDE.md：P.arrow 唯一箭头画法（tip 在终点）、
+   calc 无 NaN、图示与读数同源、540×330 画布、文字 clamp 不越界。 */
+(function () {
+  var A = window.SCI_ANIM;
+  if (!A) return;
+  var P = A.P;
+  if (!P) return;
+  var BLUE = '#2f6fed', ORANGE = '#e8592a', GREEN = '#4a8f3c', PURPLE = '#7b61ff',
+    RED = '#c0392b', GRAY = '#5a6478', LGRAY = '#8a94a6', CYAN = '#0e9aa7';
+  var RAD = Math.PI / 180;
+  function n(v, d) { return P.n(v, d); }
+  function clamp(v, a, b) { return P.clamp(v, a, b); }
+  function T(x, y, s, col, sz, wt, an) {
+    return P.txt(clamp(x, 8, 532), clamp(y, 14, 322), s, col || GRAY, sz || 11.5, wt == null ? 600 : wt, an || 'start');
+  }
+  function head(t, sub) { return P.title(t) + (sub ? T(16, 46, sub, GRAY, 11) : ''); }
+  function arr(x1, y1, x2, y2, col, w, dash) {
+    return P.arrow(clamp(x1, 4, 536), clamp(y1, 4, 326), clamp(x2, 4, 536), clamp(y2, 4, 326), col || BLUE, w || 2.4, dash);
+  }
+  /* 弹簧锯齿线（两端 x1,y1 → x2,y2） */
+  function zig(x1, y1, x2, y2, coils, col) {
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / L, uy = dy / L, px = -uy, py = ux;
+    var pts = [[x1, y1]], k, amp = 6, lead = Math.min(10, L * 0.12);
+    for (k = 1; k <= coils * 2; k++) {
+      var t = lead + (L - 2 * lead) * k / (coils * 2 + 1);
+      var side = (k % 2 ? 1 : -1) * amp;
+      pts.push([x1 + ux * t + px * side, y1 + uy * t + py * side]);
+    }
+    pts.push([x2, y2]);
+    return P.polyline(pts, col || GRAY, 2);
+  }
+  /* 简易坐标框 */
+  function axes(x, y, w, h, xl, yl) {
+    var s = P.seg(x, y + h, x + w, y + h, LGRAY, 1.4) + P.seg(x, y, x, y + h, LGRAY, 1.4);
+    s += T(x + w + 2, y + h + 13, xl, GRAY, 10.5, 700);
+    s += T(x - 4, y - 5, yl, GRAY, 10.5, 700, 'end');
+    return s;
+  }
+
+  /* ===== m01 牵连速度（绳拉船） ===== */
+  A.reg({
+    id: 'phy-m01', title: '牵连速度：绳拉船（沿绳分量相等）', subjects: ['physics'],
+    match: ['牵连速度', '绳拉船', '绳端速度分解', '关联速度', '沿绳分速度'],
+    formula: '绳不可伸长：船速沿绳分量 = 收绳速度，v船·cosθ = v绳，故 v船 = v绳/cosθ = v绳·√(x²+h²)/x',
+    hint: '拖岸高 h、船到岸距离 x 和收绳速度，看绳与水平夹角变大时船速为什么反而比收绳速度大得多。',
+    params: [
+      { key: 'h', label: '岸高 h (m)', min: 1, max: 10, step: 0.5, def: 4, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'x', label: '船距岸水平距离 x (m)', min: 2, max: 20, step: 0.5, def: 8, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'vr', label: '收绳速度 v绳 (m/s)', min: 0.5, max: 5, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' m/s'; } }
+    ],
+    calc: function (v) {
+      var L = Math.sqrt(v.x * v.x + v.h * v.h);
+      var cs = v.x / L, sn = v.h / L;
+      var vb = v.vr / Math.max(cs, 1e-6);
+      var th = Math.atan2(v.h, v.x) / RAD;
+      return { L: L, cos: cs, sin: sn, vb: vb, th: th, comp: vb * cs };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('牵连速度：绳拉船', '绳不可伸长 ⇒ 船速在绳方向的投影 = 收绳速度');
+      /* 横纵统一比例尺：图示绳角 atan(h/x) 与公式 θ 严格一致 */
+      var by = 205, px = 105;
+      var sc = clamp(Math.min(335 / Math.max(v.x, 1), 108 / Math.max(v.h, 1)), 8, 42);
+      var bx = px + v.x * sc, py = by - v.h * sc;
+      var hx = bx - 16, hy = by - 18;             /* 船头系绳点 */
+      /* 岸与滑轮 */
+      S += P.rect(26, py + 10, px - 26, by - py - 10 + 26, '#e8edf5', LGRAY, 1.6);
+      S += P.txt(40, clamp(py + 34, 92, 160), '岸', GRAY, 12, 700);
+      S += P.ground(26, 510, by + 26, '#8a94a6');
+      S += P.rect(26, by + 26, 484, 40, '#dbeafe', '#bfdbfe', 1);
+      S += P.txt(38, by + 49, '水面', BLUE, 11, 700);
+      S += P.pulley(px, py, 10);
+      S += P.seg(px, py + 10, px, by - 12, GRAY, 1.6);
+      /* 绳（从船头指向滑轮） */
+      S += P.seg(px, py, hx, hy, '#6b7280', 2.4);
+      S += P.dot(hx, hy, '#374151', 3);
+      /* 船 */
+      S += P.fillPolygon([[bx - 34, by - 18], [bx + 34, by - 18], [bx + 22, by + 4], [bx - 22, by + 4]], '#eef4ff', BLUE);
+      S += P.txt(bx, by - 5, '船', BLUE, 11.5, 800, 'middle');
+      /* 水平距离 x 与岸高 h */
+      S += P.seg(px, by + 16, bx, by + 16, LGRAY, 1.2, true);
+      S += T((px + bx) / 2, by + 31, 'x = ' + n(v.x, 1) + ' m', GRAY, 11, 700, 'middle');
+      S += P.seg(px - 14, py + 10, px - 14, by, LGRAY, 1.2, true);
+      S += T(px - 18, (py + by) / 2, 'h=' + n(v.h, 1) + 'm', GRAY, 10.5, 700, 'end');
+      /* 角 θ（绳与水平方向） */
+      S += T(bx - 64, by - 26, 'θ=' + n(c.th, 1) + '°', PURPLE, 11, 700, 'middle');
+      /* 收绳速度箭头：从船头沿绳指向滑轮（左上） */
+      var ux = -c.cos, uy = -c.sin;               /* 屏幕坐标：向左上指向滑轮 */
+      var ascale = clamp(76 / Math.max(c.vb, 0.1), 4, 30);
+      var vrLen = v.vr * ascale;
+      var vbLen = c.vb * ascale;
+      S += arr(hx, hy, hx + ux * vrLen, hy + uy * vrLen, ORANGE, 2.6);
+      S += T(hx + ux * vrLen - 6, hy + uy * vrLen - 8, 'v绳=' + n(v.vr, 1), ORANGE, 11, 700, 'end');
+      /* 船速箭头：水平向左（向岸），与 v绳 同一比例尺 */
+      S += arr(bx + 4, by + 12, bx + 4 - vbLen, by + 12, GREEN, 2.6);
+      S += T(bx + 4 - vbLen, by + 28, 'v船=' + n(c.vb, 2) + ' m/s', GREEN, 11.5, 800, 'start');
+      /* 视图右下：投影分解（两箭头同比例，标签错开不重叠） */
+      S += P.rect(300, 76, 212, 112, '#f7f9fc', '#c3cad6', 1.3);
+      S += T(312, 96, '速度分解（v船 沿绳投影）', GRAY, 11, 700);
+      var dsc = Math.min(1, 68 / Math.max(vrLen, 1)), ox = 478, oy = 140;
+      var dVB = vbLen * dsc, dVR = vrLen * dsc;
+      S += arr(ox, oy, ox - dVB, oy, GREEN, 2.4);
+      S += T(ox - dVB / 2, oy + 15, 'v船', GREEN, 10.5, 700, 'middle');
+      S += arr(ox, oy, ox - dVR * c.cos, oy - dVR * c.sin, ORANGE, 2.4);
+      S += T(ox - dVR * c.cos / 2, oy - dVR * c.sin / 2 - 8, 'v绳', ORANGE, 10.5, 700, 'middle');
+      S += T(312, 178, 'cosθ=' + n(c.cos, 3) + '，v船·cosθ=' + n(c.comp, 2) + '=v绳', GRAY, 10.5, 700);
+      S += P.rect(30, 282, 482, 38, '#f7f9fc', '#c3cad6', 1.3);
+      S += T(42, 306, 'L=√(x²+h²)=' + n(c.L, 2) + ' m　v船 = v绳/cosθ = ' + n(v.vr, 1) + '/' + n(c.cos, 3) +
+        ' = ' + n(c.vb, 2) + ' m/s（船越靠岸 θ 越大，v船 越大）', BLUE, 11.5, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('绳长与夹角', 'L=√(x²+h²)=<b>' + n(c.L, 2) + ' m</b>，cosθ=x/L=<b>' + n(c.cos, 3) + '</b>（θ=' + n(c.th, 1) + '°）') +
+        P.kv('船速', 'v船 = v绳/cosθ = <b>' + n(c.vb, 2) + ' m/s</b>（水平向岸）') +
+        P.kv('牵连校验', 'v船·cosθ = ' + n(c.comp, 3) + ' m/s = v绳，满足绳长不变条件') +
+        P.kv('易错点', '分解的是<b>船的实际速度</b>（水平），沿绳分量才等于收绳速度；不是 v船 = v绳·cosθ');
+    },
+    note: function () {
+      return '<b>牵连速度（绳拉船）</b>：绳不可伸长，绳两端沿绳方向的速度分量相等。船的实际速度水平向岸，与绳成 θ 角，' +
+        '故 <b>v船·cosθ = v绳</b>，即 <b>v船 = v绳/cosθ</b>。船靠岸时 θ 增大、cosθ 减小，即使匀速收绳，船速也会越来越大。' +
+        '常见错误是把 v绳 当成合速度去乘 cosθ；记住<b>实际运动方向的速度才是合速度</b>。';
+    }
+  });
+
+  /* ===== m02 轻绳结点动态平衡 ===== */
+  A.reg({
+    id: 'phy-m02', title: '轻绳结点动态平衡：三力汇交', subjects: ['physics'],
+    match: ['轻绳结点', '结点平衡', '活结死结', '三绳结点', '绳张力动态'],
+    formula: 'T_A = G·sinβ / sin(α+β)，T_B = G·sinα / sin(α+β)；α、β 为两绳与竖直方向夹角',
+    hint: '拖悬挂点左右偏移，看结点 O 两侧绳张力如何此消彼长，水平分量始终相等、竖直分量之和恒等于 G。',
+    params: [
+      { key: 'G', label: '悬挂物重 G (N)', min: 10, max: 100, step: 5, def: 50, unit: ' N' },
+      { key: 'h', label: '结点 O 到天花板高度 h (m)', min: 1, max: 5, step: 0.5, def: 3, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'x1', label: '左悬点 A 到 O 水平距 x₁ (m)', min: 0.5, max: 5, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'x2', label: '右悬点 B 到 O 水平距 x₂ (m)', min: 0.5, max: 5, step: 0.5, def: 3, display: function (v) { return n(v, 1) + ' m'; } }
+    ],
+    calc: function (v) {
+      var al = Math.atan2(v.x1, v.h), be = Math.atan2(v.x2, v.h);
+      var den = Math.max(Math.sin(al + be), 1e-6);
+      var TA = v.G * Math.sin(be) / den, TB = v.G * Math.sin(al) / den;
+      return { al: al / RAD, be: be / RAD, TA: TA, TB: TB,
+        hA: TA * Math.sin(al), hB: TB * Math.sin(be), vSum: TA * Math.cos(al) + TB * Math.cos(be) };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('轻绳结点动态平衡', '结点 O 受三力：T_A、T_B 沿绳向上外，G 竖直向下');
+      /* 横纵同一比例尺：图示 α=atan(x₁/h)、β=atan(x₂/h) 与公式严格一致 */
+      var sc = 30, oy = 215, ox = 270;
+      var ax = ox - v.x1 * sc, bx = ox + v.x2 * sc, cy = oy - v.h * sc;
+      S += P.seg(30, cy, 510, cy, LGRAY, 3);
+      S += P.txt(34, cy - 7, '天花板', GRAY, 10.5, 700);
+      S += P.dot(ax, cy, BLUE, 4) + P.dot(bx, cy, BLUE, 4);
+      S += T(ax, cy - 9, 'A', BLUE, 11, 800, 'middle') + T(bx, cy - 9, 'B', BLUE, 11, 800, 'middle');
+      S += P.seg(ax, cy, ox, oy, '#6b7280', 2.2) + P.seg(bx, cy, ox, oy, '#6b7280', 2.2);
+      S += P.seg(ox, oy, ox, oy + 36, '#6b7280', 2.2);
+      S += P.rect(ox - 19, oy + 36, 38, 30, '#eef4ff', BLUE, 2);
+      S += T(ox, oy + 56, 'G', BLUE, 12, 800, 'middle');
+      S += P.dot(ox, oy, RED, 4.5);
+      S += T(ox + 10, oy + 6, 'O', RED, 11.5, 800);
+      /* 张力箭头：从 O 指向 A、B（绳拉结点） */
+      var ua = [(ax - ox), (cy - oy)], la = Math.sqrt(ua[0] * ua[0] + ua[1] * ua[1]) || 1;
+      var ub = [(bx - ox), (cy - oy)], lb = Math.sqrt(ub[0] * ub[0] + ub[1] * ub[1]) || 1;
+      var laLen = clamp(26 + c.TA * 0.9, 30, 85), lbLen = clamp(26 + c.TB * 0.9, 30, 85);
+      S += arr(ox, oy, ox + ua[0] / la * laLen, oy + ua[1] / la * laLen, ORANGE, 2.6);
+      S += T(ox + ua[0] / la * laLen - 4, oy + ua[1] / la * laLen - 6, 'T_A=' + n(c.TA, 1) + 'N', ORANGE, 11, 800, 'end');
+      S += arr(ox, oy, ox + ub[0] / lb * lbLen, oy + ub[1] / lb * lbLen, GREEN, 2.6);
+      S += T(ox + ub[0] / lb * lbLen + 4, oy + ub[1] / lb * lbLen - 6, 'T_B=' + n(c.TB, 1) + 'N', GREEN, 11, 800, 'start');
+      S += arr(ox - 4, oy + 70, ox - 4, oy + 70 + clamp(v.G * 0.45, 20, 45), RED, 2.6);
+      S += T(ox + 4, oy + 92, 'G=' + n(v.G) + 'N', RED, 11, 800);
+      S += P.rect(30, 282, 480, 38, '#f7f9fc', '#c3cad6', 1.3);
+      S += T(42, 306, 'α=' + n(c.al, 1) + '°　β=' + n(c.be, 1) + '°　水平：T_A sinα = ' + n(c.hA, 1) + ' N = T_B sinβ = ' + n(c.hB, 1) +
+        ' N　竖直和 = ' + n(c.vSum, 1) + ' N = G', BLUE, 11, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('夹角', 'α = arctan(x₁/h) = <b>' + n(c.al, 1) + '°</b>，β = arctan(x₂/h) = <b>' + n(c.be, 1) + '°</b>') +
+        P.kv('左绳张力', 'T_A = G·sinβ/sin(α+β) = <b>' + n(c.TA, 2) + ' N</b>') +
+        P.kv('右绳张力', 'T_B = G·sinα/sin(α+β) = <b>' + n(c.TB, 2) + ' N</b>') +
+        P.kv('平衡校验', '水平分量均 ' + n(c.hA, 2) + ' N；竖直分量和 ' + n(c.vSum, 2) + ' N = G=' + n(v.G, 1) + ' N');
+    },
+    note: function () {
+      return '<b>轻绳结点平衡</b>：结点 O 受三力汇交，用正交分解或力三角形求解。设两绳与竖直夹角为 α、β，' +
+        '水平 <b>T_A sinα = T_B sinβ</b>，竖直 <b>T_A cosα + T_B cosβ = G</b>，解得 ' +
+        '<b>T_A = G sinβ/sin(α+β)</b>、<b>T_B = G sinα/sin(α+β)</b>。绳越接近水平（夹角越大），两侧张力越大；同一根连续轻绳跨过光滑滑轮时两侧张力才相等（活结），死结两侧张力一般不等。';
+    }
+  });
+
+  /* ===== m03 弹簧双振子（动量 + 能量） ===== */
+  A.reg({
+    id: 'phy-m03', title: '弹簧双振子：动量守恒与能量转化', subjects: ['physics'],
+    match: ['弹簧双振子', '双振子', '两物块弹簧', '动量能量弹簧', '弹簧连接两球'],
+    formula: 'μ=m₁m₂/(m₁+m₂)，ω=√(k/μ)，T=2π√(μ/k)；Δ=x₂−x₁−L₀=−x₀cosωt；m₁v₁+m₂v₂=0；E=½kx₀²=Ek+Ep',
+    hint: '压缩弹簧后释放，看两物块反向往复、质心始终不动；动能与弹性势能此消彼长，总能量守恒。',
+    params: [
+      { key: 'm1', label: '左物块质量 m₁ (kg)', min: 1, max: 10, step: 1, def: 2, unit: ' kg' },
+      { key: 'm2', label: '右物块质量 m₂ (kg)', min: 1, max: 10, step: 1, def: 3, unit: ' kg' },
+      { key: 'k', label: '弹簧劲度 k (N/m)', min: 20, max: 200, step: 10, def: 80, unit: ' N/m' },
+      { key: 'x0', label: '初始压缩量 x₀ (m)', min: 0.05, max: 0.4, step: 0.01, def: 0.2, display: function (v) { return n(v, 2) + ' m'; } },
+      { key: 't', label: '时间 t (s)', min: 0, max: 2, step: 0.02, def: 0.3, display: function (v) { return n(v, 2) + ' s'; } }
+    ],
+    calc: function (v) {
+      var M = v.m1 + v.m2, mu = v.m1 * v.m2 / M;
+      var w = Math.sqrt(v.k / mu), T = 2 * Math.PI / w;
+      var d = -v.x0 * Math.cos(w * v.t);               /* 相对伸长量，<0 压缩 */
+      var dp = v.x0 * w * Math.sin(w * v.t);           /* d' */
+      var x1 = -(v.m2 / M) * d, x2 = (v.m1 / M) * d;   /* 相对质心位移（右正） */
+      var v1 = -(v.m2 / M) * dp, v2 = (v.m1 / M) * dp;
+      var Ep = 0.5 * v.k * d * d, Ek = 0.5 * v.m1 * v1 * v1 + 0.5 * v.m2 * v2 * v2;
+      return { M: M, mu: mu, w: w, T: T, d: d, x1: x1, x2: x2, v1: v1, v2: v2,
+        Ep: Ep, Ek: Ek, E: 0.5 * v.k * v.x0 * v.x0, p: v.m1 * v1 + v.m2 * v2 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('弹簧双振子：质心不动，动量守恒', '总动量为 0 时两物块位移反比于质量，弹簧压缩与伸长交替');
+      var gy = 205, C = 270, sc = 420;
+      S += P.ground(30, 510, gy + 4);
+      S += P.seg(C, 85, C, gy + 22, LGRAY, 1.2, true);
+      S += T(C + 4, 92, '质心 C（不动）', PURPLE, 10.5, 700);
+      var x1 = C + c.x1 * sc - 26, x2 = C + c.x2 * sc - 26;
+      var w1 = 44, w2 = 44, h = 36;
+      S += zig(x1 + w1, gy - 22, x2, gy - 22, 9, PURPLE);
+      S += P.rect(x1, gy - 22 - h, w1, h, '#eef4ff', BLUE, 2.2);
+      S += P.rect(x2, gy - 22 - h, w2, h, '#fff4eb', ORANGE, 2.2);
+      S += T(x1 + w1 / 2, gy - 22 - h / 2 + 4, 'm₁=' + n(v.m1), BLUE, 11, 800, 'middle');
+      S += T(x2 + w2 / 2, gy - 22 - h / 2 + 4, 'm₂=' + n(v.m2), ORANGE, 11, 800, 'middle');
+      /* 速度箭头：符号决定方向，长度按速度比例 */
+      var vmax = v.x0 * c.w;
+      var len1 = clamp(Math.abs(c.v1) / Math.max(vmax, 1e-6) * 70, 0, 70);
+      var len2 = clamp(Math.abs(c.v2) / Math.max(vmax, 1e-6) * 70, 0, 70);
+      if (len1 > 3) {
+        S += arr(x1 + w1 / 2, gy - 22 - h - 12, x1 + w1 / 2 + (c.v1 >= 0 ? len1 : -len1), gy - 22 - h - 12, BLUE, 2.4);
+      }
+      if (len2 > 3) {
+        S += arr(x2 + w2 / 2, gy - 22 - h - 12, x2 + w2 / 2 + (c.v2 >= 0 ? len2 : -len2), gy - 22 - h - 12, ORANGE, 2.4);
+      }
+      S += T(44, 116, 'v₁ = ' + n(c.v1, 2) + ' m/s　v₂ = ' + n(c.v2, 2) + ' m/s', BLUE, 11.5, 700);
+      S += T(44, 136, 'm₁v₁ + m₂v₂ = ' + n(c.p, 4) + ' = 0（动量守恒）', GRAY, 11, 700);
+      /* 能量条 */
+      var bx = 44, by = 266, bw = 450, bh = 16;
+      var frac = clamp(c.Ek / Math.max(c.E, 1e-9), 0, 1);
+      S += P.rect(bx, by, bw * frac, bh, '#dbeafe', BLUE, 1);
+      S += P.rect(bx + bw * frac, by, bw * (1 - frac), bh, '#ede9fe', PURPLE, 1);
+      S += T(bx, by + 32, '动能 Ek = ' + n(c.Ek, 3) + ' J（蓝）　弹性势能 Ep = ' + n(c.Ep, 3) +
+        ' J（紫）　总能量 E = ' + n(c.E, 3) + ' J', GRAY, 11, 700);
+      S += T(bx, by + 48, 'μ = ' + n(c.mu, 3) + ' kg　ω = √(k/μ) = ' + n(c.w, 2) + ' rad/s　周期 T = ' + n(c.T, 2) + ' s' +
+        '　Δ = ' + (c.d < 0 ? '压缩 ' : '伸长 ') + n(Math.abs(c.d), 3) + ' m', GRAY, 10.5, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('约化质量与周期', 'μ = m₁m₂/(m₁+m₂) = <b>' + n(c.mu, 3) + ' kg</b>，T = 2π√(μ/k) = <b>' + n(c.T, 2) + ' s</b>') +
+        P.kv('弹簧形变', 'Δ = −x₀cosωt = <b>' + n(c.d, 3) + ' m</b>（' + (c.d < 0 ? '压缩' : '伸长') + '）') +
+        P.kv('两物块速度', 'v₁ = <b>' + n(c.v1, 3) + ' m/s</b>，v₂ = <b>' + n(c.v2, 3) + ' m/s</b>；m₁v₁+m₂v₂ = ' + n(c.p, 4) + ' = 0') +
+        P.kv('能量守恒', 'Ek = ' + n(c.Ek, 3) + ' J，Ep = ' + n(c.Ep, 3) + ' J，Ek+Ep = <b>' + n(c.Ek + c.Ep, 3) + ' J</b> = ½kx₀²');
+    },
+    note: function () {
+      return '<b>弹簧双振子</b>：光滑水平面上总动量为零，两物块相对质心反向运动，满足 <b>m₁x₁ + m₂x₂ = 0</b>、<b>m₁v₁ + m₂v₂ = 0</b>。' +
+        '把两体问题化为单体：约化质量 <b>μ = m₁m₂/(m₁+m₂)</b>，相对形变 Δ 做简谐运动 <b>Δ = −x₀cos(ωt)</b>，其中 <b>ω = √(k/μ)</b>。' +
+        '动能与弹性势能相互转化，<b>Ek + Ep = ½kx₀²</b> 守恒；弹簧恢复原长瞬间形变最小而两物块速率最大。';
+    }
+  });
+
+  /* ===== m04 小球落弹簧模型 ===== */
+  A.reg({
+    id: 'phy-m04', title: '小球落弹簧：原长点 · 平衡点 · 最低点', subjects: ['physics'],
+    match: ['小球落弹簧', '落弹簧', '弹簧最低点', '弹簧平衡点', '自由落体压缩弹簧'],
+    formula: '原点 O（弹簧原长），平衡点 E：x_eq=mg/k；最低点 B：mg(h₀+x)=½kx² ⇒ x_max=mg/k+√[(mg/k)²+2mgh₀/k]',
+    hint: '拖过程进度，看小球先自由落体、接触弹簧后先加速到平衡点再减速，到最低点反弹回原长。',
+    params: [
+      { key: 'm', label: '小球质量 m (kg)', min: 0.1, max: 2, step: 0.1, def: 0.5, display: function (v) { return n(v, 1) + ' kg'; } },
+      { key: 'k', label: '弹簧劲度 k (N/m)', min: 50, max: 500, step: 25, def: 200, unit: ' N/m' },
+      { key: 'h0', label: '初始下落高度 h₀ (m)', min: 0.1, max: 2, step: 0.1, def: 0.5, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'p', label: '过程进度 (0 释放 → 100 弹回原长)', min: 0, max: 100, step: 1, def: 58, unit: '%' }
+    ],
+    calc: function (v) {
+      var g = 10, w = Math.sqrt(v.k / v.m), xeq = v.m * g / v.k;
+      var t0 = Math.sqrt(2 * v.h0 / g), v0 = Math.sqrt(2 * g * v.h0);
+      var tauEnd = 2 * (Math.PI - Math.atan(v0 * w / g)) / w;   /* x(τ) 首次回到 0（τ>0） */
+      var tTot = t0 + tauEnd, t = v.p / 100 * tTot;
+      var x, vel, a, phase;
+      if (t <= t0) {
+        x = 0; vel = g * t; a = g; phase = '自由落体';
+      } else {
+        var tau = t - t0;
+        x = xeq * (1 - Math.cos(w * tau)) + (v0 / w) * Math.sin(w * tau);
+        vel = xeq * w * Math.sin(w * tau) + v0 * Math.cos(w * tau);   /* 向下为正 */
+        a = g - v.k * x / v.m;
+        phase = x < xeq - 1e-6 ? '接触后加速（失重）' : x > xeq + 1e-6 ? '过平衡点减速（超重）' : '经过平衡点 E';
+      }
+      var xmax = xeq + Math.sqrt(xeq * xeq + v0 * v0 / (w * w));
+      var tauTurn = (Math.PI - Math.atan(v0 * w / g)) / w;
+      return { g: g, w: w, xeq: xeq, xmax: xmax, t0: t0, v0: v0, tTot: tTot, t: t,
+        x: Math.max(0, x), vel: vel, a: a, phase: phase, tTurn: t0 + tauTurn,
+        Fs: v.k * Math.max(0, x) };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('小球落弹簧：O 原长 · E 平衡 · B 最低点', c.phase + '（进度 ' + n(v.p, 0) + '%）');
+      var xAxis = 270, y0 = 128, yG = 280;
+      /* 横纵同一比例尺：同时容纳上方 h₀ 与下方 x_max，释放点/平衡点/最低点位置均真实 */
+      var sc = clamp(Math.min(70 / Math.max(v.h0, 0.1), 132 / Math.max(c.xmax, 0.05)), 5, 480);
+      var yO = y0, yE = y0 + c.xeq * sc, yB = y0 + c.xmax * sc;
+      S += P.ground(40, 500, yG + 4);
+      /* 高度标尺 */
+      S += P.seg(xAxis - 96, y0 - v.h0 * sc, xAxis - 96, yB, LGRAY, 1.2, true);
+      S += T(xAxis - 102, y0 - v.h0 * sc, '释放点', GRAY, 10.5, 700, 'end');
+      /* 三层标记分置左右并上下错开，避免 x_eq 很小时文字重叠 */
+      S += P.seg(xAxis - 96, yO, xAxis + 110, yO, LGRAY, 1, true);
+      S += T(xAxis - 102, yO - 5, 'O 原长点 x=0', GRAY, 10.5, 700, 'end');
+      S += P.seg(xAxis - 96, yE, xAxis + 110, yE, GREEN, 1, true);
+      S += T(xAxis + 115, yE - 5, 'E 平衡点 x=' + n(c.xeq, 3) + 'm', GREEN, 10.5, 700);
+      S += P.seg(xAxis - 96, yB, xAxis + 110, yB, RED, 1, true);
+      S += T(xAxis + 115, yB + 12, 'B 最低点 x=' + n(c.xmax, 3) + 'm', RED, 10.5, 700);
+      /* 弹簧：从地面 yG 到顶端 yTop */
+      var yTop = clamp(y0 + c.x * sc, yO, yG - 20);
+      S += zig(xAxis, yG, xAxis, yTop, 9, PURPLE);
+      /* 小球：未接触时在 y0-h0*sc + ½gt²*sc，接触后在 yTop */
+      var ballY = c.t <= c.t0
+        ? clamp(y0 - v.h0 * sc + 0.5 * c.g * c.t * c.t * sc, 55, yO)
+        : clamp(yTop, yO, yG - 24);
+      S += P.ring(xAxis, ballY, BLUE, 11);
+      S += P.dot(xAxis, ballY, '#dbeafe', 9);
+      S += P.txt(xAxis, ballY + 4, 'm', BLUE, 10.5, 800, 'middle');
+      /* 重力向下（永远竖直向下），标签随箭头末端移动 */
+      var gLen = clamp(16 + v.m * 10, 20, 42);
+      S += arr(xAxis + 18, ballY, xAxis + 18, ballY + gLen, RED, 2.4);
+      S += T(xAxis + 23, ballY + gLen + 4, 'mg=' + n(v.m * c.g, 1) + 'N', RED, 10, 700);
+      /* 弹力向上（仅接触弹簧后，且方向向上） */
+      if (c.x > 1e-4) {
+        S += arr(xAxis - 18, ballY, xAxis - 18, ballY - clamp(12 + c.Fs * 2.2, 16, 52), ORANGE, 2.4);
+        S += T(xAxis - 23, ballY - clamp(12 + c.Fs * 2.2, 16, 52) - 4, 'kx=' + n(c.Fs, 1) + 'N', ORANGE, 10, 700, 'end');
+      }
+      /* 速度箭头（按速度符号） */
+      var vlen = clamp(Math.abs(c.vel) * 4, 0, 54);
+      if (vlen > 3) {
+        S += arr(xAxis + 55, ballY, xAxis + 55, ballY + (c.vel >= 0 ? vlen : -vlen), GREEN, 2.4);
+        S += T(xAxis + 62, ballY - 6, 'v=' + n(Math.abs(c.vel), 2) + 'm/s ' + (c.vel >= 0 ? '↓' : '↑'), GREEN, 10.5, 700);
+      }
+      S += P.rect(30, 294, 480, 30, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 314, 'x = ' + n(c.x, 3) + ' m　v = ' + n(c.vel, 2) + ' m/s（向下为正）　a = ' + n(c.a, 2) +
+        ' m/s²（' + (c.a > 0.05 ? '向下' : c.a < -0.05 ? '向上' : '为零') + '）', BLUE, 11, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('三个关键位置', '原长 O：<b>x=0</b>；平衡点 E：<b>x_eq=mg/k=' + n(c.xeq, 3) + ' m</b>；最低点 B：<b>x_max=' + n(c.xmax, 3) + ' m</b>') +
+        P.kv('当前状态', c.phase + '：x = ' + n(c.x, 3) + ' m，v = ' + n(c.vel, 2) + ' m/s（向下为正）') +
+        P.kv('受力与加速度', '弹力 kx = ' + n(c.Fs, 2) + ' N（向上），重力 mg = ' + n(v.m * c.g, 2) +
+          ' N（向下），a = (mg−kx)/m = <b>' + n(c.a, 2) + ' m/s²</b>') +
+        P.kv('能量法求最低点', 'mg(h₀+x_max) = ½k·x_max² ⇒ x_max = mg/k + √[(mg/k)²+2mgh₀/k] = ' + n(c.xmax, 3) + ' m');
+    },
+    note: function () {
+      return '<b>小球落弹簧</b>：接触弹簧后先从原长 O 加速到平衡点 E（x_eq=mg/k，此刻 mg=kx、速度最大、失重结束），' +
+        '再过 E 点减速到最低点 B（v=0、超重最大），然后反弹。最低点用<b>能量守恒 mg(h₀+x)=½kx²</b>求，不能用 mgh₀=½kx²（漏掉接触后继续下降的重力功）。' +
+        '原长处弹力为 0、加速度仍为 g；最低点弹力 kx_max>mg、加速度向上。';
+    }
+  });
+
+  /* ===== m05 波的叠加 ===== */
+  A.reg({
+    id: 'phy-m05', title: '波的叠加：脉冲相遇与抵消', subjects: ['physics'],
+    match: ['波的叠加', '波的独立传播', '波叠加', '脉冲叠加', '相消叠加'],
+    formula: '线性叠加 y = y₁ + y₂；同相脉冲相遇振幅 A₁+A₂，反相脉冲相遇振幅 |A₁−A₂|，相遇后各自保持原波形继续传播',
+    hint: '拨同相/反相，拖时间与波速，看两个相向脉冲相遇时是增强还是抵消，擦肩而过之后又各自复原。',
+    params: [
+      { key: 'A1', label: '左脉冲振幅 A₁ (cm)', min: 0.2, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' cm'; } },
+      { key: 'A2', label: '右脉冲振幅 A₂ (cm)', min: 0.2, max: 2, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' cm'; } },
+      { key: 'same', label: '相位关系', type: 'toggle', def: 0, options: ['同相（增强）', '反相（抵消）'] },
+      { key: 'v', label: '传播速度 v (格/s)', min: 0.5, max: 4, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' 格/s'; } },
+      { key: 't', label: '时间 t (s)', min: 0, max: 4, step: 0.05, def: 2, display: function (v) { return n(v, 2) + ' s'; } }
+    ],
+    calc: function (v) {
+      var sgn = v.same ? -1 : 1, w = 30, sp = 42;
+      var c1 = 105 + v.v * sp * v.t, c2 = 435 - v.v * sp * v.t;
+      function g(x, c, A) { var z = (x - c) / w; return A * Math.exp(-z * z); }
+      var y1 = [], y2 = [], ys = [], peak = -1e9, peakX = 270, i, x;
+      for (i = 0; i <= 108; i++) {
+        x = 24 + i * 4.55;
+        var a = g(x, c1, v.A1), b = g(x, c2, sgn * v.A2);
+        y1.push([x, a]); y2.push([x, b]); ys.push([x, a + b]);
+        if (a + b > peak) { peak = a + b; peakX = x; }
+      }
+      var tMeet = (435 - 105) / (2 * v.v * sp);
+      return { c1: c1, c2: c2, sgn: sgn, y1: y1, y2: y2, ys: ys,
+        meetPeak: sgn > 0 ? v.A1 + v.A2 : Math.abs(v.A1 - v.A2), peak: peak, peakX: peakX, tMeet: tMeet };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('波的叠加：y = y₁ + y₂', v.same ? '同相相遇：振动加强，峰叠加' : '反相相遇：振动减弱，可相互抵消');
+      var y0 = 172, sc = 42;
+      S += P.seg(24, y0, 516, y0, LGRAY, 1.4);
+      S += P.seg(24, 62, 24, 270, LGRAY, 1.4);
+      S += T(16, 66, 'y/cm', GRAY, 10.5, 700, 'end');
+      S += T(500, y0 + 16, 'x', GRAY, 10.5, 700);
+      S += P.polyline(c.y1.map(function (p) { return [p[0], y0 - p[1] * sc]; }), BLUE, 2, true);
+      S += P.polyline(c.y2.map(function (p) { return [p[0], y0 - p[1] * sc]; }), ORANGE, 2, true);
+      S += P.polyline(c.ys.map(function (p) { return [p[0], y0 - p[1] * sc]; }), PURPLE, 3);
+      /* 传播方向示意箭头固定于左右上方：y₁ 向右、y₂ 向左，与波峰标注错开 */
+      S += arr(46, 66, 106, 66, BLUE, 2.2);
+      S += T(46, 60, 'y₁ →', BLUE, 10.5, 700);
+      S += arr(494, 66, 434, 66, ORANGE, 2.2);
+      S += T(494, 60, '← y₂', ORANGE, 10.5, 700, 'end');
+      /* 相遇点 */
+      S += P.seg(270, 62, 270, 270, '#cbd5e1', 1, true);
+      S += T(270, 284, '相遇中心', GRAY, 10.5, 700, 'middle');
+      S += P.dot(c.peakX, y0 - c.peak * sc, PURPLE, 4);
+      S += T(356, 120, '当前合成峰值 ' + n(c.peak, 2) + ' cm', PURPLE, 11, 800);
+      S += P.rect(30, 294, 480, 30, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 314, 't = ' + n(v.t, 2) + ' s（相遇时刻 ' + n(c.tMeet, 2) + ' s）　相遇时合成振幅 ' +
+        n(c.meetPeak, 2) + ' cm；相遇后两列波各自恢复原波形继续传播', GRAY, 10.8, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('叠加原理', '每一点位移等于两列波单独引起位移的矢量和：<b>y = y₁ + y₂</b>') +
+        P.kv('相遇振幅', (v.same ? '同相加强：<b>A₁+A₂ = ' : '反相减弱：<b>|A₁−A₂| = ') + n(c.meetPeak, 2) + ' cm</b>') +
+        P.kv('当前合成峰值', 't = ' + n(v.t, 2) + ' s 时最大位移 <b>' + n(c.peak, 2) + ' cm</b>（相遇时刻 ' + n(c.tMeet, 2) + ' s）') +
+        P.kv('独立传播', '相遇后两列波保持各自波形、振幅、速度继续传播，互不干扰');
+    },
+    note: function () {
+      return '<b>波的叠加</b>：几列波在同一介质中相遇时，任一点的位移等于各列波单独传播时引起位移的<b>矢量和（y = y₁ + y₂）</b>；' +
+        '同相波峰遇波峰加强（A₁+A₂），反相波峰遇波谷减弱（|A₁−A₂|，振幅相等时完全抵消）。' +
+        '相遇结束后各波仍以原来的波形和波速独立传播，<b>不改变彼此</b>。注意「干涉」是叠加的稳定特例（频率相同、相位差恒定）。';
+    }
+  });
+
+  /* ===== 电场线数值追踪（m06 / m07 共用） ===== */
+  function fieldLines(ch1, q1, ch2, q2, ox, oy, sc) {
+    function E(px, py) {
+      var x = (px - ox) / sc, y = -(py - oy) / sc, ex = 0, ey = 0, k = 1;
+      var dx = x - ch1.x, dy = y - ch1.y, r2 = dx * dx + dy * dy + 0.02;
+      var f = q1 / (r2 * Math.sqrt(r2));
+      ex += f * dx; ey += f * dy;
+      dx = x - ch2.x; dy = y - ch2.y; r2 = dx * dx + dy * dy + 0.02;
+      f = q2 / (r2 * Math.sqrt(r2));
+      ex += f * dx; ey += f * dy;
+      return [ex, ey];
+    }
+    var out = '', k, a, sameSign = q1 * q2 > 0;
+    /* 同号：两个电荷各发 6 条；异号：正电荷发 12 条终止于负电荷。
+       负电荷的线沿 -E 反向追踪（几何形状同正电荷），但箭头仍沿 E 指向负电荷。 */
+    var sources = sameSign
+      ? [{ ch: ch1, q: q1, n: 6 }, { ch: ch2, q: q2, n: 6 }]
+      : [{ ch: q1 >= 0 ? ch1 : ch2, q: q1 >= 0 ? q1 : q2, n: 12 }];
+    for (var si = 0; si < sources.length; si++) {
+      var src = sources[si], dir = src.q >= 0 ? 1 : -1;
+      for (k = 0; k < src.n; k++) {
+        a = (k + 0.5) * 2 * Math.PI / src.n;
+        var x = src.ch.x + 0.14 * Math.cos(a), y = src.ch.y + 0.14 * Math.sin(a);
+        var pts = [], j;
+        for (j = 0; j < 70; j++) {
+          var sx = ox + x * sc, sy = oy - y * sc;
+          if (sx < 24 || sx > 516 || sy < 58 || sy > 270) break;
+          pts.push([sx, sy]);
+          var e = E(sx, sy), mag = Math.sqrt(e[0] * e[0] + e[1] * e[1]);
+          if (mag < 1e-6) break;
+          var h = 0.045, dx0 = dir * e[0] / mag * h, dy0 = dir * e[1] / mag * h;
+          var em = E(ox + (x + dx0) * sc, oy - (y + dy0) * sc), mm = Math.sqrt(em[0] * em[0] + em[1] * em[1]) || 1;
+          x += 0.5 * (dx0 + dir * em[0] / mm * h);
+          y += 0.5 * (dy0 + dir * em[1] / mm * h);
+          if (Math.hypot(x - ch1.x, y - ch1.y) < 0.12 || Math.hypot(x - ch2.x, y - ch2.y) < 0.12) break;
+        }
+        if (pts.length > 4) {
+          out += P.polyline(pts, '#9aa8c2', 1.25);
+          var q0 = Math.max(1, Math.floor(pts.length * 0.55)), q1i = Math.min(pts.length - 1, q0 + 2);
+          var p0 = pts[q0], p1 = pts[q1i];
+          if (p0 && p1) {
+            if (dir > 0) out += P.arrow(p0[0], p0[1], p1[0], p1[1], '#8a94a6', 1.6);
+            else out += P.arrow(p1[0], p1[1], p0[0], p0[1], '#8a94a6', 1.6);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  /* ===== m06 等量同种电荷电场 ===== */
+  A.reg({
+    id: 'phy-m06', title: '等量同种电荷电场：中垂线场强', subjects: ['physics'],
+    match: ['等量同种电荷', '同种电荷电场', '等量同号电荷', '中垂线场强', '两正电荷电场'],
+    formula: '中垂线上距中点 x 处 E = 2kQx/(x²+a²)^(3/2)，中点 E=0；x=a/√2 处 E 最大；两电荷相距 2a',
+    hint: '拨正正/负负，拖电量 Q、半间距 a 与中垂线探测点 x，看中点场强为零、远处趋零，最大值在 a/√2。',
+    params: [
+      { key: 'Q', label: '每个电荷 |Q| (μC)', min: 1, max: 10, step: 1, def: 5, display: function (v) { return n(v, 0) + ' μC'; } },
+      { key: 'a', label: '半间距 a (m)', min: 0.2, max: 2, step: 0.1, def: 0.8, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'x', label: '中垂线探测距 x (m)', min: 0.1, max: 3, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'neg', label: '电荷符号', type: 'toggle', def: 0, options: ['+Q 与 +Q', '−Q 与 −Q'] }
+    ],
+    calc: function (v) {
+      var k = 9e9, q = v.Q * 1e-6;
+      var den = Math.pow(v.x * v.x + v.a * v.a, 1.5);
+      var E = 2 * k * q * v.x / Math.max(den, 1e-9);
+      var xm = v.a / Math.SQRT2;
+      var Emax = 2 * k * q * xm / Math.pow(xm * xm + v.a * v.a, 1.5);
+      return { E: E, Emax: Emax, xm: xm, dir: v.neg ? '指向中点 O（向下）' : '背离中点 O（向上）', sgn: v.neg ? -1 : 1 };
+    },
+    draw: function (v) {
+      var c = this.calc(v), ox = 270, oy = 150, sc = clamp(155 / Math.max(v.a, 0.2), 70, 160);
+      var q = c.sgn;
+      var ch1 = { x: -v.a, y: 0 }, ch2 = { x: v.a, y: 0 };
+      var S = head('等量同种电荷电场（' + (v.neg ? '−Q、−Q' : '+Q、+Q') + '）', '中点场强为零；中垂线上先增后减，最大值在 x = a/√2');
+      S += fieldLines(ch1, q, ch2, q, ox, oy, sc);
+      S += P.seg(ox, 62, ox, oy + 20, LGRAY, 1.2, true);
+      S += P.seg(ox - v.a * sc, oy, ox + v.a * sc, oy, '#d1d9e6', 1, true);
+      S += P.ring(ox - v.a * sc, oy, q > 0 ? RED : BLUE, 11) + P.ring(ox + v.a * sc, oy, q > 0 ? RED : BLUE, 11);
+      S += P.txt(ox - v.a * sc, oy + 4, q > 0 ? '+' : '−', q > 0 ? RED : BLUE, 15, 800, 'middle');
+      S += P.txt(ox + v.a * sc, oy + 4, q > 0 ? '+' : '−', q > 0 ? RED : BLUE, 15, 800, 'middle');
+      S += P.txt(ox - v.a * sc, oy + 28, 'A', GRAY, 10.5, 700, 'middle');
+      S += P.txt(ox + v.a * sc, oy + 28, 'B', GRAY, 10.5, 700, 'middle');
+      S += P.dot(ox, oy, GRAY, 3) + P.txt(ox + 6, oy + 15, 'O (E=0)', GRAY, 10.5, 700);
+      S += P.seg(ox - v.a * sc, oy + 44, ox + v.a * sc, oy + 44, LGRAY, 1.2, true);
+      S += T(ox, oy + 58, '2a = ' + n(2 * v.a, 1) + ' m', GRAY, 10.5, 700, 'middle');
+      /* 探测点 P 与场强箭头：箭头不越出中垂线顶端，标签分置左右 */
+      var py = oy - v.x * 28;                      /* 28 px/m，全量程不截断，与 x 读数同源 */
+      S += P.dot(ox, py, ORANGE, 4.5) + T(ox - 8, py + 4, 'P (x=' + n(v.x, 1) + 'm)', ORANGE, 10.5, 700, 'end');
+      var alen = clamp(c.E / Math.max(c.Emax, 1e-6) * 34, 8, Math.max(9, py - 60));
+      S += arr(ox, py, ox, py - c.sgn * alen, ORANGE, 2.6);
+      S += T(ox + 8, c.sgn > 0 ? py - alen - 3 : py + alen + 12,
+        'E=' + n(c.E / 1e3, 1) + ' kN/C ' + (c.sgn > 0 ? '↑' : '↓'), ORANGE, 10.5, 800);
+      /* 中垂线 E-x 曲线（置于右下，与两电荷完全错开） */
+      var gx = 330, gy = 266, gw = 175, gh = 46;
+      S += axes(gx, gy - gh, gw, gh, 'x', 'E');
+      var pts = [], i, xx, ee;
+      for (i = 0; i <= 40; i++) {
+        xx = 3 * i / 40;
+        ee = 2 * 9e9 * v.Q * 1e-6 * xx / Math.pow(xx * xx + v.a * v.a, 1.5);
+        pts.push([gx + xx / 3 * gw, gy - clamp(ee / Math.max(c.Emax, 1e-6), 0, 1) * gh]);
+      }
+      S += P.polyline(pts, GREEN, 2.2);
+      S += P.dot(gx + v.x / 3 * gw, gy - clamp(c.E / Math.max(c.Emax, 1e-6), 0, 1) * gh, ORANGE, 4);
+      S += T(gx + c.xm / 3 * gw, gy - gh - 5, 'Emax@a/√2', GREEN, 9.8, 700, 'middle');
+      S += P.rect(30, 282, 480, 38, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 306, 'E = 2kQx/(x²+a²)^(3/2) = ' + n(c.E / 1e3, 1) + ' kN/C；中点 O 处 E=0；x=a/√2=' +
+        n(c.xm, 2) + 'm 处最大 ' + n(c.Emax / 1e3, 1) + ' kN/C', BLUE, 11, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('中垂线场强', 'E = 2kQx/(x²+a²)^(3/2) = <b>' + n(c.E / 1e3, 2) + ' kN/C</b>，方向' + c.dir) +
+        P.kv('特殊点', '中点 O：<b>E = 0</b>（两电荷场强等大反向）；无穷远：<b>E → 0</b>') +
+        P.kv('最大值', 'x = a/√2 = <b>' + n(c.xm, 3) + ' m</b> 处 E 最大 = <b>' + n(c.Emax / 1e3, 2) + ' kN/C</b>') +
+        P.kv('中垂线电势', '取无穷远为零：φ = 2kQ/√(x²+a²)，' + (v.neg ? '全为负值' : '全为正值') + '，中点不为零');
+    },
+    note: function () {
+      return '<b>等量同种电荷</b>：连线中点 O 处两电荷场强等大反向，<b>合场强为 0</b>（但电势不为 0）。' +
+        '中垂线上场强沿中垂线方向，大小 <b>E = 2kQx/(x²+a²)^(3/2)</b>，从 O 的 0 先增大到 x=a/√2 处最大，再减小趋 0；' +
+        '正电荷时方向背离 O，负电荷时指向 O。中垂线上移动试探电荷时电场力始终沿中垂线，不做「绕 O 的切向运动」。';
+    }
+  });
+
+  /* ===== m07 等量异种电荷电场 ===== */
+  A.reg({
+    id: 'phy-m07', title: '等量异种电荷电场：中垂线等势面', subjects: ['physics'],
+    match: ['等量异种电荷', '异种电荷电场', '电偶极子', '中垂线零电势', '等量异号'],
+    formula: '中垂线上 E = 2kQa/(x²+a²)^(3/2)（方向由 +Q 指向 −Q，中点最大）；中垂线上 φ = 0，是等势面',
+    hint: '拖电量、半间距与中垂线位置，看电场线从正电荷出发终止于负电荷，中垂线上电势恒为零而场强不为零。',
+    params: [
+      { key: 'Q', label: '电荷量 |Q| (μC)', min: 1, max: 10, step: 1, def: 5, display: function (v) { return n(v, 0) + ' μC'; } },
+      { key: 'a', label: '半间距 a (m)', min: 0.2, max: 2, step: 0.1, def: 0.8, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'x', label: '中垂线探测距 x (m)', min: 0, max: 3, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'flip', label: '左右极性', type: 'toggle', def: 0, options: ['左 + 右 −', '左 − 右 +'] }
+    ],
+    calc: function (v) {
+      var k = 9e9, q = v.Q * 1e-6;
+      var E = 2 * k * q * v.a / Math.pow(v.x * v.x + v.a * v.a, 1.5);
+      var Emid = 2 * k * q / (v.a * v.a);
+      return { E: E, Emid: Emid, dir: v.flip ? '向左' : '向右' };
+    },
+    draw: function (v) {
+      var c = this.calc(v), ox = 270, oy = 195, sc = clamp(150 / Math.max(v.a, 0.2), 70, 155);
+      var qL = v.flip ? -1 : 1, qR = -qL;
+      var S = head('等量异种电荷电场（中垂线 φ=0）', '电场线从 +Q 出发、终止于 −Q；中垂线为等势面');
+      S += fieldLines({ x: -v.a, y: 0 }, qL, { x: v.a, y: 0 }, qR, ox, oy, sc);
+      S += P.seg(ox, 58, ox, 270, GREEN, 1.8, true);
+      S += T(ox + 6, 66, '中垂线：φ=0（等势面）', GREEN, 10.5, 700);
+      S += P.ring(ox - v.a * sc, oy, qL > 0 ? RED : BLUE, 11) + P.ring(ox + v.a * sc, oy, qR > 0 ? RED : BLUE, 11);
+      S += P.txt(ox - v.a * sc, oy + 4, qL > 0 ? '+' : '−', qL > 0 ? RED : BLUE, 15, 800, 'middle');
+      S += P.txt(ox + v.a * sc, oy + 4, qR > 0 ? '+' : '−', qR > 0 ? RED : BLUE, 15, 800, 'middle');
+      S += P.dot(ox, oy, GRAY, 3) + P.txt(ox - 6, oy + 17, 'O', GRAY, 10.5, 700, 'end');
+      var py = oy - v.x * 34;                      /* 34 px/m，全量程不截断，与 x 读数同源 */
+      S += P.dot(ox, py, ORANGE, 4.5) + T(ox - 8, py - 6, 'P (x=' + n(v.x, 1) + 'm)', ORANGE, 10.5, 700, 'end');
+      var alen = clamp(c.E / Math.max(c.Emid, 1e-6) * 62, 12, 66);
+      var dx = v.flip ? -alen : alen;
+      S += arr(ox, py, ox + dx, py, ORANGE, 2.6);
+      S += T(ox + dx / 2, py + 18, 'E=' + n(c.E / 1e3, 1) + ' kN/C', ORANGE, 10.5, 800, 'middle');
+      S += P.rect(30, 282, 480, 38, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 306, 'E = 2kQa/(x²+a²)^(3/2) = ' + n(c.E / 1e3, 1) + ' kN/C（' + c.dir + '，由 + 指向 −）；' +
+        '中垂线 φ=0，中点 E 最大 = ' + n(c.Emid / 1e3, 1) + ' kN/C', BLUE, 10.8, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('中垂线场强', 'E = 2kQa/(x²+a²)^(3/2) = <b>' + n(c.E / 1e3, 2) + ' kN/C</b>，方向<b>' + c.dir + '</b>（由 +Q 指向 −Q）') +
+        P.kv('中垂线电势', '两电荷到中垂线任一点距离相等，φ₊+φ₋=0 ⇒ <b>整条中垂线 φ=0</b>，是等势面') +
+        P.kv('中点场强', 'O 点 <b>E_max = 2kQ/a² = ' + n(c.Emid / 1e3, 2) + ' kN/C</b>；沿中垂线远离 O 时场强单调减小趋 0') +
+        P.kv('连线中点电势', '中点 O 电势为 0 但<b>场强最大</b>——电势为零不代表场强为零');
+    },
+    note: function () {
+      return '<b>等量异种电荷</b>：电场线从正电荷出发终止于负电荷；连线中点与整条中垂线上<b>电势恒为零</b>（取无穷远为零），' +
+        '故中垂线是等势面，沿中垂线移动电荷电场力不做功。但中垂线上<b>场强不为零</b>，方向始终由正电荷指向负电荷，' +
+        '大小 <b>E = 2kQa/(x²+a²)^(3/2)</b>，在中点 O 最大（2kQ/a²），向两侧递减。这正是「电势为零 ≠ 场强为零」的经典反例。';
+    }
+  });
+
+  /* ===== m08 含电容导轨单杆（恒力 → 匀加速、恒流） ===== */
+  A.reg({
+    id: 'phy-m08', title: '含电容导轨单杆：匀加速与恒定电流', subjects: ['physics'],
+    match: ['含电容导轨', '电容导轨单杆', '含容导轨', '电容单杆匀加速', '电容器导轨'],
+    formula: '等效质量 m_eff=m+CB²L²；a=F/(m+CB²L²)（恒定）；I=CBLa（恒定）；U=BLv，Q=CBLv；F安=BIL=CB²L²a',
+    hint: '拖恒力 F、电容 C 与磁场 B，看棒做匀加速运动而回路电流保持恒定，电容电压随速度线性上升。',
+    params: [
+      { key: 'F', label: '恒定外力 F (N)', min: 1, max: 20, step: 1, def: 6, unit: ' N' },
+      { key: 'm', label: '导体棒质量 m (kg)', min: 0.5, max: 5, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' kg'; } },
+      { key: 'B', label: '磁感应强度 B (T，向里)', min: 0.2, max: 2, step: 0.2, def: 1, display: function (v) { return n(v, 1) + ' T'; } },
+      { key: 'L', label: '棒长 L (m)', min: 0.2, max: 2, step: 0.2, def: 1, display: function (v) { return n(v, 1) + ' m'; } },
+      { key: 'C', label: '电容 C (F)', min: 0.1, max: 5, step: 0.1, def: 1, display: function (v) { return n(v, 1) + ' F'; } },
+      { key: 't', label: '时间 t (s)', min: 0, max: 3, step: 0.1, def: 1.5, display: function (v) { return n(v, 1) + ' s'; } }
+    ],
+    calc: function (v) {
+      var CB2L2 = v.C * v.B * v.B * v.L * v.L;
+      var meff = v.m + CB2L2, a = v.F / meff;
+      var vel = a * v.t, s = 0.5 * a * v.t * v.t;
+      var I = v.C * v.B * v.L * a;
+      var U = v.B * v.L * vel, q = v.C * U, Fa = v.B * I * v.L;
+      return { CB2L2: CB2L2, meff: meff, a: a, vel: vel, s: s, I: I, U: U, q: q, Fa: Fa };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('含电容导轨单杆：匀加速 · 恒定电流', '电容充电 I=CBL a；安培力与等效惯性 CB²L² 共同决定 a');
+      var yTop = 150, yBot = 218, xL = 68, xR = 500;
+      S += P.seg(xL, yTop, xR, yTop, GRAY, 2.4) + P.seg(xL, yBot, xR, yBot, GRAY, 2.4);
+      /* 磁场叉号（向里） */
+      var i, j;
+      for (i = 0; i < 9; i++) for (j = 0; j < 2; j++) {
+        S += P.fieldCross(110 + i * 44, yTop + 22 + j * 26);
+      }
+      S += T(96, yTop - 10, 'B=' + n(v.B, 1) + 'T 向里（×）', GRAY, 10.5, 700);
+      /* 左端电容 */
+      S += P.seg(xL, yTop, xL, yTop + 26, GRAY, 2.2);
+      S += P.seg(xL, yBot, xL, yBot - 26, GRAY, 2.2);
+      S += P.seg(xL - 8, yTop + 26, xL + 8, yTop + 26, BLUE, 3.2);
+      S += P.seg(xL - 8, yBot - 26, xL + 8, yBot - 26, BLUE, 3.2);
+      S += P.txt(xL + 16, (yTop + yBot) / 2 + 4, 'C=' + n(v.C, 1) + 'F', BLUE, 11.5, 800);
+      S += P.txt(xL + 16, (yTop + yBot) / 2 + 20, 'U=' + n(c.U, 2) + 'V', GRAY, 10.5, 700);
+      /* 导体棒（初始 x=130，位移 s 按比例尺） */
+      /* 统一比例尺：按 t=3 s 时的最大位移定标，棒的位移与读数严格同源不截断 */
+      var sc = clamp(290 / Math.max(0.5 * c.a * 9, 0.02), 0.5, 90);
+      var bx = 130 + c.s * sc;
+      S += P.rect(bx, yTop - 4, 12, yBot - yTop + 8, '#dbeafe', BLUE, 2);
+      S += P.txt(bx + 6, yTop - 12, '棒 m=' + n(v.m, 1) + 'kg', BLUE, 10.5, 700, 'middle');
+      /* 恒力 F 向右、安培力向左 */
+      S += arr(bx + 14, (yTop + yBot) / 2 - 12, bx + 14 + clamp(v.F * 4.5, 24, 80), (yTop + yBot) / 2 - 12, ORANGE, 2.6);
+      S += T(bx + 18 + clamp(v.F * 4.5, 24, 80), (yTop + yBot) / 2 - 18, 'F=' + n(v.F) + 'N', ORANGE, 11, 800);
+      S += arr(bx - 2, (yTop + yBot) / 2 + 12, bx - 2 - clamp(c.Fa * 4.5, 18, 80), (yTop + yBot) / 2 + 12, RED, 2.6);
+      S += T(bx - 6 - clamp(c.Fa * 4.5, 18, 80), (yTop + yBot) / 2 + 26, 'F安=' + n(c.Fa, 2) + 'N', RED, 11, 800, 'end');
+      /* 棒中电流方向：B 向里、棒向右 ⇒ 棒中正电荷受力向上，电流向上 */
+      S += arr(bx + 6, yBot - 8, bx + 6, yTop + 8, GREEN, 2.4);
+      S += T(bx - 14, yTop + 14, 'I=' + n(c.I, 3) + 'A ↑', GREEN, 10.5, 700, 'end');
+      S += P.rect(30, 252, 480, 68, '#f7f9fc', '#c3cad6', 1.3);
+      S += T(44, 274, 'm_eff = m + CB²L² = ' + n(v.m, 1) + ' + ' + n(c.CB2L2, 2) + ' = ' + n(c.meff, 2) +
+        ' kg　a = F/m_eff = ' + n(c.a, 3) + ' m/s²（恒定）', BLUE, 11.5, 800);
+      S += T(44, 296, 'I = CBLa = ' + n(c.I, 3) + ' A（恒定）　U = BLv = ' + n(c.U, 2) + ' V　Q = CU = ' + n(c.q, 3) + ' C', GRAY, 11, 700);
+      S += T(44, 312, 't=' + n(v.t, 1) + 's：v = ' + n(c.vel, 2) + ' m/s，s = ' + n(c.s, 2) + ' m；F安 = CB²L²a = ' + n(c.Fa, 2) + ' N', GRAY, 10.5, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('等效惯性', 'CB²L² = ' + n(c.CB2L2, 3) + ' kg，m_eff = m+CB²L² = <b>' + n(c.meff, 3) + ' kg</b>') +
+        P.kv('匀加速', 'a = F/(m+CB²L²) = <b>' + n(c.a, 3) + ' m/s²</b>；t=' + n(v.t, 1) + 's 时 v=' + n(c.vel, 2) + ' m/s，s=' + n(c.s, 2) + ' m') +
+        P.kv('恒定电流', 'I = dq/dt = CBL·a = <b>' + n(c.I, 3) + ' A</b>（与时间无关）') +
+        P.kv('电容与安培力', 'U = BLv = <b>' + n(c.U, 2) + ' V</b>，Q = CU = ' + n(c.q, 3) + ' C；F安 = BIL = <b>' + n(c.Fa, 2) + ' N</b>，满足 F − F安 = m·a');
+    },
+    note: function () {
+      return '<b>含电容导轨单杆（恒力拉动、电阻不计）</b>：棒加速使感应电动势 ε=BLv 增大，电容持续充电，' +
+        '回路电流 <b>I = dq/dt = CBL·a</b>；棒受安培力 <b>F安 = BIL = CB²L²a</b> 向左。' +
+        '由 <b>F − CB²L²a = ma</b> 得 <b>a = F/(m+CB²L²)</b> 为常量，故棒做<b>匀加速</b>、回路中<b>电流恒定</b>。' +
+        'CB²L² 相当于给棒增加了「电磁质量」。方向：棒向右、B 向里时棒中电流向上，安培力向左（阻碍运动）。';
+    }
+  });
+
+  /* ===== m09 复合场圆周 + 漂移 ===== */
+  A.reg({
+    id: 'phy-m09', title: '复合场圆周 + 漂移：重力 · 电场 · 磁场', subjects: ['physics'],
+    match: ['复合场漂移', '重力电场磁场', '摆线运动', '复合场圆周', '电磁重力复合场'],
+    formula: '等效恒力 F=mg+qE（向下）；漂移 v_d=F/(qB)（向右）；ω=qB/m，r=|v₀−v_d|/ω，T=2πm/(qB)',
+    hint: '调 E、B、初速度，看轨迹是「圆周 + 匀速漂移」的叠加：回旋一周沿右方前进 v_d·T。',
+    params: [
+      { key: 'm', label: '质量 m (kg)', min: 0.02, max: 0.5, step: 0.02, def: 0.1, display: function (v) { return n(v, 2) + ' kg'; } },
+      { key: 'q', label: '正电荷量 q (C)', min: 0.01, max: 0.2, step: 0.01, def: 0.05, display: function (v) { return n(v, 2) + ' C'; } },
+      { key: 'E', label: '向下电场 E (N/C)', min: 0, max: 20, step: 1, def: 5, unit: ' N/C' },
+      { key: 'B', label: '磁场 B (T，向里)', min: 0.2, max: 3, step: 0.2, def: 1, display: function (v) { return n(v, 1) + ' T'; } },
+      { key: 'v0', label: '初速度 v₀ (m/s，向右)', min: 0, max: 10, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' m/s'; } },
+      { key: 't', label: '时间 t (s)', min: 0, max: 15, step: 0.1, def: 6, display: function (v) { return n(v, 1) + ' s'; } }
+    ],
+    calc: function (v) {
+      var g = 10, F = v.m * g + v.q * v.E;
+      var w = v.q * v.B / v.m, vd = F / (Math.max(v.q, 1e-6) * v.B);
+      var u0 = v.v0 - vd, r = Math.abs(u0) / Math.max(w, 1e-6), T = 2 * Math.PI / Math.max(w, 1e-6);
+      function pos(tt) {
+        return [vd * tt + (u0 / w) * Math.sin(w * tt), -(u0 / w) * (1 - Math.cos(w * tt))];
+      }
+      var pNow = pos(v.t), vx = vd + u0 * Math.cos(w * v.t), vy = u0 * Math.sin(w * v.t);
+      return { F: F, w: w, vd: vd, u0: u0, r: r, T: T, pos: pos,
+        x: pNow[0], y: pNow[1], vx: vx, vy: vy, driftT: vd * T };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('复合场：圆周运动 + 匀速漂移', '等效重力 mg+qE 与洛伦兹力共同作用，轨迹为摆线');
+      /* 横纵同比例定标：0..t 全轨迹落地不截断（x≤vd·t+r，|y|≤2r） */
+      var ox = 68, oy = 155, spanX = Math.max(c.vd * v.t + c.r, c.r * 2.5, 4);
+      var sc = clamp(Math.min(410 / spanX, 100 / Math.max(2 * c.r, 0.1)), 0.3, 55);
+      var i, j;
+      for (i = 0; i < 11; i++) for (j = 0; j < 3; j++) {
+        if ((ox + i * 42 < 520) && (oy - 30 + j * 40 < 255)) S += P.fieldCross(ox + i * 42, oy - 30 + j * 40);
+      }
+      S += T(40, 72, 'B 向里（×），E 向下，重力向下', GRAY, 10.5, 700);
+      S += arr(486, 78, 486, 118, ORANGE, 2.4);
+      S += T(494, 100, 'E', ORANGE, 11, 800);
+      /* 完整轨迹（0..t 实线，后续一周期虚线） */
+      var pts = [], k, tt, p;
+      for (k = 0; k <= 120; k++) {
+        tt = v.t * k / 120; p = c.pos(tt);
+        pts.push([clamp(ox + p[0] * sc, 20, 526), clamp(oy + p[1] * sc, 50, 264)]);
+      }
+      S += P.polyline(pts, BLUE, 2.8);
+      var fut = [], t2 = Math.min(v.t + c.T, 20);
+      for (k = 0; k <= 50; k++) {
+        tt = v.t + (t2 - v.t) * k / 50; p = c.pos(tt);
+        fut.push([clamp(ox + p[0] * sc, 20, 526), clamp(oy + p[1] * sc, 50, 264)]);
+      }
+      S += P.polyline(fut, '#93c5fd', 1.6, true);
+      var cx = clamp(ox + c.x * sc, 20, 526), cy = clamp(oy + c.y * sc, 50, 264);
+      S += P.ring(cx, cy, RED, 5);
+      S += P.dot(ox, oy, GRAY, 3.5) + T(ox - 4, oy + 17, '起点', GRAY, 10, 700, 'end');
+      /* 速度矢量：x 向右为正、y 向下为正（与 pos 同号），故屏幕 dy = +vy */
+      var vsc = clamp(38 / Math.max(Math.hypot(c.vx, c.vy), 0.1), 1, 18);
+      S += arr(cx, cy, cx + c.vx * vsc, cy + c.vy * vsc, GREEN, 2.4);
+      S += T(cx + c.vx * vsc + 4, cy + c.vy * vsc - 4, 'v', GREEN, 10.5, 800);
+      /* 漂移速度箭头 */
+      var dlen = clamp(c.vd * vsc, 20, 90);
+      S += arr(40, 276, 40 + dlen, 276, PURPLE, 2.4);
+      S += T(46 + dlen, 281, 'v_d=' + n(c.vd, 2) + 'm/s →', PURPLE, 10.5, 800);
+      S += P.rect(30, 296, 480, 28, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 314, 'ω=qB/m=' + n(c.w, 2) + ' rad/s　周期 T=' + n(c.T, 2) + 's　回旋半径 r=' + n(c.r, 2) +
+        'm　每周期漂移 v_d·T=' + n(c.driftT, 2) + 'm', BLUE, 10.8, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('等效恒力', 'F = mg + qE = ' + n(v.m, 2) + '×10 + ' + n(v.q, 2) + '×' + n(v.E, 0) + ' = <b>' + n(c.F, 3) + ' N</b>（向下）') +
+        P.kv('漂移速度', 'v_d = F/(qB) = <b>' + n(c.vd, 3) + ' m/s</b>（向右）；洛伦兹力与恒力在漂移参考系中抵消') +
+        P.kv('回旋分量', 'ω = qB/m = <b>' + n(c.w, 3) + ' rad/s</b>，T = 2π/ω = ' + n(c.T, 2) + ' s，r = |v₀−v_d|/ω = <b>' + n(c.r, 3) + ' m</b>') +
+        P.kv('t 时刻', 'x = ' + n(c.x, 2) + ' m，y = ' + n(c.y, 2) + ' m（向下为正）；v = (' + n(c.vx, 2) + ', ' + n(c.vy, 2) + ') m/s');
+    },
+    note: function () {
+      return '<b>复合场圆周 + 漂移</b>：把重力与电场合为恒力 <b>F = mg + qE</b>（向下），选一个向右的漂移速度 <b>v_d = F/(qB)</b>，' +
+        '使 <b>q·v_d×B</b> 恰好与 F 平衡；在随 v_d 匀速平移的参考系里，粒子只受洛伦兹力做匀速圆周运动，' +
+        '<b>ω = qB/m</b>、<b>r = |v₀−v_d|/ω</b>。地面系轨迹即「圆周 + 匀速漂移」的摆线，每周期前进 <b>v_d·T</b>。' +
+        '当 v₀ = v_d、E=0 且 qE=mg 抵消时退化为纯圆周（磁悬浮平衡）；当 v₀=0 时是从静止开始的尖点摆线。';
+    }
+  });
+
+  /* ===== m10 弹簧 + 板块综合 ===== */
+  A.reg({
+    id: 'phy-m10', title: '弹簧 + 板块综合：摩擦与储能联动', subjects: ['physics'],
+    match: ['弹簧板块综合', '弹簧加板块', '弹簧木板摩擦', '板块弹簧', '弹簧滑块木板'],
+    formula: '不滑临界 k·x₀ ≤ μ(m+M)g，共同 ω=√[k/(m+M)]；设木板位移 y（向右正），滑动时 a板=(−ky−μmg)/M=(kx压−μmg)/M，a块=μg',
+    hint: '压缩弹簧释放木板，看滑块是被静摩擦带着一起振动，还是与木板打滑；进度覆盖释放到首次共速或平衡点。',
+    params: [
+      { key: 'M', label: '木板质量 M (kg)', min: 2, max: 10, step: 1, def: 4, unit: ' kg' },
+      { key: 'm', label: '滑块质量 m (kg)', min: 1, max: 5, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' kg'; } },
+      { key: 'k', label: '弹簧劲度 k (N/m)', min: 20, max: 200, step: 10, def: 80, unit: ' N/m' },
+      { key: 'mu', label: '板与块间 μ', min: 0.1, max: 0.8, step: 0.05, def: 0.3, display: function (v) { return n(v, 2); } },
+      { key: 'x0', label: '弹簧初始压缩 x₀ (m)', min: 0.05, max: 0.5, step: 0.05, def: 0.3, display: function (v) { return n(v, 2) + ' m'; } },
+      { key: 'p', label: '过程进度', min: 0, max: 100, step: 1, def: 60, unit: '%' }
+    ],
+    calc: function (v) {
+      var g = 10, fmax = v.mu * v.m * g;
+      var aCrit = v.k * v.x0 / (v.m + v.M);        /* 初始共同加速度需求 */
+      var stick = aCrit <= v.mu * g + 1e-9;
+      var wStick = Math.sqrt(v.k / (v.m + v.M));
+      var wSlip = Math.sqrt(v.k / v.M);
+      /* 进度映射到 0 → π/(2ω)：此区间内摩擦力方向不变，解析严格；
+         打滑时若滑块先追上木板（首次共速），截到共速时刻避免摩擦方向反转 */
+      var w = stick ? wStick : wSlip, tEnd = Math.PI / (2 * w);
+      if (!stick) {
+        function dv(tt) {
+          return (v.x0 - fmax / v.k) * wSlip * Math.sin(wSlip * tt) - v.mu * g * tt;
+        }
+        if (dv(tEnd) < 0) {
+          var lo = 1e-5, hi = tEnd;
+          for (var it = 0; it < 60; it++) {
+            var mid = 0.5 * (lo + hi);
+            if (dv(mid) > 0) lo = mid; else hi = mid;
+          }
+          tEnd = 0.5 * (lo + hi);
+        }
+      }
+      var t = v.p / 100 * tEnd;
+      var yB, vB, sM, vM, f, Ep, Ek;
+      if (stick) {
+        yB = -v.x0 * Math.cos(wStick * t);         /* 木板位移，初始 −x0（弹簧压 x0），向右为正 */
+        vB = v.x0 * wStick * Math.sin(wStick * t);
+        sM = yB; vM = vB;
+        f = v.m * (-v.k * yB / (v.m + v.M));       /* 滑块所需静摩擦，向右为正 */
+        Ep = 0.5 * v.k * yB * yB;
+        Ek = 0.5 * (v.m + v.M) * vB * vB;
+      } else {
+        yB = -(fmax / v.k) + (-v.x0 + fmax / v.k) * Math.cos(wSlip * t);
+        vB = (v.x0 - fmax / v.k) * wSlip * Math.sin(wSlip * t);
+        sM = 0.5 * v.mu * g * t * t;
+        vM = v.mu * g * t;
+        f = fmax;                                  /* 滑块受滑动摩擦向右，木板受向左 −f */
+        Ep = 0.5 * v.k * yB * yB;
+        Ek = 0.5 * v.M * vB * vB + 0.5 * v.m * vM * vM;
+      }
+      return { stick: stick, fmax: fmax, w: w, t: t, tEnd: tEnd,
+        yB: yB, vB: vB, sM: sM, vM: vM, f: f, Ep: Ep, Ek: Ek,
+        xSpring: -(yB), rel: sM - yB, relV: vM - vB, aCrit: aCrit, E0: 0.5 * v.k * v.x0 * v.x0 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('弹簧 + 板块综合（' + (c.stick ? '静摩擦：共同运动' : '超过临界：相对滑动') + '）',
+        '初始压缩 x₀，木板受弹簧右推，靠摩擦带滑块；本演示覆盖释放到首次共速或弹簧恢复原长');
+      var gy = 205, sc = 120, base = 190;
+      S += P.ground(30, 510, gy + 4);
+      S += P.rect(30, 78, 22, gy - 78, '#8a94a6', GRAY, 1.4);   /* 左墙 */
+      var bx = clamp(base + c.yB * sc, 70, 360);
+      S += zig(52, gy - 22, bx, gy - 22, 8, PURPLE);
+      S += P.rect(bx, gy - 26, 200, 26, '#eef2f8', BLUE, 2.2);
+      S += P.txt(bx + 100, gy - 9, '木板 M=' + n(v.M) + 'kg', BLUE, 11, 800, 'middle');
+      var mx = clamp(bx + 90 + c.rel * sc, bx + 8, bx + 150);
+      S += P.rect(mx, gy - 26 - 34, 44, 34, '#fff4eb', ORANGE, 2.2);
+      S += P.txt(mx + 22, gy - 36, 'm', ORANGE, 11.5, 800, 'middle');
+      /* 弹簧弹力（作用在木板上，向右） */
+      var Fs = v.k * Math.max(c.xSpring, 0);
+      S += arr(bx + 4, gy - 34, bx + 4 + clamp(Fs * 1.1, 12, 70), gy - 34, PURPLE, 2.4);
+      S += T(bx + 8 + clamp(Fs * 1.1, 12, 70), gy - 44, 'kx=' + n(Fs, 1) + 'N', PURPLE, 10.5, 700);
+      /* 摩擦力：滑块受向右 f，木板受向左 f（箭头起点/方向严格相反，且避开滑块） */
+      var fl = clamp(c.f * 1.3, 12, 44);
+      S += arr(mx + 22, gy - 64, mx + 22 + fl, gy - 64, GREEN, 2.4);
+      S += T(mx + 26 + fl, gy - 70, 'f块=' + n(c.f, 1) + 'N', GREEN, 10, 700);
+      /* 木板所受反作用摩擦向左，画在木板下方右端，与 v板 箭头水平错开 */
+      var fx0 = bx + 150;
+      S += arr(fx0, gy + 20, fx0 - fl, gy + 20, RED, 2.4);
+      S += T(fx0 - fl / 2, gy + 10, 'f板=' + n(c.f, 1) + 'N', RED, 10, 700, 'middle');
+      /* 速度箭头 */
+      if (c.vB > 0.02) {
+        S += arr(bx + 40, gy + 20, bx + 40 + clamp(c.vB * 14, 10, 65), gy + 20, BLUE, 2.2);
+        S += T(bx + 44 + clamp(c.vB * 14, 10, 65), gy + 34, 'v板=' + n(c.vB, 2) + 'm/s', BLUE, 10, 700);
+      }
+      if (c.vM > 0.02) {
+        S += arr(mx + 22, gy - 96, mx + 22 + clamp(c.vM * 14, 10, 65), gy - 96, ORANGE, 2.2);
+        S += T(mx + 26 + clamp(c.vM * 14, 10, 65), gy - 106, 'v块=' + n(c.vM, 2) + 'm/s', ORANGE, 10, 700);
+      }
+      S += P.rect(30, 250, 480, 72, '#f7f9fc', '#c3cad6', 1.3);
+      S += T(44, 272, '初始所需加速度 a = kx₀/(m+M) = ' + n(c.aCrit, 2) + ' m/s²；最大静摩擦可提供 a_max = μg = ' + n(v.mu * 10, 2) + ' m/s²', GRAY, 11, 700);
+      S += T(44, 294, (c.stick ? '不滑动：共同运动，f = ' : '打滑：滑块 a=μg=' + n(v.mu * 10, 2) + '，木板 a=(' + n(Fs, 1) + '−' + n(c.f, 1) +
+        ')/' + n(v.M) + '=' + n((Fs - c.f) / v.M, 2) + ' m/s²') + '　相对位移 Δs=' + n(c.rel, 3) + 'm', c.stick ? GREEN : ORANGE, 10.5, 800);
+      S += T(44, 312, '弹性势能 Ep=' + n(c.Ep, 3) + 'J，总动能 Ek=' + n(c.Ek, 3) +
+        'J，摩擦耗散 Q=f·|Δs|=' + n(c.f * Math.abs(c.rel), 3) + 'J', GRAY, 10.5, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v), Fs = v.k * Math.max(c.xSpring, 0);
+      return P.kv('是否打滑判据', 'kx₀/(m+M) = <b>' + n(c.aCrit, 3) + ' m/s²</b> 与 μg = <b>' + n(v.mu * 10, 3) +
+        ' m/s²</b> 比较 ⇒ <b>' + (c.stick ? '不打滑（共同运动）' : '打滑（相对滑动）') + '</b>') +
+        P.kv('当前状态', '弹簧压缩 x = ' + n(c.xSpring, 3) + ' m，弹力 kx = ' + n(Fs, 2) + ' N；摩擦力 f = <b>' + n(c.f, 2) + ' N</b>（滑块向右）') +
+        P.kv('运动量', '木板 v板 = ' + n(c.vB, 3) + ' m/s，滑块 v块 = ' + n(c.vM, 3) + ' m/s，相对位移 Δs = <b>' + n(c.rel, 3) + ' m</b>') +
+        P.kv('能量', 'Ep = ' + n(c.Ep, 3) + ' J，Ek = ' + n(c.Ek, 3) + ' J，摩擦生热 Q = f·|Δs| = ' + n(c.f * Math.abs(c.rel), 3) + ' J，初能量 ' + n(c.E0, 3) + ' J');
+    },
+    note: function () {
+      return '<b>弹簧 + 板块综合</b>：先判断滑块能否跟木板一起动。假设共同运动，初始加速度 <b>a = kx₀/(m+M)</b>，' +
+        '滑块所需静摩擦 <b>f = m·a</b>；若 <b>a ≤ μg（即 kx₀ ≤ μ(m+M)g）</b>则不滑动，整体做简谐运动 ' +
+        '<b>ω = √[k/(m+M)]</b>；否则打滑，滑块受向右滑动摩擦 <b>f = μmg</b>（a块 = μg），木板受向右弹簧力 kx 与向左摩擦 μmg，' +
+        '<b>a板 = (kx − μmg)/M</b>（向右为正）。摩擦生热一律用<b>相对位移 Q = f·Δs</b>。';
+    }
+  });
+
+  /* ===== m11 滑板 + 传送带综合 ===== */
+  A.reg({
+    id: 'phy-m11', title: '滑板 + 传送带综合：多阶段变速', subjects: ['physics'],
+    match: ['滑板传送带', '木板传送带', '传送带滑板综合', '板带摩擦', '传送带多阶段'],
+    formula: '带对板 f₁=μ₁(m+M)g，块对板 f₂=μ₂mg；μ₁≤μ₂ 时同加速 a=μ₁g；μ₁>μ₂ 时 a块=μ₂g、a板=[μ₁(m+M)−μ₂m]g/M，板先达 v带',
+    hint: '拨 μ₁ 与 μ₂ 的大小关系，拖时间，看是物块与木板同加速，还是木板先追上传送带、物块后追上木板。',
+    params: [
+      { key: 'm', label: '上方物块质量 m (kg)', min: 1, max: 5, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' kg'; } },
+      { key: 'M', label: '滑板/木板质量 M (kg)', min: 2, max: 10, step: 1, def: 4, unit: ' kg' },
+      { key: 'mu1', label: '板与传送带 μ₁', min: 0.1, max: 0.8, step: 0.05, def: 0.4, display: function (v) { return n(v, 2); } },
+      { key: 'mu2', label: '物块与板 μ₂', min: 0.1, max: 0.8, step: 0.05, def: 0.3, display: function (v) { return n(v, 2); } },
+      { key: 'vb', label: '传送带速度 v带 (m/s)', min: 2, max: 10, step: 1, def: 6, unit: ' m/s' },
+      { key: 't', label: '时间 t (s)', min: 0, max: 6, step: 0.1, def: 1.5, display: function (v) { return n(v, 1) + ' s'; } }
+    ],
+    calc: function (v) {
+      var g = 10, f1 = v.mu1 * (v.m + v.M) * g, f2 = v.mu2 * v.m * g;
+      var aM, am, vm, vM, sm, sM, stage, aM2 = 0, am2 = 0;
+      if (v.mu1 <= v.mu2 + 1e-9) {
+        aM = v.mu1 * g; am = aM;
+        var t1 = v.vb / aM;
+        if (v.t <= t1) {
+          stage = '阶段①：物块与板一起匀加速';
+          vM = aM * v.t; vm = vM; sM = 0.5 * aM * v.t * v.t; sm = sM;
+        } else {
+          stage = '阶段②：板与带共速，两者一起匀速';
+          sM = 0.5 * aM * t1 * t1 + v.vb * (v.t - t1); sm = sM; vM = v.vb; vm = v.vb;
+        }
+      } else {
+        aM = (f1 - f2) / v.M; am = v.mu2 * g;
+        var tB = v.vb / Math.max(aM, 1e-6);
+        var vmB = am * tB, sMB = 0.5 * aM * tB * tB, smB = 0.5 * am * tB * tB;
+        if (v.t <= tB) {
+          stage = '阶段①：板比块加速快，板向右滑、块相对板向左滑';
+          vM = aM * v.t; vm = am * v.t; sM = 0.5 * aM * v.t * v.t; sm = 0.5 * am * v.t * v.t;
+        } else {
+          var tC = tB + (v.vb - vmB) / Math.max(am, 1e-6);
+          if (v.t <= tC) {
+            stage = '阶段②：板已达 v带匀速，物块继续加速追赶';
+            var dt2 = v.t - tB;
+            vM = v.vb; vm = Math.min(v.vb, vmB + am * dt2);
+            sM = sMB + v.vb * dt2; sm = smB + vmB * dt2 + 0.5 * am * dt2 * dt2;
+            am2 = am;
+          } else {
+            stage = '阶段③：物块、木板、传送带三者共速 v带';
+            var dt3 = v.t - tC;
+            var smC = smB + vmB * (tC - tB) + 0.5 * am * (tC - tB) * (tC - tB);
+            var sMC = sMB + v.vb * (tC - tB);
+            vm = v.vb; vM = v.vb; sm = smC + v.vb * dt3; sM = sMC + v.vb * dt3;
+          }
+        }
+      }
+      return { f1: f1, f2: f2, aM: aM, am: am, vm: vm, vM: vM, sm: sm, sM: sM,
+        stage: stage, rel: sM - sm, vb: v.vb, slip: v.mu1 > v.mu2 + 1e-9 };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('滑板 + 传送带综合', c.stage);
+      var yBelt = 205, x0 = 40, x1 = 510;
+      S += P.rect(x0, yBelt, x1 - x0, 24, '#dbeafe', '#93c5fd', 1.4);
+      S += P.ring(x0 + 22, yBelt + 12, LGRAY, 9) + P.ring(x1 - 22, yBelt + 12, LGRAY, 9);
+      S += arr(120, yBelt + 36, 210, yBelt + 36, BLUE, 2.4);
+      S += T(216, yBelt + 40, 'v带=' + n(c.vb, 1) + 'm/s →', BLUE, 10.5, 700);
+      /* 统一比例尺：按 6 s 内可能的最大位移定标，板位移与读数同源不截断 */
+      var sc = clamp(230 / Math.max(v.vb * 6, c.sM, 1), 0.5, 55);
+      var px = 70 + c.sM * sc;
+      S += P.rect(px, yBelt - 24, 175, 24, '#eef2f8', BLUE, 2.2);
+      S += P.txt(px + 88, yBelt - 8, '滑板 M=' + n(v.M) + 'kg', BLUE, 11, 800, 'middle');
+      /* 滑块相对板坐标 = 初始 + (s块 − s板)：板比块快时滑块相对板向左滑 */
+      var mx = clamp(px + 55 + (c.sm - c.sM) * sc, px + 8, px + 135);
+      S += P.rect(mx, yBelt - 24 - 30, 38, 30, '#fff4eb', ORANGE, 2.2);
+      S += P.txt(mx + 19, yBelt - 40, 'm', ORANGE, 11, 800, 'middle');
+      /* 速度箭头 */
+      S += arr(px + 150, yBelt - 48, px + 150 + clamp(c.vM * 8, 10, 75), yBelt - 48, BLUE, 2.4);
+      S += T(px + 154 + clamp(c.vM * 8, 10, 75), yBelt - 54, 'v板=' + n(c.vM, 2), BLUE, 10.5, 800);
+      S += arr(mx + 19, yBelt - 86, mx + 19 + clamp(c.vm * 8, 10, 75), yBelt - 86, ORANGE, 2.4);
+      S += T(mx + 23 + clamp(c.vm * 8, 10, 75), yBelt - 92, 'v块=' + n(c.vm, 2), ORANGE, 10.5, 800);
+      /* 摩擦力：带对板 f₁ 向右；加速阶段板给块 f₂ 向右、块给板向左 */
+      S += arr(px + 20, yBelt + 6, px + 20 + 52, yBelt + 6, GREEN, 2.2);
+      S += T(px + 76, yBelt + 16, 'f₁=' + n(c.f1, 1) + 'N', GREEN, 10, 700);
+      if (c.vM < c.vb - 1e-6 || c.vm < c.vb - 1e-6) {
+        S += arr(mx + 19, yBelt - 64, mx + 19 + 38, yBelt - 64, ORANGE, 2);
+        S += T(mx + 60, yBelt - 68, 'f₂→', ORANGE, 10, 700);
+        S += arr(px + 150, yBelt + 16, px + 150 - 38, yBelt + 16, RED, 2);
+        S += T(px + 108, yBelt + 26, '←f₂', RED, 10, 700, 'end');
+      }
+      S += P.rect(30, 258, 480, 64, '#f7f9fc', '#c3cad6', 1.3);
+      S += T(44, 278, 'μ₁=' + n(v.mu1, 2) + '，μ₂=' + n(v.mu2, 2) + ' ⇒ ' + (c.slip ? 'μ₁>μ₂：板先加速至 v带，物块随后追上' : 'μ₁≤μ₂：物块与板不相对滑动，一起加速至 v带'), GRAY, 11, 700);
+      S += T(44, 300, 't=' + n(v.t, 1) + 's：v板=' + n(c.vM, 2) + ' m/s，v块=' + n(c.vm, 2) + ' m/s，板位移 ' + n(c.sM, 2) + ' m，块位移 ' + n(c.sm, 2) + ' m', BLUE, 11, 800);
+      S += T(44, 316, '板相对块位移 Δs = ' + n(c.rel, 3) + ' m（' + (c.rel >= 0 ? '板在块前' : '块在板前') + '）', GRAY, 10.5, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('当前阶段', '<b>' + c.stage + '</b>') +
+        P.kv('摩擦力', '带对板 f₁ = μ₁(m+M)g = ' + n(c.f1, 2) + ' N（向右）；块与板间最大摩擦 μ₂mg = ' + n(c.f2, 2) + ' N') +
+        P.kv('当前速度', 'v板 = <b>' + n(c.vM, 3) + ' m/s</b>，v块 = <b>' + n(c.vm, 3) + ' m/s</b>，v带 = ' + n(c.vb, 1) + ' m/s') +
+        P.kv('位移与相对位移', 's板 = ' + n(c.sM, 3) + ' m，s块 = ' + n(c.sm, 3) + ' m，Δs = <b>' + n(c.rel, 3) + ' m</b>');
+    },
+    note: function () {
+      return '<b>滑板 + 传送带综合</b>：传送带靠摩擦带动木板，木板再靠摩擦带动物块，按「谁先达到传送带速度」分阶段。' +
+        '带对板摩擦 <b>f₁ = μ₁(m+M)g</b>（向右）；若 <b>μ₁ ≤ μ₂</b>，物块不会相对木板滑动，整体 <b>a = μ₁g</b> 一起加速到 v带后匀速；' +
+        '若 <b>μ₁ > μ₂</b>，物块相对木板向左滑，<b>a块 = μ₂g</b>、<b>a板 = [μ₁(m+M)−μ₂m]g/M > a块</b>，木板先达 v带匀速，' +
+        '物块继续以 μ₂g 加速到 v带，最终三者共速。每阶段衔接处速度连续，摩擦生热用对应的相对位移。';
+    }
+  });
+
+  /* ===== m12 追及相遇（v-t 动态面积，补强清单 #1） ===== */
+  A.reg({
+    id: 'phy-m12', title: '追及相遇：v-t 动态面积与相遇时刻', subjects: ['physics'],
+    match: ['追及相遇模型', 'v-t面积追及', '追及相遇', '相遇时刻', '速度相等距离极值'],
+    formula: 'Δx(t)=d₀+v_A t−(v_B0 t−½at²)（后车停车前）；v_B=v_A 时 Δx 最小；Δx=0 即追上，v-t 图两线面积差=追近的距离',
+    hint: '调两车速度、减速度和初始间距，看 v-t 图中两条线之间的面积如何把初始间距「吃掉」，以及速度相等时距离取极小。',
+    params: [
+      { key: 'vA', label: '前车匀速 v_A (m/s)', min: 4, max: 20, step: 1, def: 10, unit: ' m/s' },
+      { key: 'vB0', label: '后车初速 v_B0 (m/s)', min: 10, max: 30, step: 1, def: 20, unit: ' m/s' },
+      { key: 'a', label: '后车减速度 a (m/s²)', min: 0.5, max: 5, step: 0.5, def: 2, display: function (v) { return n(v, 1) + ' m/s²'; } },
+      { key: 'd0', label: '初始间距 d₀ (m)', min: 5, max: 60, step: 5, def: 20, unit: ' m' },
+      { key: 't', label: '观察时刻 t (s)', min: 0, max: 8, step: 0.1, def: 3, display: function (v) { return n(v, 1) + ' s'; } }
+    ],
+    calc: function (v) {
+      var tStop = v.vB0 / v.a;
+      function sB(tt) {
+        if (tt <= tStop) return v.vB0 * tt - 0.5 * v.a * tt * tt;
+        return v.vB0 * v.vB0 / (2 * v.a);
+      }
+      var vB = Math.max(0, v.vB0 - v.a * v.t);
+      var dx = v.d0 + v.vA * v.t - sB(v.t);
+      var tEq = (v.vB0 - v.vA) / v.a;
+      var dxMin = tEq > 0 && tEq <= tStop ? v.d0 + v.vA * tEq - sB(tEq) : v.d0;
+      /* Δx=0 ⇒ ½at² − (v_B0−v_A)t + d₀ = 0，首次相遇取较小根 */
+      var disc = (v.vB0 - v.vA) * (v.vB0 - v.vA) - 2 * v.a * v.d0;
+      var tMeet = disc >= 0 ? ((v.vB0 - v.vA) - Math.sqrt(disc)) / v.a : null;
+      var meet = tEq > 0 && dxMin <= 1e-6 && tMeet != null && tMeet <= tStop;
+      if (!meet) tMeet = null;
+      return { tStop: tStop, vB: vB, sB: sB(v.t), sA: v.vA * v.t, gain: sB(v.t) - v.vA * v.t,
+        dx: dx, tEq: tEq, dxMin: dxMin, tMeet: tMeet, meet: meet, sBStop: sB(tStop) };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('追及相遇：v-t 面积差 = 追近距离', c.meet ? '能追上：t=' + n(c.tMeet, 2) + 's 相遇' : '追不上：速度相等时仍有间距 ' + n(Math.max(c.dxMin, 0), 1) + ' m');
+      /* 上部道路与两车 */
+      /* 按当前间距 Δx 等比绘制两车位置，图示与读数同源；速度箭头置于车上方避免穿车 */
+      var yR = 118, cw = 40;
+      var k = clamp(190 / Math.max(v.d0 + v.vA * 8, -c.dxMin, 1), 0.2, 8);
+      var xA = 285, xB = xA - cw - c.dx * k;
+      S += P.seg(30, yR, 510, yR, LGRAY, 2);
+      S += P.rect(xA, yR - 24, cw, 22, '#dbeafe', BLUE, 2);
+      S += P.txt(xA + cw / 2, yR - 9, '前车A', BLUE, 10, 800, 'middle');
+      S += P.rect(xB, yR - 24, cw, 22, '#fff4eb', ORANGE, 2);
+      S += P.txt(xB + cw / 2, yR - 9, '后车B', ORANGE, 10, 800, 'middle');
+      var lA = clamp(v.vA * 2.5, 14, 42), lB = clamp(c.vB * 2.5, 8, 46);
+      S += arr(xA + cw + 4, yR - 38, xA + cw + 4 + lA, yR - 38, BLUE, 2.2);
+      S += T(xA + cw + 6 + lA, yR - 42, 'vA=' + n(v.vA), BLUE, 10, 700);
+      S += arr(xB + cw / 2, yR - 38, xB + cw / 2 + lB, yR - 38, ORANGE, 2.2);
+      S += T(xB + cw / 2 - 4, yR - 42, 'vB=' + n(c.vB, 1), ORANGE, 10, 700, 'end');
+      S += P.seg(xB + cw, yR + 16, xA, yR + 16, LGRAY, 1.2, true);
+      S += T((xB + cw + xA) / 2, yR + 30, 'Δx=' + n(c.dx, 1) + 'm', GREEN, 11, 800, 'middle');
+      /* 下部 v-t 图 */
+      var gx = 80, gy = 285, gw = 390, gh = 110, tMax = Math.max(c.tStop, c.tEq, v.t + 1, 5);
+      var vx = function (tt) { return gx + tt / tMax * gw; };
+      var vy = function (vv) { return gy - vv / Math.max(v.vB0, v.vA, 1) * gh; };
+      S += axes(gx, gy - gh, gw, gh, 't/s', 'v');
+      S += P.seg(gx, vy(v.vA), vx(tMax), vy(v.vA), BLUE, 2.4);
+      var pts = [], i, tt;
+      for (i = 0; i <= 60; i++) {
+        tt = tMax * i / 60;
+        pts.push([vx(tt), vy(Math.max(0, v.vB0 - v.a * tt))]);
+      }
+      S += P.polyline(pts, ORANGE, 2.4);
+      /* 面积差阴影（0..t 中 vB 与 vA 两线之间；停车后 vB=0，负面积自动扣减，净面积 = gain） */
+      var tShade = Math.min(v.t, tMax), poly = [], j;
+      for (j = 0; j <= 24; j++) {
+        tt = tShade * j / 24;
+        poly.push([vx(tt), vy(Math.max(0, v.vB0 - v.a * tt))]);
+      }
+      for (j = 24; j >= 0; j--) {
+        tt = tShade * j / 24;
+        poly.push([vx(tt), vy(v.vA)]);
+      }
+      S += P.fillPolygon(poly, 'rgba(232,89,42,.18)', 'none');
+      S += P.seg(vx(v.t), gy, vx(v.t), gy - gh, '#cbd5e1', 1.2, true);
+      if (c.tEq > 0 && c.tEq <= tMax) {
+        S += P.seg(vx(c.tEq), gy, vx(c.tEq), vy(v.vA), GREEN, 1.4, true);
+        S += T(vx(c.tEq), gy - 8, 't等=' + n(c.tEq, 2) + 's', GREEN, 10, 700, 'middle');
+      }
+      if (c.tMeet != null && c.tMeet <= tMax) {
+        S += P.dot(vx(c.tMeet), vy(Math.max(0, v.vB0 - v.a * c.tMeet)), RED, 4);
+        S += T(vx(c.tMeet), vy(Math.max(0, v.vB0 - v.a * c.tMeet)) - 8, '相遇', RED, 10.5, 800, 'middle');
+      }
+      S += T(gx + 6, gy - gh - 10, '阴影面积差 = 追近 ' + n(c.gain, 1) + ' m（初始间距 ' + n(v.d0) + ' m）', ORANGE, 10.5, 700);
+      S += P.rect(30, 298, 480, 26, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 315, 't=' + n(v.t, 1) + 's：vB=' + n(c.vB, 2) + ' m/s，sA=' + n(c.sA, 1) + 'm，sB=' + n(c.sB, 1) +
+        'm，Δx=d₀+sA−sB=' + n(c.dx, 2) + ' m', BLUE, 10.8, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('速度相等时刻', 't_等 = (v_B0−v_A)/a = <b>' + n(c.tEq, 2) + ' s</b>，此刻间距取极小 <b>Δx_min = ' + n(c.dxMin, 2) + ' m</b>') +
+        P.kv('能否追上', c.meet ? '<b>能追上</b>（Δx_min ≤ 0），相遇时刻 <b>t = ' + n(c.tMeet, 2) + ' s</b>' :
+          '<b>追不上</b>（Δx_min = ' + n(c.dxMin, 2) + ' m > 0），后车速度减到与前车相等时距离最小') +
+        P.kv('v-t 面积', '到 t=' + n(v.t, 1) + 's：s_A = ' + n(c.sA, 2) + ' m，s_B = ' + n(c.sB, 2) + ' m，追近 ' + n(c.gain, 2) + ' m') +
+        P.kv('当前间距', 'Δx = d₀ + s_A − s_B = <b>' + n(c.dx, 2) + ' m</b>（后车停车时刻 t_停 = ' + n(c.tStop, 2) + ' s）');
+    },
+    note: function () {
+      return '<b>追及相遇（v-t 面积）</b>：v-t 图线与时间轴围成的面积就是位移，两线之间的面积差即后车相对前车追近的距离。' +
+        '后车减速追匀速前车时，<b>两车速度相等的时刻间距最小</b>：先算 <b>t_等 = (v_B0−v_A)/a</b>，再算 <b>Δx_min</b>；' +
+        '若 <b>Δx_min ≤ 0</b> 则能追上（Δx=0 的解为相遇时刻），否则永远追不上。注意后车速度减到 0 后停止，不能再反向运动。';
+    }
+  });
+
+  /* ===== m13 矢量三角形动态平衡（通用，补强清单 #8） ===== */
+  A.reg({
+    id: 'phy-m13', title: '矢量三角形动态平衡：一力定、一力定向', subjects: ['physics'],
+    match: ['矢量三角形', '动态平衡图解', '三力动态平衡', '一力定向动态平衡', '力的三角形'],
+    formula: 'G 大小方向固定、F₂ 方向 φ 固定、F₃ 方向 θ 可调：F₂=G·cosθ/sin(φ−θ)，F₃=−G·cosφ/sin(φ−θ)（φ∈90°~180°，θ∈0°~90°）',
+    hint: '拖第三力方向 θ，看力三角形如何随之伸缩：三力首尾相接始终闭合，固定方向的力与可调方向的力此消彼长。',
+    params: [
+      { key: 'G', label: '固定力（重力）G (N)', min: 10, max: 100, step: 5, def: 60, unit: ' N' },
+      { key: 'phi', label: 'F₂ 固定方向 φ (°)', min: 100, max: 170, step: 5, def: 150, unit: '°' },
+      { key: 'theta', label: 'F₃ 可调方向 θ (°)', min: 10, max: 80, step: 2, def: 40, unit: '°' }
+    ],
+    calc: function (v) {
+      var ph = v.phi * RAD, th = v.theta * RAD;
+      var den = Math.sin(ph - th);
+      var F2 = v.G * Math.cos(th) / Math.max(den, 1e-6);
+      var F3 = -v.G * Math.cos(ph) / Math.max(den, 1e-6);
+      return { F2: F2, F3: F3, ph: ph, th: th,
+        sumX: F2 * Math.cos(ph) + F3 * Math.cos(th),
+        sumY: F2 * Math.sin(ph) + F3 * Math.sin(th) - v.G };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('矢量三角形动态平衡', 'G 竖直向下；F₂ 沿固定方向 φ；拖 θ 看 F₂、F₃ 随之变化');
+      /* 左：共点力矢量图，右：首尾相接的闭合三角形 */
+      /* 共点力图与闭合三角形用同一比例尺，最大矢量边长 ≤78 px，全参数不越界 */
+      var ox = 175, oy = 160, sc = clamp(78 / Math.max(c.F2, c.F3, v.G), 0.2, 1.6);
+      S += arr(ox, oy, ox, oy + v.G * sc, RED, 2.6);
+      S += T(ox + 8, oy + v.G * sc, 'G=' + n(v.G) + 'N ↓', RED, 10.5, 800);
+      S += arr(ox, oy, ox + Math.cos(c.ph) * c.F2 * sc, oy - Math.sin(c.ph) * c.F2 * sc, BLUE, 2.6);
+      S += T(ox + Math.cos(c.ph) * c.F2 * sc - 4, oy - Math.sin(c.ph) * c.F2 * sc - 6, 'F₂=' + n(c.F2, 1) + 'N', BLUE, 10.5, 800, 'end');
+      S += arr(ox, oy, ox + Math.cos(c.th) * c.F3 * sc, oy - Math.sin(c.th) * c.F3 * sc, GREEN, 2.6);
+      S += T(ox + Math.cos(c.th) * c.F3 * sc + 4, oy - Math.sin(c.th) * c.F3 * sc - 4, 'F₃=' + n(c.F3, 1) + 'N', GREEN, 10.5, 800);
+      S += P.dot(ox, oy, GRAY, 3.5) + T(ox - 6, oy + 14, 'O', GRAY, 10.5, 700, 'end');
+      S += P.seg(30, 255, 255, 255, '#d1d9e6', 1, true);
+      S += T(40, 272, '共点力平衡：ΣFx=' + n(c.sumX, 4) + '，ΣFy=' + n(c.sumY, 4), GRAY, 10.5, 700);
+      /* 闭合三角形：从 P0 出发 F2 → P1，再 G 向下 → P2，再由 F3 回到 P0 */
+      var x0 = 390, y0 = 130;
+      var p1 = [x0 + Math.cos(c.ph) * c.F2 * sc, y0 - Math.sin(c.ph) * c.F2 * sc];
+      var p2 = [p1[0], p1[1] + v.G * sc];
+      S += arr(x0, y0, p1[0], p1[1], BLUE, 2.6);
+      S += arr(p1[0], p1[1], p2[0], p2[1], RED, 2.6);
+      S += arr(p2[0], p2[1], x0, y0, GREEN, 2.6);
+      S += P.dot(x0, y0, GRAY, 3) + P.dot(p1[0], p1[1], GRAY, 3) + P.dot(p2[0], p2[1], GRAY, 3);
+      S += T(300, 232, '首尾相接的力三角形（必闭合）', GRAY, 10.5, 700);
+      S += T(clamp((x0 + p1[0]) / 2 - 8, 265, 500), clamp((y0 + p1[1]) / 2 - 8, 80, 240), 'F₂', BLUE, 11, 800);
+      S += T(clamp(p1[0] + 6, 265, 510), clamp((p1[1] + p2[1]) / 2, 90, 240), 'G', RED, 11, 800);
+      S += T(clamp((x0 + p2[0]) / 2, 270, 500), clamp((y0 + p2[1]) / 2 + 12, 100, 255), 'F₃', GREEN, 11, 800);
+      S += P.rect(30, 282, 480, 38, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 302, 'φ=' + n(v.phi) + '°、θ=' + n(v.theta) + '°：F₂=' + n(c.F2, 1) +
+        'N，F₃=' + n(c.F3, 1) + 'N', BLUE, 10.5, 700);
+      S += T(42, 316, '三力首尾相接闭合，合力与 G 等大反向', GRAY, 10, 600);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('三力平衡方程', 'x：F₂cosφ + F₃cosθ = 0；y：F₂sinφ + F₃sinθ = G') +
+        P.kv('固定方向的力', 'F₂ = G·cosθ / sin(φ−θ) = <b>' + n(c.F2, 2) + ' N</b>（沿 φ = ' + n(v.phi, 0) + '°）') +
+        P.kv('可调方向的力', 'F₃ = −G·cosφ / sin(φ−θ) = <b>' + n(c.F3, 2) + ' N</b>（沿 θ = ' + n(v.theta, 0) + '°）') +
+        P.kv('闭合校验', 'ΣFx = ' + n(c.sumX, 4) + ' ≈ 0，ΣFy = ' + n(c.sumY, 4) + ' ≈ 0（力三角形首尾相接闭合）');
+    },
+    note: function () {
+      return '<b>矢量三角形法（动态平衡）</b>：三力平衡时三个力矢量可平移成首尾相接的闭合三角形。' +
+        '当<b>一个力大小方向都不变（G）</b>、<b>一个力方向不变（F₂）</b>、<b>第三个力方向改变（F₃）</b>时，' +
+        '在图上保持 G 不变、F₂ 沿固定方向，转动 F₃ 的射线，直接看两条边长度变化：一个力减小时另一个力增大，存在极值。' +
+        '列方程即 <b>F₂ = G cosθ/sin(φ−θ)</b>、<b>F₃ = −G cosφ/sin(φ−θ)</b>（φ 取 90°~180°、θ 取 0°~90°）。';
+    }
+  });
+
+  /* ===== m14 理想气体三图动态描点（补强清单 #50） ===== */
+  A.reg({
+    id: 'phy-m14', title: '理想气体状态变化：P-V · P-T · V-T 三图联动', subjects: ['physics'],
+    match: ['理想气体状态变化', 'P-V图', 'P-T图', 'V-T图', '等温等压等容', 'pV/T'],
+    formula: 'pV/T = nR = 常量（R≈0.082 L·atm/(mol·K)）；等温 pV=常量，等压 V/T=常量，等容 p/T=常量',
+    hint: '选等温/等压/等容，拖初态 V、T 与过程进度，看气缸活塞与 P-V、P-T、V-T 三张图同步描点。',
+    params: [
+      { key: 'n', label: '物质的量 n (mol)', min: 0.5, max: 3, step: 0.5, def: 1, display: function (v) { return n(v, 1) + ' mol'; } },
+      { key: 'V0', label: '初态体积 V₀ (L)', min: 1, max: 8, step: 0.5, def: 3, display: function (v) { return n(v, 1) + ' L'; } },
+      { key: 'T0', label: '初态温度 T₀ (K)', min: 200, max: 500, step: 20, def: 300, unit: ' K' },
+      { key: 'proc', label: '过程', type: 'toggle', def: 0, options: ['等温 (T 不变)', '等压 (p 不变)', '等容 (V 不变)'] },
+      { key: 'p', label: '过程进度', min: 0, max: 100, step: 1, def: 60, unit: '%' }
+    ],
+    calc: function (v) {
+      var R = 0.082, P0 = v.n * R * v.T0 / v.V0, f = v.p / 100;
+      var P, V, T, name;
+      if (v.proc === 0) { T = v.T0; V = v.V0 * (1 + f); P = v.n * R * T / V; name = '等温（T 不变，pV 常量）'; }
+      else if (v.proc === 1) { P = P0; T = v.T0 * (1 + f); V = v.n * R * T / P; name = '等压（p 不变，V/T 常量）'; }
+      else { V = v.V0; T = v.T0 * (1 + f); P = v.n * R * T / V; name = '等容（V 不变，p/T 常量）'; }
+      return { R: R, P0: P0, P: P, V: V, T: T, f: f, name: name, k: P * V / T };
+    },
+    draw: function (v) {
+      var c = this.calc(v);
+      var S = head('理想气体状态变化：三图联动（' + c.name + '）', 'pV/T = nR 恒定；三张图记录同一过程的初态与当前态');
+      /* 左上：气缸活塞 */
+      var cx = 44, cy = 92, cw = 150, ch = 88;
+      S += P.rect(cx, cy, cw, ch, '#f1f5fb', '#93c5fd', 1.6);
+      var fillW = clamp(c.V / 17 * cw, 6, cw - 6);
+      S += P.rect(cx + 2, cy + 2, fillW, ch - 4, '#dbeafe', 'none', 0);
+      S += P.rect(cx + fillW, cy - 6, 10, ch + 12, '#6b7280', GRAY, 1.4);
+      S += T(cx + 4, cy + ch + 18, 'V=' + n(c.V, 2) + ' L　T=' + n(c.T, 0) + ' K　p=' + n(c.P, 2) + ' atm', BLUE, 10.5, 700);
+      S += T(cx + 4, cy + ch + 34, 'pV/T = ' + n(c.k, 4) + ' = nR', GREEN, 10.5, 800);
+      /* 三张小图：P-V, P-T, V-T */
+      var boxes = [
+        { x: 225, y: 72, xl: 'V/L', yl: 'p', a0: v.V0, a1: v.V0 * 2, b0: c.P0, b1: c.P, curA: c.V, curB: c.P, initA: v.V0, initB: c.P0, title: 'p–V 图' },
+        { x: 380, y: 72, xl: 'T/K', yl: 'p', a0: v.T0, a1: v.T0 * 2, b0: c.P0, b1: c.P, curA: c.T, curB: c.P, initA: v.T0, initB: c.P0, title: 'p–T 图' },
+        { x: 225, y: 212, xl: 'T/K', yl: 'V', a0: v.T0, a1: v.T0 * 2, b0: v.V0, b1: c.V, curA: c.T, curB: c.V, initA: v.T0, initB: v.V0, title: 'V–T 图' }
+      ];
+      boxes.forEach(function (b) {
+        var bw = 132, bh = 82, gx = b.x + 16, gy = b.y + bh, gw = bw - 24, gh = bh - 20;
+        S += P.rect(b.x, b.y - 16, bw + 10, bh + 24, '#f7f9fc', '#c3cad6', 1.1);
+        S += T(b.x + 6, b.y - 4, b.title, GRAY, 10.5, 800);
+        S += axes(gx, gy - gh, gw, gh, b.xl, b.yl);
+        var aMax = Math.max(b.a0, b.a1, b.curA, 1e-6) * 1.15;
+        var bMax = Math.max(b.b0, b.b1, b.curB, 1e-6) * 1.15;
+        function X(a) { return gx + clamp(a / aMax, 0, 1) * gw; }
+        function Y(bb) { return gy - clamp(bb / bMax, 0, 1) * gh; }
+        S += P.seg(X(b.initA), Y(b.initB), X(b.curA), Y(b.curB), BLUE, 2.4);
+        S += P.dot(X(b.initA), Y(b.initB), GRAY, 3.5);
+        S += P.dot(X(b.curA), Y(b.curB), ORANGE, 4.5);
+      });
+      S += P.rect(380, 196, 130, 118, '#f7f9fc', '#c3cad6', 1.1);
+      S += T(388, 212, '规律', GRAY, 10.5, 800);
+      S += T(388, 232, '等温：pV=常量', BLUE, 10.2, 700);
+      S += T(388, 250, '等压：V/T=常量', BLUE, 10.2, 700);
+      S += T(388, 268, '等容：p/T=常量', BLUE, 10.2, 700);
+      S += T(388, 292, '斜率与 n 有关', GRAY, 10, 600);
+      S += P.rect(30, 294, 480, 30, '#f7f9fc', '#c3cad6', 1.2);
+      S += T(42, 314, '初态 p₀=' + n(c.P0, 2) + 'atm, V₀=' + n(v.V0, 1) + 'L, T₀=' + n(v.T0, 0) +
+        'K → 当前 p=' + n(c.P, 2) + 'atm, V=' + n(c.V, 2) + 'L, T=' + n(c.T, 0) + 'K', ORANGE, 10.8, 700);
+      return P.svg(540, 330, S);
+    },
+    readouts: function (v) {
+      var c = this.calc(v);
+      return P.kv('过程', '<b>' + c.name + '</b>') +
+        P.kv('初态 → 当前态', 'p₀=' + n(c.P0, 3) + ' → <b>' + n(c.P, 3) + ' atm</b>；V₀=' + n(v.V0, 2) +
+          ' → <b>' + n(c.V, 3) + ' L</b>；T₀=' + n(v.T0, 0) + ' → <b>' + n(c.T, 1) + ' K</b>') +
+        P.kv('状态方程校验', 'pV/T = ' + n(c.k, 5) + ' atm·L/K = nR = ' + n(v.n * c.R, 5) + '（恒定）') +
+        P.kv('三图特征', 'p–V 图双曲线（等温）/水平线（等压）/竖直线（等容）；p–T、V–T 图中等容、等压线是过原点的直线');
+    },
+    note: function () {
+      return '<b>理想气体状态变化</b>：一定质量的理想气体满足 <b>pV/T = nR = 常量</b>（R≈0.082 L·atm/(mol·K)）。' +
+        '三个特例：<b>等温 pV=常量</b>（p–V 图为双曲线）、<b>等压 V/T=常量</b>（V–T 图过原点直线）、<b>等容 p/T=常量</b>（p–T 图过原点直线）。' +
+        '温度必须用<b>热力学温度 T(K) = t(℃)+273</b>；读图时先认清横纵坐标与过程方向，再判断体积、压强、做功和吸放热。';
+    }
+  });
+})();
 </script>
 <!-- SCI_ANIM:END -->
 </body>
