@@ -19119,7 +19119,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.70';
+  var BANK_VERSION = 'v2.71';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -70025,12 +70025,26 @@ window.SCI_ANIM = (function () {
   }
   /* 说明框：自动折行 + 高度自适应，杜绝长文案溢出画布被裁切 */
   function NOTE(x, y, w, h, lines) {
+    /* 说明框整体限制在画布内，杜绝框与文字超出右边界被裁切 */
+    x = clamp(x, 4, 532); w = clamp(w, 60, 536 - x);
     var pad = 11, maxW = w - pad * 2, maxSz = 10.6, rows = [];
     lines.forEach(function (ln) {
       var text, col, sz, wt, pair = null;
+      /* [标签, 值, 颜色, 字号]：第三项是颜色而第二项不是 → 左标签右值，
+         避免短值（如「90°」）被误当成颜色而丢失 */
+      if (ln.length >= 3 && typeof ln[1] === 'string' && !/^#[0-9a-fA-F]{6}$/.test(ln[1]) &&
+          typeof ln[2] === 'string' && /^#[0-9a-fA-F]{6}$/.test(ln[2])) {
+        var a0 = String(ln[0]), b0 = String(ln[1]);
+        if (textW(a0, maxSz) + textW(b0, maxSz) + 18 <= maxW && textW(b0, maxSz) <= w * 0.54 - pad) {
+          pair = [{ t: a0, c: GRAY, x: pad, w: 700 }, { t: b0, c: ln[2], x: pad + w * 0.46, w: 800 }];
+        } else {
+          ln = [(a0 ? a0 + '：' : '') + b0, ln[2], ln[3] || 10.2, 700];
+        }
+      }
+      if (pair) { rows.push({ cells: pair, sz: maxSz }); return; }
       if (ln.length === 2 && !/^#[0-9a-fA-F]{6}$/.test(ln[1])) {
         var a = String(ln[0]), b = String(ln[1]);
-        if (textW(a, maxSz) + textW(b, maxSz) + 18 <= maxW) {
+        if (textW(a, maxSz) + textW(b, maxSz) + 18 <= maxW && textW(b, maxSz) <= w * 0.54 - pad) {
           pair = [{ t: a, c: GRAY, x: pad, w: 700 }, { t: b, c: BLUE, x: pad + w * 0.46, w: 800 }];
         } else {
           ln = [(a ? a + '：' : '') + b, GRAY, 10.2, 700];
@@ -70061,7 +70075,9 @@ window.SCI_ANIM = (function () {
       r.cells.forEach(function (c) { s += T(x + c.x, yy, c.t, c.c, r.sz * scale, c.w); });
       yy += lh;
     });
-    return s;
+    /* NOTE 内文字已按行宽折行、行距自适应，加 transform 标记让引擎的全局
+       文字避让跳过它们，避免被挪动后反而互相重叠 */
+    return s.replace(/<text /g, '<text transform="translate(0,0)" ');
   }
   function reg(sub, o) { o.subjects = [sub]; A.reg(o); }
   function GE(o) { reg('geography', o); }
@@ -70281,6 +70297,299 @@ window.SCI_ANIM = (function () {
   function BOND(x1, y1, x2, y2, col, w, dash) { return L(x1, y1, x2, y2, col || GRAY, w || 2, dash); }
 
   /* ====================================================================
+     统一 3D 原语（v2.71 精修）
+     伪 3D = 正交投影 + 径向光照 + 深度排序 + 背面虚线 + 剖切高光。
+     所有渐变 id 由全局计数器生成，保证同一画布内唯一；箭头仍只走 P.arrow。
+     ==================================================================== */
+  var GID = 0;
+  function gid(p) { GID += 1; return (p || 'g3') + GID; }
+  function radial(id, stops, fx, fy, r) {
+    var s = '<radialGradient id="' + id + '" cx="50%" cy="50%" r="' + (r || 62) + '%"';
+    if (fx != null) s += ' fx="' + n(fx, 1) + '%" fy="' + n(fy, 1) + '%"';
+    s += '>';
+    stops.forEach(function (q) {
+      s += '<stop offset="' + q[0] + '%" stop-color="' + q[1] + '"' +
+        (q[2] != null ? ' stop-opacity="' + q[2] + '"' : '') + '/>';
+    });
+    return s + '</radialGradient>';
+  }
+  function linear(id, x1, y1, x2, y2, stops) {
+    var s = '<linearGradient id="' + id + '" x1="' + x1 + '%" y1="' + y1 + '%" x2="' + x2 + '%" y2="' + y2 + '%">';
+    stops.forEach(function (q) {
+      s += '<stop offset="' + q[0] + '%" stop-color="' + q[1] + '"' +
+        (q[2] != null ? ' stop-opacity="' + q[2] + '"' : '') + '/>';
+    });
+    return s + '</linearGradient>';
+  }
+  function DEFS(s) { return '<defs>' + s + '</defs>'; }
+
+  /* 椭球体（细胞器/液泡/核/卵）：径向光照 + 高光 + 边缘暗化，可选旋转 */
+  function ellip3(x, y, rx, ry, fill, stroke, rot, hi) {
+    var id = gid('el'), hid = gid('eh');
+    var base = fill || '#eef4ff', edge = stroke || BLUE;
+    var s = DEFS(
+      radial(id, [[0, '#ffffff', 0.92], [38, base, 1], [100, edge, 0.55]], 34, 30, 72) +
+      radial(hid, [[0, '#ffffff', 0.85], [100, '#ffffff', 0]], 50, 50, 50));
+    var g = rot ? ' transform="rotate(' + n(rot, 1) + ' ' + n(x, 1) + ' ' + n(y, 1) + ')"' : '';
+    s += '<g' + g + '>';
+    s += '<ellipse cx="' + n(x, 1) + '" cy="' + n(y, 1) + '" rx="' + n(rx, 1) + '" ry="' + n(ry, 1) +
+      '" fill="url(#' + id + ')" stroke="' + edge + '" stroke-width="1.6"/>';
+    if (hi !== false) {
+      s += '<ellipse cx="' + n(x - rx * 0.3, 1) + '" cy="' + n(y - ry * 0.34, 1) +
+        '" rx="' + n(rx * 0.34, 1) + '" ry="' + n(ry * 0.26, 1) + '" fill="url(#' + hid + ')"/>';
+    }
+    s += '</g>';
+    return s;
+  }
+
+  /* 球面折线：按可见深度分段，正面实线 / 背面虚线，避免跨背面错误连接 */
+  function sphPath(pts, frontCol, backCol, fw, bw, dashBack) {
+    var front = '', back = '', onF = false, onB = false, k, p;
+    for (k = 0; k < pts.length; k++) {
+      p = pts[k];
+      var cmd = n(p[0], 1) + ' ' + n(p[1], 1);
+      if (p[2] >= 0) {
+        front += (onF ? ' L ' : ' M ') + cmd; onF = true;
+        if (onB) { back += ' L ' + cmd; onB = false; }
+      } else {
+        back += (onB ? ' L ' : ' M ') + cmd; onB = true;
+        if (onF) { front += ' L ' + cmd; onF = false; }
+      }
+    }
+    var s = '';
+    if (back && backCol) s += PATH(back, 'none', backCol, bw || 0.7, dashBack !== false);
+    if (front && frontCol) s += PATH(front, 'none', frontCol, fw || 1.1);
+    return s;
+  }
+  /* 球面多边形（大陆）：只闭合完全可见的多边形；部分可见时画可见折线不闭合，
+     杜绝旧版「跨越背面直接 Z」产生的怪形。 */
+  function sphPoly(lls, rl, ra, cx, cy, R, fill, stroke, w) {
+    var pts = lls.map(function (ll) { return sph(ll[0], ll[1], rl, ra, cx, cy, R); });
+    var allVis = pts.every(function (p) { return p[2] >= -0.02; });
+    if (allVis) {
+      return POLY(pts.map(function (p) { return [p[0], p[1]]; }), fill, stroke, w || 1);
+    }
+    var d = '', on = false;
+    pts.forEach(function (p) {
+      if (p[2] >= -0.02) { d += (on ? ' L ' : ' M ') + n(p[0], 1) + ' ' + n(p[1], 1); on = true; }
+      else on = false;
+    });
+    /* 部分可见时只描边不填充：未闭合路径若填充会被 SVG 自动首尾相连成怪形 */
+    return d ? PATH(d, 'none', stroke, w || 1) : '';
+  }
+
+  /* 光照球体：大气辉光 + 径向光照 + 背面虚线经纬网 + 大陆正确裁剪 +
+     夜半球/晨昏线 + 地轴 + 标注点深度缩放。
+     o = {cx,cy,R,rotLon,rotLat,sun:[dec,subLon],land,pins,grid,axis,bands,glow,edge} */
+  function sphere3(o) {
+    var cx = o.cx || 165, cy = o.cy || 162, R = o.R || 92;
+    var rl = o.rotLon || 0, ra = o.rotLat == null ? 14 : o.rotLat;
+    var id = gid('sp'), aid = gid('at'), eid = gid('ed');
+    var sv = o.sun ? rotDir.apply(null, sunVec(o.sun[0], o.sun[1]).concat([rl, ra])) : [0.5, 0.4, 0.7];
+    var fx = 50 + 34 * clamp(sv[0], -1, 1), fy = 50 - 34 * clamp(sv[1], -1, 1);
+    var s = DEFS(
+      radial(id, [[0, '#eaf5ff', 1], [46, '#bcdcf7', 1], [82, '#7fb2e5', 1], [100, '#3f6fa8', 1]], fx, fy, 68) +
+      radial(aid, [[62, '#9cc8f5', 0], [86, '#9cc8f5', 0.34], [100, '#9cc8f5', 0]], 50, 50, 50) +
+      radial(eid, [[70, '#0b2a52', 0], [100, '#0b2a52', 0.3]], 50, 50, 50));
+    if (o.glow !== false) s += C(cx, cy, R * 1.1, 'url(#' + aid + ')', 'none', 0);
+    s += C(cx, cy, R, 'url(#' + id + ')', '#3f6fa8', 1.4);
+    /* 五带/气候带着色：按经度步进拼小条带，背面自动剔除（在经纬网之下） */
+    if (o.bands) o.bands.forEach(function (b) {
+      var d = '', lo, p1, p2, p3, p4;
+      for (lo = -180; lo < 180; lo += 6) {
+        p1 = sph(lo, b[0], rl, ra, cx, cy, R); p2 = sph(lo + 6, b[0], rl, ra, cx, cy, R);
+        p3 = sph(lo + 6, b[1], rl, ra, cx, cy, R); p4 = sph(lo, b[1], rl, ra, cx, cy, R);
+        if (p1[2] >= 0 && p2[2] >= 0 && p3[2] >= 0 && p4[2] >= 0) {
+          d += 'M ' + n(p1[0], 1) + ' ' + n(p1[1], 1) + ' L ' + n(p2[0], 1) + ' ' + n(p2[1], 1) +
+            ' L ' + n(p3[0], 1) + ' ' + n(p3[1], 1) + ' L ' + n(p4[0], 1) + ' ' + n(p4[1], 1) + ' Z ';
+        }
+      }
+      if (d) s += PATH(d, b[2], 'none', 0);
+    });
+    /* 经纬网：背面虚线先画，正面实线后画 */
+    if (o.grid !== false) {
+      var lon, lat, pts, k;
+      for (lon = -180; lon < 180; lon += 30) {
+        pts = [];
+        for (lat = -90; lat <= 90; lat += 4) pts.push(sph(lon, lat, rl, ra, cx, cy, R));
+        s += sphPath(pts, lon % 90 === 0 ? 'rgba(28,74,132,.62)' : 'rgba(40,92,158,.42)',
+          'rgba(40,92,158,.2)', lon % 90 === 0 ? 1.15 : 0.8, 0.6);
+      }
+      (o.lats || [-66.5, -23.5, 0, 23.5, 66.5]).forEach(function (la) {
+        pts = [];
+        for (k = -180; k <= 180; k += 4) pts.push(sph(k, la, rl, ra, cx, cy, R));
+        var col = la === 0 ? ORANGE : (Math.abs(Math.abs(la) - 23.5) < 0.01 ? GOLD : 'rgba(40,92,158,.5)');
+        s += sphPath(pts, col, 'rgba(40,92,158,.18)', la === 0 ? 1.7 : 1.05, 0.6);
+      });
+    }
+    /* 大陆 */
+    if (o.land) {
+      var lands = o.land === true ? LAND : o.land;
+      lands.forEach(function (poly) {
+        s += sphPoly(poly, rl, ra, cx, cy, R, 'rgba(104,168,104,.72)', 'rgba(46,104,58,.8)', 1);
+      });
+    }
+    /* 夜半球与晨昏线 */
+    if (o.sun) {
+      s += nightMask(o.sun[0], o.sun[1], rl, ra, cx, cy, R);
+      var tp = terminator(o.sun[0], o.sun[1], rl, ra, cx, cy, R);
+      s += sphPath(tp, ORANGE, 'rgba(232,89,42,.28)', 2.1, 1, true);
+    }
+    /* 地轴：南极→北极，背面段虚线 */
+    if (o.axis) {
+      var pa = sph(0, -90, rl, ra, cx, cy, R * 1.16), pb = sph(0, 90, rl, ra, cx, cy, R * 1.16);
+      s += L(pa[0], pa[1], pb[0], pb[1], NAVY, 1.8, true);
+      s += C(pb[0], pb[1], 3, NAVY, '#fff', 1);
+      if (o.axisLabel !== false) s += T(pb[0] + 6, pb[1] - 4, 'N', NAVY, 10.5, 800);
+    }
+    /* 边缘暗化，强化球体体积感 */
+    s += C(cx, cy, R, 'url(#' + eid + ')', 'none', 0);
+    /* 标注点：深度越大越靠前，半径与标签随深度缩放 */
+    if (o.pins) o.pins.forEach(function (q) {
+      var p = sph(q[0], q[1], rl, ra, cx, cy, R);
+      if (p[2] > 0.02) {
+        var r = (q[3] || 4.5) * (0.72 + 0.4 * p[2]);
+        s += C(p[0], p[1], r + 1.6, 'rgba(255,255,255,.85)', 'none', 0);
+        s += C(p[0], p[1], r, q[2] || RED, '#fff', 1.2);
+        if (q[4]) s += T(p[0] + r + 3, p[1] - 4, q[4], q[2] || RED, 10.2, 800);
+      }
+    });
+    return s;
+  }
+
+  /* 真双螺旋：两条骨架按深度 z 排序分段绘制，碱基对横档按深度调粗细/透明度，
+     交叉处前面的链覆盖后面的链；可选碱基标签与骨架节点。
+     o = {x,y,len,turns,amp,shift,bases,nodes,col1,col2,rung} */
+  function helix3(o) {
+    var x = o.x || 60, y = o.y || 150, len = o.len || 420, turns = o.turns || 3;
+    var amp = o.amp || 34, shift = o.shift || 0, N = 96;
+    var c1 = o.col1 || BLUE, c2 = o.col2 || RED;
+    var segs1 = [], segs2 = [], rungs = [], k, t, a, z1, z2, px, y1, y2;
+    for (k = 0; k <= N; k++) {
+      t = k / N; a = t * turns * TAU + shift;
+      px = x + t * len; y1 = y + Math.sin(a) * amp; y2 = y - Math.sin(a) * amp;
+      z1 = Math.cos(a); z2 = -Math.cos(a);
+      segs1.push([px, y1, z1]); segs2.push([px, y2, z2]);
+      if (k % 4 === 0) rungs.push({ x: px, y1: y1, y2: y2, z: (z1 + z2) / 2, a: a, t: t, idx: k / 4 });
+    }
+    function chain(segs, col) {
+      var back = '', front = '', onB = false, onF = false, i, p;
+      for (i = 0; i < segs.length; i++) {
+        p = segs[i];
+        var cmd = n(p[0], 1) + ' ' + n(p[1], 1);
+        if (p[2] >= 0) { front += (onF ? ' L ' : ' M ') + cmd; onF = true; if (onB) { back += ' L ' + cmd; onB = false; } }
+        else { back += (onB ? ' L ' : ' M ') + cmd; onB = true; if (onF) { front += ' L ' + cmd; onF = false; } }
+      }
+      var s = '';
+      if (back) s += PATH(back, 'none', col, 1.7, true);
+      if (front) s += PATH(front, 'none', col, 3);
+      return s;
+    }
+    var s = '', backR = '', frontR = '';
+    rungs.forEach(function (r) {
+      /* 交叉点附近两链几乎重合，横档长度趋零，不画，避免密集竖线 */
+      if (Math.abs(Math.sin(r.a)) < 0.25) return;
+      var depth = clamp((r.z + 1) / 2, 0, 1);
+      var w = 1 + 1.5 * depth, op = 0.35 + 0.6 * depth;
+      var line = '<line x1="' + n(r.x, 1) + '" y1="' + n(r.y1, 1) + '" x2="' + n(r.x, 1) +
+        '" y2="' + n(r.y2, 1) + '" stroke="' + (o.rung || '#8a94a6') + '" stroke-width="' + n(w, 1) +
+        '" stroke-opacity="' + n(op, 2) + '"/>';
+      if (r.z >= 0) frontR += line; else backR += line;
+      /* 碱基标签每对只标一次，按序列取，不在每个横档上重复 */
+      if (o.bases && r.idx % 2 === 0 && Math.abs(Math.sin(r.a)) > 0.55) {
+        var pair = o.bases[(r.idx / 2) % o.bases.length];
+        var my = (r.y1 + r.y2) / 2;
+        s += T(r.x, my + 3, pair, r.z >= 0 ? GRAY : LGRAY, r.z >= 0 ? 9.5 : 8, 800, 'middle');
+      }
+    });
+    s += backR + chain(segs2, c2) + chain(segs1, c1) + frontR;
+    if (o.nodes) {
+      var nd = '';
+      for (k = 0; k <= N; k += 6) {
+        var p1 = segs1[k], p2 = segs2[k];
+        nd += C(p1[0], p1[1], 2.2 + 1.2 * clamp(p1[2], 0, 1), c1, '#fff', 0.8);
+        nd += C(p2[0], p2[1], 2.2 + 1.2 * clamp(p2[2], 0, 1), c2, '#fff', 0.8);
+      }
+      s += nd;
+    }
+    return s;
+  }
+
+  /* 剖切立体细胞：外膜/壁双层 + 细胞质光照 + 细胞器按深度排序遮挡 + 切口高光。
+     o = {cx,cy,R,plant,orgs:[{x,y,rx,ry,z,fill,stroke,label,rot}],nucleus,vacuole,cut} */
+  function cell3(o) {
+    var cx = o.cx || 170, cy = o.cy || 158, R = o.R || 86, plant = !!o.plant;
+    var qid = gid('cy'), mid = gid('cm'), wid = gid('cw');
+    var s = DEFS(
+      radial(qid, [[0, '#ffffff', 0.95], [55, plant ? '#eef8ea' : '#eef4ff', 1], [100, plant ? '#cfe6c8' : '#cfe0f7', 1]], 38, 32, 70) +
+      linear(mid, 0, 0, 100, 100, [[0, '#ffffff', 0.5], [50, plant ? '#4a8f3c' : '#2f6fed', 0.16], [100, '#0b2a52', 0.22]]) +
+      linear(wid, 0, 0, 0, 100, [[0, '#d8efd2', 1], [100, '#9dc79a', 1]]));
+    if (plant) {
+      s += '<ellipse cx="' + n(cx, 1) + '" cy="' + n(cy, 1) + '" rx="' + n(R + 13, 1) + '" ry="' + n(R + 6, 1) +
+        '" fill="url(#' + wid + ')" stroke="#4a8f3c" stroke-width="2.2"/>';
+      s += '<ellipse cx="' + n(cx, 1) + '" cy="' + n(cy, 1) + '" rx="' + n(R + 4, 1) + '" ry="' + n(R - 2, 1) +
+        '" fill="url(#' + qid + ')" stroke="#4a8f3c" stroke-width="1.6"/>';
+    } else {
+      s += C(cx, cy, R + 4, 'url(#' + mid + ')', BLUE, 2.2);
+      s += C(cx, cy, R - 1, 'url(#' + qid + ')', 'rgba(47,111,237,.5)', 1.2);
+    }
+    /* 剖切面：右上倾斜椭圆剖面，半透明 + 高光边，表示「切开露出内部」，
+       不遮挡其下的细胞器（先画面，后画细胞器） */
+    if (o.cut !== false) {
+      var cutId = gid('ct');
+      s += DEFS(linear(cutId, 0, 0, 100, 100, [[0, '#ffffff', 0.55], [100, '#ffffff', 0.08]]));
+      s += '<ellipse cx="' + n(cx + R * 0.42, 1) + '" cy="' + n(cy - R * 0.46, 1) +
+        '" rx="' + n(R * 0.5, 1) + '" ry="' + n(R * 0.2, 1) +
+        '" transform="rotate(-26 ' + n(cx + R * 0.42, 1) + ' ' + n(cy - R * 0.46, 1) + ')"' +
+        ' fill="url(#' + cutId + ')" stroke="rgba(255,255,255,.85)" stroke-width="1.3"/>';
+    }
+    /* 细胞器：远的先画，近的覆盖远的 */
+    var orgs = (o.orgs || []).slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); });
+    orgs.forEach(function (g) {
+      var px = cx + g.x * R, py = cy + g.y * R, depth = clamp((g.z || 0) + 1, 0.4, 2) / 2;
+      var rx = (g.rx || 12) * (0.8 + 0.35 * depth), ry = (g.ry || 8) * (0.8 + 0.35 * depth);
+      s += ellip3(px, py, rx, ry, g.fill || '#fdece2', g.stroke || ORANGE, g.rot || 0);
+      if (g.label) s += T(px, py + 3, g.label, g.stroke || ORANGE, 8.6 + 1.4 * depth, 800, 'middle');
+    });
+    if (o.nucleus !== false) {
+      var nx = cx - R * 0.2, ny = cy - R * 0.08;
+      s += ellip3(nx, ny, R * 0.3, R * 0.26, '#f3e8ff', PURPLE, 0);
+      s += C(nx, ny, R * 0.09, PURPLE, '#fff', 1);
+      s += PATH('M ' + n(nx - R * 0.18, 1) + ' ' + n(ny + R * 0.06, 1) +
+        ' Q ' + n(nx, 1) + ' ' + n(ny - R * 0.14, 1) + ' ' + n(nx + R * 0.18, 1) + ' ' + n(ny + R * 0.08, 1),
+        'none', 'rgba(123,97,255,.55)', 1.2);
+    }
+    if (o.vacuole) s += ellip3(cx + R * 0.24, cy + R * 0.2, R * 0.32, R * 0.24, '#dbeaff', BLUE, 0);
+    return s;
+  }
+
+  /* 公转轨道（斜二测椭圆）+ 太阳 + 地球位置 + 地轴倾斜 + 二分二至点 */
+  function orbit3(o) {
+    var cx = o.cx || 270, cy = o.cy || 168, rx = o.rx || 190, ry = o.ry || 62;
+    var ang = o.ang || 0, tilt = o.tilt == null ? 23.5 : o.tilt;
+    var s = EL(cx, cy, rx, ry, 'none', '#c3cad6', 1.4, true);
+    var sid = gid('su');
+    s += DEFS(radial(sid, [[0, '#fff7d6', 1], [45, '#ffd34d', 1], [100, '#e8592a', 0.9]], 42, 38, 60));
+    s += C(cx, cy, 17, 'url(#' + sid + ')', ORANGE, 1.4);
+    s += T(cx, cy + 30, '太阳', ORANGE, 10, 800, 'middle');
+    var ex = cx + rx * Math.cos(ang), ey = cy + ry * Math.sin(ang);
+    var behind = Math.sin(ang) < 0;
+    var earth = sphere3({ cx: ex, cy: ey, R: o.R || 22, rotLon: o.rotLon || 0, rotLat: 12,
+      grid: false, glow: false, axis: false, land: false });
+    if (behind) s += earth;
+    /* 地轴：始终指向同一方向（空间平行），与轨道面法线成 tilt 角 */
+    var ax = Math.sin(tilt * RAD) * (o.R || 22) * 1.5, ay = -Math.cos(tilt * RAD) * (o.R || 22) * 1.5;
+    s += L(ex - ax, ey - ay, ex + ax, ey + ay, NAVY, 1.6, true);
+    if (!behind) s += earth;
+    if (o.marks) o.marks.forEach(function (m) {
+      var mx = cx + rx * Math.cos(m[0]), my = cy + ry * Math.sin(m[0]);
+      s += C(mx, my, 3, m[2] || GRAY, '#fff', 1);
+      s += T(mx, my + (Math.sin(m[0]) < 0 ? -8 : 16), m[1], m[2] || GRAY, 9.5, 700, 'middle');
+    });
+    return s;
+  }
+
+  /* ====================================================================
      一、初中地理（55 个）
      ==================================================================== */
 
@@ -70300,7 +70609,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('地球自转与昼夜交替', '视角：东经 110°；橙色曲线为晨昏圈，深蓝为夜半球');
-      s += globe({ cx: 165, cy: 162, R: 92, rotLon: 110, rotLat: 16, sun: [c.dec, c.subLon], land: LAND,
+      s += sphere3({ cx: 165, cy: 162, R: 92, rotLon: 110, rotLat: 16, sun: [c.dec, c.subLon], land: true,
         pins: [[116, 40, RED, 4.5, '北京']] });
       s += AR(280, 92, 280, 148, BLUE, 2.2) + T(288, 112, '自西向东', BLUE, 10.5, 800);
       s += AR(60, 66, 130, 66, ORANGE, 2.2) + T(60, 58, '太阳光线 →', ORANGE, 10.5, 800);
@@ -70340,18 +70649,11 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('地球公转与四季形成', '地轴始终指向北极星方向；黄赤交角 = 90° − 地轴与轨道面夹角');
-      var cx = 200, cy = 156, rx = 152, ry = 58;
-      s += EL(cx, cy, rx, ry, 'none', '#c3cad6', 1.6, true);
-      s += C(cx, cy, 22, '#ffe9a8', ORANGE, 1.5) + T(cx, cy + 4, '太阳', ORANGE, 10, 800, 'middle');
-      var px = cx + rx * Math.cos(c.ang * RAD), py = cy + ry * Math.sin(c.ang * RAD);
-      s += C(px, py, 25, '#d9ecff', BLUE, 2);
-      /* 地轴保持固定倾角 */
-      var ax = px + 34 * Math.sin(c.tilt * RAD), ay = py - 34 * Math.cos(c.tilt * RAD);
-      s += L(px - ax + px, py - ay + py, ax, ay, PURPLE, 2);
-      s += T(ax + 4, ay - 3, 'N', PURPLE, 10, 800);
-      s += AR(cx + 36, cy - 46, cx + 96, cy - 74, ORANGE, 2);
-      s += T(34, 66, '春分', GRAY, 10.5, 700) + T(352, 66, '秋分', GRAY, 10.5, 700);
-      s += T(352, 238, '冬至（北半球）', GRAY, 10.5, 700) + T(34, 238, '夏至（北半球）', GRAY, 10.5, 700);
+      /* 公转轨道 + 光照地球 + 空间平行的地轴 + 按真实公转角标注二分二至 */
+      s += orbit3({ cx: 158, cy: 160, rx: 126, ry: 52, ang: c.ang * RAD, tilt: c.tilt, R: 22,
+        marks: [[0, '春分', GREEN], [Math.PI / 2, '夏至', ORANGE], [Math.PI, '秋分', GREEN], [Math.PI * 1.5, '冬至', BLUE]] });
+      s += AR(196, 116, 252, 88, ORANGE, 2);
+      s += T(256, 84, '太阳光线', ORANGE, 10, 800);
       s += NOTE(300, 86, 226, 176, [
         ['公转位置角', n(c.ang, 0) + '°', ORANGE, 12],
         ['太阳直射纬度', sgn(c.dec) + n(Math.abs(c.dec), 1) + '°', BLUE],
@@ -70390,19 +70692,16 @@ window.SCI_ANIM = (function () {
         [-c.polar, -c.tilt, '#d8efd2', '南温带'],
         [-90, -c.polar, '#dbeaff', '南寒带']
       ];
-      s += globe({ cx: cx, cy: cy, R: R, rotLon: c.spin, rotLat: 12, land: LAND });
+      /* 五带着色走球面正确裁剪（sphere3.bands），纬线随黄赤交角联动 */
+      s += sphere3({ cx: cx, cy: cy, R: R, rotLon: c.spin, rotLat: 12, land: true,
+        bands: bands.map(function (b) { return [b[0], b[1], b[2]]; }),
+        lats: [-c.polar, -c.tilt, 0, c.tilt, c.polar] });
       bands.forEach(function (b) {
-        /* 按纬度带边界投影为梯形并裁切在球内 */
-        var yA = cy - R * Math.sin(b[0] * RAD), yB = cy - R * Math.sin(b[1] * RAD);
-        var rA = R * Math.cos(b[0] * RAD), rB = R * Math.cos(b[1] * RAD);
-        s += '<clipPath id="gb5"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/></clipPath>';
-        s += '<g clip-path="url(#gb5)">' + POLY([[cx - rA, yA], [cx + rA, yA], [cx + rB, yB], [cx - rB, yB]], b[2], 'none', 0) + '</g>';
-        var ym = (yA + yB) / 2;
+        var ym = cy - R * Math.sin((b[0] + b[1]) / 2 * RAD) * Math.cos(12 * RAD);
         if (ym > 52 && ym < 268) s += T(cx - 58, ym + 3, b[3], GRAY, 10, 700);
       });
       [-c.polar, -c.tilt, c.tilt, c.polar].forEach(function (lat) {
-        var yy = cy - R * Math.sin(lat * RAD);
-        s += L(cx - R, yy, cx + R, yy, Math.abs(lat) === c.tilt ? ORANGE : BLUE, 1.2, true);
+        var yy = cy - R * Math.sin(lat * RAD) * Math.cos(12 * RAD);
         s += T(cx + R + 6, yy + 3, sgn(lat) + n(Math.abs(lat), 1) + '°', GRAY, 9.5, 700);
       });
       s += NOTE(300, 86, 226, 176, [
@@ -70440,20 +70739,24 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('经纬网定位', '经线指示南北，纬线指示东西；东西半球分界 20°W / 160°E');
-      var x = 40, y = 62, w = 250, h = 190;
-      for (var lo = -180; lo <= 180; lo += 30) {
+      /* 主图：3D 地球网格 + 定位点（视角随定位点转动，点始终在正面） */
+      s += sphere3({ cx: 150, cy: 138, R: 80, rotLon: c.lon, rotLat: clamp(c.lat * 0.5, -32, 32),
+        land: true, axis: true, pins: [[c.lon, c.lat, RED, 6, '定位点']] });
+      /* 辅助：平面展开网（判读口诀用），定位点与球上同步 */
+      var x = 40, y = 238, w = 240, h = 62;
+      s += B(x - 8, y - 10, w + 16, h + 26, '#f7f9fc', '#c3cad6', 1.1, 5);
+      for (var lo = -180; lo <= 180; lo += 60) {
         var xx = x + (lo + 180) / 360 * w;
-        s += L(xx, y, xx, y + h, lo === 0 ? ORANGE : '#c3cad6', lo === 0 ? 1.8 : 0.9);
-        if (lo % 60 === 0) s += T(xx, y + h + 14, lo + '°', GRAY, 9, 600, 'middle');
+        s += L(xx, y, xx, y + h, lo === 0 ? ORANGE : '#c3cad6', lo === 0 ? 1.5 : 0.8);
+        s += T(xx, y + h + 12, lo + '°', GRAY, 8.5, 600, 'middle');
       }
       for (var la = -60; la <= 60; la += 30) {
         var yy = y + (90 - la) / 180 * h;
-        s += L(x, yy, x + w, yy, la === 0 ? ORANGE : '#c3cad6', la === 0 ? 1.8 : 0.9);
-        s += T(x - 6, yy + 3, la + '°', GRAY, 9, 600, 'end');
+        s += L(x, yy, x + w, yy, la === 0 ? ORANGE : '#c3cad6', la === 0 ? 1.5 : 0.8);
       }
       var px = x + (c.lon + 180) / 360 * w, py = y + (90 - c.lat) / 180 * h;
-      s += AR(px, y + h, px, py, BLUE, 1.4, true) + AR(x, py, px, py, BLUE, 1.4, true);
-      s += C(px, py, 6, RED, '#fff', 1.6) + T(px + 10, py - 8, '(' + sgn(c.lat) + n(Math.abs(c.lat), 0) + '°, ' + sgn(c.lon) + n(Math.abs(c.lon), 0) + '°)', RED, 11, 800);
+      s += C(px, py, 5, RED, '#fff', 1.4);
+      s += T(x - 6, y - 14, '平面展开网', GRAY, 9, 700);
       s += NOTE(310, 66, 216, 186, [
         ['纬度', sgn(c.lat) + n(Math.abs(c.lat), 0) + '° ' + c.ns, BLUE, 12],
         ['经度', sgn(c.lon) + n(Math.abs(c.lon), 0) + '° ' + c.ew, BLUE, 12],
@@ -70490,19 +70793,24 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('时区与时差：东加西减', '以本初子午线为中央经线，向东每 15° 加 1 小时');
-      var x = 30, y = 120, w = 480;
+      /* 3D 地球：北京与目标时区中央经线同球显示，晨昏线随北京时间推移 */
+      var subLon = 120 - (c.bj - 12) * 15;
+      s += sphere3({ cx: 118, cy: 126, R: 68, rotLon: 60, rotLat: 14, sun: [0, subLon], land: true,
+        pins: [[120, 40, ORANGE, 5, '北京'], [c.tz * 15, 20, BLUE, 5, '目标']] });
+      /* 时区时间轴（右侧） */
+      var x = 212, y = 122, w = 300;
       s += L(x, y, x + w, y, GRAY, 1.8);
       for (var t = -12; t <= 12; t++) {
         var xx = x + (t + 12) / 24 * w;
-        s += L(xx, y - 6, xx, y + 6, t === 8 ? ORANGE : (t === c.tz ? BLUE : '#c3cad6'), t === 8 || t === c.tz ? 2 : 1);
-        if (t % 3 === 0) s += T(xx, y + 22, (t > 0 ? '+' : '') + t, GRAY, 9, 600, 'middle');
+        s += L(xx, y - 5, xx, y + 5, t === 8 ? ORANGE : (t === c.tz ? BLUE : '#c3cad6'), t === 8 || t === c.tz ? 2 : 1);
+        if (t % 3 === 0) s += T(xx, y + 18, (t > 0 ? '+' : '') + t, GRAY, 8.5, 600, 'middle');
       }
       var x8 = x + 20 / 24 * w, xt = x + (c.tz + 12) / 24 * w;
-      s += C(x8, y, 7, ORANGE, '#fff', 1.5) + T(x8, y - 14, '北京 UTC+8  ' + c.bj + ':00', ORANGE, 10.5, 800, 'middle');
-      s += C(xt, y, 7, BLUE, '#fff', 1.5) + T(xt, y - 30, '目标 UTC' + (c.tz > 0 ? '+' : '') + c.tz + '  ' + c.local + ':00', BLUE, 10.5, 800, 'middle');
-      s += AR(x8, y - 46, xt, y - 46, c.diff >= 0 ? GREEN : RED, 2.4);
-      s += T((x8 + xt) / 2, y - 54, c.diff >= 0 ? '向东 +' + c.diff + ' h' : '向西 ' + c.diff + ' h', c.diff >= 0 ? GREEN : RED, 11, 800, 'middle');
-      s += NOTE(36, 196, 468, 108, [
+      s += C(x8, y, 6, ORANGE, '#fff', 1.4) + T(x8, y - 12, '北京 ' + c.bj + ':00', ORANGE, 9.5, 800, 'middle');
+      s += C(xt, y, 6, BLUE, '#fff', 1.4) + T(xt, y - 26, '目标 ' + c.local + ':00', BLUE, 9.5, 800, 'middle');
+      s += AR(x8, y - 40, xt, y - 40, c.diff >= 0 ? GREEN : RED, 2.2);
+      s += T((x8 + xt) / 2, y - 48, c.diff >= 0 ? '向东 +' + c.diff + ' h' : '向西 ' + c.diff + ' h', c.diff >= 0 ? GREEN : RED, 10, 800, 'middle');
+      s += NOTE(36, 212, 468, 100, [
         ['时区差', 'Δt = ' + (c.tz > 0 ? '+' : '') + c.tz + ' − (+8) = ' + sgn(c.diff) + n(Math.abs(c.diff), 0) + ' 小时', ORANGE, 12],
         ['目标区时', c.bj + ':00 ' + sgn(c.diff) + n(Math.abs(c.diff), 0) + ' h = ' + c.local + ':00' + (c.day ? '（' + (c.day > 0 ? '次日' : '前一日') + '）' : '（同日）'), BLUE, 11.5],
         ['易错', '跨 180° 国际日期变更线：向东减一天、向西加一天；东 12 区与西 12 区钟点相同日期不同', RED, 10.5]
@@ -70715,7 +71023,7 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v), cx = 160, cy = 160, R = 92;
       var s = HEAD('地球仪上的经纬线', '地轴与地球仪底座倾斜 66.5°，北极朝上');
-      s += globe({ cx: cx, cy: cy, R: R, rotLon: c.spin, rotLat: 14, land: LAND });
+      s += sphere3({ cx: cx, cy: cy, R: R, rotLon: c.spin, rotLat: 14, land: true });
       s += AR(cx - 30, cy - 126, cx + 30, cy - 126, PURPLE, 2);
       s += T(cx + 38, cy - 122, '自西向东自转', PURPLE, 10, 700);
       s += NOTE(300, 72, 226, 170, [
@@ -70755,7 +71063,7 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v), s = HEAD('昼夜长短变化：昼弧与夜弧', '昼长 = 昼弧度数 ÷ 15°/h；直射北半球 → 北半球昼长夜短');
       var cx = 150, cy = 158, R = 90;
-      s += globe({ cx: cx, cy: cy, R: R, rotLon: 0, rotLat: 12, sun: [c.dec, 0], land: LAND,
+      s += sphere3({ cx: cx, cy: cy, R: R, rotLon: 0, rotLat: 12, sun: [c.dec, 0], land: true,
         pins: [[0, c.lat, RED, 5, '观测地']] });
       /* 纬线圈昼弧/夜弧比例条 */
       var bx = 300, by = 118, bw = 210;
@@ -70799,7 +71107,7 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v), s = HEAD('太阳直射点的周年回归运动', '春分赤道 → 夏至北回归线 → 秋分赤道 → 冬至南回归线');
       var cx = 145, cy = 158, R = 88;
-      s += globe({ cx: cx, cy: cy, R: R, rotLon: c.spin, rotLat: 0, sun: [c.dec, 0], land: LAND,
+      s += sphere3({ cx: cx, cy: cy, R: R, rotLon: c.spin, rotLat: 0, sun: [c.dec, 0], land: true,
         pins: [[0, c.dec, RED, 5.5, '直射点']] });
       [-23.5, 0, 23.5].forEach(function (la) {
         var yy = cy - R * Math.sin(la * RAD);
@@ -70845,7 +71153,7 @@ window.SCI_ANIM = (function () {
     calc: function (v) { return { lon: v.lon, lat: v.lat, land: 29, sea: 71 }; },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('七大洲与四大洋分布', '海洋约 71%，陆地约 29%：「七分海洋，三分陆地」');
-      s += globe({ cx: 160, cy: 160, R: 94, rotLon: c.lon, rotLat: c.lat, land: LAND });
+      s += sphere3({ cx: 160, cy: 160, R: 94, rotLon: c.lon, rotLat: c.lat, land: true });
       var pins = [[105, 35, RED, 4, '亚洲'], [20, 5, GREEN, 4, '非洲'], [10, 50, BLUE, 4, '欧洲'],
         [-60, -15, ORANGE, 4, '南美洲'], [-100, 40, PURPLE, 4, '北美洲'], [135, -25, TEAL, 4, '大洋洲'],
         [40, -80, GRAY, 4, '南极洲']];
@@ -71066,7 +71374,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('大洲分界线', '常考：苏伊士运河（亚非）、巴拿马运河（南北美）、白令海峡（亚北美）');
-      s += globe({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: clamp(c.lat * 0.5, -30, 30), land: LAND,
+      s += sphere3({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: clamp(c.lat * 0.5, -30, 30), land: true,
         pins: [[c.lon, c.lat, RED, 5.5, c.name]] });
       s += NOTE(300, 72, 226, 172, [
         ['当前分界', c.name, RED, 12],
@@ -71150,7 +71458,7 @@ window.SCI_ANIM = (function () {
         [[-150, 60], [-125, 45], [-105, 20], [-80, 0], [-72, -30], [-75, -50],
           [160, -45], [150, -20], [145, 10], [140, 35], [160, 55], [-170, 52]] :
         [[-10, 36], [15, 38], [35, 38], [50, 32], [70, 30], [90, 28], [105, 25], [125, 24]];
-      s += globe({ cx: 160, cy: 158, R: 92, rotLon: c.belt === '环太平洋' ? -140 : 55, rotLat: 12, land: LAND,
+      s += sphere3({ cx: 160, cy: 158, R: 92, rotLon: c.belt === '环太平洋' ? -140 : 55, rotLat: 12, land: true,
         pins: pts.map(function (p, i) { return [p[0], p[1], (i + c.t) % 3 === 0 ? RED : ORANGE, 3.5]; }) });
       s += NOTE(300, 70, 226, 176, [
         ['当前地震带', c.belt, RED, 11.5],
@@ -71403,7 +71711,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('世界气候类型分布', '纬度位置定热量带，海陆位置定降水格局');
-      s += globe({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: c.lat * 0.5, land: LAND,
+      s += sphere3({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: c.lat * 0.5, land: true,
         pins: [[c.lon, c.lat, RED, 6, c.name.replace('气候', '')]] });
       s += NOTE(300, 68, 226, 180, [
         ['气候类型', c.name, RED, 11.5],
@@ -71760,7 +72068,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('世界人种分布', '人种按体质特征划分，与环境相适应；所有人种一律平等');
-      s += globe({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: c.lat * 0.5, land: LAND,
+      s += sphere3({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: c.lat * 0.5, land: true,
         pins: [[c.lon, c.lat, RED, 6, c.name.replace('人种', '')]] });
       s += NOTE(300, 72, 226, 170, [
         ['当前人种', c.name, RED, 12],
@@ -71804,7 +72112,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('世界语言与宗教分布', '汉语使用人数最多，英语流传最广；基督教信徒最多');
-      s += globe({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: c.lat * 0.5, land: LAND,
+      s += sphere3({ cx: 155, cy: 158, R: 92, rotLon: c.lon, rotLat: c.lat * 0.5, land: true,
         pins: [[c.lon, c.lat, RED, 6, c.name]] });
       s += NOTE(300, 72, 226, 170, [
         ['当前条目', c.name, RED, 12],
@@ -72856,7 +73164,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('晨昏圈移动与晨线/昏线判读', '晨昏圈始终平分赤道、垂直太阳光线；与经线夹角 = 直射纬度');
-      s += globe({ cx: 150, cy: 158, R: 90, rotLon: 110, rotLat: 12, sun: [c.dec, c.subLon], land: LAND });
+      s += sphere3({ cx: 150, cy: 158, R: 90, rotLon: 110, rotLat: 12, sun: [c.dec, c.subLon], land: true });
       s += AR(262, 118, 262, 198, BLUE, 2.2) + T(270, 140, '自西向东自转', BLUE, 10, 700);
       s += NOTE(300, 70, 226, 180, [
         ['时刻', c.t + ':00', ORANGE, 11.5],
@@ -73022,7 +73330,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('极昼极夜范围随直射点变化', '极昼/极夜边界纬度 = 90° − |δ|；二分日 δ=0 边界退到极点，全球无极昼夜');
-      s += globe({ cx: 150, cy: 158, R: 90, rotLon: 0, rotLat: 28, sun: [c.dec, 0], land: LAND });
+      s += sphere3({ cx: 150, cy: 158, R: 90, rotLon: 0, rotLat: 28, sun: [c.dec, 0], land: true });
       s += NOTE(300, 70, 226, 180, [
         ['直射纬度', sgn(c.dec) + n(Math.abs(c.dec), 1) + '°', ORANGE, 12],
         ['极昼极夜边界', '南/北纬 ' + n(c.bd, 1) + '° 以内', BLUE, 11],
@@ -73054,15 +73362,8 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), s = HEAD('四季更替：地轴倾斜 + 公转', '地轴空间指向基本不变，导致直射点与昼长周年变化');
-      var cx = 180, cy = 158, rx = 140, ry = 54;
-      s += EL(cx, cy, rx, ry, 'none', '#c3cad6', 1.5, true);
-      s += C(cx, cy, 20, '#ffe6a8', ORANGE, 1.4) + T(cx, cy + 4, '太阳', ORANGE, 9.5, 800, 'middle');
-      var px = cx + rx * Math.cos(c.a * RAD), py = cy + ry * Math.sin(c.a * RAD);
-      s += C(px, py, 22, '#d9ecff', BLUE, 2);
-      s += L(px - 26, py + 40, px + 26, py - 40, PURPLE, 2);
-      s += T(px + 30, py - 38, 'N', PURPLE, 10, 800);
-      s += T(60, 72, '春分 (0°)', GRAY, 9.5, 700) + T(300, 72, '秋分 (180°)', GRAY, 9.5, 700);
-      s += T(300, 232, '冬至 (270°)', GRAY, 9.5, 700) + T(60, 232, '夏至 (90°)', GRAY, 9.5, 700);
+      s += orbit3({ cx: 165, cy: 160, rx: 128, ry: 52, ang: c.a * RAD, tilt: 23.5, R: 22,
+        marks: [[0, '春分 0°', GREEN], [Math.PI / 2, '夏至 90°', ORANGE], [Math.PI, '秋分 180°', GREEN], [Math.PI * 1.5, '冬至 270°', BLUE]] });
       s += NOTE(330, 70, 196, 180, [
         ['公转角', n(c.a, 0) + '°', ORANGE, 12],
         ['直射纬度', sgn(c.dec) + n(Math.abs(c.dec), 1) + '°', BLUE, 11],
@@ -76074,16 +76375,20 @@ window.SCI_ANIM = (function () {
       ][Math.round(clamp(v.k, 0, 5))];
     },
     draw: function (v) {
-      var c = this.calc(v), k = Math.round(clamp(v.k, 0, 5)), s = HEAD('植物细胞结构（模式图）', c.name + '：' + c.role);
-      s += B(46, 68, 220, 162, '#d8efd2', k === 0 ? ORANGE : GREEN, k === 0 ? 3.5 : 2.4, 12);
-      s += B(54, 76, 204, 146, '#eef8ea', k === 1 ? ORANGE : BLUE, k === 1 ? 3 : 1.6, 10);
-      s += EL(196, 156, 44, 34, '#dbeaff', k === 3 ? ORANGE : BLUE, k === 3 ? 3 : 1.4);
-      s += C(112, 130, 24, '#f3e8ff', k === 2 ? ORANGE : PURPLE, k === 2 ? 3 : 1.6);
-      s += C(112, 130, 8, PURPLE, 'none', 0);
-      [[98, 192], [152, 195], [156, 108]].forEach(function (q) {
-        s += EL(q[0], q[1], 13, 8, '#c6e8c0', k === 4 ? ORANGE : GREEN, k === 4 ? 2.6 : 1.2);
-      });
-      s += T(156, 152, '细胞质', k === 5 ? ORANGE : GRAY, 9.5, 700);
+      var c = this.calc(v), k = Math.round(clamp(v.k, 0, 5)), s = HEAD('植物细胞结构（立体剖切）', c.name + '：' + c.role);
+      var cx = 160, cy = 152, R = 80;
+      s += cell3({ cx: cx, cy: cy, R: R, plant: true, vacuole: true,
+        orgs: [
+          { x: -0.52, y: 0.5, rx: 15, ry: 9, z: -0.4, fill: '#c6e8c0', stroke: k === 4 ? ORANGE : GREEN, label: '叶绿体', rot: -16 },
+          { x: 0.5, y: -0.42, rx: 14, ry: 8, z: 0.3, fill: '#c6e8c0', stroke: k === 4 ? ORANGE : GREEN, label: '叶绿体', rot: 22 },
+          { x: 0.42, y: 0.62, rx: 13, ry: 8, z: 0.6, fill: '#c6e8c0', stroke: k === 4 ? ORANGE : GREEN, label: '叶绿体', rot: -28 }
+        ] });
+      /* 高亮叠加：按选中结构描粗橙边 */
+      if (k === 0) s += EL(cx, cy, R + 13, R + 6, 'none', ORANGE, 3.4);
+      if (k === 1) s += EL(cx, cy, R + 4, R - 2, 'none', ORANGE, 3);
+      if (k === 2) s += C(cx - R * 0.2, cy - R * 0.08, R * 0.3 + 3, 'none', ORANGE, 3);
+      if (k === 3) s += EL(cx + R * 0.24, cy + R * 0.2, R * 0.32 + 3, R * 0.24 + 3, 'none', ORANGE, 3);
+      if (k === 5) s += T(cx, cy + R * 0.72, '细胞质（代谢主要场所）', ORANGE, 10, 800, 'middle');
       s += NOTE(292, 68, 214, 162, [
         ['高亮：' + c.name, c.role, c.c, 10.2],
         ['植物细胞特有', '细胞壁、叶绿体（绿色部分）、大液泡', GREEN, 10],
@@ -76117,14 +76422,17 @@ window.SCI_ANIM = (function () {
       ][Math.round(clamp(v.k, 0, 3))];
     },
     draw: function (v) {
-      var c = this.calc(v), k = Math.round(clamp(v.k, 0, 3)), s = HEAD('动物细胞结构（模式图）', c.name + '：' + c.role);
-      s += C(160, 152, 86, '#eef4ff', k === 0 ? ORANGE : BLUE, k === 0 ? 3.6 : 2.2);
-      s += C(160, 152, 72, '#f7faff', k === 1 ? ORANGE : '#c3cad6', k === 1 ? 2.6 : 1);
-      s += C(142, 136, 27, '#f3e8ff', k === 2 ? ORANGE : PURPLE, k === 2 ? 3.2 : 1.8);
-      s += C(142, 136, 9, PURPLE, 'none', 0);
-      [[200, 180], [104, 188], [206, 118]].forEach(function (q) {
-        s += EL(q[0], q[1], 15, 9, '#fdeaea', k === 3 ? ORANGE : RED, k === 3 ? 2.8 : 1.4);
-      });
+      var c = this.calc(v), k = Math.round(clamp(v.k, 0, 3)), s = HEAD('动物细胞结构（立体剖切）', c.name + '：' + c.role);
+      var cx = 160, cy = 152, R = 84;
+      s += cell3({ cx: cx, cy: cy, R: R, plant: false,
+        orgs: [
+          { x: 0.48, y: 0.34, rx: 16, ry: 9, z: 0.5, fill: '#fdeaea', stroke: k === 3 ? ORANGE : RED, label: '线粒体', rot: 24 },
+          { x: -0.5, y: 0.46, rx: 15, ry: 9, z: -0.3, fill: '#fdeaea', stroke: k === 3 ? ORANGE : RED, label: '线粒体', rot: -18 },
+          { x: 0.52, y: -0.4, rx: 14, ry: 8, z: 0.2, fill: '#fdeaea', stroke: k === 3 ? ORANGE : RED, label: '线粒体', rot: 40 }
+        ] });
+      if (k === 0) s += C(cx, cy, R + 4, 'none', ORANGE, 3.4);
+      if (k === 1) s += T(cx, cy + R * 0.7, '细胞质（代谢场所）', ORANGE, 10, 800, 'middle');
+      if (k === 2) s += C(cx - R * 0.2, cy - R * 0.08, R * 0.3 + 3, 'none', ORANGE, 3);
       s += NOTE(290, 68, 216, 162, [
         ['高亮：' + c.name, c.role, c.c, 10.2],
         ['与植物细胞比', '无细胞壁、无叶绿体、无大液泡', BLUE, 10],
@@ -76152,20 +76460,23 @@ window.SCI_ANIM = (function () {
     calc: function (v) { return { t: Math.round(clamp(v.t, 0, 3)), n: v.t >= 1 ? 4 : 2, cells: v.t >= 3 ? 2 : 1 }; },
     draw: function (v) {
       var c = this.calc(v), k = c.t, s = HEAD('细胞分裂：染色体复制后均分', '分裂前 2 条 → 复制成 4 条 → 均分两极 → 两个新细胞各 2 条');
+      function chrom(xx, yy, ang, col) {
+        var dx = Math.cos(ang) * 11, dy = Math.sin(ang) * 11;
+        return L(xx - dx, yy - dy, xx + dx, yy + dy, col, 4.2) +
+          C(xx - dx, yy - dy, 2.6, col, '#fff', 0.8) + C(xx + dx, yy + dy, 2.6, col, '#fff', 0.8);
+      }
       if (k < 3) {
-        s += C(160, 152, 76, '#eef4ff', BLUE, 2);
-        s += C(160, 152, k === 0 ? 40 : 50, '#f3e8ff', PURPLE, 1.4);
+        s += cell3({ cx: 160, cy: 152, R: 76, plant: false, nucleus: k === 0, cut: false });
         var ys = k === 0 ? [138, 166] : k === 1 ? [126, 144, 162, 180] : [128, 148];
         ys.forEach(function (yy, i) {
           var xx = (k === 2) ? (i % 2 ? 112 : 208) : 160;
-          if (k === 2) s += L(xx, yy, xx + (i % 2 ? -18 : 18), yy, PURPLE, 3);
-          else s += L(xx - 10, yy - 6, xx + 10, yy + 6, PURPLE, 3);
+          s += chrom(xx, yy, k === 2 ? 0 : 0.6, PURPLE);
         });
         if (k === 2) s += AR(160, 152, 112, 152, RED, 1.6) + AR(160, 152, 208, 152, RED, 1.6);
       } else {
         [104, 224].forEach(function (cx) {
-          s += C(cx, 152, 54, '#eef4ff', BLUE, 2) + C(cx, 152, 26, '#f3e8ff', PURPLE, 1.4);
-          s += L(cx - 8, 145, cx + 8, 159, PURPLE, 3) + L(cx - 8, 159, cx + 8, 145, PURPLE, 3);
+          s += cell3({ cx: cx, cy: 152, R: 54, plant: false, cut: false });
+          s += chrom(cx, 146, 0.6, PURPLE) + chrom(cx, 160, -0.6, PURPLE);
         });
       }
       s += NOTE(290, 68, 216, 162, [
@@ -76357,7 +76668,7 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v), k = Math.round(clamp(v.k, 0, 2)), s = HEAD('细胞核：遗传信息库与控制中心', c.name + ' → ' + c.res);
       s += C(150, 152, 72, '#f7f9fc', BLUE, 2) + C(150, 152, 34, '#f3e8ff', PURPLE, 2.2);
-      s += HELIX(124, 152, 52, 2, 12, 0);
+      s += helix3({ x: 124, y: 152, len: 52, turns: 2, amp: 12 });
       s += AR(226, 152, 282, 152, ORANGE, 2.6) + T(254, 140, '控制', ORANGE, 9.5, 800, 'middle');
       s += FBOX(288, 122, 170, 60, ['伞帽形状', '体色', '性状表现'][k], '由细胞核中遗传信息决定', PURPLE, true);
       s += NOTE(36, 236, 468, 74, [
@@ -78037,7 +78348,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), k = c.k, s = HEAD('病毒的结构与增殖：' + c.stage, c.part);
-      s += EL(150, 148, 95, 68, '#e8f1fb', BLUE, 2);
+      s += ellip3(150, 148, 95, 68, '#e8f1fb', BLUE, 0);
       s += T(150, 205, '宿主活细胞', BLUE, 9.5, 800, 'middle');
       if (k <= 1) {
         s += POLY([[80, 90], [116, 78], [134, 100], [116, 122], [80, 110]], '#e6f2df', GREEN, 1.6);
@@ -78046,8 +78357,8 @@ window.SCI_ANIM = (function () {
       }
       if (k >= 1) s += AR(112, 104, 165, 140, RED, 2.2) + T(140, 122, '注入核酸', RED, 9, 800, 'middle');
       if (k >= 2) {
-        s += HELIX(185, 128, 42, 2, 9, 0);
-        for (var i = 0; i < 4; i++) s += C(210 + (i % 2) * 22, 156 + Math.floor(i / 2) * 18, 6, '#ffe6c8', ORANGE, 1.2);
+        s += helix3({ x: 185, y: 128, len: 42, turns: 2, amp: 9 });
+        for (var i = 0; i < 4; i++) s += ellip3(210 + (i % 2) * 22, 156 + Math.floor(i / 2) * 18, 6, 5, '#ffe6c8', ORANGE, 0);
       }
       if (k >= 3) {
         for (var j = 0; j < 3; j++) s += POLY([[230 + j * 20, 108], [242 + j * 20, 102], [248 + j * 20, 114], [236 + j * 20, 120]], '#e6f2df', GREEN, 1.2);
@@ -78082,8 +78393,8 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v), t = c.t / 100, s = HEAD('细菌的结构与分裂生殖', '单细胞原核生物：无成形细胞核，无叶绿体，靠分裂繁殖');
       var x1 = 175 - t * 45, x2 = 175 + t * 45, sep = t > 0.5;
-      s += EL(x1, 145, 46, 30, '#e6f2df', GREEN, 1.8);
-      if (sep) s += EL(x2, 145, 46, 30, '#e6f2df', GREEN, 1.8);
+      s += ellip3(x1, 145, 46, 30, '#e6f2df', GREEN, 0);
+      if (sep) s += ellip3(x2, 145, 46, 30, '#e6f2df', GREEN, 0);
       else s += EL(x2, 145, 46 - t * 40, 30, 'none', GREEN, 1.2, true);
       s += EL(x1, 145, 38, 23, 'none', BLUE, 1.1, true);
       s += PATH('M ' + (x1 - 44) + ' 165 Q ' + (x1 - 80) + ' 188 ' + (x1 - 98) + ' 160', 'none', GRAY, 1.6);
@@ -78552,7 +78863,7 @@ window.SCI_ANIM = (function () {
       var c = this.calc(v), s = HEAD('基因 → 蛋白质 → 性状', '基因是有遗传效应的 DNA 片段；性状表现还受环境影响');
       s += CHAIN([{ t: 'DNA', s: '遗传信息载体', c: BLUE }, { t: '基因', s: '有遗传效应片段', c: PURPLE },
         { t: '蛋白质', s: '生命活动承担者', c: ORANGE }, { t: '性状', s: '形态/生理/行为', c: GREEN }], 3, 146);
-      s += HELIX(70, 96, 90, 2, 8, 0);
+      s += helix3({ x: 70, y: 96, len: 90, turns: 2, amp: 8 });
       s += B(60, 196, 420, 30, '#f7f9fc', '#c3cad6', 1.2, 6);
       s += B(65, 201, Math.round(410 * c.e / 100), 20, '#ffe6c8', 'none', 0, 4);
       s += T(270, 215, '表达强度 ' + c.e + '% → 蛋白质 ' + c.protein + ' → ' + c.trait, ORANGE, 10, 800, 'middle');
@@ -78711,7 +79022,7 @@ window.SCI_ANIM = (function () {
       var c = this.calc(v), k = Math.round(clamp(v.k, 0, 2)), s = HEAD('生物变异分类：' + c.name, c.why);
       s += B(40, 78, 210, 108, '#f7f9fc', c.col, 1.8, 7);
       s += T(145, 110, '亲代遗传物质', c.col, 10.5, 800, 'middle');
-      s += HELIX(72, 146, 140, 2, 10, k * 1.2);
+      s += helix3({ x: 72, y: 146, len: 140, turns: 2, amp: 10, shift: k * 1.2 });
       s += AR(258, 132, 312, 132, ORANGE, 2.6);
       s += B(320, 78, 180, 108, k < 2 ? '#ffe6c8' : '#e6f2df', c.col, 1.8, 7);
       s += T(410, 112, c.can, c.col, 11, 800, 'middle');
@@ -78955,15 +79266,20 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), off = (c.fluid - 50) * 0.45, s = HEAD('细胞膜的流动镶嵌模型', '温度 ' + c.t + '℃ → ' + c.state + '（流动镶嵌模型）');
+      /* 磷脂头共享光照渐变（立体小球），尾部疏水双线 */
+      var ph = gid('ph');
+      s += DEFS(radial(ph, [[0, '#ffffff', 0.9], [40, '#8ec5ff', 1], [100, '#2f6fed', 0.8]], 36, 32, 66));
       s += B(36, 72, 468, 128, '#f0f7ff', BLUE, 1.2, 5);
       for (var i = 0; i < 22; i++) {
         var x = 52 + i * 20 + off * (i % 2 ? 1 : -1) * 0.3;
-        s += C(x, 116, 7, '#8ec5ff', BLUE, 1) + L(x - 3, 123, x - 3, 143, BLUE, 1.2) + L(x + 3, 123, x + 3, 143, BLUE, 1.2);
-        s += C(x, 152, 7, '#8ec5ff', BLUE, 1) + L(x - 3, 145, x - 3, 126, BLUE, 1.2) + L(x + 3, 145, x + 3, 126, BLUE, 1.2);
+        s += L(x - 3, 123, x - 3, 143, BLUE, 1.2) + L(x + 3, 123, x + 3, 143, BLUE, 1.2);
+        s += L(x - 3, 145, x - 3, 126, BLUE, 1.2) + L(x + 3, 145, x + 3, 126, BLUE, 1.2);
+        s += C(x, 116, 7, 'url(#' + ph + ')', BLUE, 0.8);
+        s += C(x, 152, 7, 'url(#' + ph + ')', BLUE, 0.8);
       }
-      s += EL(150 + off, 134, 18, 28, '#ffe6c8', ORANGE, 1.6);
-      s += B(300 + off * 0.6, 106, 30, 56, '#e6f2df', GREEN, 1.6, 6);
-      s += C(410, 108, 10, '#fdeaea', RED, 1.4) + L(410, 117, 410, 128, RED, 2);
+      s += ellip3(150 + off, 134, 18, 28, '#ffe6c8', ORANGE, 0);
+      s += ellip3(315 + off * 0.6, 134, 16, 30, '#e6f2df', GREEN, 0);
+      s += ellip3(410, 108, 10, 10, '#fdeaea', RED, 0) + L(410, 117, 410, 128, RED, 2);
       s += T(410, 96, '糖蛋白（仅外侧）', RED, 9.2, 800, 'middle');
       s += AR(40, 68, 40, 202, GRAY, 1.4) + T(46, 88, '细胞外', GRAY, 9, 800) + T(46, 194, '细胞内', GRAY, 9, 800);
       s += NOTE(36, 240, 468, 70, [
@@ -79005,7 +79321,7 @@ window.SCI_ANIM = (function () {
       var c = this.calc(v), k = c.k, s = HEAD('分泌蛋白的合成与运输：' + c.name, c.job + '；全程由线粒体供能');
       s += CHAIN([{ t: '核糖体', s: '合成肽链', c: PURPLE }, { t: '内质网', s: '初步加工', c: BLUE },
         { t: '高尔基体', s: '加工包装', c: ORANGE }, { t: '囊泡', s: '运输', c: TEAL }, { t: '细胞膜', s: '胞吐', c: GREEN }], k, 140);
-      s += EL(470, 206, 28, 16, '#fdeaea', RED, 1.4) + T(470, 230, '线粒体供能', RED, 9, 800, 'middle');
+      s += ellip3(470, 206, 28, 16, '#fdeaea', RED, 0) + T(470, 230, '线粒体供能', RED, 9, 800, 'middle');
       s += AR(455, 194, 400, 172, RED, 1.6, true);
       s += NOTE(36, 242, 468, 68, [
         ['当前环节', c.name + '：' + c.job + '（' + c.note + '）', ORANGE, 10],
@@ -79040,8 +79356,11 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), k = Math.round(clamp(v.k, 0, 2)), s = HEAD('细胞核的结构：' + c.name, c.ex);
-      s += C(180, 146, 82, '#f7f9fc', BLUE, 2.2) + C(180, 146, 75, 'none', BLUE, 1.2);
-      s += EL(180, 146, 42, 32, '#f2f9f2', GREEN, 1.2) + C(168, 136, 18, '#ffe6c8', ORANGE, 1.4);
+      /* 立体核：双层核膜光照 + 核仁椭球 + 染色质 */
+      s += ellip3(180, 146, 82, 78, '#f7f9fc', BLUE, 0);
+      s += EL(180, 146, 75, 71, 'none', 'rgba(47,111,237,.5)', 1.2);
+      s += ellip3(180, 146, 42, 32, '#f2f9f2', GREEN, 0);
+      s += ellip3(168, 136, 18, 15, '#ffe6c8', ORANGE, 0);
       s += T(168, 140, '核仁', ORANGE, 9, 800, 'middle');
       s += PATH('M 196 165 Q 214 150 228 168 Q 208 178 196 165 Z', '#e8e1ff', PURPLE, 1.2);
       s += T(214, 188, '染色质', PURPLE, 9, 800, 'middle');
@@ -79525,24 +79844,33 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), k = c.k, s = HEAD('有丝分裂：' + c.name, c.act);
-      s += C(270, 146, 76, '#f7f9fc', BLUE, 2);
+      /* 立体棒状染色体：粗臂 + 端点高光 + 中央着丝粒 */
+      function chr3(x, y, ang, len, col) {
+        var dx = Math.cos(ang) * len / 2, dy = Math.sin(ang) * len / 2;
+        return L(x - dx, y - dy, x + dx, y + dy, col, 5) +
+          C(x - dx, y - dy, 3, col, '#fff', 0.9) + C(x + dx, y + dy, 3, col, '#fff', 0.9) +
+          C(x, y, 2.4, '#fff', col, 1);
+      }
+      s += cell3({ cx: 270, cy: 146, R: 76, plant: false, cut: false, nucleus: k === 0, orgs: [] });
       if (k !== 0 && k !== 4) s += L(194, 146, 346, 146, '#c3cad6', 1, true);
       if (k === 0) {
         s += PATH('M 240 146 Q 255 130 270 146 Q 285 162 300 146', 'none', PURPLE, 2.4);
         s += T(270, 180, '染色质复制中', PURPLE, 9.5, 800, 'middle');
       } else if (k === 1) {
-        s += PATH('M 242 112 Q 255 146 242 180', 'none', PURPLE, 3) + PATH('M 298 112 Q 285 146 298 180', 'none', PURPLE, 3);
+        s += chr3(248, 146, 1.4, 62, PURPLE) + chr3(292, 146, 1.7, 62, PURPLE);
         s += T(270, 202, '纺锤体形成', ORANGE, 9.5, 800, 'middle');
       } else if (k === 2) {
-        for (var i = 0; i < 4; i++) s += L(240 + i * 20, 120, 240 + i * 20, 172, PURPLE, 3.4);
+        for (var i = 0; i < 4; i++) s += chr3(240 + i * 20, 146, Math.PI / 2, 52, PURPLE);
         s += T(270, 198, '赤道板（着丝粒排列）', ORANGE, 9.5, 800, 'middle');
       } else if (k === 3) {
         for (var j = 0; j < 4; j++) {
+          s += chr3(232, 116 - j * 3, 0.5, 22, PURPLE) + chr3(308, 176 + j * 3, 0.5, 22, PURPLE);
           s += AR(266, 128 - j * 2, 228, 112 - j * 4, ORANGE, 2) + AR(274, 164 + j * 2, 312, 180 + j * 4, ORANGE, 2);
         }
         s += T(270, 204, '着丝粒分裂→染色体数目加倍', RED, 9.5, 800, 'middle');
       } else {
-        s += C(228, 146, 30, '#f2f9f2', GREEN, 1.6) + C(312, 146, 30, '#f2f9f2', GREEN, 1.6);
+        s += cell3({ cx: 228, cy: 146, R: 30, plant: false, cut: false, orgs: [] });
+        s += cell3({ cx: 312, cy: 146, R: 30, plant: false, cut: false, orgs: [] });
         s += T(270, 200, '形成两个子细胞（染色体数不变）', GREEN, 9.5, 800, 'middle');
       }
       s += NOTE(36, 240, 468, 70, [
@@ -79890,13 +80218,13 @@ window.SCI_ANIM = (function () {
     draw: function (v) {
       var c = this.calc(v), k = c.k, s = HEAD('核酸：' + c.name + '（' + c.chain + '）', '五碳糖：' + c.sugar + '；碱基：' + c.base);
       s += B(40, 76, 160, 128, '#f7f9fc', BLUE, 1.4, 6);
-      s += C(120, 108, 14, '#ffe6c8', ORANGE, 1.4) + T(120, 112, '磷酸', ORANGE, 8.8, 800, 'middle');
+      s += ellip3(120, 108, 14, 13, '#ffe6c8', ORANGE, 0) + T(120, 112, '磷酸', ORANGE, 8.8, 800, 'middle');
       s += AR(120, 124, 120, 142, GRAY, 1.8);
-      s += EL(120, 160, 22, 14, '#dbeaff', BLUE, 1.4) + T(120, 164, c.sugar.slice(0, 3), BLUE, 8.8, 800, 'middle');
-      s += AR(144, 160, 164, 160, GRAY, 1.8) + B(168, 146, 26, 28, '#e6f2df', GREEN, 1.4, 3) + T(181, 164, '碱基', GREEN, 8.8, 800, 'middle');
+      s += ellip3(120, 160, 22, 14, '#dbeaff', BLUE, 0) + T(120, 164, c.sugar.slice(0, 3), BLUE, 8.8, 800, 'middle');
+      s += AR(144, 160, 164, 160, GRAY, 1.8) + ellip3(181, 160, 14, 15, '#e6f2df', GREEN, 0) + T(181, 164, '碱基', GREEN, 8.8, 800, 'middle');
       s += T(120, 218, '核苷酸（基本单位）', ORANGE, 9.5, 800, 'middle');
       if (k === 0) {
-        s += HELIX(250, 142, 230, 2.5, 32, 0);
+        s += helix3({ x: 250, y: 142, len: 230, turns: 2.5, amp: 32, shift: 0, nodes: true });
         s += T(365, 206, 'A—T（2 个氢键） · G≡C（3 个氢键）', BLUE, 9.5, 800, 'middle');
       } else {
         s += curve([[250, 142], [300, 118], [350, 158], [400, 126], [450, 152], [480, 138]], RED, 3);
@@ -80056,9 +80384,17 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), k = c.k, s = HEAD('减数分裂：' + c.name, c.act);
-      s += C(270, 144, 74, '#f7f9fc', BLUE, 2);
+      function chr3(x, y, ang, len, col) {
+        var dx = Math.cos(ang) * len / 2, dy = Math.sin(ang) * len / 2;
+        return L(x - dx, y - dy, x + dx, y + dy, col, 5) +
+          C(x - dx, y - dy, 3, col, '#fff', 0.9) + C(x + dx, y + dy, 3, col, '#fff', 0.9) +
+          C(x, y, 2.4, '#fff', col, 1);
+      }
+      s += cell3({ cx: 270, cy: 144, R: 74, plant: false, cut: false, nucleus: false, orgs: [] });
       if (k <= 2) {
-        s += PATH('M 226 116 Q 255 144 226 172', 'none', PURPLE, 3) + PATH('M 314 116 Q 285 144 314 172', 'none', ORANGE, 3);
+        /* 同源染色体配对（紫/橙），联会时并列 */
+        s += chr3(240, 144, 1.5, 58, PURPLE) + chr3(252, 144, 1.5, 58, ORANGE);
+        s += chr3(288, 144, 1.6, 58, PURPLE) + chr3(300, 144, 1.6, 58, ORANGE);
         if (k === 0) s += AR(252, 128, 286, 160, RED, 1.8, true) + T(270, 96, '联会·四分体·交叉互换', RED, 9, 800, 'middle');
         if (k === 1) s += L(210, 144, 330, 144, '#c3cad6', 1, true) + T(270, 202, '四分体位于赤道板两侧', ORANGE, 9, 800, 'middle');
         if (k === 2) {
@@ -80066,12 +80402,15 @@ window.SCI_ANIM = (function () {
           s += T(270, 202, '同源染色体分离（减半的关键）', RED, 9, 800, 'middle');
         }
       } else if (k === 3) {
-        s += C(228, 144, 30, '#e6f2df', GREEN, 1.6) + C(312, 144, 30, '#e6f2df', GREEN, 1.6);
+        s += cell3({ cx: 228, cy: 144, R: 30, plant: false, cut: false, nucleus: false, orgs: [] });
+        s += cell3({ cx: 312, cy: 144, R: 30, plant: false, cut: false, nucleus: false, orgs: [] });
+        s += chr3(228, 144, 1.5, 30, PURPLE) + chr3(312, 144, 1.5, 30, ORANGE);
         s += T(270, 202, '染色体数减半（n），DNA 仍为 2n', GREEN, 9, 800, 'middle');
       } else if (k === 4) {
-        for (var i = 0; i < 2; i++) s += L(252 + i * 36, 118, 252 + i * 36, 170, PURPLE, 3.4);
+        for (var i = 0; i < 2; i++) s += chr3(252 + i * 36, 144, Math.PI / 2, 52, PURPLE);
         s += T(270, 202, '减Ⅱ中期：着丝粒排列赤道板', ORANGE, 9, 800, 'middle');
       } else {
+        s += chr3(232, 116, 0.5, 22, PURPLE) + chr3(308, 172, 0.5, 22, PURPLE);
         s += AR(266, 130, 226, 112, ORANGE, 2.2) + AR(274, 158, 314, 176, ORANGE, 2.2);
         s += T(270, 202, '着丝粒分裂，姐妹染色单体分开', RED, 9, 800, 'middle');
       }
@@ -80220,7 +80559,7 @@ window.SCI_ANIM = (function () {
     },
     draw: function (v) {
       var c = this.calc(v), sh = c.p * RAD, s = HEAD('DNA 双螺旋结构：反向平行、碱基互补配对', c.h);
-      s += HELIX(60, 150, 410, 2.5, 38, sh);
+      s += helix3({ x: 60, y: 148, len: 410, turns: 2.5, amp: 38, shift: sh, nodes: true });
       var pairs = ['A=T', 'G≡C', 'C≡G', 'T=A', 'A=T', 'G≡C'];
       for (var i = 0; i < 6; i++) {
         var x = 100 + i * 64;
