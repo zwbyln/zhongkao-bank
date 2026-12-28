@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""为 513 个互动动画模型生成「科目 × 学段 × 年级」归类表，供 ANIMLIB 与测试共用。
+"""为全部互动动画模型生成「科目 × 学段 × 年级」归类表，供 ANIMLIB 与测试共用。
 
-归类依据：模型 id 前缀（jm/jc/phy-j/phy-s/phy-m/m99/math99）+ 教材知识点首次出现学段。
+归类依据：模型 id 前缀（jm/jc/chem-j/chem-h/chem-s/phy-j/phy-s/phy-m/m99/math99）+ 教材知识点首次出现学段。
 规则保持显式、可审计；不修改任何动画模型本身的注册代码。
 """
 import json
@@ -129,8 +129,12 @@ def grade_of(m):
         return JM_GRADE[mid], 'math'
     if mid in CHE_GRADE:
         return CHE_GRADE[mid], 'chemistry'
-    if mid.startswith('jc-'):
-        return 'g9', 'chemistry'
+    if mid.startswith('jc-') or mid.startswith('chem-j-'):
+        return 'g9', 'chemistry'   # 初中九年级化学
+    if mid.startswith('chem-h1-') or mid.startswith('chem-h2-'):
+        return 'h1', 'chemistry'   # 高中必修一、必修二
+    if mid.startswith('chem-s1-') or mid.startswith('chem-s2-') or mid.startswith('chem-s3-'):
+        return 'h2', 'chemistry'   # 高中选择性必修 1 / 2 / 3
     if mid.startswith('phy-j'):
         mt = re.match(r'^phy-j(\d+)', mid)
         return (phy_junior_grade(int(mt.group(1))) if mt else None), 'physics'

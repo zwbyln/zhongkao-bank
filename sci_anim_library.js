@@ -1,6 +1,6 @@
-/* ===== 互动动画库（v2.68 升级：按科目 + 年级区分汇总）=====
+/* ===== 互动动画库（v2.69 升级：按科目 + 年级区分汇总）=====
    解决两个问题：
-   ① 此前 513 个动画模型只能从「公式页 → 对应公式 → ▶ 看动画」进入，
+   ① 此前动画模型只能从「公式页 → 对应公式 → ▶ 看动画」进入，
       没匹配到公式的模型用户在 App 里根本摸不到；
    ② 全部模型混在一个长列表里，无法按科目、学段、年级对标学习。
    本模块提供与「练习/公式/母题」平级的「动画」入口：
@@ -105,7 +105,9 @@
     if (MATH_BASE[id]) return MATH_BASE[id];
     if (JM_GRADE[id]) return JM_GRADE[id];
     if (CHE_GRADE[id]) return CHE_GRADE[id];
-    if (id.indexOf('jc-') === 0) return 'g9';
+    if (id.indexOf('jc-') === 0 || id.indexOf('chem-j-') === 0) return 'g9';
+    if (id.indexOf('chem-h1-') === 0 || id.indexOf('chem-h2-') === 0) return 'h1';
+    if (id.indexOf('chem-s1-') === 0 || id.indexOf('chem-s2-') === 0 || id.indexOf('chem-s3-') === 0) return 'h2';
     var mt = /^phy-j(\d+)/.exec(id);
     if (mt) return phyJuniorGrade(parseInt(mt[1], 10));
     mt = /^phy-s(\d+)/.exec(id);
