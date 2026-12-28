@@ -15,27 +15,20 @@
     python3 bank_delta.py --detail # 打印每组的明细，人工排查用
 """
 
+import glob
 import json
 import os
 import subprocess
 import sys
 
-# 工作流里 pick 出来的九个文件。顺序无关，只是为了和 yml 里对得上。
-GROUPS = [
-    "bank/zk-yuwen-8.json",
-    "bank/zk-yuwen-9.json",
-    "bank/zk-lishi-8.json",
-    "bank/zk-lishi-9.json",
-    "bank/tb-yuwen-7.json",
-    "bank/tb-lishi-7.json",
-    "bank/zk-yingyu-8.json",
-    "bank/zk-yingyu-9.json",
-    "bank/tb-yingyu-7.json",
-    # 政治（道德与法治）：奇数日采集，App 已支持 politics 科
-    "bank/tb-politics-7.json",
-    "bank/zk-politics-8.json",
-    "bank/zk-politics-9.json",
-]
+# 曾经硬编码 12 个分组（语文/历史/英语/政治），扩科后新增的数理化生地 16+ 组
+# 全都不在名单里：哪怕当天只抓到数理化新题，这里也会报 0，workflow 随即
+# SKIP_MERGE=1 跳过 append_bank.py —— 表现为「采集成功、题库不涨」。
+# 改成按工作区实际分组文件动态发现，新增任何组都不必再改这个脚本。
+GROUPS = sorted(
+    p for p in (glob.glob("bank/zk-*.json") + glob.glob("bank/tb-*.json"))
+    if not p.endswith("_复核.json")
+)
 
 
 def count_worktree(path):

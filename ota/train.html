@@ -10695,11 +10695,14 @@ window.TZ = (function () {
     return out.join('\n').trim();
   }
 
-  /* 只读题庄给出的标答字母；读不出就放弃，绝不推断答案 */
+  /* 只读题庄给出的标答字母；读不出就放弃，绝不推断答案。
+     v0.3.0 答案经官方 /v1/answers/unlock 解锁后可能是「【答案】<p>C</p>」这类 HTML，
+     与 tizhuang_fetch.py 的 read_answer 同步：先无损去标签，再认单个 A—D。 */
   function readAnswer(raw) {
-    if (typeof raw !== 'string') return null;
-    var a = raw.replace(/^\s*(?:【答案】|答案[：:]|正确答案[：:]?)\s*/, '').trim();
-    a = a.replace(/\s+/g, '').replace(/^[。.,，、；;：:）)\]】]+/, '').replace(/[。.,，、；;：:）)\]】]+$/, '');
+    if (raw === null || raw === undefined) return null;
+    var s = (typeof raw === 'string') ? raw : JSON.stringify(raw);
+    var a = cleanHtml(s).replace(/^\s*(?:【答案】|答案[：:]|正确答案[：:]?)\s*/, '');
+    a = a.replace(/\s+/g, '').replace(/^[。.,，、；;：:）)\]】．]+/, '').replace(/[。.,，、；;：:）)\]】．]+$/, '');
     return /^[A-D]$/.test(a) ? a : null;
   }
 
@@ -11025,7 +11028,10 @@ window.TZ = (function () {
     if (['A', 'B', 'C', 'D'].some(function (x) { return !optsText[x]; }))
       return { q: null, reason: '存在空选项' };
 
-    var ans = readAnswer(it.answer || it.answer_html);
+    var ans1 = readAnswer(it.answer), ans2 = readAnswer(it.answer_html);
+    if (ans1 && ans2 && ans1 !== ans2)
+      return { q: null, reason: '题庄 answer 与 answer_html 标答不一致（' + ans1 + '/' + ans2 + '），交人工复核' };
+    var ans = ans1 || ans2;
     if (!ans) return { q: null, reason: '标答不是明确的单个 A—D 字母，系统不推断答案' };
 
     var conflict = detectConflict(ans, analysis);
@@ -11174,7 +11180,8 @@ window.TZ = (function () {
     var first = arr[0] || {};
     var raw = ('title_html' in first) || ('title' in first && first.options && !Array.isArray(first.options));
     var quota = (data && (data.quota_remaining_today !== undefined ? data.quota_remaining_today : data.quota)) || null;
-    return { kind: raw ? 'raw' : 'bank', items: arr, quota: quota, whole: data };
+    var points = (data && data.points) || null;
+    return { kind: raw ? 'raw' : 'bank', items: arr, quota: quota, points: points, whole: data };
   }
 
   return {
@@ -18437,14 +18444,14 @@ window.EN_VSRC = {
     }
     if (data && data.error) throw new Error(String(data.error));
     var cls = window.TZ.classify(data);
-    var quota = cls.quota;
+    var quota = cls.quota, points = cls.points;
     if (cls.kind === 'empty')
-      return { added: 0, skipped: 0, review: [], rawCount: 0, quota: quota, mode: 'empty' };
+      return { added: 0, skipped: 0, review: [], rawCount: 0, quota: quota, points: points, mode: 'empty' };
     if (cls.kind === 'bank') {
       var payload = (cls.whole && !Array.isArray(cls.whole)) ? cls.whole : cls.items;
       var r0 = importBank(JSON.stringify(payload));
       return { added: r0.added, skipped: r0.skipped, dup: r0.dup || 0, cleaned: r0.cleaned || 0,
-               review: [], rawCount: cls.items.length, quota: quota, mode: 'bank' };
+               review: [], rawCount: cls.items.length, quota: quota, points: points, mode: 'bank' };
     }
     var a = window.TZ.adapt(cls.items, {
       subject: subj, grade: grade.charAt(0), keepScope: !!c.keepScope
@@ -18452,7 +18459,7 @@ window.EN_VSRC = {
     var doc = window.TZ.buildDoc(a.items, a.review, { fetched: cls.items.length });
     var r = importBank(JSON.stringify(doc));
     return { added: r.added, skipped: r.skipped, dup: r.dup || 0, cleaned: r.cleaned || 0,
-             review: a.review, rawCount: cls.items.length, quota: quota, mode: 'raw' };
+             review: a.review, rawCount: cls.items.length, quota: quota, points: points, mode: 'raw' };
   }
   function hash32(s) {
     var h = 5381, i = s.length;
@@ -19112,7 +19119,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.66';
+  var BANK_VERSION = 'v2.67';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -28123,6 +28130,14 @@ window.CNDEEP = (function () {
     var h = importResultHtml(r);
     if (r.rawCount) h += ' · 取回 ' + r.rawCount + ' 道';
     if (r.quota !== null && r.quota !== undefined && r.quota !== '') h += ' · 题庄今日剩余 ' + esc(String(r.quota)) + ' 题';
+    var pts = r.points || null;
+    var ptsOut = pts && (pts.charged || pts.got || pts.remaining !== undefined || pts.remaining !== null);
+    if (ptsOut) {
+      h += ' · 答案解锁 ' + Number(pts.got || 0) + ' 道（积分 -' + Number(pts.charged || 0) +
+           (pts.remaining !== undefined && pts.remaining !== null ? '，剩余 ' + Number(pts.remaining) : '') + '）';
+    }
+    var ptsEmpty = !!(pts && pts.remaining !== undefined && pts.remaining !== null &&
+                      pts.remaining < (Number(pts.answer_cost) || 4));
     if (r.review && r.review.length) {
       lastTZReview = r.review;
       h += '<br><span class="pill bad">' + r.review.length + ' 道待老师复核</span> ' +
@@ -28130,9 +28145,12 @@ window.CNDEEP = (function () {
         '<div class="section-sub" style="margin-top:6px">' +
         r.review.slice(0, 3).map(function (x) { return esc(x.reason); }).join('；') + '</div>';
     }
-    if (r.added === 0 && r.review && r.review.length)
+    if (ptsEmpty)
+      h += '<div class="notice" style="margin-top:8px">题庄 v0.3.0 起<b>标答按积分解锁</b>，今日答案积分已用完：' +
+           '题目仍能取回，但无标答的题不会入库。<b>这不是故障</b>，北京时间 0 点自动重置，明天再下即可。</div>';
+    else if (r.added === 0 && r.review && r.review.length)
       h += '<div class="notice" style="margin-top:8px">这批题都没通过质量把关，<b>没有入库</b>（原因见上）。可换学科 / 年级或调大题数再试；点「测试中转」先看今日剩余额度，额度不够时把题数调小。复核清单可下载给老师核对。</div>';
-    if (r.mode === 'empty') h = '<span class="pill bad">这次没取到题</span> 可能是今日额度用完，或该年级暂无符合条件的选择题。';
+    if (r.mode === 'empty') h = '<span class="pill bad">这次没取到题</span> 可能是今日检索额度用完，或该年级暂无符合条件的选择题。';
     return h;
   }
   function setTZStatus(html) { var s = $('#tz-status'); if (s) s.innerHTML = html; }
@@ -29938,8 +29956,12 @@ window.CNDEEP = (function () {
           el.disabled = true;
           try {
             var ping = await E.tzPing(tzForm());
+            var pq = ping.quota && (ping.quota.points || ping.quota);
+            var pr = pq && pq.remaining;
             setTZStatus('<span class="pill ok">通道正常</span> ' + esc(ping.mode || '') +
-              (ping.quota_remaining_today != null ? ' · 题庄今日剩余 ' + esc(String(ping.quota_remaining_today)) + ' 题' : ''));
+              (ping.quota_remaining_today != null ? ' · 题庄今日剩余 ' + esc(String(ping.quota_remaining_today)) + ' 题' : '') +
+              (pr != null ? ' · 答案积分剩余 ' + Number(pr) + ' 点（约 ' +
+                Math.floor(Number(pr) / (Number(pq.answer_cost) || 4)) + ' 道）' : ''));
           } catch (ePing) {
             setTZStatus('<span class="pill bad">连接失败</span> ' + esc(ePing.message));
           } finally { el.disabled = false; }

@@ -17,15 +17,14 @@ OTA = os.path.join(ROOT, 'ota')
 HTML = os.path.join(OTA, 'train.html')
 MANIFEST = os.path.join(OTA, 'manifest.json')
 
-VERSION = '2.66'
-BUILD = 80  # 与 APK versionCode 一致（v2.49→63、…、v2.61→75、v2.62→76、v2.63→77、v2.64→78、v2.65→79、v2.66→80）
-NOTE = ('2.66 修复「统计 513 个动画模型，App 里却看不到」的入口 bug：'
-       '① 数理化底部导航新增与练习/母题/公式平级的「动画」页签，公式页新增'
-       '「▶ 全部互动动画」一键入口；'
-       '② 新增独立互动动画库：全部 513 个模型按学科筛选、关键词/公式/id 搜索、'
-       '分批加载，点卡片直达 SCI_ANIM.open(id)，不再依赖公式名碰运气；'
-       '③ 513 个模型逐一按 id 打开验证 0 失败，35 项入口回归与 238+ 项历史回归全通过。'
-       '说明：动画仍为本地 SVG 现画，不联网、不耗流量。')
+VERSION = '2.67'
+BUILD = 81  # 与 APK versionCode 一致（v2.49→63、…、v2.62→76、v2.63→77、v2.64→78、v2.65→79、v2.66→80、v2.67→81）
+NOTE = ('2.67 适配题庄 API v0.3.0「题目与答案分离 + 积分解锁」改版：'
+       '① 手机直连（Android TzClient）、本地中转（tizhuang_bridge）、云端中转'
+       '（tizhuang_worker）均接入官方 POST /v1/answers/unlock，按题号批量解锁标答并回填，'
+       '不改写题干、不推断答案；'
+       '② 页面 window.TZ 同步清洗 HTML 标答、双字段冲突拒收，并展示答案积分消耗与用尽提示；'
+       '③ 27 项 v0.3.0 直连回归与全量历史回归全通过。')
 
 
 def main():

@@ -182,11 +182,20 @@ def clean_html(s):
 ANSWER_PREFIX = re.compile(r"^\s*(?:【答案】|答案[：:]|正确答案[：:]?)\s*")
 
 def read_answer(raw):
-    """只读取题庄给出的标答字母；读不出就放弃，绝不推断答案。"""
-    if not isinstance(raw, str):
+    """只读取题庄给出的标答字母；读不出就放弃，绝不推断答案。
+
+    题庄一部分题目的标答放在 answer_html 里，形如「【答案】<p>C</p>」，
+    以前直接把原始串塞进来，去标签前根本匹配不上 [A-D]，被整批误判成
+    「标答不是明确的单个 A—D 字母」而弃用。这里先做无损去标签再判定：
+    只接受清理后明确等于单个 A—D 的答案，多字母/文字/空值一律仍交复核。
+    """
+    if raw is None:
         return None
-    a = ANSWER_PREFIX.sub("", raw.strip())
-    a = re.sub(r"\s+", "", a).strip("。.,，、；;：:）)]】")
+    if not isinstance(raw, str):
+        raw = json.dumps(raw, ensure_ascii=False)
+    a = clean_html(raw)
+    a = ANSWER_PREFIX.sub("", a)
+    a = re.sub(r"\s+", "", a).strip("。.,，、；;：:）)]】．")
     return a if re.fullmatch(r"[A-D]", a) else None
 
 
@@ -591,8 +600,19 @@ def convert(it, subject, grade, keep_out_of_scope=False, include_conflicts=False
     if any(not v for v in opts_text.values()):
         return None, "存在空选项"
 
-    ans = read_answer(it.get("answer") or it.get("answer_html"))
+    ans = read_answer(it.get("answer"))
     if not ans:
+        ans = read_answer(it.get("answer_html"))
+    elif it.get("answer_html"):
+        # 两个字段都能读出单个字母却互相矛盾时，交人工复核，绝不替题庄选边。
+        alt = read_answer(it.get("answer_html"))
+        if alt and alt != ans:
+            return None, "answer 与 answer_html 标答不一致（%s/%s），脚本不推断答案" % (ans, alt)
+    if not ans:
+        if os.environ.get("TZ_DEBUG_ANSWER") == "1":
+            print("  [答案诊断] id=%s keys=%s answer=%r answer_html=%r analysis_html=%r" % (
+                qid, sorted(it.keys()), it.get("answer"), it.get("answer_html"),
+                (it.get("analysis_html") or "")[:220]))
         return None, "标答不是明确的单个 A—D 字母，脚本不推断答案"
 
     conflict = detect_conflict(ans, analysis)
@@ -707,6 +727,48 @@ NOTE = (
 )
 
 
+def unlock_answers(raw_items, headers, base_path=None):
+    """题庄 v0.3.0 起 /v1/questions 只给题干与选项，answer / answer_html 均不再返回，
+    必须按题号调用 /v1/answers/unlock（试用走 /v1/trial/answers/unlock）批量解锁。
+    一次最多 100 个 id，每题按 points.answer_cost 扣积分（当前 4 点/题，每日 600 点）。
+    只把解锁结果回填到原题缺失字段，不覆盖题庄明确给出的值，也不推断答案。
+    返回积分统计，供中转回传给页面提示。
+    """
+    need = [int(it["id"]) for it in raw_items
+            if it.get("id") is not None and not (it.get("answer") or it.get("answer_html"))]
+    result = {"charged": 0, "got": 0, "remaining": None, "answer_cost": 4, "skipped_points": False}
+    if not need:
+        return result
+    path = "/v1/answers/unlock" if (base_path or "").find("/trial/") < 0 else "/v1/trial/answers/unlock"
+    by_id = {int(it["id"]): it for it in raw_items if it.get("id") is not None}
+    pts = {}
+    for i in range(0, len(need), 100):
+        batch = need[i:i + 100]
+        try:
+            res = http("POST", path, headers, {"question_ids": batch})
+        except Exception as e:
+            print("  · 答案解锁失败（%d 道）：%s" % (len(batch), str(e)[:160]), flush=True)
+            break
+        pts = res.get("points") or pts
+        result["charged"] += int(res.get("points_charged") or 0)
+        result["got"] += int(res.get("new_count") or 0) or len(res.get("items") or [])
+        for av in (res.get("items") or []):
+            q = by_id.get(int(av.get("id") or 0))
+            if q is None:
+                continue
+            for field in ("answer", "answer_html", "analysis", "analysis_html"):
+                if not q.get(field) and av.get(field):
+                    q[field] = av[field]
+        if pts.get("remaining") is not None:
+            result["remaining"] = pts.get("remaining")
+        if pts.get("answer_cost") is not None:
+            result["answer_cost"] = int(pts.get("answer_cost"))
+        # 积分耗尽时题庄返回 200 + points.remaining=0 + items=[]，不要继续空转
+        if result["remaining"] is not None and result["remaining"] <= result["answer_cost"]:
+            result["skipped_points"] = True
+            break
+    return result
+
 def fetch_batch(api_key, subject_label, grade_label, limit, keep_out, include_conflicts, with_raw,
                 offset=0, random_order=False):
     """取一批题。
@@ -747,8 +809,22 @@ def fetch_batch(api_key, subject_label, grade_label, limit, keep_out, include_co
     data = get(base_path + "?" + qs, headers)
     raw_items = data.get("items") or []
     mode = "随机" if (random_order and not offset) else ("顺序@%d" % offset)
+    # v0.3.0 答案按积分解锁（默认每题 4 点，每日 164 点 ≈ 41 道）。
+    # 按剩余积分截断本组取回量，避免后面几十组全撞 429、白耗检索额度并刷一堆 warning。
+    pts = data.get("points") or {}
+    cost = int(pts.get("answer_cost") or 0)
+    left = pts.get("remaining")
+    if cost > 0 and left is not None:
+        can_unlock = max(0, int(left) // cost)
+        free = sum(1 for it in raw_items if it.get("answer") or it.get("answer_html"))
+        cap = can_unlock + free
+        if cap < len(raw_items):
+            print("  · 答案积分剩余 %s 点（每题 %d 点），本组只处理前 %d 道" % (left, cost, cap))
+            raw_items = raw_items[:cap]
     print("  · %s/%s 取回 %d 道（%s·%s，剩余额度 %s）" % (
         subject_label, grade_label, len(raw_items), mode_desc, mode, data.get("quota_remaining_today", "?")))
+    # v0.3.0 答案分离：先按题号批量解锁标答，再交给下面的 convert 判定。
+    unlock_answers(raw_items, headers, base_path)
 
     items, review, seen = [], [], set()
     for it in raw_items:
