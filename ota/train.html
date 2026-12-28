@@ -19112,7 +19112,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.65';
+  var BANK_VERSION = 'v2.66';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -25918,9 +25918,12 @@ window.CNDEEP = (function () {
        放在「公式」之后——公式讲方法，年表供事实，两者配套用。 */
     else if (p0 && p0.activeSubject === 'history') items.splice(2, 0, { id: 'histline', ni: 'hourglass', name: '年表' });
     else if (p0 && p0.activeSubject === 'politics') items.splice(1, 0, { id: 'shishi', ni: 'news', name: '时政' });
-    /* 数理化三科专属「母题」页签：做一题会一类的主入口。 */
-    else if (p0 && ['math', 'physics', 'chemistry'].indexOf(p0.activeSubject) >= 0)
+    /* 数理化三科专属「母题」「动画」页签：
+       母题＝做一题会一类；动画＝全部互动模型直达库（v2.66：不再只靠公式名碰运气）。 */
+    else if (p0 && ['math', 'physics', 'chemistry'].indexOf(p0.activeSubject) >= 0) {
       items.splice(1, 0, { id: 'mother', ni: 'compass', name: '母题' });
+      items.splice(3, 0, { id: 'anlib', ni: 'spark', name: '动画' });
+    }
     var dense = items.length > 5 ? ' dense' : '';
     return items.map(function (t) {
       return '<button data-act="view" data-view="' + t.id + '" class="' + ((state.view === t.id || (state.view === 'method' && t.id === 'exercise')) ? 'on' : '') + dense + '"><span class="nav-ic-wrap">' + ic(t.ni, 'nav-ic') + '</span>' + t.name + '</button>';
@@ -27855,6 +27858,12 @@ window.CNDEEP = (function () {
           }).join('') + '</div>';
       }
     }
+    /* 公式页也给一个「全部互动动画」直达口：公式卡只能覆盖有匹配公式的模型，
+       真正想系统过一遍全部动画，从这里一键进动画库。 */
+    if (!c.qid && ['math', 'physics', 'chemistry'].indexOf(c.sub) >= 0) {
+      head += '<div style="margin:8px 0 2px"><button class="mini-btn primary" data-act="view" data-view="anlib">' +
+        '▶ 全部互动动画（' + (window.SCI_ANIM ? window.SCI_ANIM.all().length : 0) + ' 个）</button></div>';
+    }
     return head + intro + formulaSearchHtml() + bar + tabs + chips +
       '<div id="formula-results">' + formulaResultsHtml() + '</div></div>';
   }
@@ -29137,6 +29146,7 @@ window.CNDEEP = (function () {
              : state.view === 'histline' ? (window.HISTLINE ? window.HISTLINE.render() : renderSettings())
              : state.view === 'shishi' ? (window.SHISHI ? window.SHISHI.render() : renderSettings())
              : state.view === 'mother' ? (window.MOTHER ? window.MOTHER.render() : renderSettings())
+             : state.view === 'anlib' ? (window.ANIMLIB ? window.ANIMLIB.render() : renderSettings())
              : state.view === 'vocab' ? (window.ENVOCAB ? window.ENVOCAB.render(state) : renderSettings())
              : state.view === 'daily' ? (window.ENDAILY ? window.ENDAILY.render(state) : renderSettings())
              : renderSettings();
@@ -29280,6 +29290,11 @@ window.CNDEEP = (function () {
       /* 数理化母题通法：交互全在 MOTHER 模块内部。 */
       if (act.indexOf('mother-') === 0 && window.MOTHER) {
         if (window.MOTHER.act(act, el)) { render(); }
+        return;
+      }
+      /* 互动动画库：全部 513 个模型直达入口，交互全在 ANIMLIB 模块内部。 */
+      if (act.indexOf('anlib-') === 0 && window.ANIMLIB) {
+        if (window.ANIMLIB.act(act, el)) { render(); }
         return;
       }
       if (act === 'daily-enter') { __uiView('daily'); return; }
@@ -65775,5 +65790,157 @@ window.SCI_ANIM = (function () {
 })();
 </script>
 <!-- SCI_ANIM:END -->
+<script>
+/* ===== 互动动画库（v2.66 新增）=====
+   解决问题：此前 513 个动画模型只能从「公式页 → 对应公式 → ▶ 看动画」进入，
+   没匹配到公式的模型用户在 App 里根本摸不到，等于白做。
+   本模块提供与「练习/公式/母题」平级的「动画」入口：
+   按学科筛选 + 关键词搜索 + 卡片直达 SCI_ANIM.open(id)。
+   独立 IIFE，只依赖 window.SCI_ANIM.all() 与 window.__uiRender()，
+   不触碰主脚本的私有变量。 */
+(function () {
+  var ST = { sub: 'all', q: '', limit: 60 };
+  var SUBS = [
+    { id: 'all', name: '全部' },
+    { id: 'math', name: '数学' },
+    { id: 'physics', name: '物理' },
+    { id: 'chemistry', name: '化学' }
+  ];
+  var SUB_NAME = { math: '数学', physics: '物理', chemistry: '化学' };
+  var SUB_COL = { math: '#7b61ff', physics: '#2f6fed', chemistry: '#e8592a' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function allModels() {
+    return (window.SCI_ANIM && window.SCI_ANIM.all) ? window.SCI_ANIM.all() : [];
+  }
+  function ensureStyle() {
+    if (document.getElementById('al-style')) return;
+    var s = document.createElement('style');
+    s.id = 'al-style';
+    s.textContent =
+      '.al-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}' +
+      '.al-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}' +
+      '.al-stat{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700}' +
+      '.al-search{display:flex;gap:8px;align-items:center;margin-bottom:12px}' +
+      '.al-search input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);' +
+      'border-radius:10px;padding:10px 12px;font-size:14px;outline:none}' +
+      '.al-search input:focus{border-color:var(--accent)}' +
+      '.al-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}' +
+      '.al-card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 13px;' +
+      'display:flex;flex-direction:column;gap:7px;min-height:112px}' +
+      '.al-top{display:flex;align-items:center;gap:7px}' +
+      '.al-sub{font-size:10.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:6px;white-space:nowrap}' +
+      '.al-title{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35}' +
+      '.al-formula{font-size:11.5px;color:var(--ink2);line-height:1.45;' +
+      'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+      '.al-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}' +
+      '.al-id{font-size:10px;color:var(--ink2);font-family:ui-monospace,monospace;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.al-btn{border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;' +
+      'padding:6px 11px;cursor:pointer;white-space:nowrap}' +
+      '.al-more{display:block;width:100%;margin-top:12px;padding:10px;border:1px dashed var(--line);' +
+      'border-radius:10px;background:var(--card);color:var(--accent-ink);font-weight:700;cursor:pointer}' +
+      '.al-empty{text-align:center;padding:30px 12px;color:var(--ink2);font-size:13px}';
+    document.head.appendChild(s);
+  }
+  function filtered() {
+    var q = ST.q.trim().toLowerCase(), all = allModels();
+    return all.filter(function (m) {
+      if (ST.sub !== 'all' && (m.subjects || []).indexOf(ST.sub) < 0) return false;
+      if (!q) return true;
+      var hay = ((m.title || '') + ' ' + (m.formula || '') + ' ' + (m.id || '') + ' ' +
+        (m.match || []).join(' ') + ' ' + (m.hint || '')).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+  function firstSub(m) {
+    var ss = m.subjects || [];
+    return ss.indexOf('math') >= 0 ? 'math' : (ss.indexOf('physics') >= 0 ? 'physics' : (ss[0] || 'math'));
+  }
+  function cardHtml(m) {
+    var sid = firstSub(m);
+    return '<div class="al-card">' +
+      '<div class="al-top"><span class="al-sub" style="background:' + (SUB_COL[sid] || '#5a6478') + '">' +
+        (SUB_NAME[sid] || '实验') + '</span><span class="al-title">' + esc(m.title || m.id) + '</span></div>' +
+      '<div class="al-formula">' + esc(m.formula || '') + '</div>' +
+      '<div class="al-foot"><span class="al-id">' + esc(m.id || '') + '</span>' +
+      '<button class="al-btn" data-act="anlib-open" data-id="' + esc(m.id || '') + '">▶ 看动画</button></div>' +
+      '</div>';
+  }
+  function gridHtml() {
+    var list = filtered(), show = list.slice(0, ST.limit);
+    if (!list.length) {
+      return '<div class="card al-empty">没找到「' + esc(ST.q) + '」相关的动画模型，换个关键词或切到「全部」看看。</div>';
+    }
+    var h = '<div class="al-grid">' + show.map(cardHtml).join('') + '</div>';
+    if (list.length > show.length) {
+      h += '<button class="al-more" data-act="anlib-more">显示更多（还有 ' + (list.length - show.length) + ' 个）</button>';
+    }
+    return h;
+  }
+  function countText() {
+    var list = filtered(), show = Math.min(list.length, ST.limit);
+    return '当前显示 ' + show + ' / ' + list.length + ' 个模型' +
+      (list.length > show ? '（点「显示更多」继续）' : '（已全部列出）');
+  }
+  function render() {
+    ensureStyle();
+    var all = allModels();
+    var by = { math: 0, physics: 0, chemistry: 0 };
+    all.forEach(function (m) {
+      var s = firstSub(m);
+      if (by[s] != null) by[s]++;
+    });
+    var chips = SUBS.map(function (s) {
+      var n = s.id === 'all' ? all.length : by[s.id];
+      return '<button class="fchip ' + (ST.sub === s.id ? 'on' : '') + '" data-act="anlib-sub" data-sub="' + s.id + '">' +
+        s.name + '<span class="n">' + n + '</span></button>';
+    }).join('');
+    return '<div class="card">' +
+      '<div class="al-head"><div><div class="section-title">▶ 互动动画库</div>' +
+      '<div class="al-stats"><span class="al-stat">共 ' + all.length + ' 个可交互模型</span>' +
+      '<span class="al-stat">数学 ' + by.math + '</span>' +
+      '<span class="al-stat">物理 ' + by.physics + '</span>' +
+      '<span class="al-stat">化学 ' + by.chemistry + '</span></div></div></div>' +
+      '<p class="section-sub">这里列出 App 内<b>全部</b>互动动画，不再局限于公式页里碰到的那几条。点任意卡片即可拖滑块、看图形与读数同步变化；也可在公式页点「看动画」直接跳到对应模型。</p>' +
+      '<div class="fchips" style="margin-bottom:10px">' + chips + '</div>' +
+      '<div class="al-search"><input id="anlib-q" type="search" placeholder="搜模型名、公式、关键词或 id（如：机场模型、同构、外接球、切线、轨迹、m99…）" value="' + esc(ST.q) + '">' +
+      '<button id="al-clear" class="mini-btn" data-act="anlib-clear" style="display:' + (ST.q ? '' : 'none') + '">清空</button></div>' +
+      '<div id="al-count" class="section-sub" style="margin:0 0 10px">' + countText() + '</div>' +
+      '<div id="anlib-grid">' + gridHtml() + '</div>' +
+      '</div>';
+  }
+  function refreshGrid() {
+    var g = document.getElementById('anlib-grid');
+    var c = document.getElementById('al-count');
+    var clr = document.getElementById('al-clear');
+    if (g) g.innerHTML = gridHtml();
+    if (c) c.textContent = countText();
+    if (clr) clr.style.display = ST.q ? '' : 'none';
+  }
+  document.addEventListener('input', function (ev) {
+    if (!ev.target || ev.target.id !== 'anlib-q') return;
+    ST.q = ev.target.value || '';
+    ST.limit = 60;
+    refreshGrid();
+  });
+  function act(a, el) {
+    if (a === 'anlib-sub') { ST.sub = el.dataset.sub || 'all'; ST.limit = 60; return true; }
+    if (a === 'anlib-more') { ST.limit += 60; return true; }
+    if (a === 'anlib-clear') { ST.q = ''; ST.limit = 60; return true; }
+    if (a === 'anlib-open') {
+      var id = el.dataset.id;
+      if (window.SCI_ANIM && window.SCI_ANIM.open) window.SCI_ANIM.open(id);
+      return false;
+    }
+    return false;
+  }
+  window.ANIMLIB = { render: render, act: act, state: ST };
+})();
+</script>
+<!-- ANIMLIB:END -->
 </body>
 </html>
