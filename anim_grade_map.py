@@ -143,6 +143,19 @@ def grade_of(m):
         return (phy_senior_grade(int(mt.group(1))) if mt else None), 'physics'
     if mid.startswith('phy-m'):
         return 'h3', 'physics'   # 何连伟风格综合动态模型，高三压轴对标
+    if mid.startswith('geo-j'):
+        mt = re.match(r'^geo-j(\d+)', mid)
+        return ('g7' if int(mt.group(1)) <= 35 else 'g8'), 'geography'
+    if mid.startswith('geo-s'):
+        mt = re.match(r'^geo-s(\d+)', mid)
+        n = int(mt.group(1))
+        return ('h1' if (n <= 36 or 45 <= n <= 66) else 'h2'), 'geography'
+    if mid.startswith('bio-j'):
+        mt = re.match(r'^bio-j(\d+)', mid)
+        return ('g7' if int(mt.group(1)) <= 42 else 'g8'), 'biology'
+    if mid.startswith('bio-s'):
+        mt = re.match(r'^bio-s(\d+)', mid)
+        return ('h1' if int(mt.group(1)) <= 63 else 'h2'), 'biology'
     if mid.startswith('m99-') or mid.startswith('math99-'):
         return m99_grade(mid), 'math'
     return None, sub
@@ -164,12 +177,14 @@ def build(path='/tmp/anim_all.json'):
 if __name__ == '__main__':
     mp, missing = build()
     print('已归类', len(mp), '未归类', len(missing), missing[:20])
-    matrix = {g: {'math': 0, 'physics': 0, 'chemistry': 0} for g, _, _ in GRADES}
+    subs = ('math', 'physics', 'chemistry', 'geography', 'biology')
+    sname = {'math': '数学', 'physics': '物理', 'chemistry': '化学', 'geography': '地理', 'biology': '生物'}
+    matrix = {g: {s: 0 for s in subs} for g, _, _ in GRADES}
     for v in mp.values():
         matrix[v['g']][v['s']] += 1
     for gid, name, stage in GRADES:
         r = matrix[gid]
-        print('%-4s %-4s 数学 %3d  物理 %3d  化学 %3d  合计 %3d' % (
-            name, stage, r['math'], r['physics'], r['chemistry'], sum(r.values())))
-    tot = {s: sum(matrix[g][s] for g, _, _ in GRADES) for s in ('math', 'physics', 'chemistry')}
+        print('%-4s %-4s %s  合计 %3d' % (
+            name, stage, '  '.join('%s %3d' % (sname[s], r[s]) for s in subs), sum(r.values())))
+    tot = {s: sum(matrix[g][s] for g, _, _ in GRADES) for s in subs}
     print('总计:', tot, '全部', sum(tot.values()))

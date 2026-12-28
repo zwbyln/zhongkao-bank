@@ -14,11 +14,14 @@
     { id: 'all', name: '全部' },
     { id: 'math', name: '数学' },
     { id: 'physics', name: '物理' },
-    { id: 'chemistry', name: '化学' }
+    { id: 'chemistry', name: '化学' },
+    { id: 'geography', name: '地理' },
+    { id: 'biology', name: '生物' }
   ];
-  var SUB_NAME = { math: '数学', physics: '物理', chemistry: '化学' };
-  var SUB_COL = { math: '#7b61ff', physics: '#2f6fed', chemistry: '#e8592a' };
-  var SUB_ORDER = { math: 0, physics: 1, chemistry: 2 };
+  var SUB_IDS = ['math', 'physics', 'chemistry', 'geography', 'biology'];
+  var SUB_NAME = { math: '数学', physics: '物理', chemistry: '化学', geography: '地理', biology: '生物' };
+  var SUB_COL = { math: '#7b61ff', physics: '#2f6fed', chemistry: '#e8592a', geography: '#0e9aa7', biology: '#4a8f3c' };
+  var SUB_ORDER = { math: 0, physics: 1, chemistry: 2, geography: 3, biology: 4 };
   var STAGES = [
     { id: 'all', name: '全部学段' },
     { id: 'junior', name: '初中' },
@@ -100,7 +103,7 @@
     return 'h2';
   }
   function gradeOf(m) {
-    var id = m && m.id ? m.id : '';
+    var id = m && m.id ? m.id : '', mt;
     if (PHY_BASE[id]) return PHY_BASE[id];
     if (MATH_BASE[id]) return MATH_BASE[id];
     if (JM_GRADE[id]) return JM_GRADE[id];
@@ -108,7 +111,20 @@
     if (id.indexOf('jc-') === 0 || id.indexOf('chem-j-') === 0) return 'g9';
     if (id.indexOf('chem-h1-') === 0 || id.indexOf('chem-h2-') === 0) return 'h1';
     if (id.indexOf('chem-s1-') === 0 || id.indexOf('chem-s2-') === 0 || id.indexOf('chem-s3-') === 0) return 'h2';
-    var mt = /^phy-j(\d+)/.exec(id);
+    /* 地理：初中七年级世界地理、八年级中国地理；高中必修一/二高一，选必一/二/三高二 */
+    mt = /^geo-j(\d+)/.exec(id);
+    if (mt) return parseInt(mt[1], 10) <= 35 ? 'g7' : 'g8';
+    mt = /^geo-s(\d+)/.exec(id);
+    if (mt) {
+      var gn = parseInt(mt[1], 10);
+      return (gn <= 36 || (gn >= 45 && gn <= 66)) ? 'h1' : 'h2';
+    }
+    /* 生物：初中七年级细胞/植物/人体、八年级动物/微生物/生殖遗传；高中必修高一，选必高二 */
+    mt = /^bio-j(\d+)/.exec(id);
+    if (mt) return parseInt(mt[1], 10) <= 42 ? 'g7' : 'g8';
+    mt = /^bio-s(\d+)/.exec(id);
+    if (mt) return parseInt(mt[1], 10) <= 63 ? 'h1' : 'h2';
+    mt = /^phy-j(\d+)/.exec(id);
     if (mt) return phyJuniorGrade(parseInt(mt[1], 10));
     mt = /^phy-s(\d+)/.exec(id);
     if (mt) return phySeniorGrade(parseInt(mt[1], 10));
@@ -178,9 +194,19 @@
       '.al-empty{text-align:center;padding:30px 12px;color:var(--ink2);font-size:13px}';
     document.head.appendChild(s);
   }
+  function rowZero() {
+    var r = {};
+    SUB_IDS.forEach(function (s) { r[s] = 0; });
+    return r;
+  }
+  function rowSum(r) {
+    var t = 0;
+    SUB_IDS.forEach(function (s) { t += r[s] || 0; });
+    return t;
+  }
   function matrixOf(all) {
     var mx = {};
-    GRADES.forEach(function (g) { mx[g.id] = { math: 0, physics: 0, chemistry: 0 }; });
+    GRADES.forEach(function (g) { mx[g.id] = rowZero(); });
     all.forEach(function (m) {
       var g = gradeOf(m), s = firstSub(m);
       if (mx[g] && mx[g][s] != null) mx[g][s]++;
@@ -224,16 +250,18 @@
       '<span class="al-stat">点数字直达对应模型</span>' +
       '<button class="mini-btn" data-act="anlib-reset" style="margin-left:auto;visibility:' +
       (ST.sub !== 'all' || ST.grade !== 'all' || ST.stage !== 'all' ? 'visible' : 'hidden') + '">重置筛选</button>' +
-      '</div><table class="al-matrix"><thead><tr><th>年级</th><th>数学</th><th>物理</th><th>化学</th><th>合计</th></tr></thead><tbody>';
-    var prevStage = null;
+      '</div><table class="al-matrix"><thead><tr><th>年级</th>' +
+      SUBS.slice(1).map(function (s) { return '<th>' + s.name + '</th>'; }).join('') +
+      '<th>合计</th></tr></thead><tbody>';
+    var colspan = SUB_IDS.length + 2, prevStage = null;
     GRADES.forEach(function (g, idx) {
-      if (prevStage && prevStage !== g.stage) h += '<tr class="al-msep"><td colspan="5" style="padding:2px 0"></td></tr>';
+      if (prevStage && prevStage !== g.stage) h += '<tr class="al-msep"><td colspan="' + colspan + '" style="padding:2px 0"></td></tr>';
       prevStage = g.stage;
-      var row = mx[g.id], sum = row.math + row.physics + row.chemistry;
+      var row = mx[g.id], sum = rowSum(row);
       var stageTag = idx === 0 || (idx === 3) ? ' <span style="font-size:10px;font-weight:600;color:var(--ink2)">' +
         (g.stage === 'junior' ? '初中' : '高中') + '</span>' : '';
       h += '<tr><td>' + g.name + stageTag + '</td>';
-      ['math', 'physics', 'chemistry'].forEach(function (sid) {
+      SUB_IDS.forEach(function (sid) {
         var n = row[sid], on = ST.grade === g.id && ST.sub === sid && ST.stage === 'all';
         h += '<td><button class="al-cell' + (on ? ' on' : '') + (n ? '' : ' zero') + '"' +
           (n ? ' data-act="anlib-cell" data-sub="' + sid + '" data-grade="' + g.id + '"' : ' disabled') +
@@ -244,10 +272,12 @@
         (sum ? ' data-act="anlib-cell" data-sub="all" data-grade="' + g.id + '"' : ' disabled') +
         ' style="font-weight:800">' + sum + '</button></td></tr>';
     });
-    var mt = 0, mp = 0, mc = 0;
-    GRADES.forEach(function (g) { mt += mx[g.id].math; mp += mx[g.id].physics; mc += mx[g.id].chemistry; });
-    h += '</tbody><tfoot><tr><td><b>合计</b></td><td><b>' + mt + '</b></td><td><b>' + mp +
-      '</b></td><td><b>' + mc + '</b></td><td><b>' + (mt + mp + mc) + '</b></td></tr></tfoot></table>' +
+    var subTotals = {};
+    SUB_IDS.forEach(function (s) { subTotals[s] = 0; });
+    GRADES.forEach(function (g) { SUB_IDS.forEach(function (s) { subTotals[s] += mx[g.id][s] || 0; }); });
+    h += '</tbody><tfoot><tr><td><b>合计</b></td>' +
+      SUB_IDS.map(function (s) { return '<td><b>' + subTotals[s] + '</b></td>'; }).join('') +
+      '<td><b>' + SUB_IDS.reduce(function (a, s) { return a + subTotals[s]; }, 0) + '</b></td></tr></tfoot></table>' +
       '<div class="al-mnote">归类口径：按知识点在教材中首次系统学习的年级；综合压轴模型归高三。' +
       '筛选时汇总表始终显示全量分布，方便对照各年级覆盖情况。</div></div>';
     return h;
@@ -276,10 +306,11 @@
   function render() {
     ensureStyle();
     var all = allModels(), mx = matrixOf(all);
-    var jr = 0, sr = 0, by = { math: 0, physics: 0, chemistry: 0 };
+    var jr = 0, sr = 0, by = {};
+    SUB_IDS.forEach(function (s) { by[s] = 0; });
     GRADES.forEach(function (g) {
-      var n = mx[g.id].math + mx[g.id].physics + mx[g.id].chemistry;
-      by.math += mx[g.id].math; by.physics += mx[g.id].physics; by.chemistry += mx[g.id].chemistry;
+      var n = rowSum(mx[g.id]);
+      SUB_IDS.forEach(function (s) { by[s] += mx[g.id][s] || 0; });
       if (g.stage === 'junior') jr += n; else sr += n;
     });
     var subChips = SUBS.map(function (s) {
@@ -295,7 +326,7 @@
     var gradeList = GRADES.filter(function (g) { return ST.stage === 'all' || GSTAGE[g.id] === ST.stage; });
     var gradeChips = '<button class="fchip ' + (ST.grade === 'all' ? 'on' : '') + '" data-act="anlib-grade" data-grade="all">全部年级</button>' +
       gradeList.map(function (g) {
-        var n = mx[g.id].math + mx[g.id].physics + mx[g.id].chemistry;
+        var n = rowSum(mx[g.id]);
         return '<button class="fchip ' + (ST.grade === g.id ? 'on' : '') + '" data-act="anlib-grade" data-grade="' + g.id + '">' +
           g.name + '<span class="n">' + n + '</span></button>';
       }).join('');
@@ -303,9 +334,9 @@
       '<div class="al-head"><div><div class="section-title">▶ 互动动画库</div>' +
       '<div class="al-stats"><span class="al-stat">共 ' + all.length + ' 个可交互模型</span>' +
       '<span class="al-stat">初中 ' + jr + '</span><span class="al-stat">高中 ' + sr + '</span>' +
-      '<span class="al-stat">数学 ' + by.math + '</span>' +
-      '<span class="al-stat">物理 ' + by.physics + '</span>' +
-      '<span class="al-stat">化学 ' + by.chemistry + '</span></div></div></div>' +
+      SUBS.slice(1).map(function (s) {
+        return '<span class="al-stat">' + s.name + ' ' + by[s.id] + '</span>';
+      }).join('') + '</div></div></div>' +
       '<p class="section-sub">这里列出 App 内<b>全部</b>互动动画，按<b>科目 × 年级</b>汇总，' +
       '先选年级再对标练习，或点汇总表数字直达。卡片点开即可拖滑块、看图形与读数同步变化。</p>' +
       matrixHtml(all, mx) +
