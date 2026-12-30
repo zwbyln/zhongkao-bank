@@ -212,6 +212,7 @@
   }
   /* 经纬网 + 球体 + 光照 */
   function globe(o) {
+    if (window.SCI_ANIM_V272 && (o.R || 92) >= 36) return window.SCI_ANIM_V272.EARTH3(o);
     var cx = o.cx || 165, cy = o.cy || 162, R = o.R || 92;
     var rl = o.rotLon || 0, ra = o.rotLat == null ? 14 : o.rotLat;
     var s = C(cx, cy, R, '#d9ecff', '#5a8fd6', 1.5);
@@ -284,6 +285,7 @@
     [95,28],[90,28],[85,28],[80,31],[78,34],[73,39]
   ];
   function chinaMap(o) {
+    if (window.SCI_ANIM_V272) return window.SCI_ANIM_V272.CHINA3(o);
     var cx = o.cx || 175, cy = o.cy || 158, k = o.k || 3.15;
     var x0 = o.x0 || 104, y0 = o.y0 || 35;
     function pr(ll) { return [cx + (ll[0] - x0) * k, cy - (ll[1] - y0) * k]; }
@@ -321,6 +323,7 @@
   }
   /* 通用细胞剖面（植物/动物/原核） */
   function cell(o) {
+    if (window.SCI_ANIM_V272) return window.SCI_ANIM_V272.CELL3(o);
     var cx = o.cx || 170, cy = o.cy || 158, R = o.R || 86, plant = !!o.plant;
     var s = '';
     if (plant) s += EL(cx, cy, R + 12, R + 5, '#d8efd2', '#4a8f3c', 4) + EL(cx, cy, R + 2, R - 4, '#eef8ea', GREEN, 1.6);
@@ -435,6 +438,7 @@
      夜半球/晨昏线 + 地轴 + 标注点深度缩放。
      o = {cx,cy,R,rotLon,rotLat,sun:[dec,subLon],land,pins,grid,axis,bands,glow,edge} */
   function sphere3(o) {
+    if (window.SCI_ANIM_V272 && (o.R || 92) >= 36) return window.SCI_ANIM_V272.EARTH3(o);
     var cx = o.cx || 165, cy = o.cy || 162, R = o.R || 92;
     var rl = o.rotLon || 0, ra = o.rotLat == null ? 14 : o.rotLat;
     var id = gid('sp'), aid = gid('at'), eid = gid('ed');
@@ -571,6 +575,12 @@
   /* 剖切立体细胞：外膜/壁双层 + 细胞质光照 + 细胞器按深度排序遮挡 + 切口高光。
      o = {cx,cy,R,plant,orgs:[{x,y,rx,ry,z,fill,stroke,label,rot}],nucleus,vacuole,cut} */
   function cell3(o) {
+    if (window.SCI_ANIM_V272) {
+      var _hi = '';
+      (o.orgs || []).forEach(function (_g) { if (_g.stroke === '#e8592a') _hi = _g.label || _hi; });
+      var _o2 = { cx: o.cx, cy: o.cy, R: o.R, plant: o.plant, t: (A.vals() && A.vals()._t) || 0, highlight: _hi };
+      return window.SCI_ANIM_V272.CELL3(_o2);
+    }
     var cx = o.cx || 170, cy = o.cy || 158, R = o.R || 86, plant = !!o.plant;
     var qid = gid('cy'), mid = gid('cm'), wid = gid('cw');
     var s = DEFS(
