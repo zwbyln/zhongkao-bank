@@ -59,6 +59,7 @@
   function KV(k, v) { return P.kv(k, v); }
   /* 按字宽估算文本像素宽（中文约 1em，ASCII 约 0.55em），用于自动折行 */
   function textW(s, sz) {
+    s = String(s == null ? '' : s).replace(/<\/?b>/gi, '');
     var w = 0, c, i;
     for (i = 0; i < s.length; i++) {
       c = s.charCodeAt(i);
@@ -67,10 +68,15 @@
     return w;
   }
   function wrapText(s, maxW, sz) {
+    s = String(s == null ? '' : s).replace(/<\/?b>/gi, '');
     var out = [], cur = '', cw = 0, i, ch, w;
     for (i = 0; i < s.length; i++) {
       ch = s.charAt(i); w = textW(ch, sz);
-      if (cw + w > maxW && cur) { out.push(cur); cur = ''; cw = 0; }
+      if (cw + w > maxW && cur) {
+        /* 避头尾：闭标点、百分号不单独落到下一行开头 */
+        if (/^[，。、；：）】」』！？%]/.test(ch)) { cur += ch; out.push(cur); cur = ''; cw = 0; continue; }
+        out.push(cur); cur = ''; cw = 0;
+      }
       cur += ch; cw += w;
     }
     if (cur) out.push(cur);

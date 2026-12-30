@@ -61,6 +61,7 @@
   function kvs(arr) { return arr.map(function (p) { return KV(p[0], p[1]); }).join(''); }
   function sgn(v) { return v >= 0 ? '+' : '−'; }
   function textW(s, sz) {
+    s = String(s == null ? '' : s).replace(/<\/?b>/gi, '');
     var w = 0, c, i;
     for (i = 0; i < s.length; i++) {
       c = s.charCodeAt(i);
@@ -69,10 +70,15 @@
     return w;
   }
   function wrapText(s, maxW, sz) {
+    s = String(s == null ? '' : s).replace(/<\/?b>/gi, '');
     var out = [], cur = '', cw = 0, i, ch, w;
     for (i = 0; i < s.length; i++) {
       ch = s.charAt(i); w = textW(ch, sz);
-      if (cw + w > maxW && cur) { out.push(cur); cur = ''; cw = 0; }
+      if (cw + w > maxW && cur) {
+        /* 避头尾：闭标点、百分号不单独落到下一行开头 */
+        if (/^[，。、；：）】」』！？%]/.test(ch)) { cur += ch; out.push(cur); cur = ''; cw = 0; continue; }
+        out.push(cur); cur = ''; cw = 0;
+      }
       cur += ch; cw += w;
     }
     if (cur) out.push(cur);
@@ -1450,7 +1456,7 @@ var NANHAI_LINES=[[109.83,15.23,109.85,15.15,109.86,15.15,109.86,15.16,109.85,15
     var amp = 1.2 + fluid * 6.5, freq = 1.1 + fluid * 3.6;
     var s = HEAD('细胞膜的流动镶嵌模型', '温度 ' + c.t + '℃ → 流动性约 ' + c.fluid + '%（' + c.state + '）');
     var pid = gid('ph');
-    s += DEFS(radial(ph, [[0, '#ffffff', 0.92], [40, '#8ec5ff', 1], [100, '#2f6fed', 0.8]], 36, 32, 66));
+    s += DEFS(radial(pid, [[0, '#ffffff', 0.92], [40, '#8ec5ff', 1], [100, '#2f6fed', 0.8]], 36, 32, 66));
     s += B(36, 72, 468, 128, '#f0f7ff', BLUE, 1.2, 5);
     for (var i = 0; i < 22; i++) {
       var x = 52 + i * 20 + amp * Math.sin(t * freq + i * 1.65);
@@ -1569,7 +1575,7 @@ var NANHAI_LINES=[[109.83,15.23,109.85,15.15,109.86,15.15,109.86,15.16,109.85,15
     var c = this.calc(v), k = Math.round(clamp(v.k, 0, 3)), t = ph(v);
     var s = HEAD('细胞膜控制物质进出（选择透过性）', c.name + '：' + c.way);
     var pid = gid('ph');
-    s += DEFS(radial(ph, [[0, '#ffffff', 0.9], [40, '#8ec5ff', 1], [100, '#2f6fed', 0.8]], 36, 32, 66));
+    s += DEFS(radial(pid, [[0, '#ffffff', 0.9], [40, '#8ec5ff', 1], [100, '#2f6fed', 0.8]], 36, 32, 66));
     s += B(46, 76, 250, 158, '#f0f7ff', BLUE, 1.2, 5);
     for (var i = 0; i < 13; i++) {
       var x = 62 + i * 18 + 1.5 * Math.sin(t * 2 + i);
@@ -1710,10 +1716,9 @@ var NANHAI_LINES=[[109.83,15.23,109.85,15.15,109.86,15.15,109.86,15.16,109.85,15
       if (v._t == null) v._t = st.t || 0;
       var out = orig.call(this, v, cur) || '';
       if (out.indexOf('</svg>') < 0) return out;
-      var extra = flowDots(out, v._t);
-      if (!extra) extra = curveCursor(out, v._t);
-      if (!extra && !/v3sp|v3cclip|v3cy|v3wo|data-live/.test(out)) extra = progressBar(v._t);
-      return extra ? out.replace('</svg>', extra + '</svg>') : out;
+      /* v2.74：不再向任意最长路径硬塞流动粒子（静态结构图不需要假动画）；
+         保留 st.t / v._t 时间推进，供模型自身 draw 中的真实运动读取。 */
+      return out;
     };
   });
 

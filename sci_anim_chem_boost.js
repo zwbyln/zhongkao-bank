@@ -83,10 +83,16 @@
   function HEAD(t, sub) { return P.title(t) + (sub ? T(16, 46, sub, GRAY, 11.5, 600) : ''); }
   function NOTEBOX(x, y, w, h, lines) {
     var s = B(x, y, w, h, '#f7f9fc', '#c3cad6', 1.4, 8);
-    for (var i = 0; i < lines.length; i++) {
-      var ln = lines[i];
-      s += T(x + 12, y + 26 + i * 24, ln[0], ln[3] || GRAY, ln[4] || 11.5, 600);
-      if (ln[1] != null) s += T(x + w - 12, y + 26 + i * 24, ln[1], ln[2] || BLUE, ln[4] || 12.5, 800, 'end');
+    var n = lines.length || 1, rowH = Math.min(24, (h - 8) / n);
+    /* 行数据格式为 [标签, 数值, 数值颜色, 字号]；字号自适应行高、整组垂直居中于框内，严禁溢出框底或画布底 */
+    var firstBase = y + (h - rowH * n) / 2 + rowH * 0.74;
+    for (var i = 0; i < n; i++) {
+      var ln = lines[i], by = firstBase + i * rowH;
+      var reqSz = Number(ln[3]) || 11.5, sz = Math.max(8.4, Math.min(reqSz, rowH * 0.72));
+      var estL = String(ln[0]).length * sz, estV = ln[1] != null ? String(ln[1]).length * (sz * 0.72) : 0;
+      if (estL + estV > w - 24) { var k = Math.max(0.72, (w - 24) / (estL + estV)); sz *= k; }
+      s += T(x + 10, by, ln[0], GRAY, sz, 600);
+      if (ln[1] != null) s += T(x + w - 10, by, ln[1], ln[2] || BLUE, Math.min(12.5, sz + 0.8), 800, 'end');
     }
     return s;
   }

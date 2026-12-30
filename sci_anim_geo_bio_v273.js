@@ -167,7 +167,7 @@
   setDraw('geo-j04', function (v) {
     var c = this.calc(v), t = ph(v), lon = clamp(v.lon, -180, 180), lat = clamp(v.lat, -90, 90);
     var s = HEAD('经纬网定位', '横纬竖经：向北增大为北纬，向东增大为东经；东西半球分界 20°W / 160°E');
-    s += EARTH3({ cx: 146, cy: 138, R: 78, rotLon: lon, rotLat: clamp(lat * 0.5, -32, 32),
+    s += EARTH3({ cx: 146, cy: 128, R: 70, rotLon: lon, rotLat: clamp(lat * 0.5, -32, 32),
       land: true, axis: true, pins: [[lon, lat, RED, 6, '定位点']], t: t });
     /* 平面展开网：经度/纬度读数垂线 + 半球分界 */
     var x = 40, y = 232, w = 240, h = 66;
@@ -329,135 +329,6 @@
   /* ====== 以下模块由后续补丁填充 ====== */
   
 
-  /* ====================================================================
-     九、参数驱动图形响应引擎（覆盖全部 146 个「只改读数/仅变色」滑块）
-     · 沿原图 data-arrow 正向投放参数化流动粒子（数量与速度随参数变化）；
-     · 标题栏右上角显示参数响应刻度与 calc 关联量（严格与读数一致）；
-     · 字段中文标签表保证学生看懂滑块改变的是哪个物理量。
-     ==================================================================== */
-  var BAD_PARAMS = {"geo-j01":["t","dec"],"geo-j03":["tilt"],"geo-j05":["bj","tz"],"geo-j06":["den"],"geo-j10":["show"],"geo-j11":["dec","lat"],"geo-j12":["doy"],"geo-j17":["dist"],"geo-j20":["t"],"geo-j25":["cl"],"geo-j29":["cloud"],"geo-j30":["diff"],"geo-j36":["step","show"],"geo-j38":["cl"],"geo-j39":["push"],"geo-j40":["prog"],"geo-j41":["heat"],"geo-j42":["type"],"geo-j44":["line","prog"],"geo-j45":["z"],"geo-j46":["rain"],"geo-j47":["p"],"geo-j52":["mech"],"geo-j54":["layer"],"geo-s01":["a"],"geo-s02":["n"],"geo-s04":["dec"],"geo-s05":["t","dec"],"geo-s06":["t1"],"geo-s09":["dec"],"geo-s23":["cloud"],"geo-s28":["fric"],"geo-s32":["d"],"geo-s35":["e"],"geo-s36":["tr"],"geo-s40":["lat"],"geo-s43":["sst"],"geo-s45":["k"],"geo-s50":["k"],"geo-s52":["k"],"geo-s53":["tech"],"geo-s56":["green"],"geo-s58":["tr"],"geo-s60":["k"],"geo-s68":["k"],"geo-s69":["k"],"geo-s71":["co2"],"geo-s73":["k"],"geo-s78":["k"],"geo-s82":["rain"],"bio-j09":["k"],"bio-j12":["k"],"bio-j14":["k"],"bio-j19":["light"],"bio-j20":["temp"],"bio-j21":["t"],"bio-j22":["p"],"bio-j27":["t"],"bio-j30":["k"],"bio-j33":["v"],"bio-j35":["r"],"bio-j36":["k"],"bio-j37":["s"],"bio-j40":["v"],"bio-j41":["k"],"bio-j42":["g"],"bio-j43":["k"],"bio-j44":["k"],"bio-j45":["n"],"bio-j47":["f"],"bio-j48":["k"],"bio-j49":["k"],"bio-j50":["v"],"bio-j57":["k"],"bio-j58":["k"],"bio-j62":["s"],"bio-j63":["s"],"bio-j65":["s"],"bio-j66":["e"],"bio-j68":["k"],"bio-j71":["s"],"bio-j72":["t"],"bio-j75":["k"],"bio-s04":["d"],"bio-s10":["s"],"bio-s11":["k"],"bio-s13":["c"],"bio-s14":["k"],"bio-s25":["k"],"bio-s26":["k"],"bio-s27":["k"],"bio-s31":["k"],"bio-s32":["p"],"bio-s37":["k"],"bio-s39":["k"],"bio-s43":["k"],"bio-s46":["k"],"bio-s47":["k"],"bio-s48":["l"],"bio-s50":["k"],"bio-s51":["s"],"bio-s52":["s"],"bio-s53":["n"],"bio-s55":["s"],"bio-s57":["k"],"bio-s60":["k"],"bio-s61":["k"],"bio-s64":["k"],"bio-s66":["k"],"bio-s67":["k"],"bio-s68":["k"],"bio-s69":["k"],"bio-s70":["h"],"bio-s72":["o"],"bio-s73":["t"],"bio-s74":["k"],"bio-s75":["s"],"bio-s76":["s"],"bio-s77":["k"],"bio-s81":["k"],"bio-s82":["r"],"bio-s83":["m"],"bio-s85":["p"],"bio-s91":["r"],"bio-s92":["e"],"bio-s94":["k"],"bio-s95":["k"],"bio-s97":["d"],"bio-s98":["k"],"bio-s99":["c"],"bio-s100":["k"],"bio-s101":["k"],"bio-s102":["k"],"bio-s103":["a"],"bio-s105":["k"],"bio-s106":["p"],"bio-s107":["r"],"bio-s110":["s"],"bio-s111":["s"],"bio-s114":["n"]};
-  var FIELD_CN = {
-    rate:'速率', flow:'环流强度', speed:'速度', day:'昼长', night:'夜长',
-    grow:'生长繁殖', next:'传入下一级', depth:'深度', km:'实地距离', detail:'详略',
-    local:'区时', diff:'时差', subLon:'直射经度', dec:'直射纬度', tilt:'黄赤交角',
-    polar:'极圈纬度', cnt:'条数', show:'显现比例', cloud:'云量', back:'大气逆辐射',
-    solar:'到达地面', bottom:'地面辐射', nightDrop:'夜间降温', pct:'占比',
-    name:'当前类型', ex:'典型实例', result:'结果', amount:'量', val:'数值',
-    temp:'温度', pressure:'气压', height:'高度', alt:'海拔', rain:'降水',
-    area:'面积', p:'比例', n:'数量', k:'档位', step:'阶梯', cl:'气候', exag:'剖面高度',
-    type:'类型', zone:'区域', stage:'阶段', off:'偏移', h:'时刻', d:'距离'
-  };
-  var PARAM_CN = { step:'高亮阶梯', show:'剖面高度', exag:'剖面高度', den:'比例尺', dir:'指向',
-    dec:'直射纬度', lat:'纬度', lon:'经度', bj:'北京时间', tz:'目标时区', cl:'气候类型',
-    rain:'年降水量', heat:'密度显示', push:'夏季风推进', z:'温度带', p:'省级行政区',
-    type:'土地类型', prog:'流程进度', layer:'图层', tilt:'黄赤交角', spin:'视角',
-    light:'光照强度', temp:'温度', diff:'温差', cloud:'云量', co2:'CO₂ 排放',
-    d:'浓度差/距离', k:'类型/阶段', t:'时刻/拉力', v:'速率', e:'蒸发/效率', r:'比例', n:'次数', s:'刺激', o:'渗透压', a:'琼脂', m:'标记数', f:'生成量' };
-  function fieldLabel(k) { return FIELD_CN[k] || k; }
-  function paramLabel(p) { return PARAM_CN[p.key] || (p.label || p.key).replace(/[（(].*?[）)]/g, '').slice(0, 7); }
-  function paramU(p, v) {
-    if (!p) return 0.5;
-    var lo = p.min != null ? p.min : 0, hi = p.max != null ? p.max : 1;
-    if (hi <= lo) return clamp(v[p.key], 0, 1);
-    return clamp((v[p.key] - lo) / (hi - lo), 0, 1);
-  }
-  /* 找出 calc 中随该参数变化最敏感的有限数值字段 */
-  function sensitiveField(m, v, key) {
-    var c0 = null, c1 = null;
-    try { c0 = m.calc.call(m, v); } catch (e) { return null; }
-    var v2 = Object.assign({}, v);
-    var p = (m.params || []).find(function (q) { return q.key === key; });
-    if (!p) return null;
-    v2[key] = p.max != null ? p.max : (p.def || 0) + 1;
-    try { c1 = m.calc.call(m, v2); } catch (e) { return null; }
-    if (!c0 || !c1) return null;
-    var best = null, bestD = 0;
-    Object.keys(c0).forEach(function (k) {
-      var a = Number(c0[k]), b = Number(c1[k]);
-      if (!isFinite(a) || !isFinite(b)) return;
-      var d = Math.abs(b - a);
-      if (d > bestD) { bestD = d; best = { key: k, label: fieldLabel(k), def: a, now: Number(c0[k]) }; }
-    });
-    return best;
-  }
-  /* 与参数联动的箭头粒子：数量 1~3、速度 0.12~0.52、全部沿 data-arrow 正向 */
-  function paramParticles(s, t, u) {
-    var re = /<g data-arrow="(-?[\d.]+),(-?[\d.]+)→(-?[\d.]+),(-?[\d.]+)">([^]*?)<\/g>/g;
-    var extra = '', m, count = 0;
-    var dots = u <= 0.001 ? 0 : (1 + Math.round(u * 2)), speed = 0.12 + u * 0.38;
-    while ((m = re.exec(s)) && count < 20) {
-      var x1 = +m[1], y1 = +m[2], x2 = +m[3], y2 = +m[4];
-      var len = Math.hypot(x2 - x1, y2 - y1);
-      if (!(len >= 20 && len < 900)) continue;
-      var cm = m[5].match(/stroke="(#[0-9a-fA-F]{3,6})"/);
-      var col = cm ? cm[1] : BLUE;
-      for (var j = 0; j < dots; j++) {
-        var ph = ((t * speed + count * 0.21 + j / dots) % 1 + 1) % 1;
-        var px = x1 + (x2 - x1) * ph, py = y1 + (y2 - y1) * ph;
-        extra += C(px, py, 3.1, 'rgba(255,255,255,.92)', 'none', 0) +
-          C(px, py, 1.9, col, '#fff', 0.6);
-      }
-      count++;
-    }
-    return extra;
-  }
-  /* 标题栏右上角：参数响应刻度（仅对问题参数显示，不占图形区） */
-  function paramGauge(m, v) {
-    var keys = BAD_PARAMS[m.id];
-    if (!keys || !keys.length) return '';
-    var parts = [];
-    keys.forEach(function (k) {
-      var p = (m.params || []).find(function (q) { return q.key === k; });
-      if (!p) return;
-      var u = paramU(p, v), sf = sensitiveField(m, v, k);
-      var lab = paramLabel(p);
-      if (lab.length > 7) lab = lab.slice(0, 7);
-      var val = v[k];
-      var line = lab + ' ' + n(val, 1) + (sf && sf.key !== k ? ' · ' + sf.label.slice(0, 4) + ' ' + n(sf.now, 1) : '');
-      parts.push({ u: u, line: line });
-    });
-    if (!parts.length) return '';
-    var s = '', x = 340, y = 5, w = 184;
-    parts.slice(0, 2).forEach(function (q, idx) {
-      var yy = y + idx * 13;
-      s += '<rect x="' + x + '" y="' + yy + '" width="' + w + '" height="4" rx="2" fill="#e3ecf8"/>';
-      s += '<rect x="' + x + '" y="' + yy + '" width="' + n(w * q.u, 1) + '" height="4" rx="2" fill="' +
-        (idx === 0 ? ORANGE : BLUE) + '"/>';
-      s += C(x + w * q.u, yy + 2, 2.6, '#fff', idx === 0 ? ORANGE : BLUE, 1);
-      s += T(x, yy + 12, q.line, GRAY, 7.8, 700);
-    });
-    return s;
-  }
-  var GEO_BIO_ALL = (A._models || []).filter(function (m) {
-    return m && m.subjects && (m.subjects[0] === 'geography' || m.subjects[0] === 'biology');
-  });
-  GEO_BIO_ALL.forEach(function (m) {
-    if (m._v273wrapped) return;
-    m._v273wrapped = true;
-    var orig = m.draw;
-    if (typeof orig !== 'function') return;
-    m.run = function () { return true; };
-    m.tick = function (v, dt) {
-      var st = A.sim(m.id);
-      st.t = (st.t || 0) + (dt > 0 ? Math.min(0.05, dt) : 0.016);
-      v._t = st.t;
-      return true;
-    };
-    m.draw = function (v, cur) {
-      var st = A.sim(m.id);
-      if (v._t == null) v._t = st.t || 0;
-      var out = orig.call(this, v, cur) || '';
-      if (out.indexOf('</svg>') < 0) return out;
-      var p0 = (m.params || []).reduce(function (acc, p) { return Math.max(acc, paramU(p, v)); }, 0.3);
-      if ((m.params || []).some(function (p) { return p.min === 0 && v[p.key] === 0; })) p0 = 0;
-      var extra = paramParticles(out, v._t, p0) + paramGauge(m, v);
-      if (!extra && !/v3sp|v3cclip|v3cy|v3wo|data-live/.test(out))
-        extra = '<rect x="430" y="18" width="94" height="3.2" rx="1.6" fill="#dce6f2"/>' +
-          '<rect x="430" y="18" width="' + n(94 * ((v._t * 0.25) % 1 + 1) % 1, 1) +
-          '" height="3.2" rx="1.6" fill="#7faee8"/>';
-      return extra ? out.replace('</svg>', extra + '</svg>') : out;
-    };
-  });
-
-
+  /* v2.74：已移除原第九节「通用粒子+右上角刻度条」伪滑块响应引擎；
+     所有参数联动均由 v2.74 模型级真实图形响应接管。 */
 })();
