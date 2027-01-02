@@ -19129,7 +19129,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.86';
+  var BANK_VERSION = 'v2.87';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -98851,7 +98851,7 @@ window.QUESTION_FIGS = {
 
 /* ---------- 参数化题图生成器：按题干数值自动画图（覆盖 BANK 高频几何族） ---------- */
 window.QUESTION_FIGS_GEN = [
-{ re:/\u2299O \u7684\u534a\u5f84\u4e3a (\d+)\uff0c\u5f26 AB \u7684\u957f\u4e3a (\d+)/,
+{ re:/\u2299O \u7684\u534a\u5f84\u4e3a ([\d.]+)\uff0c\u5f26 AB \u7684\u957f\u4e3a ([\d.]+)/,
   fn:function(r,c){
     var d=Math.sqrt(r*r-(c/2)*(c/2)); if(!isFinite(d)||d<=0) return '';
     var cx=180, cy=88, R=Math.max(36, Math.min(85, 300/r)), k=R/r;
@@ -98869,7 +98869,7 @@ window.QUESTION_FIGS_GEN = [
       +'<text x="20" y="30" font-size="12" fill="#7a869c">r='+r+' · 弦 AB='+c+' · 半弦='+fmt1(c/2)+'</text>'
       +'<text x="20" y="48" font-size="12" fill="#7c5cd6">垂径定理：r\u00b2 = d\u00b2 + (\u5f26/2)\u00b2</text></svg>';
   }},
-{ re:/\u534a\u5f84 (\d+) \u7684\u6247\u5f62\u5706\u5fc3\u89d2 (\d+)\u00b0/,
+{ re:/\u534a\u5f84 ([\d.]+) \u7684\u6247\u5f62\u5706\u5fc3\u89d2 ([\d.]+)\u00b0/,
   fn:function(r,n){
     var R=Math.max(40, Math.min(95, 200/r)), cx=150, cy=170;
     var a=Math.PI*n/180, x2=cx+R*Math.cos(Math.PI-a), y2=cy-R*Math.sin(Math.PI-a);
@@ -98883,7 +98883,7 @@ window.QUESTION_FIGS_GEN = [
       +'<text x="270" y="60" font-size="12" fill="#7a869c">S = n\u03c0r\u00b2/360</text>'
       +'<text x="270" y="78" font-size="12" fill="#7a869c">L = n\u03c0r/180</text></svg>';
   }},
-{ re:/\u8eab\u9ad8 ([\d.]+) m \u7684\u4eba\u5f71\u957f ([\d.]+) m\uff0c\u540c\u4e00\u65f6\u523b\u67d0\u697c\u5f71\u957f (\d+)/,
+{ re:/\u8eab\u9ad8 ([\d.]+) m \u7684\u4eba\u5f71\u957f ([\d.]+) m\uff0c\u540c\u4e00\u65f6\u523b\u67d0\u697c\u5f71\u957f ([\d.]+)/,
   fn:function(h1,s1,s2){
     var towerH=h1*s2/s1;
     var gy=170;
@@ -98902,7 +98902,7 @@ window.QUESTION_FIGS_GEN = [
       +'<text x="'+(tx-34)+'" y="'+((tTop+gy)/2)+'" font-size="12" fill="#5b4fc4">楼高 ?</text>'
       +'<text x="196" y="34" font-size="11.5" fill="#9aa3b8">同一时刻光线平行 \u2192 相似三角形</text></svg>';
   }},
-{ re:/\u77e9\u5f62 ABCD \u4e2d\uff0cAB=(\d+)\uff0cAD=(\d+)\u3002\u5c06 \u25b3ADE \u6cbf AE \u6298\u53e0/,
+{ re:/\u77e9\u5f62 ABCD \u4e2d\uff0cAB=([\d.]+)\uff0cAD=([\d.]+)\u3002\u5c06 \u25b3ADE \u6cbf AE \u6298\u53e0/,
   fn:function(w,h){
     var dy=Math.sqrt(h*h-w*w); if(!isFinite(dy)||dy<=0) return '';
     var k=Math.min(120/w, 150/h);
@@ -98919,7 +98919,7 @@ window.QUESTION_FIGS_GEN = [
       +'<text x="'+((A[0]+B[0])/2-24)+'" y="22" font-size="12">AB='+w+'</text>'
       +'<text x="'+(A[0]+10)+'" y="'+((A[1]+E[1])/2+30)+'" font-size="11.5" fill="#7c5cd6">\u6298\u75d5 AE\uff0cAF=AD</text></svg>';
   }},
-{ re:/\u5706\u5468\u89d2\u2220BAC=(\d+)\u00b0/,
+{ re:/\u5706\u5468\u89d2\u2220BAC=([\d.]+)\u00b0/,
   fn:function(a){
     var cx=180, cy=100, R=60, cen=2*a;
     var rad=(90-cen)*Math.PI/180, Bx=cx+R*Math.cos(rad-Math.PI/2), By=cy+R*Math.sin(-Math.PI/2+ (cen*Math.PI/180));
@@ -98964,6 +98964,7 @@ function fmt1(x){ return Math.round(x*10)/10; }
 
 </script>
 <!-- FIGS:END -->
+
 
 
 
