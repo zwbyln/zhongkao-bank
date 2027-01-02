@@ -16117,6 +16117,24 @@ window.EN_VSRC = {
     var m = new Date().getMonth() + 1;
     return (m >= 8 || m <= 1) ? '上' : '下';
   }
+  /* v2.88：新建档案按年级自动推荐科目（学期影响开课节点：物理八上、化学九上、地理生物九年级结课）。
+     表单里仍可手动增删；编辑已有档案时不自动覆盖。 */
+  window.defaultSubjectsFor = function (grade, stage) {
+    if (stage === '高中') return ['chinese', 'math', 'english', 'physics', 'chemistry', 'biology', 'history', 'geography', 'politics'];
+    if (grade === '八') return ['chinese', 'math', 'english', 'physics', 'history', 'geography', 'biology', 'politics'];
+    if (grade === '九') return ['chinese', 'math', 'english', 'physics', 'chemistry', 'history', 'politics'];
+    return ['chinese', 'math', 'english', 'history', 'geography', 'biology', 'politics'];
+  }
+  window.__npGradeRecommend = function (grade) {
+    if (window.__npEditing) return;
+    var stageEl = document.getElementById('np-stage');
+    var stage = stageEl ? stageEl.value : '初中';
+    var rec = window.defaultSubjectsFor(grade, stage);
+    var boxes = document.querySelectorAll('.np-sub');
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = rec.indexOf(boxes[i].value) >= 0;
+    var hint = document.getElementById('np-term-hint');
+    if (hint) hint.innerHTML = '已按「' + grade + '」自动推荐科目（可手动增删）。物理八年级开设、化学九年级开设、地理生物九年级结课；题庄真题按出处上/下学期自动归档。';
+  };
   function createProfile(name, grade, stage, subjects, term) {
     var id = 'p_' + Math.random().toString(36).slice(2, 9);
     var parts = {}, counts = {};
@@ -19129,7 +19147,7 @@ window.EN_VSRC = {
      所以这两条排在最后当兜底：@main 都还是旧的就轮到它。它不会让镜像
      变快（第一轮 probe 仍以 @main 为主），只保证「@main 没刷干净时也能
      取到这一版的题库」。发布新版本时把这个值改成新标签号，别手改别的。 */
-  var BANK_VERSION = 'v2.87';
+  var BANK_VERSION = 'v2.88';
   /* 挂到 window 上：章节包、时政这些模块在别的 <script> 里，
      直接写 window.BANK_MIRRORS 拿到的是 undefined —— 之前时政同步
      就是读不到镜像列表，cand 只剩本机一条，失败后无源可换。 */
@@ -25843,7 +25861,7 @@ window.CNDEEP = (function () {
     }
     var def = hs
       ? ['chinese', 'math', 'english', 'physics', 'chemistry', 'biology', 'politics', 'history', 'geography']
-      : ['chinese', 'history', 'politics'];
+      : (window.defaultSubjectsFor ? window.defaultSubjectsFor(gs.value || '七', '初中') : ['chinese', 'history', 'politics']);
     var boxes = document.querySelectorAll('.np-sub');
     for (var i = 0; i < boxes.length; i++) {
       var b = boxes[i];
@@ -28850,7 +28868,8 @@ window.CNDEEP = (function () {
       var tm = cp ? (cp.term || '全') : (E.defaultTerm ? E.defaultTerm() : '全');
       /* 新建档案默认帮孩子把政治也勾上：这一科是他升级后才有入口的，
          默认不勾就等于「藏起来了」。要不要练仍由他在这里取消。 */
-      var subs = cp ? cp.subjects : ['chinese', 'history', 'politics'];
+      window.__npEditing = !!editing;
+      var subs = cp ? cp.subjects : (window.defaultSubjectsFor ? window.defaultSubjectsFor(g, st) : ['chinese', 'history', 'politics']);
       var grades = st === '高中' ? ['高一', '高二', '高三'] : ['七', '八', '九'];
       var existing = editing ? '' : Object.keys(E.store.profiles).map(function (id) {
         var x = E.store.profiles[id];
@@ -28862,7 +28881,7 @@ window.CNDEEP = (function () {
         '<div class="field"><label>名字 / 昵称</label><input id="np-name" placeholder="例如：小语" value="' + esc(cp ? cp.name : '') + '"></div>' +
         '<div class="field-row"><div class="field"><label>学段</label><select id="np-stage" onchange="window.__npStageChange&&window.__npStageChange(this.value)">' +
           ['初中', '高中'].map(function (x) { return '<option' + (st === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
-        '<div class="field"><label>年级</label><select id="np-grade">' +
+        '<div class="field"><label>年级</label><select id="np-grade" onchange="window.__npGradeRecommend&&window.__npGradeRecommend(this.value)">' +
           grades.map(function (x) { return '<option' + (g === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div></div>' +
         '<div class="field"><label>学期</label><select id="np-term">' +
           [['上', '上学期'], ['下', '下学期'], ['全', '全学年（不按学期筛）']].map(function (x) {
@@ -98724,7 +98743,7 @@ window.QUESTION_FIGS = {
  + '<circle cx="210" cy="130" r="3" fill="#d9534f"/><text x="216" y="126" font-size="12">B(6,1)</text>'
  + '<rect x="60" y="90" width="60" height="80" fill="rgba(91,79,196,.08)" stroke="#7c5cd6" stroke-width="1.2" stroke-dasharray="4 3"/>'
  + '<rect x="60" y="130" width="150" height="40" fill="rgba(224,138,30,.08)" stroke="#e08a1e" stroke-width="1.2" stroke-dasharray="4 3"/>'
- + '<text x="66" y="84" font-size="11.5" fill="#7c5cd6">矩形面积 = |k| = 6</text>'
+ + '<text x="66" y="84" font-size="11.5" fill="#7c5cd6">矩形面积 = |k|</text>'
  + '<text x="150" y="60" font-size="11.5" fill="#7a869c">S△OAB = 两矩形差</text>'
  + '<text x="66" y="186" font-size="12">O</text></svg>',
 
@@ -98765,7 +98784,7 @@ window.QUESTION_FIGS = {
  + '<line x1="180" y1="40" x2="180" y2="136" stroke="#e08a1e" stroke-width="1.5" stroke-dasharray="5 4"/>'
  + '<circle cx="180" cy="40" r="3.5" fill="#d9534f"/><text x="186" y="44" font-size="12" fill="#d9534f">P（弧顶）</text>'
  + '<text x="186" y="102" font-size="12" fill="#7c5cd6">d=3</text>'
- + '<text x="186" y="126" font-size="12" fill="#e08a1e">h=d+r=8</text>'
+ + '<text x="186" y="126" font-size="12" fill="#e08a1e">h最大 = d + r</text>'
  + '<text x="132" y="152" font-size="12">A</text><text x="218" y="152" font-size="12">B</text>'
  + '<text x="146" y="104" font-size="12">O</text></svg>',
 
@@ -98788,7 +98807,7 @@ window.QUESTION_FIGS = {
  + '<line x1="144" y1="126" x2="324" y2="126" stroke="#7c5cd6" stroke-width="1" stroke-dasharray="3 4"/>'
  + '<circle cx="180" cy="180" r="2.5" fill="#33415e"/><text x="168" y="196" font-size="11.5">O（中线）</text>'
  + '<text x="150" y="118" font-size="11.5" fill="#e08a1e">货车宽 4 · 高 3</text>'
- + '<text x="290" y="112" font-size="11.5" fill="#7c5cd6">x=2 处拱高 3.75 &gt; 3 ✓</text>'
+ + '<text x="290" y="112" font-size="11.5" fill="#7c5cd6">货车顶角处：拱高与车高比一比</text>'
  + '<text x="40" y="60" font-size="11.5" fill="#7a869c">y = −x²/16 + 4</text></svg>',
 
 /* 半角模型（正方形 + ∠EAF=45°） */
@@ -98815,7 +98834,7 @@ window.QUESTION_FIGS = {
  + '<text x="108" y="82" font-size="11.5" fill="#7c5cd6">CD（斜边中线）</text>'
  + '<text x="120" y="140" font-size="11.5" fill="#e08a1e">DE⊥AB</text>'
  + '<text x="44" y="44" font-size="12">A</text><text x="224" y="184" font-size="12">B</text><text x="44" y="186" font-size="12">C</text>'
- + '<text x="252" y="80" font-size="11.5" fill="#7a869c">CD=AD=BD=5</text>'
+ + '<text x="252" y="80" font-size="11.5" fill="#7a869c">CD=AD=BD（斜边中线）</text>'
  + '<text x="252" y="98" font-size="11.5" fill="#7a869c">等腰 △CDE → CE=?</text></svg>',
 
 /* 直线与双曲线 + △AOB */
@@ -98865,7 +98884,7 @@ window.QUESTION_FIGS_GEN = [
       +'<text x="'+(cx+6)+'" y="'+((my+arcY)/2)+'" font-size="12" fill="#e08a1e" font-weight="700">弓形高?</text>'
       +'<circle cx="'+mx+'" cy="'+my+'" r="3" fill="#3b82f6"/><circle cx="'+Mx+'" cy="'+my+'" r="3" fill="#3b82f6"/>'
       +'<text x="'+(mx-14)+'" y="'+(my+16)+'" font-size="12">A</text><text x="'+(Mx+6)+'" y="'+(my+16)+'" font-size="12">B</text>'
-      +'<text x="'+(cx+8)+'" y="'+(cy-8)+'" font-size="12">O</text>'
+      +'<text x="'+(cx-24)+'" y="'+(cy+20)+'" font-size="12">O</text>'
       +'<text x="20" y="30" font-size="12" fill="#7a869c">r='+r+' · 弦 AB='+c+' · 半弦='+fmt1(c/2)+'</text>'
       +'<text x="20" y="48" font-size="12" fill="#7c5cd6">垂径定理：r\u00b2 = d\u00b2 + (\u5f26/2)\u00b2</text></svg>';
   }},
@@ -98933,11 +98952,11 @@ window.QUESTION_FIGS_GEN = [
       +'<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+p1[0]+'" y2="'+p1[1]+'" stroke="#c9d4e6" stroke-width="1.3"/>'
       +'<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#c9d4e6" stroke-width="1.3"/>'
       +'<circle cx="'+A[0]+'" cy="'+A[1]+'" r="3" fill="#d9534f"/><text x="'+(A[0]+8)+'" y="'+(A[1]+16)+'" font-size="12" fill="#d9534f">A</text>'
-      +'<text x="'+(p1[0]-16)+'" y="'+(p1[1]-6)+'" font-size="12">B</text><text x="'+(p2[0]+6)+'" y="'+(p2[1]-6)+'" font-size="12">C</text>'
+      +'<text x="'+(p1[0]-26)+'" y="'+(p1[1]-12)+'" font-size="12">B</text><text x="'+(p2[0]+12)+'" y="'+(p2[1]-12)+'" font-size="12">C</text>'
       +'<text x="'+(cx+8)+'" y="'+(cy-8)+'" font-size="12">O</text>'
-      +'<text x="'+(cx-56)+'" y="'+(cy+8)+'" font-size="12.5" fill="#5b4fc4" font-weight="700">\u2220BOC='+cen+'\u00b0</text>'
+      +'<text x="'+(cx-56)+'" y="'+(cy+8)+'" font-size="12.5" fill="#5b4fc4" font-weight="700">\u2220BOC=?</text>'
       +'<text x="'+(cx+14)+'" y="'+(cy+52)+'" font-size="12.5" fill="#e08a1e">\u2220BAC='+a+'\u00b0</text>'
-      +'<text x="262" y="52" font-size="12" fill="#7a869c">\u5706\u5468\u89d2 = \u5706\u5fc3\u89d2\u7684\u4e00\u534a</text></svg>';
+      +'</svg>';
   }}
 ];
 /* 统一入口：精确映射优先，其次参数化生成 */
@@ -98964,6 +98983,7 @@ function fmt1(x){ return Math.round(x*10)/10; }
 
 </script>
 <!-- FIGS:END -->
+
 
 
 
