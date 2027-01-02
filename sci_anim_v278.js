@@ -152,6 +152,7 @@
       + (X.mode === 'timed' ? '<span class="ax-timer" id="ax-timer">⏱ 剩余 ' + Math.floor(X.left / 60) + ':' + ('0' + X.left % 60).slice(-2) + '</span>' : '')
       + '<span>连对 ' + (st.streak || 0) + '</span></div>'
       + '<div class="ax-stem">' + esc(q.stem) + '</div>'
+      + (window.qfigFor ? window.qfigFor(q) : '')
       + '<div class="ax-opts">'
       + q.opts.map(function (t, k) { return '<button type="button" class="ax-opt" data-ax-opt="' + k + '"><b>' + 'ABCD'[k] + '</b>　' + esc(t) + '</button>'; }).join('')
       + '</div>'
